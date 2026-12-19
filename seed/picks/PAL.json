@@ -1,0 +1,368 @@
+{
+  "city": "PAL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pal-la-seu",
+      "title": "La Seu Cathedral",
+      "nameLocal": "Catedral de Mallorca",
+      "category": "place_of_worship",
+      "summary": "A Gothic cathedral on the seafront with a vast rose window and a Gaudí canopy; the morning sun lights the nave.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Catedral de Mallorca, Palma",
+      "lat": 39.5675,
+      "lon": 2.6483
+    },
+    {
+      "id": "pick-pal-almudaina",
+      "title": "Royal Palace of La Almudaina",
+      "nameLocal": "Palau Reial de l'Almudaina",
+      "category": "castle_palace",
+      "summary": "A Moorish fortress turned royal palace next to the cathedral, with Gothic halls, tapestries and a chapel.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Palau Reial de l'Almudaina, Palma",
+      "lat": 39.5678,
+      "lon": 2.6465
+    },
+    {
+      "id": "pick-pal-bellver-castle",
+      "title": "Bellver Castle",
+      "nameLocal": "Castell de Bellver",
+      "category": "castle_palace",
+      "summary": "A rare circular Gothic castle on a pine-wooded hill, with views across the bay from its roof terrace.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Castell de Bellver, Palma",
+      "lat": 39.5638,
+      "lon": 2.6195
+    },
+    {
+      "id": "pick-pal-arab-baths",
+      "title": "Arab Baths",
+      "nameLocal": "Banys Àrabs",
+      "category": "historic_site",
+      "summary": "A small 10th-century bathhouse with a domed room of mismatched columns, set in a quiet garden in the old town.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Banys Àrabs, Palma",
+      "lat": 39.5677,
+      "lon": 2.6537
+    },
+    {
+      "id": "pick-pal-es-baluard",
+      "title": "Es Baluard Museum",
+      "nameLocal": "Es Baluard Museu d'Art Contemporani de Palma",
+      "category": "gallery",
+      "summary": "A modern art museum built into the Renaissance city walls, with a rampart terrace looking over the harbour.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Es Baluard Museu d'Art Contemporani de Palma, Palma",
+      "lat": 39.5703,
+      "lon": 2.64
+    },
+    {
+      "id": "pick-pal-fundacio-miro",
+      "title": "Pilar and Joan Miró Foundation",
+      "nameLocal": "Fundació Pilar i Joan Miró a Mallorca",
+      "category": "gallery",
+      "summary": "Miró's own studio in the hills above Cala Major, kept as he left it, beside a gallery of his late work.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Fundació Pilar i Joan Miró a Mallorca, Palma",
+      "lat": 39.5547,
+      "lon": 2.608
+    },
+    {
+      "id": "pick-pal-basilica-sant-francesc",
+      "title": "Basilica of Sant Francesc",
+      "nameLocal": "Basílica de Sant Francesc",
+      "category": "place_of_worship",
+      "summary": "A Franciscan church with a two-storey Gothic cloister and the tomb of the philosopher Ramon Llull.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Basílica de Sant Francesc, Palma",
+      "lat": 39.569,
+      "lon": 2.654
+    },
+    {
+      "id": "pick-pal-sa-llotja",
+      "title": "Sa Llotja",
+      "category": "historic_site",
+      "summary": "A 15th-century Gothic merchants' exchange near the waterfront, with spiralling pillars and an exhibition space.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sa Llotja, Palma",
+      "lat": 39.569,
+      "lon": 2.644
+    },
+    {
+      "id": "pick-pal-parc-de-la-mar",
+      "title": "Parc de la Mar",
+      "category": "park_garden",
+      "summary": "A seafront park with a lake that reflects the cathedral and the city walls, linked to the old town by steps.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc de la Mar, Palma",
+      "lat": 39.566,
+      "lon": 2.649
+    },
+    {
+      "id": "pick-pal-passeig-des-born",
+      "title": "Passeig des Born",
+      "category": "shopping",
+      "summary": "A plane-tree boulevard of shops leading to Avinguda Jaume III, the main street for fashion and Mallorcan leather.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Passeig des Born, Palma",
+      "lat": 39.5705,
+      "lon": 2.646
+    },
+    {
+      "id": "pick-pal-mercat-olivar",
+      "title": "Mercat de l'Olivar",
+      "category": "market",
+      "summary": "The main covered market, with fish and jamón counters and tapas bars on the upper floor.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat de l'Olivar, Palma",
+      "lat": 39.5733,
+      "lon": 2.6528
+    },
+    {
+      "id": "pick-pal-mercat-santa-catalina",
+      "title": "Mercat de Santa Catalina",
+      "category": "market",
+      "summary": "The oldest market in Palma, at the heart of a food-loving neighbourhood, with small bars serving seafood at the counter.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat de Santa Catalina, Palma",
+      "lat": 39.5728,
+      "lon": 2.6385
+    },
+    {
+      "id": "pick-pal-canjoan-de-saigo",
+      "title": "Ca'n Joan de s'Aigo",
+      "category": "dessert_bakery",
+      "summary": "An old-town café serving ensaïmadas, almond ice cream and hot chocolate in a tiled room since 1700.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ca'n Joan de s'Aigo, Palma",
+      "lat": 39.5705,
+      "lon": 2.653
+    },
+    {
+      "id": "pick-pal-can-pere-antoni",
+      "title": "Can Pere Antoni Beach",
+      "nameLocal": "Platja de Can Pere Antoni",
+      "category": "beach",
+      "summary": "The closest sandy beach to the old town, a short walk along the seafront path east of the cathedral.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Platja de Can Pere Antoni, Palma",
+      "lat": 39.566,
+      "lon": 2.656
+    },
+    {
+      "id": "pick-pal-cala-major",
+      "title": "Cala Major",
+      "category": "beach",
+      "summary": "A small sandy bay west of the centre with clear water, below the Marivent royal summer palace.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cala Major, Palma",
+      "lat": 39.552,
+      "lon": 2.603
+    },
+    {
+      "id": "pick-pal-soller-train",
+      "title": "Sóller Train",
+      "nameLocal": "Ferrocarril de Sóller",
+      "category": "tour",
+      "summary": "A wooden 1912 train over the mountains to Sóller, then a vintage tram down to its port; leaves from Plaça d'Espanya.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Ferrocarril de Sóller",
+      "dayTrip": true,
+      "lat": 39.5762,
+      "lon": 2.654
+    },
+    {
+      "id": "pick-pal-valldemossa",
+      "title": "Valldemossa",
+      "category": "historic_site",
+      "summary": "A stone mountain village in the Tramuntana where Chopin wintered at the Carthusian monastery; try a coca de patata.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Valldemossa",
+      "dayTrip": true,
+      "lat": 39.7105,
+      "lon": 2.6225
+    },
+    {
+      "id": "pick-pal-cuevas-del-drach",
+      "title": "Caves of Drach",
+      "nameLocal": "Coves del Drac",
+      "category": "nature_spot",
+      "summary": "Caverns on the east coast holding an underground lake where the visit ends with a short classical concert on boats.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Coves del Drac",
+      "dayTrip": true,
+      "lat": 39.535,
+      "lon": 3.33
+    },
+    {
+      "id": "pick-pal-cap-de-formentor",
+      "title": "Cap de Formentor",
+      "category": "viewpoint",
+      "summary": "A dramatic road along cliffs to the island's northern tip, with the Mirador Es Colomer and a lighthouse.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cap de Formentor",
+      "dayTrip": true,
+      "lat": 39.962,
+      "lon": 3.213
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pal-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 39.57,
+      "lon": 2.651
+    },
+    {
+      "id": "area-pal-santa-catalina",
+      "name": "Santa Catalina",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 39.573,
+      "lon": 2.638
+    },
+    {
+      "id": "area-pal-portixol",
+      "name": "Portixol",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 39.56,
+      "lon": 2.67
+    }
+  ]
+}

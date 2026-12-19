@@ -1,0 +1,723 @@
+{
+  "city": "LON",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lon-british-museum",
+      "title": "British Museum",
+      "category": "museum",
+      "summary": "Two million years of human history under one glass-roofed court, from the Rosetta Stone to the Parthenon sculptures.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "British Museum, London",
+      "lat": 51.51941,
+      "lon": -0.12696,
+      "verified": {
+        "source": "overture",
+        "id": "5ad6dc0a-96a0-4799-9f68-56c1c4bcc58e",
+        "name": "The British Museum",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.519,
+        "authorLon": -0.127
+      }
+    },
+    {
+      "id": "pick-lon-national-gallery",
+      "title": "National Gallery",
+      "category": "gallery",
+      "summary": "Western European painting from Van Eyck to Van Gogh's Sunflowers, looking out over Trafalgar Square.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Gallery, London",
+      "lat": 51.50885,
+      "lon": -0.12828,
+      "verified": {
+        "source": "overture",
+        "id": "77220148-7b0c-459b-b2a5-cf3a2eb689b2",
+        "name": "National Gallery",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.509,
+        "authorLon": -0.128
+      }
+    },
+    {
+      "id": "pick-lon-tower-of-london",
+      "title": "Tower of London",
+      "category": "castle_palace",
+      "summary": "Nine centuries of royal fortress, prison and armoury; see the Crown Jewels first thing, then join a Yeoman Warder's tour.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Tower of London, London",
+      "lat": 51.50868,
+      "lon": -0.07497,
+      "verified": {
+        "source": "overture",
+        "id": "c7a18425-7e0c-48bb-90b7-de8212660b4b",
+        "name": "Tower of London",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.508,
+        "authorLon": -0.076
+      }
+    },
+    {
+      "id": "pick-lon-westminster-abbey",
+      "title": "Westminster Abbey",
+      "category": "place_of_worship",
+      "summary": "Coronation church of English monarchs since 1066, filled with royal tombs and Poets' Corner; Evensong is free to attend.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Westminster Abbey, London",
+      "lat": 51.4994,
+      "lon": -0.12731,
+      "verified": {
+        "source": "overture",
+        "id": "f35e3f37-dfe2-4979-93e8-2fed97857668",
+        "name": "Westminster Abbey",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.499,
+        "authorLon": -0.127
+      }
+    },
+    {
+      "id": "pick-lon-st-pauls",
+      "title": "St Paul's Cathedral",
+      "category": "place_of_worship",
+      "summary": "Wren's domed cathedral; climb past the Whispering Gallery to the Golden Gallery for a view down to the Thames.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "St Paul's Cathedral, London",
+      "lat": 51.51384,
+      "lon": -0.09836,
+      "verified": {
+        "source": "overture",
+        "id": "18e1e773-ae4a-4112-b765-2b8ce8c7a277",
+        "name": "St Paul's Cathedral",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.514,
+        "authorLon": -0.098
+      }
+    },
+    {
+      "id": "pick-lon-tate-modern",
+      "title": "Tate Modern",
+      "category": "gallery",
+      "summary": "Modern and contemporary art in a former power station; the Turbine Hall hosts huge installations and the top floor has a viewing level.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tate Modern, London",
+      "lat": 51.5076,
+      "lon": -0.09935,
+      "verified": {
+        "source": "overture",
+        "id": "7e773ecb-603d-4421-b4bf-1074ccc9b29f",
+        "name": "Tate Modern",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.508,
+        "authorLon": -0.099
+      }
+    },
+    {
+      "id": "pick-lon-natural-history-museum",
+      "title": "Natural History Museum",
+      "category": "museum",
+      "summary": "A Romanesque cathedral of nature with a blue whale skeleton in Hintze Hall and a dinosaur gallery children love.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Natural History Museum, London",
+      "lat": 51.49604,
+      "lon": -0.17689,
+      "verified": {
+        "source": "overture",
+        "id": "a5db5cfa-8701-4093-bce2-f2785f357ea2",
+        "name": "Garden Kitchen at the Natural History Museum",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.496,
+        "authorLon": -0.176
+      }
+    },
+    {
+      "id": "pick-lon-royal-observatory",
+      "title": "Royal Observatory Greenwich",
+      "category": "science_tech",
+      "summary": "Stand astride the Prime Meridian and see Harrison's sea clocks, then take in the view from Greenwich Park over to Canary Wharf.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Royal Observatory Greenwich, London",
+      "lat": 51.47685,
+      "lon": -0.0005,
+      "verified": {
+        "source": "overture",
+        "id": "db5ccd30-b5ca-4abf-99d6-988c8e49571c",
+        "name": "Royal Observatory Greenwich",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.477,
+        "authorLon": -0.001
+      }
+    },
+    {
+      "id": "pick-lon-buckingham-palace",
+      "title": "Buckingham Palace",
+      "category": "castle_palace",
+      "summary": "The monarch's London residence; watch the Changing the Guard ceremony from the Victoria Memorial, or tour the State Rooms in summer.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Buckingham Palace, London",
+      "lat": 51.50027,
+      "lon": -0.14507,
+      "verified": {
+        "source": "overture",
+        "id": "4eb570c3-2100-4c78-a798-1f8c5d631d55",
+        "name": "Buckingham Palace",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.501,
+        "authorLon": -0.142
+      }
+    },
+    {
+      "id": "pick-lon-shakespeares-globe",
+      "title": "Shakespeare's Globe",
+      "category": "performance",
+      "summary": "A reconstruction of Shakespeare's open-air playhouse on Bankside; standing tickets in the yard are among London's cheapest theatre.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shakespeare's Globe, London",
+      "lat": 51.50796,
+      "lon": -0.09656,
+      "verified": {
+        "source": "overture",
+        "id": "e978ca00-0a70-4873-9eb1-b511cbd52e6e",
+        "name": "Shakespeare's Globe",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.508,
+        "authorLon": -0.097
+      }
+    },
+    {
+      "id": "pick-lon-ronnie-scotts",
+      "title": "Ronnie Scott's",
+      "category": "performance",
+      "summary": "Soho's jazz club since 1959, with intimate table seating and a late show upstairs on weekends.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Ronnie Scott's, London",
+      "lat": 51.513,
+      "lon": -0.132,
+      "verified": null
+    },
+    {
+      "id": "pick-lon-hyde-park",
+      "title": "Hyde Park",
+      "category": "park_garden",
+      "summary": "A huge royal park with boating on the Serpentine, the Diana Memorial Fountain and Speakers' Corner by Marble Arch.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hyde Park, London",
+      "lat": 51.50736,
+      "lon": -0.16411,
+      "verified": {
+        "source": "overture",
+        "id": "c56e6f89-a24c-4d99-96e5-2e1cecb38508",
+        "name": "Hyde Park",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.507,
+        "authorLon": -0.166
+      }
+    },
+    {
+      "id": "pick-lon-primrose-hill",
+      "title": "Primrose Hill",
+      "category": "viewpoint",
+      "summary": "A grassy summit north of Regent's Park with a protected view of the central London skyline; best at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Primrose Hill, London",
+      "lat": 51.5395,
+      "lon": -0.16057,
+      "verified": {
+        "source": "overture",
+        "id": "8edbaa09-e90b-46b3-9654-95ac35280f92",
+        "name": "Primrose Hill",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.54,
+        "authorLon": -0.161
+      }
+    },
+    {
+      "id": "pick-lon-hampstead-heath",
+      "title": "Hampstead Heath",
+      "category": "park_garden",
+      "summary": "Wild heathland with outdoor swimming ponds and Parliament Hill's view of the City; pair it with Kenwood House.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hampstead Heath, London",
+      "lat": 51.56083,
+      "lon": -0.16297,
+      "verified": {
+        "source": "overture",
+        "id": "49514c35-8f19-4162-ba4a-c9e840b10f11",
+        "name": "Hampstead Heath",
+        "distanceM": 225,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.56,
+        "authorLon": -0.16
+      }
+    },
+    {
+      "id": "pick-lon-kew-gardens",
+      "title": "Kew Gardens",
+      "nameLocal": "Royal Botanic Gardens, Kew",
+      "category": "park_garden",
+      "summary": "UNESCO-listed botanic gardens with Victorian glasshouses, a treetop walkway and the Great Pagoda, a District line ride west.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Royal Botanic Gardens, Kew, London",
+      "lat": 51.47874,
+      "lon": -0.29557,
+      "verified": {
+        "source": "overture",
+        "id": "9caba753-4485-4401-9209-f63c4395ed88",
+        "name": "Royal Botanic Gardens, Kew",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.479,
+        "authorLon": -0.295
+      }
+    },
+    {
+      "id": "pick-lon-sky-garden",
+      "title": "Sky Garden",
+      "category": "viewpoint",
+      "summary": "Free indoor garden and terrace on the 35th floor of the Walkie-Talkie tower; tickets release online a few weeks ahead.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sky Garden, London",
+      "lat": 51.51269,
+      "lon": -0.0993,
+      "verified": {
+        "source": "overture",
+        "id": "1e265d41-907b-4705-9c0f-5550f8fa8b4c",
+        "name": "Sky Bar",
+        "distanceM": 1143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.511,
+        "authorLon": -0.083
+      }
+    },
+    {
+      "id": "pick-lon-windsor-castle",
+      "title": "Windsor Castle",
+      "category": "castle_palace",
+      "summary": "The oldest occupied castle in the world, with State Apartments and St George's Chapel, under an hour by train from London.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Windsor Castle, Windsor",
+      "dayTrip": true,
+      "lat": 51.4819,
+      "lon": -0.60716,
+      "verified": {
+        "source": "overture",
+        "id": "bb482d97-714d-481a-b213-8d39b88147d6",
+        "name": "Castle Hotel Windsor",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.484,
+        "authorLon": -0.604
+      }
+    },
+    {
+      "id": "pick-lon-borough-market",
+      "title": "Borough Market",
+      "category": "market",
+      "summary": "London's oldest food market, under railway arches by London Bridge; graze on cheese toasties, oysters and doughnuts.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Borough Market, London",
+      "lat": 51.50517,
+      "lon": -0.09037,
+      "verified": {
+        "source": "overture",
+        "id": "d1d3030b-d0ea-4845-8848-e1bee70d66b3",
+        "name": "Borough Market Store",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.505,
+        "authorLon": -0.091
+      }
+    },
+    {
+      "id": "pick-lon-camden-market",
+      "title": "Camden Market",
+      "category": "market",
+      "summary": "Rambling canal-side markets of vintage clothing and global street food in old stables and warehouses.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Camden Market, London",
+      "lat": 51.54149,
+      "lon": -0.14626,
+      "verified": {
+        "source": "overture",
+        "id": "62b5997b-4809-45c5-8831-32bd3f46c778",
+        "name": "Camden Market",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.541,
+        "authorLon": -0.146
+      }
+    },
+    {
+      "id": "pick-lon-beigel-bake",
+      "title": "Beigel Bake",
+      "category": "dessert_bakery",
+      "summary": "A round-the-clock Brick Lane bakery famous for salt-beef bagels with mustard; a classic stop after a night out in Shoreditch.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Beigel Bake, London",
+      "lat": 51.52447,
+      "lon": -0.0717,
+      "verified": {
+        "source": "overture",
+        "id": "ca32905b-898a-42a6-864a-20c0b3cb5294",
+        "name": "Beigel Bake",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.524,
+        "authorLon": -0.072
+      }
+    },
+    {
+      "id": "pick-lon-rules",
+      "title": "Rules",
+      "category": "restaurant",
+      "summary": "London's oldest restaurant, open since 1798 in Covent Garden, serving game, pies and puddings under walls of cartoons and oils.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Rules, London",
+      "lat": 51.5108,
+      "lon": -0.12313,
+      "verified": {
+        "source": "overture",
+        "id": "f04cea48-5e26-4503-8cbf-ce9fb327bef0",
+        "name": "Rules",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.511,
+        "authorLon": -0.123
+      }
+    },
+    {
+      "id": "pick-lon-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Gerrard Street's red lanterns and gates, packed with dim sum houses, roast-duck windows and bubble-tea counters.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, London",
+      "lat": 51.51082,
+      "lon": -0.13181,
+      "verified": {
+        "source": "overture",
+        "id": "959cce7e-baf5-4f9d-90ae-5ff62fb4388b",
+        "name": "Chinatown Bakery",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.511,
+        "authorLon": -0.131
+      }
+    },
+    {
+      "id": "pick-lon-george-inn",
+      "title": "The George Inn",
+      "category": "bar",
+      "summary": "London's last galleried coaching inn, a 17th-century National Trust pub near Borough Market with a big cobbled yard.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The George Inn, London",
+      "lat": 51.50429,
+      "lon": -0.0903,
+      "verified": {
+        "source": "overture",
+        "id": "c26cdfac-ae58-4931-b36a-3b038801e751",
+        "name": "The George Inn",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.504,
+        "authorLon": -0.09
+      }
+    },
+    {
+      "id": "pick-lon-covent-garden",
+      "title": "Covent Garden",
+      "category": "shopping",
+      "summary": "A covered market hall of shops and stalls with street performers in the piazza, at the heart of the West End theatre district.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Covent Garden, London",
+      "lat": 51.51189,
+      "lon": -0.12665,
+      "verified": {
+        "source": "overture",
+        "id": "b62ab5c9-364b-4a0b-b747-f582304e9ac5",
+        "name": "Covent Garden",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.512,
+        "authorLon": -0.123
+      }
+    },
+    {
+      "id": "pick-lon-liberty",
+      "title": "Liberty",
+      "category": "shopping",
+      "summary": "A mock-Tudor department store built from old warship timbers, known for its floral fabrics and tumbling galleries.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Liberty, London",
+      "lat": 51.51387,
+      "lon": -0.13999,
+      "verified": {
+        "source": "overture",
+        "id": "30902355-6b20-40c6-9b76-70da0cbd634b",
+        "name": "Liberty",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.514,
+        "authorLon": -0.14
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lon-covent-garden-soho",
+      "name": "Covent Garden and Soho",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food",
+        "culture"
+      ],
+      "lat": 51.513,
+      "lon": -0.128
+    },
+    {
+      "id": "area-lon-south-bank",
+      "name": "South Bank and Southwark",
+      "vibes": [
+        "culture",
+        "transit",
+        "food"
+      ],
+      "lat": 51.505,
+      "lon": -0.1
+    },
+    {
+      "id": "area-lon-bloomsbury",
+      "name": "Bloomsbury",
+      "vibes": [
+        "central",
+        "culture",
+        "quiet"
+      ],
+      "lat": 51.522,
+      "lon": -0.126
+    },
+    {
+      "id": "area-lon-shoreditch",
+      "name": "Shoreditch",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 51.525,
+      "lon": -0.079
+    },
+    {
+      "id": "area-lon-kensington",
+      "name": "South Kensington",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 51.494,
+      "lon": -0.174
+    }
+  ]
+}

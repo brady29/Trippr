@@ -1,0 +1,459 @@
+{
+  "city": "CAN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-can-canton-tower",
+      "title": "Canton Tower",
+      "nameLocal": "广州塔",
+      "category": "viewpoint",
+      "summary": "Twisting 600-metre tower on the Pearl River with an outdoor deck and a slow bubble tram around its rim; go up at dusk.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "mapsQuery": "Canton Tower, Guangzhou",
+      "lat": 23.106,
+      "lon": 113.324
+    },
+    {
+      "id": "pick-can-chen-clan-academy",
+      "title": "Chen Clan Ancestral Hall",
+      "nameLocal": "陈家祠",
+      "category": "historic_site",
+      "summary": "1890s clan academy covered in Cantonese wood, brick and ceramic roof carvings, now a folk art museum.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Chen Clan Ancestral Hall, Guangzhou",
+      "lat": 23.126,
+      "lon": 113.246
+    },
+    {
+      "id": "pick-can-shamian-island",
+      "title": "Shamian Island",
+      "nameLocal": "沙面",
+      "category": "historic_site",
+      "summary": "Leafy former British and French concession of colonial villas, churches and banyan-shaded avenues on the Pearl River.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shamian Island, Guangzhou",
+      "lat": 23.108,
+      "lon": 113.242
+    },
+    {
+      "id": "pick-can-yongqingfang",
+      "title": "Yongqingfang",
+      "nameLocal": "永庆坊",
+      "category": "historic_site",
+      "summary": "Restored Xiguan arcade houses on Enning Road with a Cantonese opera museum, craft shops and the Bruce Lee ancestral home.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Yongqingfang, Guangzhou",
+      "lat": 23.121,
+      "lon": 113.243
+    },
+    {
+      "id": "pick-can-shangxiajiu",
+      "title": "Shangxiajiu Pedestrian Street",
+      "nameLocal": "上下九步行街",
+      "category": "shopping",
+      "summary": "Arcaded qilou shopping street in old Xiguan, with milk pudding and wonton shops between clothing stores.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shangxiajiu Pedestrian Street, Guangzhou",
+      "lat": 23.118,
+      "lon": 113.245
+    },
+    {
+      "id": "pick-can-beijing-road",
+      "title": "Beijing Road Pedestrian Street",
+      "nameLocal": "北京路步行街",
+      "category": "shopping",
+      "summary": "Main shopping street of the old city, where glass panels show road surfaces from ten centuries beneath your feet.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Beijing Road Pedestrian Street, Guangzhou",
+      "lat": 23.125,
+      "lon": 113.27
+    },
+    {
+      "id": "pick-can-yuexiu-park",
+      "title": "Yuexiu Park",
+      "nameLocal": "越秀公园",
+      "category": "park_garden",
+      "summary": "Hilly central park with the Five Rams statue, the Zhenhai Tower city museum and a stretch of Ming city wall.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yuexiu Park, Guangzhou",
+      "lat": 23.14,
+      "lon": 113.266
+    },
+    {
+      "id": "pick-can-nanyue-king-museum",
+      "title": "Nanyue King Mausoleum Museum",
+      "nameLocal": "西汉南越王博物馆",
+      "category": "museum",
+      "summary": "Second-century-BC tomb of a southern king, excavated with his jade burial suit sewn from over two thousand pieces.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Nanyue King Mausoleum Museum, Guangzhou",
+      "lat": 23.139,
+      "lon": 113.262
+    },
+    {
+      "id": "pick-can-guangdong-museum",
+      "title": "Guangdong Museum",
+      "nameLocal": "广东省博物馆",
+      "category": "museum",
+      "summary": "Free provincial museum shaped like a lacquer box, with Chaozhou wood carving, ceramics and Duan inkstones.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Guangdong Museum, Guangzhou",
+      "lat": 23.115,
+      "lon": 113.326
+    },
+    {
+      "id": "pick-can-six-banyan-temple",
+      "title": "Temple of the Six Banyan Trees",
+      "nameLocal": "六榕寺",
+      "category": "temple_shrine",
+      "summary": "Buddhist temple with the nine-storey Flower Pagoda, named by the poet Su Dongpo after the banyans in its courtyard.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Temple of the Six Banyan Trees, Guangzhou",
+      "lat": 23.13,
+      "lon": 113.261
+    },
+    {
+      "id": "pick-can-guangxiao-temple",
+      "title": "Guangxiao Temple",
+      "nameLocal": "光孝寺",
+      "category": "temple_shrine",
+      "summary": "One of the oldest temples in Guangzhou, where the Sixth Patriarch of Zen was ordained under a still-standing bodhi tree.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Guangxiao Temple, Guangzhou",
+      "lat": 23.132,
+      "lon": 113.256
+    },
+    {
+      "id": "pick-can-sacred-heart-cathedral",
+      "title": "Sacred Heart Cathedral",
+      "nameLocal": "石室圣心大教堂",
+      "category": "place_of_worship",
+      "summary": "Gothic Revival granite cathedral finished in 1888, its twin spires rising over the dried seafood shops of Yide Road.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sacred Heart Cathedral, Guangzhou",
+      "lat": 23.117,
+      "lon": 113.268
+    },
+    {
+      "id": "pick-can-baiyun-mountain",
+      "title": "Baiyun Mountain",
+      "nameLocal": "白云山",
+      "category": "hike",
+      "summary": "Wooded hills north of the centre with paved paths and a cable car up to city views; cooler than downtown in summer.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Baiyun Mountain, Guangzhou",
+      "lat": 23.17,
+      "lon": 113.296
+    },
+    {
+      "id": "pick-can-pearl-river-cruise",
+      "title": "Pearl River Night Cruise",
+      "nameLocal": "珠江夜游",
+      "category": "tour",
+      "summary": "Evening boat from Tianzi Pier past the lit bridges, Haixinsha and the Canton Tower.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Pearl River Night Cruise, Guangzhou",
+      "lat": 23.117,
+      "lon": 113.273
+    },
+    {
+      "id": "pick-can-huacheng-square",
+      "title": "Huacheng Square",
+      "nameLocal": "花城广场",
+      "category": "landmark",
+      "summary": "Long landscaped axis of the new town between the IFC towers, the Opera House and the Canton Tower across the river.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Huacheng Square, Guangzhou",
+      "lat": 23.119,
+      "lon": 113.324
+    },
+    {
+      "id": "pick-can-opera-house",
+      "title": "Guangzhou Opera House",
+      "nameLocal": "广州大剧院",
+      "category": "performance",
+      "summary": "Zaha Hadid's pebble-shaped opera house on the riverside axis, staging opera, ballet and concerts.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Guangzhou Opera House, Guangzhou",
+      "lat": 23.116,
+      "lon": 113.321
+    },
+    {
+      "id": "pick-can-panxi-restaurant",
+      "title": "Panxi Restaurant",
+      "nameLocal": "泮溪酒家",
+      "category": "restaurant",
+      "summary": "Garden restaurant by Liwan Lake serving dim sum since the 1940s, among rockeries, ponds and carved screens.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Panxi Restaurant, Guangzhou",
+      "lat": 23.126,
+      "lon": 113.236
+    },
+    {
+      "id": "pick-can-taotaoju",
+      "title": "Taotaoju",
+      "nameLocal": "陶陶居",
+      "category": "restaurant",
+      "summary": "Teahouse founded in 1880 on Dishifu Road, a classic place for morning yum cha of har gow and char siu bao.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Taotaoju, Guangzhou",
+      "lat": 23.119,
+      "lon": 113.249
+    },
+    {
+      "id": "pick-can-guangzhou-restaurant",
+      "title": "Guangzhou Restaurant",
+      "nameLocal": "广州酒家",
+      "category": "restaurant",
+      "summary": "Cantonese institution on Wenchang Road since 1935, known for dim sum and its mooncakes in autumn.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Guangzhou Restaurant, Guangzhou",
+      "lat": 23.12,
+      "lon": 113.248
+    },
+    {
+      "id": "pick-can-qingping-market",
+      "title": "Qingping Market",
+      "nameLocal": "清平市场",
+      "category": "market",
+      "summary": "Traditional market behind Shamian for dried seafood, medicinal herbs, mushrooms and tea.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Qingping Market, Guangzhou",
+      "lat": 23.112,
+      "lon": 113.245
+    },
+    {
+      "id": "pick-can-dongshankou",
+      "title": "Dongshankou",
+      "nameLocal": "东山口",
+      "category": "shopping",
+      "summary": "Republican-era red-brick villas on tree-lined lanes, now filled with independent boutiques and coffee shops.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dongshankou, Guangzhou",
+      "lat": 23.126,
+      "lon": 113.297
+    },
+    {
+      "id": "pick-can-xiaozhou-village",
+      "title": "Xiaozhou Village",
+      "nameLocal": "小洲村",
+      "category": "cultural_centre",
+      "summary": "Lingnan water village of oyster-shell walls and canals that became home to artists' studios, south-east of the city.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Xiaozhou Village, Guangzhou",
+      "lat": 23.063,
+      "lon": 113.364
+    },
+    {
+      "id": "pick-can-huangpu-academy",
+      "title": "Whampoa Military Academy",
+      "nameLocal": "黄埔军校旧址",
+      "category": "historic_site",
+      "summary": "Restored 1924 academy on Changzhou Island where both Nationalist and Communist officers trained; reach it by ferry.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Whampoa Military Academy, Guangzhou",
+      "lat": 23.09,
+      "lon": 113.414
+    },
+    {
+      "id": "pick-can-chimelong-safari",
+      "title": "Chimelong Safari Park",
+      "nameLocal": "长隆野生动物世界",
+      "category": "aquarium_zoo",
+      "summary": "Large drive-through and walking safari park in Panyu with koalas, white tigers and pandas; allow a full day.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Chimelong Safari Park, Guangzhou",
+      "lat": 23.003,
+      "lon": 113.326
+    },
+    {
+      "id": "pick-can-foshan-ancestral-temple",
+      "title": "Foshan Ancestral Temple",
+      "nameLocal": "佛山祖庙",
+      "category": "temple_shrine",
+      "summary": "Ornate Taoist temple in neighbouring Foshan with a Cantonese opera stage and halls honouring Wong Fei-hung and Ip Man.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Foshan Ancestral Temple, Guangzhou",
+      "lat": 23.034,
+      "lon": 113.111
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-can-liwan",
+      "name": "Liwan and Shamian",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 23.117,
+      "lon": 113.245
+    },
+    {
+      "id": "area-can-jiangnanxi",
+      "name": "Jiangnanxi",
+      "vibes": [
+        "food",
+        "budget",
+        "transit"
+      ],
+      "lat": 23.103,
+      "lon": 113.271
+    }
+  ]
+}

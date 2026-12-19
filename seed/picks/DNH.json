@@ -1,0 +1,281 @@
+{
+  "city": "DNH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dnh-mogao-caves",
+      "title": "Mogao Caves",
+      "nameLocal": "莫高窟",
+      "category": "historic_site",
+      "summary": "Hundreds of Buddhist cave shrines painted from the 4th to 14th centuries; tickets are limited and sell out, so book well ahead.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 48,
+      "mapsQuery": "Mogao Caves, Dunhuang",
+      "lat": 40.042,
+      "lon": 94.809
+    },
+    {
+      "id": "pick-dnh-mogao-digital-center",
+      "title": "Mogao Caves Digital Exhibition Center",
+      "nameLocal": "莫高窟数字展示中心",
+      "category": "museum",
+      "summary": "Visitor centre where Mogao visits begin, with dome-screen films that put the caves in context before the shuttle.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mogao Caves Digital Exhibition Center, Dunhuang",
+      "lat": 40.154,
+      "lon": 94.747
+    },
+    {
+      "id": "pick-dnh-mingsha-crescent-lake",
+      "title": "Mingsha Mountain and Crescent Lake",
+      "nameLocal": "鸣沙山月牙泉",
+      "category": "nature_spot",
+      "summary": "Towering sand dunes south of town around a crescent-shaped spring; climb for sunset or ride a camel along the ridge.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Mingsha Mountain and Crescent Lake, Dunhuang",
+      "lat": 40.088,
+      "lon": 94.673
+    },
+    {
+      "id": "pick-dnh-shazhou-night-market",
+      "title": "Shazhou Night Market",
+      "nameLocal": "沙洲夜市",
+      "category": "street_food",
+      "summary": "Lively evening food market for lamb skewers, donkey-meat noodles and cold apricot-skin drink, plus souvenir stalls.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Shazhou Night Market, Dunhuang",
+      "lat": 40.142,
+      "lon": 94.665
+    },
+    {
+      "id": "pick-dnh-dunhuang-museum",
+      "title": "Dunhuang Museum",
+      "nameLocal": "敦煌市博物馆",
+      "category": "museum",
+      "summary": "Town museum with Han dynasty bamboo slips, Silk Road relics and copies of Mogao manuscripts.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dunhuang Museum, Dunhuang",
+      "lat": 40.136,
+      "lon": 94.669
+    },
+    {
+      "id": "pick-dnh-white-horse-pagoda",
+      "title": "White Horse Pagoda",
+      "nameLocal": "白马塔",
+      "category": "temple_shrine",
+      "summary": "Whitewashed stupa said to mark where the monk Kumarajiva's horse died on the road to China.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "White Horse Pagoda, Dunhuang",
+      "lat": 40.125,
+      "lon": 94.652
+    },
+    {
+      "id": "pick-dnh-dunhuang-danghe",
+      "title": "Danghe River Promenade",
+      "nameLocal": "党河风情线",
+      "category": "park_garden",
+      "summary": "Riverside walk through the centre of town with the Feitian flying-apsara statue and night lights.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Danghe River Promenade, Dunhuang",
+      "lat": 40.14,
+      "lon": 94.66
+    },
+    {
+      "id": "pick-dnh-encore-dunhuang",
+      "title": "Encore Dunhuang",
+      "nameLocal": "又见敦煌",
+      "category": "performance",
+      "summary": "Immersive theatre show staged in a maze of rooms, retelling Dunhuang's Silk Road history through dance.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Encore Dunhuang, Dunhuang",
+      "lat": 40.125,
+      "lon": 94.718
+    },
+    {
+      "id": "pick-dnh-western-thousand-buddha-caves",
+      "title": "Western Thousand Buddha Caves",
+      "nameLocal": "西千佛洞",
+      "category": "temple_shrine",
+      "summary": "Smaller cave group in a cliff above the Danghe River, with murals and far fewer visitors than Mogao.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Western Thousand Buddha Caves, Dunhuang",
+      "dayTrip": true,
+      "lat": 40.035,
+      "lon": 94.414
+    },
+    {
+      "id": "pick-dnh-yangguan",
+      "title": "Yangguan Pass",
+      "nameLocal": "阳关",
+      "category": "historic_site",
+      "summary": "Site of a Han dynasty frontier pass on the Silk Road's southern branch, with a beacon tower on a dune ridge.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yangguan Pass, Dunhuang",
+      "dayTrip": true,
+      "lat": 39.93,
+      "lon": 94.06
+    },
+    {
+      "id": "pick-dnh-yumen-pass",
+      "title": "Yumen Pass",
+      "nameLocal": "玉门关",
+      "category": "historic_site",
+      "summary": "Square mud fort of the Han-era Jade Gate in the desert, with a stretch of Han Great Wall built of reeds and gravel nearby.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yumen Pass, Dunhuang",
+      "dayTrip": true,
+      "lat": 40.355,
+      "lon": 93.866
+    },
+    {
+      "id": "pick-dnh-han-great-wall",
+      "title": "Han Great Wall at Dunhuang",
+      "nameLocal": "汉长城遗址",
+      "category": "historic_site",
+      "summary": "Two-thousand-year-old wall of layered tamarisk branches and gravel, part of the Yumen Pass ticket.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Han Great Wall at Dunhuang, Dunhuang",
+      "dayTrip": true,
+      "lat": 40.37,
+      "lon": 93.75
+    },
+    {
+      "id": "pick-dnh-yadan-geopark",
+      "title": "Dunhuang Yadan National Geopark",
+      "nameLocal": "敦煌雅丹国家地质公园",
+      "category": "nature_spot",
+      "summary": "Wind-carved clay formations in the Gobi known as the Ghost City, toured by shuttle bus; most striking at sunset.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dunhuang Yadan National Geopark, Dunhuang",
+      "dayTrip": true,
+      "lat": 40.5,
+      "lon": 93.1
+    },
+    {
+      "id": "pick-dnh-yulin-caves",
+      "title": "Yulin Caves",
+      "nameLocal": "榆林窟",
+      "category": "historic_site",
+      "summary": "Buddhist cave temples in a river canyon east of Dunhuang with Western Xia murals as fine as Mogao's.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yulin Caves, Dunhuang",
+      "dayTrip": true,
+      "lat": 39.95,
+      "lon": 95.94
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dnh-shazhou",
+      "name": "Shazhou Night Market area",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 40.142,
+      "lon": 94.665
+    },
+    {
+      "id": "area-dnh-mingshan-road",
+      "name": "Mingshan Road toward the dunes",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 40.11,
+      "lon": 94.67
+    },
+    {
+      "id": "area-dnh-danghe",
+      "name": "Danghe riverside",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 40.137,
+      "lon": 94.66
+    }
+  ]
+}

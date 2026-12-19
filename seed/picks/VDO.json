@@ -1,0 +1,303 @@
+{
+  "city": "VDO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vdo-bay-cruise",
+      "title": "Ha Long Bay cruise",
+      "nameLocal": "Vịnh Hạ Long",
+      "category": "tour",
+      "summary": "Day and overnight boats leave Bai Chay for the bay's limestone islets; overnight trips reach quieter corners and include kayaking.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Cảng tàu khách quốc tế Hạ Long",
+      "lat": 20.952,
+      "lon": 107.04
+    },
+    {
+      "id": "pick-vdo-sung-sot-cave",
+      "title": "Sung Sot Cave",
+      "nameLocal": "Hang Sửng Sốt",
+      "category": "nature_spot",
+      "summary": "The bay's largest cave, a climb up stone steps into lit chambers of stalactites, included on most day cruises.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hang Sửng Sốt, Ha Long",
+      "lat": 20.856,
+      "lon": 107.091
+    },
+    {
+      "id": "pick-vdo-ti-top-island",
+      "title": "Ti Top Island",
+      "nameLocal": "Đảo Ti Tốp",
+      "category": "viewpoint",
+      "summary": "A small island with a sandy beach and a 400-step climb to a pavilion overlooking the karsts of the central bay.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Đảo Ti Tốp, Ha Long",
+      "lat": 20.867,
+      "lon": 107.081
+    },
+    {
+      "id": "pick-vdo-thien-cung-cave",
+      "title": "Thien Cung Cave",
+      "nameLocal": "Động Thiên Cung",
+      "category": "nature_spot",
+      "summary": "A vaulted cave near the mainland with coloured lighting on its stalactites, often paired with the neighbouring Dau Go Cave.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Động Thiên Cung, Ha Long",
+      "lat": 20.91,
+      "lon": 107.015
+    },
+    {
+      "id": "pick-vdo-dau-go-cave",
+      "title": "Dau Go Cave",
+      "nameLocal": "Hang Đầu Gỗ",
+      "category": "nature_spot",
+      "summary": "Named for the wooden stakes once hidden here against Mongol fleets, a three-chamber cave above the water near Thien Cung.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hang Đầu Gỗ, Ha Long",
+      "lat": 20.911,
+      "lon": 107.013
+    },
+    {
+      "id": "pick-vdo-luon-cave-kayak",
+      "title": "Luon Cave kayaking",
+      "nameLocal": "Hang Luồn",
+      "category": "sport_activity",
+      "summary": "Paddle or take a bamboo boat under a low rock arch into an enclosed lagoon ringed by cliffs, where monkeys sometimes appear.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hang Luồn, Ha Long",
+      "lat": 20.857,
+      "lon": 107.073
+    },
+    {
+      "id": "pick-vdo-sun-world",
+      "title": "Sun World Ha Long",
+      "nameLocal": "Sun World Hạ Long",
+      "category": "theme_park",
+      "summary": "An amusement park in Bai Chay reached by the Queen Cable Car over the bay, with the Sun Wheel ferris wheel and water park.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Sun World Hạ Long, Ha Long",
+      "lat": 20.957,
+      "lon": 107.033
+    },
+    {
+      "id": "pick-vdo-bai-chay-beach",
+      "title": "Bai Chay Beach",
+      "nameLocal": "Bãi biển Bãi Cháy",
+      "category": "beach",
+      "summary": "The man-made town beach along Bai Chay's seafront, busy with families in the evening when the heat drops.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Bãi Cháy, Ha Long",
+      "lat": 20.954,
+      "lon": 107.046
+    },
+    {
+      "id": "pick-vdo-bai-chay-bridge",
+      "title": "Bai Chay Bridge",
+      "nameLocal": "Cầu Bãi Cháy",
+      "category": "landmark",
+      "summary": "A long cable-stayed bridge over the Cua Luc strait linking the two halves of the city, lit up after dark.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Bãi Cháy, Ha Long",
+      "lat": 20.958,
+      "lon": 107.062
+    },
+    {
+      "id": "pick-vdo-quang-ninh-museum",
+      "title": "Quang Ninh Museum",
+      "nameLocal": "Bảo tàng Quảng Ninh",
+      "category": "museum",
+      "summary": "A black-glass museum on the Hon Gai waterfront covering the bay's geology, marine life and the province's coal-mining history.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bảo tàng Quảng Ninh, Ha Long",
+      "lat": 20.95,
+      "lon": 107.089
+    },
+    {
+      "id": "pick-vdo-long-tien-pagoda",
+      "title": "Long Tien Pagoda",
+      "nameLocal": "Chùa Long Tiên",
+      "category": "temple_shrine",
+      "summary": "Hon Gai's main pagoda, built in 1941 at the foot of Bai Tho Mountain and busy with worshippers on the first of the lunar month.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Long Tiên, Ha Long",
+      "lat": 20.952,
+      "lon": 107.083
+    },
+    {
+      "id": "pick-vdo-ha-long-market",
+      "title": "Ha Long Market",
+      "nameLocal": "Chợ Hạ Long I",
+      "category": "market",
+      "summary": "A busy covered market in Hon Gai whose seafood hall sells squid, crab and the local fried squid cakes to take away.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Hạ Long I, Ha Long",
+      "lat": 20.954,
+      "lon": 107.082
+    },
+    {
+      "id": "pick-vdo-tuan-chau-island",
+      "title": "Tuan Chau Island",
+      "nameLocal": "Đảo Tuần Châu",
+      "category": "beach",
+      "summary": "A resort island joined to the mainland by a causeway, with a long beach, a marina and departures for many bay cruises.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Đảo Tuần Châu, Ha Long",
+      "lat": 20.927,
+      "lon": 106.99
+    },
+    {
+      "id": "pick-vdo-cat-ba-national-park",
+      "title": "Cat Ba National Park",
+      "nameLocal": "Vườn quốc gia Cát Bà",
+      "category": "hike",
+      "summary": "Forest trails on Cat Ba Island, including the climb to Ngu Lam peak, reached by boat across Lan Ha Bay.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Vườn quốc gia Cát Bà",
+      "lat": 20.8,
+      "lon": 107.005,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-vdo-yen-tu-mountain",
+      "title": "Yen Tu Mountain",
+      "nameLocal": "Núi Yên Tử",
+      "category": "temple_shrine",
+      "summary": "The holy mountain of the Truc Lam Zen sect: cable cars and stone paths link pagodas up to the bronze shrine on the summit.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yên Tử, Quảng Ninh",
+      "lat": 21.157,
+      "lon": 106.72,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vdo-bai-chay",
+      "name": "Bai Chay",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "central"
+      ],
+      "lat": 20.955,
+      "lon": 107.045
+    },
+    {
+      "id": "area-vdo-hon-gai",
+      "name": "Hon Gai",
+      "vibes": [
+        "food",
+        "budget",
+        "quiet"
+      ],
+      "lat": 20.952,
+      "lon": 107.085
+    },
+    {
+      "id": "area-vdo-tuan-chau",
+      "name": "Tuan Chau Island",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 20.927,
+      "lon": 106.993
+    }
+  ]
+}

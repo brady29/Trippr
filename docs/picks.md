@@ -58,7 +58,7 @@ inside the city, and is flagged.
 | `costCad` | Optional. A rough entry price per adult in Canadian dollars (0 when free); left out when it varies too much |
 | `mapsQuery` | What to type into a map search to find it: the name and the city |
 | `lat`, `lon` | The author's approximate position (three decimals). Replaced by Overture's when the check finds the place |
-| `verified` | Written by `picks:verify`: `{ "source": "overture", "id": "...", "name": "...", "distanceM": 85, "score": 0.93 }`, or `null` when the place was not found |
+| `verified` | Written by `picks:verify`: `{ "source": "overture", "id": "...", "name": "...", "distanceM": 85, "score": 0.93, "release": "2026-12-16.0", "authorLat": ..., "authorLon": ... }` (Overture's name for it, how far it was from the author's pin, how alike the names are, and the author's pin, which later checks search around), or `null` when the place was not found |
 
 `areas` adds neighbourhoods to stay in for cities that have fewer than three in `seed/areas.json`;
 `picks:merge-areas` copies them there (the explorer migration and the trip-setup planners read that
@@ -75,10 +75,22 @@ file). Vibes are `central`, `transit`, `food`, `nightlife`, `culture`, `quiet`, 
 - **Concrete**: a specific place or street someone can put on a map. A walk names its start.
 - **Only what the author is sure of.** Fewer, correct picks beat more, doubtful ones.
 
+## How the check matches
+
+For each pick, the Overture places within 2.5 km of the author's pin (5 km for a day trip) are compared by
+name with its title, local name and the first part of its Maps query (the pipeline's own `name_similarity`,
+which compares Chinese, Japanese, Korean and Thai names as character pairs). A name similarity of 0.92 or
+more is a match anywhere in that circle; 0.8 or more within 800 m. The closest, best-named place wins and its
+pin replaces the author's. A pick that is not found is not necessarily wrong (a street, a district or a
+viewpoint often has no place record), but it is the first thing to look at.
+
 ## Commands
 
 ```sh
 node seed/validate-seed.mjs                         # every file's format and references (CI runs it)
 pnpm picks:verify -- --cities LIS,OPO               # check picks against Overture Maps (needs network)
+pnpm picks:verify -- --only-unverified --suggest --report out/missed.json
+                                                    # look again for the picks not found, listing the closest
+                                                    # Overture names within 12 km for a person to judge
 pnpm picks:merge-areas                              # copy new areas into seed/areas.json
 ```

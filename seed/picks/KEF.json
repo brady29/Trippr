@@ -1,0 +1,408 @@
+{
+  "city": "KEF",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kef-hallgrimskirkja",
+      "title": "Hallgrímskirkja",
+      "category": "place_of_worship",
+      "summary": "A concrete church shaped like basalt columns; take the lift up the tower for the view of colourful roofs and the bay.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Hallgrímskirkja, Reykjavík",
+      "lat": 64.142,
+      "lon": -21.927
+    },
+    {
+      "id": "pick-kef-harpa",
+      "title": "Harpa",
+      "category": "cultural_centre",
+      "summary": "A harbourside concert hall clad in glass bricks that catch the light; walk in to see the façade from inside.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Harpa, Reykjavík",
+      "lat": 64.15,
+      "lon": -21.932
+    },
+    {
+      "id": "pick-kef-sun-voyager",
+      "title": "Sun Voyager",
+      "nameLocal": "Sólfarið",
+      "category": "monument",
+      "summary": "A steel sculpture of a Viking-style dream boat on the seafront, facing Mount Esja across the bay.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sólfarið, Reykjavík",
+      "lat": 64.148,
+      "lon": -21.922
+    },
+    {
+      "id": "pick-kef-national-museum",
+      "title": "National Museum of Iceland",
+      "nameLocal": "Þjóðminjasafn Íslands",
+      "category": "museum",
+      "summary": "Iceland from settlement to today, with the carved Valþjófsstaður church door and Viking-age finds.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Þjóðminjasafn Íslands, Reykjavík",
+      "lat": 64.142,
+      "lon": -21.948
+    },
+    {
+      "id": "pick-kef-perlan",
+      "title": "Perlan",
+      "category": "museum",
+      "summary": "A glass dome on hot-water tanks with a man-made ice cave, a glacier exhibition and a 360° view terrace.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families",
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Perlan, Reykjavík",
+      "lat": 64.129,
+      "lon": -21.919
+    },
+    {
+      "id": "pick-kef-hafnarhus",
+      "title": "Reykjavík Art Museum Hafnarhús",
+      "nameLocal": "Hafnarhús",
+      "category": "gallery",
+      "summary": "Contemporary art in a converted harbour warehouse, including a permanent space for the pop artist Erró.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hafnarhús, Reykjavík",
+      "lat": 64.149,
+      "lon": -21.94
+    },
+    {
+      "id": "pick-kef-old-harbour",
+      "title": "Old Harbour",
+      "nameLocal": "Gamla höfnin",
+      "category": "landmark",
+      "summary": "A working harbour with whale-watching and puffin boats, fish restaurants in old huts and the Grandi shops nearby.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gamla höfnin, Reykjavík",
+      "lat": 64.152,
+      "lon": -21.943
+    },
+    {
+      "id": "pick-kef-tjornin",
+      "title": "Tjörnin",
+      "category": "nature_spot",
+      "summary": "The city-centre pond beside City Hall, full of swans and geese, with paths through the small park around it.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tjörnin, Reykjavík",
+      "lat": 64.144,
+      "lon": -21.941
+    },
+    {
+      "id": "pick-kef-grotta",
+      "title": "Grótta Lighthouse",
+      "nameLocal": "Grótta",
+      "category": "viewpoint",
+      "summary": "A lighthouse on a tidal islet at the tip of Seltjarnarnes, a dark spot for northern lights and a fine sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Grótta, Reykjavík",
+      "lat": 64.164,
+      "lon": -22.022
+    },
+    {
+      "id": "pick-kef-videy",
+      "title": "Viðey",
+      "category": "nature_spot",
+      "summary": "An island a short ferry from Skarfabakki with walking paths, Yoko Ono's Imagine Peace Tower and Richard Serra's pillars.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Viðey, Reykjavík",
+      "lat": 64.164,
+      "lon": -21.854
+    },
+    {
+      "id": "pick-kef-esja",
+      "title": "Mount Esja",
+      "nameLocal": "Esja",
+      "category": "hike",
+      "summary": "The mountain across the bay from the city, with a well-marked trail to the Steinn boulder and views back to Reykjavík.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Esja, Reykjavík",
+      "lat": 64.209,
+      "lon": -21.709
+    },
+    {
+      "id": "pick-kef-thingvellir",
+      "title": "Þingvellir National Park",
+      "nameLocal": "Þingvellir",
+      "category": "nature_spot",
+      "summary": "The rift valley where Iceland's parliament met from 930 and two tectonic plates pull apart; snorkel in Silfra's clear fissure.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Þingvellir, Reykjavík",
+      "lat": 64.256,
+      "lon": -21.13,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kef-geysir",
+      "title": "Geysir and Gullfoss",
+      "nameLocal": "Geysir",
+      "category": "nature_spot",
+      "summary": "The geothermal field where Strokkur erupts every few minutes, paired with the double waterfall of Gullfoss just beyond.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Geysir, Reykjavík",
+      "lat": 64.31,
+      "lon": -20.302,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kef-blue-lagoon",
+      "title": "Blue Lagoon",
+      "nameLocal": "Bláa lónið",
+      "category": "onsen_spa",
+      "summary": "A milky-blue geothermal lagoon in a lava field on the way to the airport; pre-book a timed entry.",
+      "durationMin": 480,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bláa lónið, Reykjavík",
+      "lat": 63.88,
+      "lon": -22.449,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kef-sky-lagoon",
+      "title": "Sky Lagoon",
+      "category": "onsen_spa",
+      "summary": "A geothermal lagoon with an infinity edge facing the sea in Kópavogur, with a seven-step sauna and cold-plunge ritual.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sky Lagoon, Reykjavík",
+      "lat": 64.115,
+      "lon": -21.949
+    },
+    {
+      "id": "pick-kef-laugardalslaug",
+      "title": "Laugardalslaug",
+      "category": "sport_activity",
+      "summary": "The city's largest geothermal pool with hot tubs, a slide and a sea-water tub; join locals in the post-work soak.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Laugardalslaug, Reykjavík",
+      "lat": 64.143,
+      "lon": -21.877
+    },
+    {
+      "id": "pick-kef-baejarins-beztu",
+      "title": "Bæjarins Beztu Pylsur",
+      "category": "street_food",
+      "summary": "A harbour hot-dog stand open since 1937; order 'eina með öllu' for one with everything, including crispy onions.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bæjarins Beztu Pylsur, Reykjavík",
+      "lat": 64.148,
+      "lon": -21.937
+    },
+    {
+      "id": "pick-kef-kolaportid",
+      "title": "Kolaportið Flea Market",
+      "nameLocal": "Kolaportið",
+      "category": "market",
+      "summary": "A weekend indoor flea market by the harbour, with old wool sweaters and a food corner selling fermented shark and dried fish.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kolaportið, Reykjavík",
+      "lat": 64.149,
+      "lon": -21.938
+    },
+    {
+      "id": "pick-kef-sandholt",
+      "title": "Sandholt",
+      "category": "dessert_bakery",
+      "summary": "A family bakery on Laugavegur since 1920, known for sourdough, cardamom buns and Icelandic kleinur pastries.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sandholt, Reykjavík",
+      "lat": 64.145,
+      "lon": -21.927
+    },
+    {
+      "id": "pick-kef-laugavegur",
+      "title": "Laugavegur",
+      "category": "shopping",
+      "summary": "Reykjavík's main shopping street of wool shops, bookstores and bars, running down to Bankastræti and the old centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Laugavegur, Reykjavík",
+      "lat": 64.145,
+      "lon": -21.928
+    },
+    {
+      "id": "pick-kef-kaffibarinn",
+      "title": "Kaffibarinn",
+      "category": "nightlife",
+      "summary": "A small red-tin bar off Laugavegur, a café by day and one of the city's busiest late-night spots at weekends.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kaffibarinn, Reykjavík",
+      "lat": 64.145,
+      "lon": -21.93
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kef-midborg",
+      "name": "Miðborg (101 downtown)",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 64.146,
+      "lon": -21.933
+    },
+    {
+      "id": "area-kef-vesturbaer",
+      "name": "Vesturbær",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 64.146,
+      "lon": -21.957
+    },
+    {
+      "id": "area-kef-grandi",
+      "name": "Grandi and the Old Harbour",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 64.154,
+      "lon": -21.948
+    },
+    {
+      "id": "area-kef-laugardalur",
+      "name": "Laugardalur",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 64.142,
+      "lon": -21.875
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "city": "DBV",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dbv-city-walls",
+      "title": "City Walls",
+      "nameLocal": "Gradske zidine",
+      "category": "historic_site",
+      "summary": "A 2 km circuit of medieval walls around the old town with views over terracotta roofs and sea; start early or late to avoid heat.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Gradske zidine, Dubrovnik",
+      "lat": 42.641,
+      "lon": 18.108
+    },
+    {
+      "id": "pick-dbv-stradun",
+      "title": "Stradun",
+      "category": "landmark",
+      "summary": "The polished limestone main street running from Pile Gate to the old port, lined with shuttered shops and side-lane stairs.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Stradun, Dubrovnik",
+      "lat": 42.641,
+      "lon": 18.109
+    },
+    {
+      "id": "pick-dbv-rectors-palace",
+      "title": "Rector's Palace",
+      "nameLocal": "Knežev dvor",
+      "category": "museum",
+      "summary": "The Gothic-Renaissance seat of the Ragusan Republic, now the Cultural History Museum, with a courtyard used for summer concerts.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Knežev dvor, Dubrovnik",
+      "lat": 42.64,
+      "lon": 18.111
+    },
+    {
+      "id": "pick-dbv-lovrijenac",
+      "title": "Fort Lovrijenac",
+      "nameLocal": "Tvrđava Lovrijenac",
+      "category": "castle_palace",
+      "summary": "A fortress on a 37 m sea rock outside the walls, used for Hamlet performances in summer and included with the walls ticket.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tvrđava Lovrijenac, Dubrovnik",
+      "lat": 42.64,
+      "lon": 18.104
+    },
+    {
+      "id": "pick-dbv-franciscan-monastery",
+      "title": "Franciscan Monastery",
+      "nameLocal": "Franjevački samostan",
+      "category": "place_of_worship",
+      "summary": "A Romanesque cloister by Pile Gate with one of Europe's oldest working pharmacies, in business since the 14th century.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Franjevački samostan, Dubrovnik",
+      "lat": 42.642,
+      "lon": 18.107
+    },
+    {
+      "id": "pick-dbv-cathedral",
+      "title": "Dubrovnik Cathedral",
+      "nameLocal": "Katedrala Uznesenja Blažene Djevice Marije",
+      "category": "place_of_worship",
+      "summary": "A Baroque cathedral with a treasury of gilded reliquaries, including those of Saint Blaise, the city's patron.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Katedrala Uznesenja Blažene Djevice Marije, Dubrovnik",
+      "lat": 42.64,
+      "lon": 18.11
+    },
+    {
+      "id": "pick-dbv-war-photo",
+      "title": "War Photo Limited",
+      "category": "gallery",
+      "summary": "A small gallery of conflict photography off Stradun, with a permanent room on the 1990s wars in the former Yugoslavia.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "War Photo Limited, Dubrovnik",
+      "lat": 42.642,
+      "lon": 18.108
+    },
+    {
+      "id": "pick-dbv-cable-car",
+      "title": "Dubrovnik Cable Car",
+      "nameLocal": "Žičara Dubrovnik",
+      "category": "viewpoint",
+      "summary": "A four-minute ride up Mount Srđ for the classic view of the walled town and the Elaphiti Islands; go up for sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Žičara Dubrovnik, Dubrovnik",
+      "lat": 42.642,
+      "lon": 18.112
+    },
+    {
+      "id": "pick-dbv-lokrum",
+      "title": "Lokrum",
+      "category": "nature_spot",
+      "summary": "A wooded island ten minutes by boat from the old port, with peacocks, a botanical garden, rock swimming and a salt lake.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Lokrum, Dubrovnik",
+      "lat": 42.626,
+      "lon": 18.121
+    },
+    {
+      "id": "pick-dbv-banje-beach",
+      "title": "Banje Beach",
+      "nameLocal": "Plaža Banje",
+      "category": "beach",
+      "summary": "The pebble beach just east of Ploče Gate, facing the old harbour walls and Lokrum; the public section is free.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaža Banje, Dubrovnik",
+      "lat": 42.641,
+      "lon": 18.115
+    },
+    {
+      "id": "pick-dbv-lapad-bay",
+      "title": "Lapad Bay",
+      "nameLocal": "Uvala Lapad",
+      "category": "beach",
+      "summary": "A sheltered bay at the end of a pedestrian promenade, quieter than the old town beaches and easy for children to swim.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Uvala Lapad, Dubrovnik",
+      "lat": 42.656,
+      "lon": 18.076
+    },
+    {
+      "id": "pick-dbv-buza",
+      "title": "Buža Bar",
+      "nameLocal": "Buža",
+      "category": "bar",
+      "summary": "Two cliffside bars reached through a hole in the sea wall, where people swim off the rocks and drink at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Buža, Dubrovnik",
+      "lat": 42.639,
+      "lon": 18.11
+    },
+    {
+      "id": "pick-dbv-gunduliceva-market",
+      "title": "Gundulić Square Market",
+      "nameLocal": "Gundulićeva poljana",
+      "category": "market",
+      "summary": "A small morning market in the old town selling fruit, lavender, dried figs and candied orange peel under the statue of the poet.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gundulićeva poljana, Dubrovnik",
+      "lat": 42.64,
+      "lon": 18.11
+    },
+    {
+      "id": "pick-dbv-gruz-market",
+      "title": "Gruž Market",
+      "nameLocal": "Gruška tržnica",
+      "category": "market",
+      "summary": "The working fish and produce market by the ferry port where locals shop; arrive early to see the morning catch.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gruška tržnica, Dubrovnik",
+      "lat": 42.66,
+      "lon": 18.085
+    },
+    {
+      "id": "pick-dbv-trsteno-arboretum",
+      "title": "Trsteno Arboretum",
+      "nameLocal": "Arboretum Trsteno",
+      "category": "park_garden",
+      "summary": "A Renaissance garden on the coast north of the city with a 500-year-old plane tree, fountains and sea views.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Arboretum Trsteno, Dubrovnik",
+      "lat": 42.711,
+      "lon": 17.979,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dbv-cavtat",
+      "title": "Cavtat",
+      "category": "nature_spot",
+      "summary": "A small harbour town reached by boat from the old port, with a palm-lined waterfront and a pine-wooded peninsula walk.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cavtat, Dubrovnik",
+      "lat": 42.581,
+      "lon": 18.218,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dbv-ston",
+      "title": "Ston",
+      "category": "historic_site",
+      "summary": "Fortified salt-pan town with Europe's longest defensive walls, and oysters from Mali Ston bay served by the water.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ston, Dubrovnik",
+      "lat": 42.838,
+      "lon": 17.696,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dbv-kotor",
+      "title": "Kotor",
+      "category": "historic_site",
+      "summary": "A walled Venetian town in Montenegro at the head of a fjord-like bay; climb the fortress steps for the view, and bring a passport.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kotor, Dubrovnik",
+      "lat": 42.425,
+      "lon": 18.771,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dbv-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 42.641,
+      "lon": 18.109
+    },
+    {
+      "id": "area-dbv-ploce",
+      "name": "Ploče",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 42.64,
+      "lon": 18.117
+    },
+    {
+      "id": "area-dbv-lapad",
+      "name": "Lapad",
+      "vibes": [
+        "beach",
+        "quiet",
+        "budget"
+      ],
+      "lat": 42.653,
+      "lon": 18.075
+    },
+    {
+      "id": "area-dbv-gruz",
+      "name": "Gruž",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 42.66,
+      "lon": 18.085
+    }
+  ]
+}

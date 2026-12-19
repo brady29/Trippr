@@ -1,0 +1,716 @@
+{
+  "city": "PAR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-par-louvre",
+      "title": "Louvre Museum",
+      "nameLocal": "Musée du Louvre",
+      "category": "museum",
+      "summary": "The world's largest art museum, from the Mona Lisa to Egyptian antiquities; book a timed slot and enter by the Carrousel entrance.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Musée du Louvre, Paris",
+      "lat": 48.86081,
+      "lon": 2.33763,
+      "verified": {
+        "source": "overture",
+        "id": "0137b6d8-1049-4cf8-b3e0-215bbc30465f",
+        "name": "Musée du Louvre",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.861,
+        "authorLon": 2.336
+      }
+    },
+    {
+      "id": "pick-par-musee-d-orsay",
+      "title": "Musée d'Orsay",
+      "category": "museum",
+      "summary": "Impressionist masterpieces by Monet, Renoir and Van Gogh inside a Beaux-Arts railway station, with a view through the giant clock.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Musée d'Orsay, Paris",
+      "lat": 48.86027,
+      "lon": 2.32532,
+      "verified": {
+        "source": "overture",
+        "id": "ed1f63d0-3aa8-41bc-a875-ab34703f57a5",
+        "name": "Restaurant du Musee d'Orsay",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.86,
+        "authorLon": 2.327
+      }
+    },
+    {
+      "id": "pick-par-notre-dame",
+      "title": "Notre-Dame Cathedral",
+      "nameLocal": "Cathédrale Notre-Dame de Paris",
+      "category": "place_of_worship",
+      "summary": "The Gothic cathedral on Île de la Cité, reopened after the 2019 fire with its restored nave and new spire; reserve a free entry slot.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathédrale Notre-Dame de Paris, Paris",
+      "lat": 48.85296,
+      "lon": 2.3499,
+      "verified": {
+        "source": "overture",
+        "id": "d7a78889-6343-467b-b475-d39a668bd3b7",
+        "name": "Cathédrale Notre-Dame de Paris",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.853,
+        "authorLon": 2.35
+      }
+    },
+    {
+      "id": "pick-par-sainte-chapelle",
+      "title": "Sainte-Chapelle",
+      "category": "place_of_worship",
+      "summary": "A 13th-century royal chapel walled almost entirely in stained glass; go on a sunny morning when the upper chapel glows.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Sainte-Chapelle, Paris",
+      "lat": 48.85539,
+      "lon": 2.34499,
+      "verified": {
+        "source": "overture",
+        "id": "84f7ed9a-1535-4498-8bc7-443ba3504202",
+        "name": "Sainte-Chapelle",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.855,
+        "authorLon": 2.345
+      }
+    },
+    {
+      "id": "pick-par-eiffel-tower",
+      "title": "Eiffel Tower",
+      "nameLocal": "Tour Eiffel",
+      "category": "landmark",
+      "summary": "Gustave Eiffel's iron tower; ride to the summit at dusk and stay to watch it sparkle on the hour after dark.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Tour Eiffel, Paris",
+      "lat": 48.85309,
+      "lon": 2.29452,
+      "verified": {
+        "source": "overture",
+        "id": "3495040b-2d06-41d3-91ce-efeb40c2be9d",
+        "name": "Tour Eiffel",
+        "distanceM": 547,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.858,
+        "authorLon": 2.294
+      }
+    },
+    {
+      "id": "pick-par-arc-de-triomphe",
+      "title": "Arc de Triomphe",
+      "category": "monument",
+      "summary": "Napoleon's triumphal arch over the Tomb of the Unknown Soldier; the rooftop looks straight down the Champs-Élysées.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Arc de Triomphe, Paris",
+      "lat": 48.87378,
+      "lon": 2.29504,
+      "verified": {
+        "source": "overture",
+        "id": "2ad0d744-8571-477b-bf41-87e5be7badaa",
+        "name": "Arc de Triomphe",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.874,
+        "authorLon": 2.295
+      }
+    },
+    {
+      "id": "pick-par-sacre-coeur",
+      "title": "Sacré-Cœur Basilica",
+      "nameLocal": "Basilique du Sacré-Cœur de Montmartre",
+      "category": "place_of_worship",
+      "summary": "White-domed basilica at the top of Montmartre; the steps in front give one of the widest free views over Paris.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilique du Sacré-Cœur de Montmartre, Paris",
+      "lat": 48.887,
+      "lon": 2.343,
+      "verified": null
+    },
+    {
+      "id": "pick-par-versailles",
+      "title": "Palace of Versailles",
+      "nameLocal": "Château de Versailles",
+      "category": "castle_palace",
+      "summary": "Louis XIV's palace with the Hall of Mirrors and vast formal gardens, a RER C ride from central Paris; arrive at opening to beat the crowds.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Château de Versailles, Paris",
+      "lat": 48.8058,
+      "lon": 2.11762,
+      "verified": {
+        "source": "overture",
+        "id": "5e44ad39-d630-428a-af92-1a76dd7734ab",
+        "name": "Château de Versailles",
+        "distanceM": 196,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.805,
+        "authorLon": 2.12
+      }
+    },
+    {
+      "id": "pick-par-catacombs",
+      "title": "Catacombs of Paris",
+      "nameLocal": "Catacombes de Paris",
+      "category": "historic_site",
+      "summary": "Tunnels lined with the bones of six million Parisians, moved from overflowing cemeteries; tickets sell out, so book ahead.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Catacombes de Paris, Paris",
+      "lat": 48.83378,
+      "lon": 2.33241,
+      "verified": {
+        "source": "overture",
+        "id": "9e9eea9b-216b-4a1b-8142-5ad77a9dd8ef",
+        "name": "Catacombs de Paris",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.834,
+        "authorLon": 2.332
+      }
+    },
+    {
+      "id": "pick-par-pere-lachaise",
+      "title": "Père Lachaise Cemetery",
+      "nameLocal": "Cimetière du Père-Lachaise",
+      "category": "historic_site",
+      "summary": "Tree-lined hillside cemetery holding the graves of Chopin, Oscar Wilde, Édith Piaf and Jim Morrison; pick up a map at the gate.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cimetière du Père-Lachaise, Paris",
+      "lat": 48.86147,
+      "lon": 2.39348,
+      "verified": {
+        "source": "overture",
+        "id": "51f513b3-64a4-4ffa-b8d8-5566e7d6d83e",
+        "name": "Cimetière du Père-Lachaise",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.861,
+        "authorLon": 2.393
+      }
+    },
+    {
+      "id": "pick-par-palais-garnier",
+      "title": "Palais Garnier",
+      "category": "performance",
+      "summary": "The gilded 1875 opera house that inspired The Phantom of the Opera; self-guided visits take in the grand staircase and Chagall ceiling.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Palais Garnier, Paris",
+      "lat": 48.872,
+      "lon": 2.332,
+      "verified": null
+    },
+    {
+      "id": "pick-par-jardin-du-luxembourg",
+      "title": "Luxembourg Gardens",
+      "nameLocal": "Jardin du Luxembourg",
+      "category": "park_garden",
+      "summary": "Formal gardens around the Senate palace, with green metal chairs to pull up by the fountain and toy sailboats for children.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin du Luxembourg, Paris",
+      "lat": 48.84694,
+      "lon": 2.33626,
+      "verified": {
+        "source": "overture",
+        "id": "e5663cc7-d00e-4a4f-aa00-620512f490d2",
+        "name": "Jardin du Luxembourg",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.846,
+        "authorLon": 2.337
+      }
+    },
+    {
+      "id": "pick-par-tuileries",
+      "title": "Tuileries Garden",
+      "nameLocal": "Jardin des Tuileries",
+      "category": "park_garden",
+      "summary": "The royal garden between the Louvre and Place de la Concorde, lined with sculptures and ponds ringed by reclining chairs.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin des Tuileries, Paris",
+      "lat": 48.86389,
+      "lon": 2.32611,
+      "verified": {
+        "source": "overture",
+        "id": "b3569997-11c0-416b-9198-e447fb06c5d5",
+        "name": "Jardin des Tuileries",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.863,
+        "authorLon": 2.327
+      }
+    },
+    {
+      "id": "pick-par-buttes-chaumont",
+      "title": "Parc des Buttes-Chaumont",
+      "category": "park_garden",
+      "summary": "A hilly 19th-century park built on old quarries, with a cliff-top temple over a lake and lawns loved by locals for picnics.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc des Buttes-Chaumont, Paris",
+      "lat": 48.88095,
+      "lon": 2.38276,
+      "verified": {
+        "source": "overture",
+        "id": "be29f81c-5b33-4520-ab71-88782b9f7808",
+        "name": "Parc des Buttes-Chaumont",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.88,
+        "authorLon": 2.383
+      }
+    },
+    {
+      "id": "pick-par-canal-saint-martin",
+      "title": "Canal Saint-Martin",
+      "category": "nature_spot",
+      "summary": "Tree-shaded canal with iron footbridges and locks; walk from République towards La Villette and join the picnickers on the quays.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Canal Saint-Martin, Paris",
+      "lat": 48.86894,
+      "lon": 2.36713,
+      "verified": {
+        "source": "overture",
+        "id": "ccdfdeda-dabf-488a-8f88-ddfab1d81312",
+        "name": "Canal Saint Martin",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.871,
+        "authorLon": 2.365
+      }
+    },
+    {
+      "id": "pick-par-seine-cruise",
+      "title": "Bateaux-Mouches Seine Cruise",
+      "nameLocal": "Bateaux-Mouches",
+      "category": "tour",
+      "summary": "Open-deck boats from Pont de l'Alma that pass Notre-Dame, the Louvre and the Eiffel Tower; the last sailings show the bridges lit up.",
+      "durationMin": 70,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Bateaux-Mouches, Paris",
+      "lat": 48.86404,
+      "lon": 2.30584,
+      "verified": {
+        "source": "overture",
+        "id": "3592de00-9941-4a74-be8b-9f40509ff5c5",
+        "name": "Bateaux Mouches",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.864,
+        "authorLon": 2.306
+      }
+    },
+    {
+      "id": "pick-par-giverny",
+      "title": "Monet's House and Gardens",
+      "nameLocal": "Fondation Claude Monet",
+      "category": "park_garden",
+      "summary": "Claude Monet's home and water-lily pond at Giverny, a train to Vernon and shuttle away; the gardens open from spring to autumn.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Fondation Claude Monet, Giverny",
+      "dayTrip": true,
+      "lat": 49.07499,
+      "lon": 1.53556,
+      "verified": {
+        "source": "overture",
+        "id": "73504687-5118-4325-8ff9-13799b874571",
+        "name": "Fondation Claude Monet",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.075,
+        "authorLon": 1.534
+      }
+    },
+    {
+      "id": "pick-par-fontainebleau",
+      "title": "Château de Fontainebleau",
+      "category": "castle_palace",
+      "summary": "Eight centuries of French royal residence beside a huge forest of sandstone boulders, an hour by train from Gare de Lyon.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Château de Fontainebleau, Fontainebleau",
+      "dayTrip": true,
+      "lat": 48.40213,
+      "lon": 2.6995,
+      "verified": {
+        "source": "overture",
+        "id": "411ecec9-bc8e-47cd-a7de-1f4099e52640",
+        "name": "Château de Fontainebleau",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.402,
+        "authorLon": 2.7
+      }
+    },
+    {
+      "id": "pick-par-marche-des-enfants-rouges",
+      "title": "Marché des Enfants Rouges",
+      "category": "market",
+      "summary": "Paris's oldest covered market, in the Marais, now mostly food stalls serving Moroccan, Japanese and French lunches at shared tables.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Marché des Enfants Rouges, Paris",
+      "lat": 48.86277,
+      "lon": 2.36259,
+      "verified": {
+        "source": "overture",
+        "id": "da26f6f6-d6c2-481d-9913-8448de3e9cf2",
+        "name": "Cafe du Marche des Enfants Rouges",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.863,
+        "authorLon": 2.362
+      }
+    },
+    {
+      "id": "pick-par-berthillon",
+      "title": "Berthillon",
+      "category": "dessert_bakery",
+      "summary": "Ice cream and sorbet made on Île Saint-Louis since 1954; try a seasonal fruit sorbet and eat it on the bridge to Île de la Cité.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Berthillon, Paris",
+      "lat": 48.85171,
+      "lon": 2.35673,
+      "verified": {
+        "source": "overture",
+        "id": "c077ce1c-2c31-482e-9953-4ddb768443ff",
+        "name": "Berthillon",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.852,
+        "authorLon": 2.357
+      }
+    },
+    {
+      "id": "pick-par-bouillon-chartier",
+      "title": "Bouillon Chartier",
+      "category": "restaurant",
+      "summary": "A cavernous 1896 dining hall serving cheap French classics like eggs mayonnaise and steak-frites; waiters write orders on the tablecloth.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bouillon Chartier, Paris",
+      "lat": 48.87191,
+      "lon": 2.34304,
+      "verified": {
+        "source": "overture",
+        "id": "aa63294e-47eb-45bd-b145-d3796c525ffe",
+        "name": "Bouillon Chartier",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.872,
+        "authorLon": 2.344
+      }
+    },
+    {
+      "id": "pick-par-l-as-du-fallafel",
+      "title": "L'As du Fallafel",
+      "category": "street_food",
+      "summary": "Rue des Rosiers falafel institution stuffing pita with fried aubergine, cabbage and tahini; the takeaway queue moves fast.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "L'As du Fallafel, Paris",
+      "lat": 48.85742,
+      "lon": 2.35906,
+      "verified": {
+        "source": "overture",
+        "id": "c0c262fa-dc5f-42ac-ab87-305d010e2b99",
+        "name": "L'as Du Fallafel",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.857,
+        "authorLon": 2.359
+      }
+    },
+    {
+      "id": "pick-par-moulin-rouge",
+      "title": "Moulin Rouge",
+      "category": "performance",
+      "summary": "The red-windmill cabaret in Pigalle that gave the world the French cancan; the revue runs twice nightly with feathers and sequins.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 140,
+      "mapsQuery": "Moulin Rouge, Paris",
+      "lat": 48.88408,
+      "lon": 2.33227,
+      "verified": {
+        "source": "overture",
+        "id": "8132c642-ed1e-4146-bdcb-dfe9291f50c0",
+        "name": "Moulin Rouge",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.884,
+        "authorLon": 2.332
+      }
+    },
+    {
+      "id": "pick-par-galeries-lafayette",
+      "title": "Galeries Lafayette Haussmann",
+      "category": "shopping",
+      "summary": "Department store under a stained-glass dome, with a glass walkway over the atrium and a free rooftop terrace facing the Opéra.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galeries Lafayette Haussmann, Paris",
+      "lat": 48.87433,
+      "lon": 2.33353,
+      "verified": {
+        "source": "overture",
+        "id": "bc293bd6-2b99-45a1-b17e-3dfc69a88745",
+        "name": "CGT Galeries Lafayette Haussmann",
+        "distanceM": 186,
+        "score": 0.945,
+        "release": "2026-12-16.0",
+        "authorLat": 48.873,
+        "authorLon": 2.332
+      }
+    },
+    {
+      "id": "pick-par-shakespeare-and-company",
+      "title": "Shakespeare and Company",
+      "category": "shopping",
+      "summary": "English-language bookshop facing Notre-Dame, crammed with shelves and reading nooks; the café next door serves coffee and cake.",
+      "durationMin": 40,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Shakespeare and Company, Paris",
+      "lat": 48.85259,
+      "lon": 2.34724,
+      "verified": {
+        "source": "overture",
+        "id": "8cfd5a12-bb47-491d-8223-9df88bfd1248",
+        "name": "Shakespeare and Company Café",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.853,
+        "authorLon": 2.347
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-par-le-marais",
+      "name": "Le Marais",
+      "vibes": [
+        "central",
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 48.859,
+      "lon": 2.36
+    },
+    {
+      "id": "area-par-saint-germain",
+      "name": "Saint-Germain-des-Prés",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 48.854,
+      "lon": 2.334
+    },
+    {
+      "id": "area-par-latin-quarter",
+      "name": "Latin Quarter",
+      "vibes": [
+        "central",
+        "budget",
+        "culture"
+      ],
+      "lat": 48.849,
+      "lon": 2.347
+    },
+    {
+      "id": "area-par-montmartre",
+      "name": "Montmartre",
+      "vibes": [
+        "culture",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 48.886,
+      "lon": 2.34
+    }
+  ]
+}

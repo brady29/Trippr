@@ -1,0 +1,306 @@
+{
+  "city": "DYG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dyg-tianmen-mountain",
+      "title": "Tianmen Mountain",
+      "nameLocal": "天门山",
+      "category": "hike",
+      "summary": "Ride one of the world's longest cable cars from the city to cliff walkways, a glass skywalk and the 999 steps up to Heaven's Gate.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tianmen Mountain, Zhangjiajie",
+      "lat": 29.05,
+      "lon": 110.483
+    },
+    {
+      "id": "pick-dyg-tujia-folk-customs-park",
+      "title": "Tujia Folk Customs Park",
+      "nameLocal": "土家风情园",
+      "category": "cultural_centre",
+      "summary": "Wooden Tujia stilt buildings in the city with folk song and dance shows, a short taxi ride from the centre.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tujia Folk Customs Park, Zhangjiajie",
+      "lat": 29.137,
+      "lon": 110.493
+    },
+    {
+      "id": "pick-dyg-forest-park",
+      "title": "Zhangjiajie National Forest Park",
+      "nameLocal": "张家界国家森林公园",
+      "category": "nature_spot",
+      "summary": "China's first national forest park, a forest of sandstone pillars; the multi-day ticket covers all of Wulingyuan.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Zhangjiajie National Forest Park, Zhangjiajie",
+      "lat": 29.329,
+      "lon": 110.433
+    },
+    {
+      "id": "pick-dyg-golden-whip-stream",
+      "title": "Golden Whip Stream",
+      "nameLocal": "金鞭溪",
+      "category": "hike",
+      "summary": "Flat seven-kilometre path along a clear stream under towering sandstone pillars, starting near the forest park gate.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Golden Whip Stream, Zhangjiajie",
+      "lat": 29.333,
+      "lon": 110.45
+    },
+    {
+      "id": "pick-dyg-huangshizhai",
+      "title": "Huangshizhai",
+      "nameLocal": "黄石寨",
+      "category": "viewpoint",
+      "summary": "Flat-topped mesa reached by cable car or a long stair climb, with a loop path of lookouts over the pillar forest.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Huangshizhai, Zhangjiajie",
+      "lat": 29.317,
+      "lon": 110.432
+    },
+    {
+      "id": "pick-dyg-yuanjiajie",
+      "title": "Yuanjiajie",
+      "nameLocal": "袁家界",
+      "category": "viewpoint",
+      "summary": "Cliff-edge walks among the pillars that inspired the floating mountains in Avatar, including the Hallelujah Mountain column.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Yuanjiajie, Zhangjiajie",
+      "lat": 29.35,
+      "lon": 110.44
+    },
+    {
+      "id": "pick-dyg-bailong-elevator",
+      "title": "Bailong Elevator",
+      "nameLocal": "百龙天梯",
+      "category": "viewpoint",
+      "summary": "Glass lift bolted to a 300-metre cliff, carrying visitors from the valley floor up to Yuanjiajie in under two minutes.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Bailong Elevator, Zhangjiajie",
+      "lat": 29.372,
+      "lon": 110.47
+    },
+    {
+      "id": "pick-dyg-tianzi-mountain",
+      "title": "Tianzi Mountain",
+      "nameLocal": "天子山",
+      "category": "viewpoint",
+      "summary": "Northern plateau of Wulingyuan with He Long Park and wide views over peaks often wrapped in morning cloud.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Tianzi Mountain, Zhangjiajie",
+      "lat": 29.39,
+      "lon": 110.46
+    },
+    {
+      "id": "pick-dyg-yangjiajie",
+      "title": "Yangjiajie",
+      "nameLocal": "杨家界",
+      "category": "hike",
+      "summary": "Quieter western section of Wulingyuan with ridge trails and the Tianbo Mansion ladders between pillars.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Yangjiajie, Zhangjiajie",
+      "lat": 29.38,
+      "lon": 110.405
+    },
+    {
+      "id": "pick-dyg-ten-mile-gallery",
+      "title": "Ten-Mile Gallery",
+      "nameLocal": "十里画廊",
+      "category": "nature_spot",
+      "summary": "Valley of oddly shaped peaks seen from a walking path or a small sightseeing train, near the Suoxiyu entrance.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Ten-Mile Gallery, Zhangjiajie",
+      "lat": 29.365,
+      "lon": 110.495
+    },
+    {
+      "id": "pick-dyg-huanglong-cave",
+      "title": "Huanglong Cave",
+      "nameLocal": "黄龙洞",
+      "category": "nature_spot",
+      "summary": "Huge cave system with an underground river boat ride and colour-lit chambers, a good choice on a rainy day.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Huanglong Cave, Zhangjiajie",
+      "lat": 29.36,
+      "lon": 110.55
+    },
+    {
+      "id": "pick-dyg-baofeng-lake",
+      "title": "Baofeng Lake",
+      "nameLocal": "宝峰湖",
+      "category": "nature_spot",
+      "summary": "Green lake held between sheer peaks near Wulingyuan town, toured by boat with a waterfall at the entrance.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Baofeng Lake, Zhangjiajie",
+      "lat": 29.325,
+      "lon": 110.56
+    },
+    {
+      "id": "pick-dyg-xibu-street",
+      "title": "Xibu Street",
+      "nameLocal": "溪布街",
+      "category": "shopping",
+      "summary": "Riverside pedestrian street in Wulingyuan town with Tujia snacks, crafts and evening lights, near most hotels.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Xibu Street, Zhangjiajie",
+      "lat": 29.35,
+      "lon": 110.545
+    },
+    {
+      "id": "pick-dyg-grand-canyon-glass-bridge",
+      "title": "Zhangjiajie Grand Canyon Glass Bridge",
+      "nameLocal": "张家界大峡谷玻璃桥",
+      "category": "viewpoint",
+      "summary": "Glass-floored footbridge spanning a 300-metre-deep canyon, followed by a walk and boat ride along the gorge.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Zhangjiajie Grand Canyon Glass Bridge, Zhangjiajie",
+      "lat": 29.4,
+      "lon": 110.7
+    },
+    {
+      "id": "pick-dyg-furong-town",
+      "title": "Furong Town",
+      "nameLocal": "芙蓉镇",
+      "category": "historic_site",
+      "summary": "Tujia town of stilt houses perched on a cliff beside a waterfall that pours into the Youshui River.",
+      "durationMin": 420,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Furong Town, Zhangjiajie",
+      "lat": 28.87,
+      "lon": 109.95
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dyg-yongding",
+      "name": "Yongding City Centre",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 29.124,
+      "lon": 110.479
+    },
+    {
+      "id": "area-dyg-forest-park-gate",
+      "name": "Forest Park Gate",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 29.328,
+      "lon": 110.437
+    }
+  ]
+}

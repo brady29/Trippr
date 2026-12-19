@@ -1,0 +1,477 @@
+{
+  "city": "HAN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-han-hoan-kiem-lake",
+      "title": "Hoan Kiem Lake",
+      "nameLocal": "Hồ Hoàn Kiếm",
+      "category": "park_garden",
+      "summary": "The lake at the heart of the Old Quarter; early mornings bring tai chi and dancing, and the roads around it go car-free on weekend evenings.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hồ Hoàn Kiếm, Hanoi",
+      "lat": 21.029,
+      "lon": 105.852
+    },
+    {
+      "id": "pick-han-ngoc-son-temple",
+      "title": "Ngoc Son Temple",
+      "nameLocal": "Đền Ngọc Sơn",
+      "category": "temple_shrine",
+      "summary": "A small temple on an islet in Hoan Kiem Lake, reached by the red Huc Bridge, with a preserved giant turtle on display.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Đền Ngọc Sơn, Hanoi",
+      "lat": 21.031,
+      "lon": 105.852
+    },
+    {
+      "id": "pick-han-temple-of-literature",
+      "title": "Temple of Literature",
+      "nameLocal": "Văn Miếu – Quốc Tử Giám",
+      "category": "historic_site",
+      "summary": "Vietnam's first university, founded in 1070: five walled courtyards, stone stelae on turtles and students posing for graduation photos.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Văn Miếu – Quốc Tử Giám, Hanoi",
+      "lat": 21.028,
+      "lon": 105.836
+    },
+    {
+      "id": "pick-han-ho-chi-minh-mausoleum",
+      "title": "Ho Chi Minh Mausoleum",
+      "nameLocal": "Lăng Chủ tịch Hồ Chí Minh",
+      "category": "monument",
+      "summary": "The granite mausoleum on Ba Dinh Square where Ho Chi Minh lies in state; dress modestly and expect a silent, guarded queue.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lăng Chủ tịch Hồ Chí Minh, Hanoi",
+      "lat": 21.037,
+      "lon": 105.835
+    },
+    {
+      "id": "pick-han-one-pillar-pagoda",
+      "title": "One Pillar Pagoda",
+      "nameLocal": "Chùa Một Cột",
+      "category": "temple_shrine",
+      "summary": "A tiny wooden shrine on a single stone pillar in a lotus pond, a short walk from the mausoleum and Presidential Palace grounds.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Một Cột, Hanoi",
+      "lat": 21.036,
+      "lon": 105.834
+    },
+    {
+      "id": "pick-han-imperial-citadel",
+      "title": "Imperial Citadel of Thang Long",
+      "nameLocal": "Hoàng thành Thăng Long",
+      "category": "historic_site",
+      "summary": "UNESCO-listed citadel ruins with the Doan Mon gate, excavated palace foundations and wartime command bunkers beneath.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Hoàng thành Thăng Long, Hanoi",
+      "lat": 21.035,
+      "lon": 105.84
+    },
+    {
+      "id": "pick-han-ethnology-museum",
+      "title": "Vietnam Museum of Ethnology",
+      "nameLocal": "Bảo tàng Dân tộc học Việt Nam",
+      "category": "museum",
+      "summary": "Covers all 54 of Vietnam's ethnic groups, with full-size stilt houses and a towering Bahnar communal house in the garden.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bảo tàng Dân tộc học Việt Nam, Hanoi",
+      "lat": 21.041,
+      "lon": 105.799
+    },
+    {
+      "id": "pick-han-hoa-lo-prison",
+      "title": "Hoa Lo Prison",
+      "nameLocal": "Di tích Nhà tù Hỏa Lò",
+      "category": "museum",
+      "summary": "The French colonial jail later called the Hanoi Hilton by US airmen; the remaining wing tells both stories in cells and exhibits.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Di tích Nhà tù Hỏa Lò, Hanoi",
+      "lat": 21.025,
+      "lon": 105.847
+    },
+    {
+      "id": "pick-han-womens-museum",
+      "title": "Vietnamese Women's Museum",
+      "nameLocal": "Bảo tàng Phụ nữ Việt Nam",
+      "category": "museum",
+      "summary": "Four floors on women's roles in family, war and fashion, with strong sections on ethnic dress and street vendors' lives.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Bảo tàng Phụ nữ Việt Nam, Hanoi",
+      "lat": 21.019,
+      "lon": 105.852
+    },
+    {
+      "id": "pick-han-fine-arts-museum",
+      "title": "Vietnam National Museum of Fine Arts",
+      "nameLocal": "Bảo tàng Mỹ thuật Việt Nam",
+      "category": "museum",
+      "summary": "A colonial building opposite the Temple of Literature holding lacquer painting, silk works and ancient Buddhist statues.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Bảo tàng Mỹ thuật Việt Nam, Hanoi",
+      "lat": 21.031,
+      "lon": 105.837
+    },
+    {
+      "id": "pick-han-water-puppet-theatre",
+      "title": "Thang Long Water Puppet Theatre",
+      "nameLocal": "Nhà hát Múa rối Thăng Long",
+      "category": "performance",
+      "summary": "Puppets dance across a pool to live folk music in a short show beside Hoan Kiem Lake; book a day ahead in high season.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Nhà hát Múa rối Thăng Long, Hanoi",
+      "lat": 21.032,
+      "lon": 105.853
+    },
+    {
+      "id": "pick-han-tran-quoc-pagoda",
+      "title": "Tran Quoc Pagoda",
+      "nameLocal": "Chùa Trấn Quốc",
+      "category": "temple_shrine",
+      "summary": "Hanoi's oldest pagoda stands on a narrow spit of West Lake, its red brick stupa catching the late afternoon light.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chùa Trấn Quốc, Hanoi",
+      "lat": 21.048,
+      "lon": 105.837
+    },
+    {
+      "id": "pick-han-west-lake",
+      "title": "West Lake",
+      "nameLocal": "Hồ Tây",
+      "category": "park_garden",
+      "summary": "The city's largest lake, ringed by a 17 km path good for cycling, with cafés and sunset spots along the Thanh Nien causeway.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hồ Tây, Hanoi",
+      "lat": 21.058,
+      "lon": 105.822
+    },
+    {
+      "id": "pick-han-long-bien-bridge",
+      "title": "Long Bien Bridge",
+      "nameLocal": "Cầu Long Biên",
+      "category": "landmark",
+      "summary": "A rusting French-era steel bridge over the Red River; walk the side path at sunset as trains and scooters rattle past.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Long Biên, Hanoi",
+      "lat": 21.043,
+      "lon": 105.859
+    },
+    {
+      "id": "pick-han-lotte-observation-deck",
+      "title": "Lotte Center Observation Deck",
+      "nameLocal": "Lotte Center Hà Nội",
+      "category": "viewpoint",
+      "summary": "The 65th-floor deck of Lotte Center gives a 360-degree view of Hanoi, best toward dusk when the city lights come on.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Lotte Center Hà Nội, Hanoi",
+      "lat": 21.032,
+      "lon": 105.813
+    },
+    {
+      "id": "pick-han-dong-xuan-market",
+      "title": "Dong Xuan Market",
+      "nameLocal": "Chợ Đồng Xuân",
+      "category": "market",
+      "summary": "Hanoi's biggest covered market, a wholesale maze of fabrics and goods with a food section of noodle and snail stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Đồng Xuân, Hanoi",
+      "lat": 21.038,
+      "lon": 105.849
+    },
+    {
+      "id": "pick-han-weekend-night-market",
+      "title": "Old Quarter Weekend Night Market",
+      "nameLocal": "Chợ đêm phố cổ Hà Nội",
+      "category": "market",
+      "summary": "Fri to Sun evenings Hang Dao Street fills with stalls of clothes, souvenirs and snacks from the lake up to Dong Xuan.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm phố cổ Hà Nội, Hanoi",
+      "lat": 21.035,
+      "lon": 105.851
+    },
+    {
+      "id": "pick-han-ta-hien-street",
+      "title": "Ta Hien Beer Street",
+      "nameLocal": "Phố Tạ Hiện",
+      "category": "bar",
+      "summary": "A short Old Quarter street packed with plastic stools and cheap bia hoi draught beer; loudest after 9 pm.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Phố Tạ Hiện, Hanoi",
+      "lat": 21.036,
+      "lon": 105.852
+    },
+    {
+      "id": "pick-han-bun-cha-huong-lien",
+      "title": "Bun Cha Huong Lien",
+      "nameLocal": "Bún chả Hương Liên",
+      "category": "restaurant",
+      "summary": "The no-frills bun cha shop where Obama and Bourdain ate grilled pork with noodles; order the combo with a fried crab roll.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bún chả Hương Liên, Hanoi",
+      "lat": 21.018,
+      "lon": 105.854
+    },
+    {
+      "id": "pick-han-cha-ca-la-vong",
+      "title": "Cha Ca La Vong",
+      "nameLocal": "Chả Cá Lã Vọng",
+      "category": "restaurant",
+      "summary": "A family restaurant serving one dish since the 1870s: turmeric fish fried at the table with dill, spring onion and rice noodles.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Chả Cá Lã Vọng, Hanoi",
+      "lat": 21.036,
+      "lon": 105.849
+    },
+    {
+      "id": "pick-han-pho-gia-truyen",
+      "title": "Pho Gia Truyen Bat Dan",
+      "nameLocal": "Phở Gia Truyền Bát Đàn",
+      "category": "restaurant",
+      "summary": "A queue-at-the-counter pho shop known for its clear beef broth; collect your bowl and squeeze onto a shared bench.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Phở Gia Truyền Bát Đàn, Hanoi",
+      "lat": 21.034,
+      "lon": 105.846
+    },
+    {
+      "id": "pick-han-cafe-giang",
+      "title": "Cafe Giang",
+      "nameLocal": "Cà phê Giảng",
+      "category": "cafe",
+      "summary": "The family café that has made Hanoi egg coffee since 1946, up a narrow alley with low stools and tiny tables.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cà phê Giảng, Hanoi",
+      "lat": 21.033,
+      "lon": 105.855
+    },
+    {
+      "id": "pick-han-bat-trang",
+      "title": "Bat Trang Ceramic Village",
+      "nameLocal": "Làng gốm Bát Tràng",
+      "category": "shopping",
+      "summary": "A centuries-old pottery village across the Red River with kilns, family workshops and a market where you can throw your own pot.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Làng gốm Bát Tràng, Hanoi",
+      "lat": 20.977,
+      "lon": 105.913
+    },
+    {
+      "id": "pick-han-trang-an",
+      "title": "Trang An Landscape Complex",
+      "nameLocal": "Khu du lịch Tràng An",
+      "category": "nature_spot",
+      "summary": "Rowboat trips through flooded caves and between limestone karsts in Ninh Binh, the classic full day out from Hanoi.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Tràng An, Ninh Bình",
+      "lat": 20.255,
+      "lon": 105.913,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-han-perfume-pagoda",
+      "title": "Perfume Pagoda",
+      "nameLocal": "Chùa Hương",
+      "category": "temple_shrine",
+      "summary": "A boat ride up the Yen stream and a climb or cable car lead to Huong Tich cave temple; crowded during the spring festival.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chùa Hương, Mỹ Đức, Hà Nội",
+      "lat": 20.618,
+      "lon": 105.746,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-han-french-quarter",
+      "name": "French Quarter",
+      "vibes": [
+        "central",
+        "culture",
+        "quiet"
+      ],
+      "lat": 21.022,
+      "lon": 105.855
+    },
+    {
+      "id": "area-han-tay-ho",
+      "name": "Tay Ho / West Lake",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 21.065,
+      "lon": 105.826
+    },
+    {
+      "id": "area-han-ba-dinh",
+      "name": "Ba Dinh",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 21.035,
+      "lon": 105.835
+    }
+  ]
+}

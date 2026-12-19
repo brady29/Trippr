@@ -1,0 +1,664 @@
+{
+  "city": "FLC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-flc-uffizi",
+      "title": "Uffizi Gallery",
+      "nameLocal": "Galleria degli Uffizi",
+      "category": "gallery",
+      "summary": "Renaissance painting from Botticelli's Birth of Venus to Caravaggio, in the Medici offices by the Arno; book a timed entry.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Galleria degli Uffizi, Florence",
+      "lat": 43.76863,
+      "lon": 11.25575,
+      "verified": {
+        "source": "overture",
+        "id": "a2fa9d2f-14ce-439e-bace-df3b12d65170",
+        "name": "Galleria degli Uffizi",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.768,
+        "authorLon": 11.255
+      }
+    },
+    {
+      "id": "pick-flc-accademia",
+      "title": "Galleria dell'Accademia",
+      "category": "gallery",
+      "summary": "Home of Michelangelo's David, flanked by his unfinished Prisoners straining out of the marble; the earliest slot is calmest.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Galleria dell'Accademia, Florence",
+      "lat": 43.77684,
+      "lon": 11.25862,
+      "verified": {
+        "source": "overture",
+        "id": "d1fc6c9a-447e-4952-bc7f-f76c24b7a762",
+        "name": "Galleria dell'Accademia di Firenze",
+        "distanceM": 35,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 43.777,
+        "authorLon": 11.259
+      }
+    },
+    {
+      "id": "pick-flc-duomo",
+      "title": "Florence Cathedral",
+      "nameLocal": "Cattedrale di Santa Maria del Fiore",
+      "category": "place_of_worship",
+      "summary": "The cathedral under Brunelleschi's red-brick dome, with a marble façade of green, white and pink; entry to the nave is free.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cattedrale di Santa Maria del Fiore, Florence",
+      "lat": 43.77197,
+      "lon": 11.25787,
+      "verified": {
+        "source": "overture",
+        "id": "be23d212-bfb0-4022-b361-f19e4b29078b",
+        "name": "B&B Florence Cathedral",
+        "distanceM": 135,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 43.773,
+        "authorLon": 11.257
+      }
+    },
+    {
+      "id": "pick-flc-giottos-bell-tower",
+      "title": "Giotto's Bell Tower",
+      "nameLocal": "Campanile di Giotto",
+      "category": "viewpoint",
+      "summary": "A 414-step climb up the marble campanile for a face-to-face view of the Duomo's dome; no booking needed, unlike the dome itself.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Campanile di Giotto, Florence",
+      "lat": 43.7731,
+      "lon": 11.25642,
+      "verified": {
+        "source": "overture",
+        "id": "cc9a1668-fc28-4419-80cd-016e151613c6",
+        "name": "Campanile di Giotto",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.773,
+        "authorLon": 11.256
+      }
+    },
+    {
+      "id": "pick-flc-ponte-vecchio",
+      "title": "Ponte Vecchio",
+      "category": "landmark",
+      "summary": "The medieval bridge over the Arno lined with goldsmiths' shops, with the Vasari Corridor running along its top.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte Vecchio, Florence",
+      "lat": 43.76792,
+      "lon": 11.25314,
+      "verified": {
+        "source": "overture",
+        "id": "5a7b926c-5b67-464a-a528-fa27c2f5067f",
+        "name": "Ponte Vecchio",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.768,
+        "authorLon": 11.253
+      }
+    },
+    {
+      "id": "pick-flc-palazzo-vecchio",
+      "title": "Palazzo Vecchio",
+      "category": "castle_palace",
+      "summary": "Florence's fortress-like town hall, with the frescoed Hall of the Five Hundred and a tower walk over Piazza della Signoria.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Palazzo Vecchio, Florence",
+      "lat": 43.76936,
+      "lon": 11.25617,
+      "verified": {
+        "source": "overture",
+        "id": "61674875-4ab9-4b50-8b2b-fdc7307f2a9d",
+        "name": "Palazzo Vecchio",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.769,
+        "authorLon": 11.256
+      }
+    },
+    {
+      "id": "pick-flc-santa-croce",
+      "title": "Basilica of Santa Croce",
+      "nameLocal": "Basilica di Santa Croce",
+      "category": "place_of_worship",
+      "summary": "The Franciscan basilica holding the tombs of Michelangelo, Galileo and Machiavelli, with Giotto frescoes in the side chapels.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Basilica di Santa Croce, Florence",
+      "lat": 43.76856,
+      "lon": 11.26221,
+      "verified": {
+        "source": "overture",
+        "id": "edd687e4-e5e0-4928-a429-df1d74123fcf",
+        "name": "Basilica of Santa Croce",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.769,
+        "authorLon": 11.262
+      }
+    },
+    {
+      "id": "pick-flc-bargello",
+      "title": "Bargello Museum",
+      "nameLocal": "Museo Nazionale del Bargello",
+      "category": "museum",
+      "summary": "Renaissance sculpture in a medieval prison-palace, including Donatello's bronze David and early Michelangelo works.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Nazionale del Bargello, Florence",
+      "lat": 43.77039,
+      "lon": 11.258,
+      "verified": {
+        "source": "overture",
+        "id": "5e0ce96f-aae7-41e9-bb6e-791df1d3bfbe",
+        "name": "Museo Nazionale del Bargello",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.77,
+        "authorLon": 11.258
+      }
+    },
+    {
+      "id": "pick-flc-medici-chapels",
+      "title": "Medici Chapels",
+      "nameLocal": "Cappelle Medicee",
+      "category": "museum",
+      "summary": "The Medici mausoleum at San Lorenzo, with Michelangelo's sculptures of Dawn, Dusk, Night and Day in the New Sacristy.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Cappelle Medicee, Florence",
+      "lat": 43.77534,
+      "lon": 11.25321,
+      "verified": {
+        "source": "overture",
+        "id": "7b8904eb-2279-4515-bea0-504531d5745d",
+        "name": "Le Cappelle Medicee",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.775,
+        "authorLon": 11.253
+      }
+    },
+    {
+      "id": "pick-flc-piazzale-michelangelo",
+      "title": "Piazzale Michelangelo",
+      "category": "viewpoint",
+      "summary": "Hilltop square across the Arno with the classic panorama of the Duomo and the bridges; walk up through the rose garden at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazzale Michelangelo, Florence",
+      "lat": 43.76291,
+      "lon": 11.26501,
+      "verified": {
+        "source": "overture",
+        "id": "d293d75f-9362-4c89-845a-2761d7ac27e6",
+        "name": "Piazzale Michelangelo",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.763,
+        "authorLon": 11.265
+      }
+    },
+    {
+      "id": "pick-flc-san-miniato",
+      "title": "San Miniato al Monte",
+      "category": "place_of_worship",
+      "summary": "A Romanesque church of green-and-white marble above Piazzale Michelangelo, where monks sing Gregorian vespers in the evening.",
+      "durationMin": 40,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "San Miniato al Monte, Florence",
+      "lat": 43.75983,
+      "lon": 11.26447,
+      "verified": {
+        "source": "overture",
+        "id": "c920aace-aeb9-4bad-b4fd-e98125e47cf4",
+        "name": "San Miniato al Monte",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.759,
+        "authorLon": 11.265
+      }
+    },
+    {
+      "id": "pick-flc-boboli-gardens",
+      "title": "Boboli Gardens",
+      "nameLocal": "Giardino di Boboli",
+      "category": "park_garden",
+      "summary": "The Medici's terraced garden behind Palazzo Pitti, with grottoes, fountains and cypress avenues climbing to a view of the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Giardino di Boboli, Florence",
+      "lat": 43.76236,
+      "lon": 11.2483,
+      "verified": {
+        "source": "overture",
+        "id": "e80b0b97-0ae2-42d8-8c5e-9497467293a0",
+        "name": "Giardino di Boboli",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.763,
+        "authorLon": 11.248
+      }
+    },
+    {
+      "id": "pick-flc-fiesole",
+      "title": "Fiesole Archaeological Area",
+      "nameLocal": "Area Archeologica di Fiesole",
+      "category": "historic_site",
+      "summary": "An Etruscan and Roman hill town with an open-air theatre and a view down over Florence, a 20-minute bus ride up from the city.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Area Archeologica di Fiesole, Fiesole",
+      "lat": 43.808,
+      "lon": 11.29393,
+      "verified": {
+        "source": "overture",
+        "id": "dc1de98b-b09d-4b3a-adaf-6380f3b71af8",
+        "name": "Area archeologica di Fiesole",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.807,
+        "authorLon": 11.292
+      }
+    },
+    {
+      "id": "pick-flc-siena",
+      "title": "Piazza del Campo",
+      "category": "historic_site",
+      "summary": "Siena's shell-shaped main square below the Torre del Mangia, heart of a Gothic hill town an hour and a quarter away by bus.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazza del Campo, Siena",
+      "dayTrip": true,
+      "lat": 43.31839,
+      "lon": 11.33166,
+      "verified": {
+        "source": "overture",
+        "id": "75636960-b3cc-4e89-8d98-15a787da0b1b",
+        "name": "Piazza del Campo",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.318,
+        "authorLon": 11.332
+      }
+    },
+    {
+      "id": "pick-flc-pisa",
+      "title": "Leaning Tower of Pisa",
+      "nameLocal": "Torre di Pisa",
+      "category": "landmark",
+      "summary": "The tilting bell tower on the Field of Miracles, an hour by train; booking a climb slot lets you skip the waiting line.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Torre di Pisa, Pisa",
+      "dayTrip": true,
+      "lat": 43.71834,
+      "lon": 10.40208,
+      "verified": {
+        "source": "overture",
+        "id": "6619e3c9-0d47-4dcb-a062-188ddc68d69d",
+        "name": "Torre Di Pisa",
+        "distanceM": 660,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.723,
+        "authorLon": 10.397
+      }
+    },
+    {
+      "id": "pick-flc-greve-in-chianti",
+      "title": "Greve in Chianti",
+      "category": "nature_spot",
+      "summary": "Market town in the Chianti hills with a funnel-shaped arcaded piazza, wine shops and vineyard estates for tastings nearby.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Greve in Chianti, Greve in Chianti",
+      "dayTrip": true,
+      "lat": 43.58333,
+      "lon": 11.31667,
+      "verified": {
+        "source": "overture",
+        "id": "8b8579eb-242a-4572-b7b9-e2b32a553623",
+        "name": "Greve in Chianti",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.584,
+        "authorLon": 11.317
+      }
+    },
+    {
+      "id": "pick-flc-mercato-centrale",
+      "title": "Mercato Centrale",
+      "category": "market",
+      "summary": "An iron-and-glass market hall: fresh produce and butchers downstairs, a food hall of pasta and pizza stalls on the upper floor.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercato Centrale, Florence",
+      "lat": 43.77631,
+      "lon": 11.25379,
+      "verified": {
+        "source": "overture",
+        "id": "b5cc40e8-4072-46e1-bc10-38b9bae7105e",
+        "name": "Il Mercato Centrale B and B",
+        "distanceM": 72,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 43.776,
+        "authorLon": 11.253
+      }
+    },
+    {
+      "id": "pick-flc-sant-ambrogio-market",
+      "title": "Sant'Ambrogio Market",
+      "nameLocal": "Mercato di Sant'Ambrogio",
+      "category": "market",
+      "summary": "A smaller, local market where Florentines buy produce; the in-market trattoria Da Rocco serves cheap home cooking at lunch.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato di Sant'Ambrogio, Florence",
+      "lat": 43.77053,
+      "lon": 11.26707,
+      "verified": {
+        "source": "overture",
+        "id": "5216822a-ff05-4f19-8887-f93e2a69a728",
+        "name": "Mercato di Sant'Ambrogio",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.77,
+        "authorLon": 11.268
+      }
+    },
+    {
+      "id": "pick-flc-all-antico-vinaio",
+      "title": "All'Antico Vinaio",
+      "category": "street_food",
+      "summary": "Schiacciata flatbread sandwiches stuffed with porchetta, pecorino and truffle cream, made to order on Via dei Neri.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "All'Antico Vinaio, Florence",
+      "lat": 43.76846,
+      "lon": 11.25744,
+      "verified": {
+        "source": "overture",
+        "id": "6db8c0dd-ef2c-4dec-b375-649e0758700d",
+        "name": "All'Antico Vinaio",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.768,
+        "authorLon": 11.257
+      }
+    },
+    {
+      "id": "pick-flc-vivoli",
+      "title": "Vivoli",
+      "category": "dessert_bakery",
+      "summary": "One of Florence's oldest gelaterie, near Santa Croce since 1932; try the affogato or the rice-pudding flavour.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Vivoli, Florence",
+      "lat": 43.76997,
+      "lon": 11.26017,
+      "verified": {
+        "source": "overture",
+        "id": "523a9dc4-eaac-4089-96c3-6ae498b6f5b9",
+        "name": "Vivoli",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.769,
+        "authorLon": 11.259
+      }
+    },
+    {
+      "id": "pick-flc-trattoria-mario",
+      "title": "Trattoria Mario",
+      "category": "restaurant",
+      "summary": "A lunch-only family trattoria near the market, open since 1953, with shared tables and bistecca alla fiorentina.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Trattoria Mario, Florence",
+      "lat": 43.77656,
+      "lon": 11.25459,
+      "verified": {
+        "source": "overture",
+        "id": "885169e9-be87-4e41-a5fd-0319604cee2b",
+        "name": "Trattoria Mario",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.776,
+        "authorLon": 11.254
+      }
+    },
+    {
+      "id": "pick-flc-santo-spirito",
+      "title": "Piazza Santo Spirito",
+      "category": "bar",
+      "summary": "The Oltrarno's living-room square in front of Brunelleschi's plain-fronted church, where bars spill out across the steps at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Piazza Santo Spirito, Florence",
+      "lat": 43.767,
+      "lon": 11.248,
+      "verified": null
+    },
+    {
+      "id": "pick-flc-farmaceutica-smn",
+      "title": "Officina Profumo-Farmaceutica di Santa Maria Novella",
+      "category": "shopping",
+      "summary": "One of the world's oldest pharmacies, founded by Dominican friars, selling soaps and perfumes in frescoed rooms.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Officina Profumo-Farmaceutica di Santa Maria Novella, Florence",
+      "lat": 43.77415,
+      "lon": 11.24778,
+      "verified": {
+        "source": "overture",
+        "id": "3a39a1cb-54af-4313-a81b-707e240ac407",
+        "name": "Officina Profumo - Farmaceutica di Santa Maria Novella",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.774,
+        "authorLon": 11.248
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-flc-duomo",
+      "name": "Duomo and Centro Storico",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 43.772,
+      "lon": 11.256
+    },
+    {
+      "id": "area-flc-oltrarno",
+      "name": "Oltrarno",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 43.766,
+      "lon": 11.249
+    },
+    {
+      "id": "area-flc-santa-croce",
+      "name": "Santa Croce",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 43.769,
+      "lon": 11.262
+    },
+    {
+      "id": "area-flc-santa-maria-novella",
+      "name": "Santa Maria Novella",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 43.776,
+      "lon": 11.249
+    }
+  ]
+}

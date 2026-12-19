@@ -1,0 +1,471 @@
+{
+  "city": "SAT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sat-the-alamo",
+      "title": "The Alamo",
+      "nameLocal": "Misión San Antonio de Valero",
+      "category": "historic_site",
+      "summary": "Mission church where defenders fell in the 1836 siege; entry to the church is free with a timed reservation.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Alamo, San Antonio",
+      "lat": 29.426,
+      "lon": -98.486
+    },
+    {
+      "id": "pick-sat-river-walk",
+      "title": "San Antonio River Walk",
+      "nameLocal": "Paseo del Río",
+      "category": "landmark",
+      "summary": "Stone-lined walkways along the river below street level; take a barge or walk north to the quieter Museum Reach.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "San Antonio River Walk, San Antonio",
+      "lat": 29.424,
+      "lon": -98.489
+    },
+    {
+      "id": "pick-sat-mission-san-jose",
+      "title": "Mission San José",
+      "nameLocal": "Misión San José y San Miguel de Aguayo",
+      "category": "place_of_worship",
+      "summary": "Restored 18th-century Spanish mission with a carved rose window and walled compound; a World Heritage Site.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mission San José, San Antonio",
+      "lat": 29.362,
+      "lon": -98.48
+    },
+    {
+      "id": "pick-sat-mission-concepcion",
+      "title": "Mission Concepción",
+      "nameLocal": "Misión Nuestra Señora de la Purísima Concepción de Acuña",
+      "category": "place_of_worship",
+      "summary": "Oldest unrestored stone church in America, with faded original frescoes; reach it on the Mission Reach trail.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mission Concepción, San Antonio",
+      "lat": 29.391,
+      "lon": -98.492
+    },
+    {
+      "id": "pick-sat-spanish-governors-palace",
+      "title": "Spanish Governor's Palace",
+      "category": "historic_site",
+      "summary": "Low adobe and stone house from the 1700s, the last trace of the Spanish presidio, with a shaded patio garden.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Spanish Governor's Palace, San Antonio",
+      "lat": 29.425,
+      "lon": -98.495
+    },
+    {
+      "id": "pick-sat-san-fernando-cathedral",
+      "title": "San Fernando Cathedral",
+      "category": "place_of_worship",
+      "summary": "Cathedral founded by Canary Islanders in 1731, the backdrop for a projected light show on some evenings.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "San Fernando Cathedral, San Antonio",
+      "lat": 29.424,
+      "lon": -98.494
+    },
+    {
+      "id": "pick-sat-la-villita",
+      "title": "La Villita Historic Arts Village",
+      "category": "historic_site",
+      "summary": "Early settlement of small stone and adobe houses by the river, now artist studios, galleries and craft shops.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "La Villita Historic Arts Village, San Antonio",
+      "lat": 29.421,
+      "lon": -98.489
+    },
+    {
+      "id": "pick-sat-king-william",
+      "title": "King William Historic District",
+      "category": "historic_site",
+      "summary": "Grand 19th-century homes of German merchants along King William Street, with the Guenther House at the south end.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "King William Historic District, San Antonio",
+      "lat": 29.413,
+      "lon": -98.493
+    },
+    {
+      "id": "pick-sat-san-antonio-museum-of-art",
+      "title": "San Antonio Museum of Art",
+      "category": "museum",
+      "summary": "Latin American folk art, antiquities and Asian collections in the old Lone Star brewery on the River Walk.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "San Antonio Museum of Art, San Antonio",
+      "lat": 29.437,
+      "lon": -98.482
+    },
+    {
+      "id": "pick-sat-mcnay-art-museum",
+      "title": "McNay Art Museum",
+      "category": "museum",
+      "summary": "Modern art in a Spanish Colonial Revival mansion with a tiled courtyard, plus theatre design collections.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "McNay Art Museum, San Antonio",
+      "lat": 29.485,
+      "lon": -98.459
+    },
+    {
+      "id": "pick-sat-witte-museum",
+      "title": "Witte Museum",
+      "category": "museum",
+      "summary": "Texas natural and cultural history museum with dinosaurs, a Texas deep-time hall and hands-on science.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Witte Museum, San Antonio",
+      "lat": 29.461,
+      "lon": -98.466
+    },
+    {
+      "id": "pick-sat-blue-star-arts",
+      "title": "Blue Star Arts Complex",
+      "category": "gallery",
+      "summary": "Old warehouses on the river south of downtown, home to the Contemporary art centre, studios and a brewery.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Blue Star Arts Complex, San Antonio",
+      "lat": 29.41,
+      "lon": -98.496
+    },
+    {
+      "id": "pick-sat-japanese-tea-garden",
+      "title": "Japanese Tea Garden",
+      "category": "park_garden",
+      "summary": "Old limestone quarry turned into a garden of koi ponds, stone bridges and a waterfall in Brackenridge Park.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Japanese Tea Garden, San Antonio",
+      "lat": 29.466,
+      "lon": -98.477
+    },
+    {
+      "id": "pick-sat-tower-of-the-americas",
+      "title": "Tower of the Americas",
+      "category": "viewpoint",
+      "summary": "Tower built for the 1968 World's Fair with an observation deck and revolving restaurant over the city.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Tower of the Americas, San Antonio",
+      "lat": 29.419,
+      "lon": -98.484
+    },
+    {
+      "id": "pick-sat-san-antonio-zoo",
+      "title": "San Antonio Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Zoo set against old limestone quarry walls at the edge of Brackenridge Park, with a large lion habitat.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "San Antonio Zoo, San Antonio",
+      "lat": 29.463,
+      "lon": -98.473
+    },
+    {
+      "id": "pick-sat-mission-reach-trail",
+      "title": "Mission Reach",
+      "category": "hike",
+      "summary": "Riverside hike-and-bike trail linking four Spanish missions south of downtown; rent a bike to cover it.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mission Reach, San Antonio",
+      "lat": 29.38,
+      "lon": -98.484
+    },
+    {
+      "id": "pick-sat-market-square",
+      "title": "Market Square",
+      "nameLocal": "El Mercado",
+      "category": "market",
+      "summary": "Three blocks of Mexican-style market stalls selling papel picado, pottery and guayaberas, with mariachis on weekends.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Market Square, San Antonio",
+      "lat": 29.424,
+      "lon": -98.499
+    },
+    {
+      "id": "pick-sat-mi-tierra",
+      "title": "Mi Tierra Café y Panadería",
+      "category": "restaurant",
+      "summary": "Tex-Mex restaurant and bakery in Market Square since 1941, strung with lights and open late with roaming mariachis.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Mi Tierra Café y Panadería, San Antonio",
+      "lat": 29.425,
+      "lon": -98.5
+    },
+    {
+      "id": "pick-sat-pearl-farmers-market",
+      "title": "Pearl Farmers Market",
+      "category": "market",
+      "summary": "Weekend market in the Pearl, a former brewery turned dining district, with Texas produce and breakfast tacos.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pearl Farmers Market, San Antonio",
+      "lat": 29.443,
+      "lon": -98.48
+    },
+    {
+      "id": "pick-sat-schilos",
+      "title": "Schilo's Delicatessen",
+      "category": "restaurant",
+      "summary": "German deli downtown since 1917, known for its house root beer, split-pea soup and Reuben sandwiches.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Schilo's Delicatessen, San Antonio",
+      "lat": 29.425,
+      "lon": -98.49
+    },
+    {
+      "id": "pick-sat-esquire-tavern",
+      "title": "The Esquire Tavern",
+      "category": "bar",
+      "summary": "Bar from 1933 with one of the longest bar tops in Texas and a lower-level lounge opening onto the River Walk.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Esquire Tavern, San Antonio",
+      "lat": 29.424,
+      "lon": -98.49
+    },
+    {
+      "id": "pick-sat-frost-bank-center",
+      "title": "Frost Bank Center",
+      "category": "sports_venue",
+      "summary": "Home arena of the Spurs, with loud crowds that come for the NBA and for the rodeo in February.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Frost Bank Center, San Antonio",
+      "lat": 29.427,
+      "lon": -98.438
+    },
+    {
+      "id": "pick-sat-six-flags-fiesta-texas",
+      "title": "Six Flags Fiesta Texas",
+      "category": "theme_park",
+      "summary": "Theme park set in an old quarry with towering cliffs behind roller coasters, plus a summer water park.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Six Flags Fiesta Texas, San Antonio",
+      "lat": 29.599,
+      "lon": -98.61
+    },
+    {
+      "id": "pick-sat-natural-bridge-caverns",
+      "title": "Natural Bridge Caverns",
+      "category": "nature_spot",
+      "summary": "Large show caves north of the city with guided walks among stalactites, under a natural limestone bridge.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Natural Bridge Caverns, San Antonio",
+      "lat": 29.692,
+      "lon": -98.343,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-sat-gruene-hall",
+      "title": "Gruene Hall",
+      "category": "performance",
+      "summary": "Texas's oldest dance hall, from 1878, in the small town of Gruene, with live country music nightly; tube the Guadalupe by day.",
+      "durationMin": 300,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Gruene Hall, San Antonio",
+      "lat": 29.738,
+      "lon": -98.105,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sat-downtown",
+      "name": "Downtown and River Walk",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 29.424,
+      "lon": -98.489
+    },
+    {
+      "id": "area-sat-pearl",
+      "name": "Pearl",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 29.443,
+      "lon": -98.479
+    },
+    {
+      "id": "area-sat-southtown",
+      "name": "King William and Southtown",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 29.412,
+      "lon": -98.494
+    },
+    {
+      "id": "area-sat-alamo-heights",
+      "name": "Alamo Heights",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 29.485,
+      "lon": -98.466
+    }
+  ]
+}

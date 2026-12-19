@@ -1,0 +1,703 @@
+{
+  "city": "SFO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sfo-golden-gate-bridge",
+      "title": "Golden Gate Bridge",
+      "category": "landmark",
+      "summary": "Walk or cycle onto the 1937 span from the Welcome Center; mornings are often fogged in, afternoons tend to clear.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Golden Gate Bridge, San Francisco",
+      "lat": 37.80693,
+      "lon": -122.47526,
+      "verified": {
+        "source": "overture",
+        "id": "4b0dfc5c-4bcb-462e-9f52-df7336c699df",
+        "name": "Golden Gate Bridge",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.808,
+        "authorLon": -122.475
+      }
+    },
+    {
+      "id": "pick-sfo-alcatraz",
+      "title": "Alcatraz Island",
+      "category": "historic_site",
+      "summary": "Former federal prison on an island in the bay; the cellhouse audio tour is excellent and ferries sell out weeks ahead.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Alcatraz Island, San Francisco",
+      "lat": 37.80541,
+      "lon": -122.42796,
+      "verified": {
+        "source": "overture",
+        "id": "eaae88ba-6ac9-4c1d-9cb9-8e4df2adb499",
+        "name": "Alcatraz Island",
+        "distanceM": 2440,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.827,
+        "authorLon": -122.423
+      }
+    },
+    {
+      "id": "pick-sfo-golden-gate-park",
+      "title": "Golden Gate Park",
+      "category": "park_garden",
+      "summary": "Three miles of meadows, lakes, the Japanese Tea Garden and the Conservatory of Flowers, running out to Ocean Beach.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Golden Gate Park, San Francisco",
+      "lat": 37.7684,
+      "lon": -122.48126,
+      "verified": {
+        "source": "overture",
+        "id": "bd5ef1da-e44b-4eb6-90d5-f0f3cce75dc2",
+        "name": "Golden Gate Park",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.769,
+        "authorLon": -122.483
+      }
+    },
+    {
+      "id": "pick-sfo-de-young-museum",
+      "title": "de Young Museum",
+      "category": "museum",
+      "summary": "Art museum in Golden Gate Park whose free observation tower looks over the city and out to the Pacific.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "de Young Museum, San Francisco",
+      "lat": 37.77134,
+      "lon": -122.4687,
+      "verified": {
+        "source": "overture",
+        "id": "9d5d268d-5396-4425-9ba0-bc9fdb8be905",
+        "name": "de Young Museum",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.771,
+        "authorLon": -122.469
+      }
+    },
+    {
+      "id": "pick-sfo-california-academy-of-sciences",
+      "title": "California Academy of Sciences",
+      "category": "science_tech",
+      "summary": "Aquarium, planetarium and a four-storey rainforest dome under a living roof, across the concourse from the de Young.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 55,
+      "mapsQuery": "California Academy of Sciences, San Francisco",
+      "lat": 37.76997,
+      "lon": -122.46626,
+      "verified": {
+        "source": "overture",
+        "id": "6519db9a-2eaa-47f0-a61d-31d3147abbaf",
+        "name": "California Academy of Sciences",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.77,
+        "authorLon": -122.466
+      }
+    },
+    {
+      "id": "pick-sfo-sfmoma",
+      "title": "SFMOMA",
+      "category": "museum",
+      "summary": "Seven floors of modern art south of Market, with a living wall and a Calder gallery; the ground-floor galleries are free.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "San Francisco Museum of Modern Art",
+      "lat": 37.78568,
+      "lon": -122.40112,
+      "verified": {
+        "source": "overture",
+        "id": "922a9047-cfc1-47b4-94fe-ce05445dea6f",
+        "name": "Sfmoma Museum Store",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.786,
+        "authorLon": -122.401
+      }
+    },
+    {
+      "id": "pick-sfo-exploratorium",
+      "title": "Exploratorium",
+      "category": "science_tech",
+      "summary": "Hands-on science museum on Pier 15 with hundreds of exhibits on light, sound and perception; adults get hooked too.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Exploratorium, San Francisco",
+      "lat": 37.80153,
+      "lon": -122.39758,
+      "verified": {
+        "source": "overture",
+        "id": "1901dcfc-916e-453d-92ab-607459081c66",
+        "name": "Exploratorium",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.801,
+        "authorLon": -122.399
+      }
+    },
+    {
+      "id": "pick-sfo-cable-car",
+      "title": "Powell-Hyde Cable Car",
+      "category": "tour",
+      "summary": "Ride from the Powell Street turnaround over Nob and Russian Hills down to Fisherman's Wharf; stand on the running board.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Powell Street Cable Car Turnaround, San Francisco",
+      "lat": 37.78462,
+      "lon": -122.40753,
+      "verified": {
+        "source": "overture",
+        "id": "52f3e6b9-3656-4bdb-9f86-985036681d35",
+        "name": "Powell Street Cable Car Turnaround",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.785,
+        "authorLon": -122.408
+      }
+    },
+    {
+      "id": "pick-sfo-lombard-street",
+      "title": "Lombard Street",
+      "category": "landmark",
+      "summary": "One block of hairpin bends between Hyde and Leavenworth; walk down the stairs beside it rather than queue to drive.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lombard Street, San Francisco",
+      "lat": 37.80214,
+      "lon": -122.41882,
+      "verified": {
+        "source": "overture",
+        "id": "ad1cb15b-6b25-4dab-9718-c9f1682cff9f",
+        "name": "Lombard Street",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.802,
+        "authorLon": -122.419
+      }
+    },
+    {
+      "id": "pick-sfo-coit-tower",
+      "title": "Coit Tower",
+      "category": "viewpoint",
+      "summary": "Telegraph Hill tower with 1930s WPA murals in the lobby; walk up the Filbert Steps through gardens from the east side.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Coit Tower, San Francisco",
+      "lat": 37.80245,
+      "lon": -122.40586,
+      "verified": {
+        "source": "overture",
+        "id": "db7ced4f-f17f-461a-b1fc-db1f815c2da7",
+        "name": "Coit Tower",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.802,
+        "authorLon": -122.406
+      }
+    },
+    {
+      "id": "pick-sfo-twin-peaks",
+      "title": "Twin Peaks",
+      "category": "viewpoint",
+      "summary": "Two windy summits near the city's centre with a 360-degree view from downtown to the Pacific; bring a jacket.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Twin Peaks, San Francisco",
+      "lat": 37.75141,
+      "lon": -122.44773,
+      "verified": {
+        "source": "overture",
+        "id": "778ed1ca-a217-4b07-b5b8-55d28efc6564",
+        "name": "Twin Peaks",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.752,
+        "authorLon": -122.447
+      }
+    },
+    {
+      "id": "pick-sfo-lands-end",
+      "title": "Lands End Trail",
+      "category": "hike",
+      "summary": "Coastal trail through cypress on the city's northwest edge, past the Sutro Baths ruins with views of the Golden Gate.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lands End Trail, San Francisco",
+      "lat": 37.78582,
+      "lon": -122.50334,
+      "verified": {
+        "source": "overture",
+        "id": "5739fe6a-6a3c-42d3-9d16-45058670651e",
+        "name": "Lands End Trail",
+        "distanceM": 235,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.786,
+        "authorLon": -122.506
+      }
+    },
+    {
+      "id": "pick-sfo-palace-of-fine-arts",
+      "title": "Palace of Fine Arts",
+      "category": "landmark",
+      "summary": "Rotunda and colonnade left from the 1915 exposition, beside a lagoon in the Marina; free to wander at any hour.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Palace of Fine Arts, San Francisco",
+      "lat": 37.80396,
+      "lon": -122.44873,
+      "verified": {
+        "source": "overture",
+        "id": "f9f5809f-adc4-454a-b0e9-6e9a27ee76fc",
+        "name": "Palace Of Fine Arts",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.803,
+        "authorLon": -122.448
+      }
+    },
+    {
+      "id": "pick-sfo-pier-39",
+      "title": "Pier 39",
+      "category": "landmark",
+      "summary": "Sea lions lounge on the floating docks off Pier 39; get sourdough clam chowder at Boudin rather than the chains.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pier 39, San Francisco",
+      "lat": 37.80867,
+      "lon": -122.40983,
+      "verified": {
+        "source": "overture",
+        "id": "7bf6d5ef-2874-4220-b636-61542a555e3d",
+        "name": "Pier 39",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.809,
+        "authorLon": -122.41
+      }
+    },
+    {
+      "id": "pick-sfo-mission-dolores-park",
+      "title": "Mission Dolores Park",
+      "category": "park_garden",
+      "summary": "Sloping lawn in the Mission with downtown views, a weekend picnic crowd and good taquerias a few blocks away.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mission Dolores Park, San Francisco",
+      "lat": 37.75963,
+      "lon": -122.42695,
+      "verified": {
+        "source": "overture",
+        "id": "05835033-1e3a-48ec-8506-8168ca0429de",
+        "name": "Mission Dolores Park",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.76,
+        "authorLon": -122.427
+      }
+    },
+    {
+      "id": "pick-sfo-muir-woods",
+      "title": "Muir Woods National Monument",
+      "category": "nature_spot",
+      "summary": "Old-growth coast redwoods in a canyon north of the Golden Gate; reserve parking or the shuttle before you go.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Muir Woods National Monument, San Francisco",
+      "lat": 37.897,
+      "lon": -122.57822,
+      "verified": {
+        "source": "overture",
+        "id": "09035865-035b-4457-bd97-c3ad65a09ea6",
+        "name": "Muir Woods National Monument",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.897,
+        "authorLon": -122.581
+      }
+    },
+    {
+      "id": "pick-sfo-napa-valley",
+      "title": "Napa Valley",
+      "category": "bar",
+      "summary": "Wine country about an hour north: taste at wineries along Highway 29 or stay in downtown Napa's tasting rooms.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Downtown Napa, California",
+      "dayTrip": true,
+      "lat": 38.29819,
+      "lon": -122.28828,
+      "verified": {
+        "source": "overture",
+        "id": "db0503ad-b282-4d4b-a6b9-33f5e3a67140",
+        "name": "Napa Downtown",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.297,
+        "authorLon": -122.287
+      }
+    },
+    {
+      "id": "pick-sfo-ferry-building",
+      "title": "Ferry Building Marketplace",
+      "category": "market",
+      "summary": "Bay-front 1898 terminal filled with oyster bars, bakeries and cheese shops; the Saturday farmers market spills outside.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ferry Building Marketplace, San Francisco",
+      "lat": 37.796,
+      "lon": -122.394,
+      "verified": null
+    },
+    {
+      "id": "pick-sfo-la-taqueria",
+      "title": "La Taqueria",
+      "category": "restaurant",
+      "summary": "Mission District taqueria known for its rice-free burritos; order yours dorado for a griddle-crisped tortilla.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "La Taqueria, San Francisco",
+      "lat": 37.75089,
+      "lon": -122.41821,
+      "verified": {
+        "source": "overture",
+        "id": "aaf50ea3-817a-49b7-af92-eea93c4653f2",
+        "name": "La Taqueria",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.751,
+        "authorLon": -122.418
+      }
+    },
+    {
+      "id": "pick-sfo-tartine-bakery",
+      "title": "Tartine Bakery",
+      "category": "dessert_bakery",
+      "summary": "Mission bakery known for its country loaf, morning buns and croissants; the queue moves faster than it looks.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tartine Bakery, San Francisco",
+      "lat": 37.76143,
+      "lon": -122.4241,
+      "verified": {
+        "source": "overture",
+        "id": "ad795fae-05d4-47de-8f3a-e51f4cde18b3",
+        "name": "Tartine Bakery",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.761,
+        "authorLon": -122.424
+      }
+    },
+    {
+      "id": "pick-sfo-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Enter at the Dragon Gate on Grant Avenue; dim sum houses, bakeries and grocers line Stockton Street a block west.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, San Francisco",
+      "lat": 37.79533,
+      "lon": -122.40593,
+      "verified": {
+        "source": "overture",
+        "id": "2b20a62b-8911-4b9a-84ec-b35a6ce84634",
+        "name": "Chinatown Restaurant",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.794,
+        "authorLon": -122.406
+      }
+    },
+    {
+      "id": "pick-sfo-city-lights-bookstore",
+      "title": "City Lights Booksellers",
+      "category": "shopping",
+      "summary": "Beat-era bookshop and publisher in North Beach, founded in 1953 by Lawrence Ferlinghetti, with Vesuvio bar next door.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "City Lights Booksellers, San Francisco",
+      "lat": 37.79762,
+      "lon": -122.40661,
+      "verified": {
+        "source": "overture",
+        "id": "655ab243-8255-4edd-b09d-0efb831d9564",
+        "name": "City Lights Booksellers & Publishers",
+        "distanceM": 54,
+        "score": 0.808,
+        "release": "2026-12-16.0",
+        "authorLat": 37.798,
+        "authorLon": -122.407
+      }
+    },
+    {
+      "id": "pick-sfo-haight-ashbury",
+      "title": "Haight-Ashbury",
+      "category": "shopping",
+      "summary": "Vintage clothes and record shops along Haight Street, the Summer of Love's ground zero; Amoeba Music anchors the west end.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Haight-Ashbury, San Francisco",
+      "lat": 37.76907,
+      "lon": -122.45232,
+      "verified": {
+        "source": "overture",
+        "id": "bdd3d713-ea67-418f-8dbd-a62640f89fae",
+        "name": "Haight & Ashbury Llc",
+        "distanceM": 479,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 37.77,
+        "authorLon": -122.447
+      }
+    },
+    {
+      "id": "pick-sfo-the-fillmore",
+      "title": "The Fillmore",
+      "category": "performance",
+      "summary": "Historic concert hall where Bill Graham staged the psychedelic era's shows; a bowl of free apples still sits by the door.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Fillmore, San Francisco",
+      "lat": 37.78366,
+      "lon": -122.43301,
+      "verified": {
+        "source": "overture",
+        "id": "835d2bd9-5646-40a3-ae83-917bfdbd8032",
+        "name": "Cafe Fillmore",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.784,
+        "authorLon": -122.433
+      }
+    },
+    {
+      "id": "pick-sfo-oracle-park",
+      "title": "Oracle Park",
+      "category": "sports_venue",
+      "summary": "Giants ballpark on the bay, where home runs splash into McCovey Cove; garlic fries are the house snack.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Oracle Park, San Francisco",
+      "lat": 37.7785,
+      "lon": -122.38923,
+      "verified": {
+        "source": "overture",
+        "id": "b62c1105-5cf5-47ab-b6d8-b0e4f4677f91",
+        "name": "Oracle Park",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.779,
+        "authorLon": -122.389
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sfo-union-square",
+      "name": "Union Square",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 37.788,
+      "lon": -122.407
+    },
+    {
+      "id": "area-sfo-north-beach",
+      "name": "North Beach",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 37.8,
+      "lon": -122.41
+    },
+    {
+      "id": "area-sfo-mission-district",
+      "name": "Mission District",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 37.76,
+      "lon": -122.419
+    },
+    {
+      "id": "area-sfo-hayes-valley",
+      "name": "Hayes Valley",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 37.776,
+      "lon": -122.424
+    }
+  ]
+}

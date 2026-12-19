@@ -1,0 +1,498 @@
+{
+  "city": "PRG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-prg-prague-castle",
+      "title": "Prague Castle",
+      "nameLocal": "Pražský hrad",
+      "category": "castle_palace",
+      "summary": "The world's largest ancient castle complex, with palaces, Golden Lane and the changing of the guard at noon.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Prague Castle, Prague",
+      "lat": 50.091,
+      "lon": 14.402
+    },
+    {
+      "id": "pick-prg-st-vitus",
+      "title": "St. Vitus Cathedral",
+      "nameLocal": "Katedrála svatého Víta",
+      "category": "place_of_worship",
+      "summary": "The Gothic cathedral inside the castle walls, with a Mucha stained-glass window and the silver tomb of St John of Nepomuk.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "St. Vitus Cathedral, Prague",
+      "lat": 50.091,
+      "lon": 14.4
+    },
+    {
+      "id": "pick-prg-charles-bridge",
+      "title": "Charles Bridge",
+      "nameLocal": "Karlův most",
+      "category": "landmark",
+      "summary": "A 14th-century stone bridge lined with 30 baroque statues; cross at sunrise to have it almost to yourself.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Charles Bridge, Prague",
+      "lat": 50.086,
+      "lon": 14.411
+    },
+    {
+      "id": "pick-prg-astronomical-clock",
+      "title": "Old Town Square and Astronomical Clock",
+      "nameLocal": "Pražský orloj",
+      "category": "historic_site",
+      "summary": "The 1410 astronomical clock on the Old Town Hall parades its apostles on the hour; climb the tower for the square below.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old Town Square and Astronomical Clock, Prague",
+      "lat": 50.087,
+      "lon": 14.421
+    },
+    {
+      "id": "pick-prg-jewish-museum",
+      "title": "Jewish Museum in Prague",
+      "nameLocal": "Židovské muzeum v Praze",
+      "category": "museum",
+      "summary": "One ticket covers the synagogues of Josefov and the Old Jewish Cemetery, with gravestones stacked twelve layers deep.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Jewish Museum in Prague, Prague",
+      "lat": 50.09,
+      "lon": 14.418
+    },
+    {
+      "id": "pick-prg-strahov-library",
+      "title": "Strahov Monastery Library",
+      "nameLocal": "Strahovská knihovna",
+      "category": "historic_site",
+      "summary": "Two frescoed baroque library halls in a monastery above the castle; the monastery brewery is next door.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Strahov Monastery Library, Prague",
+      "lat": 50.086,
+      "lon": 14.389
+    },
+    {
+      "id": "pick-prg-vysehrad",
+      "title": "Vyšehrad",
+      "nameLocal": "Vyšehrad",
+      "category": "historic_site",
+      "summary": "A hilltop fortress above the Vltava with ramparts to walk, a basilica and the cemetery where Dvořák and Mucha lie.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vyšehrad, Prague",
+      "lat": 50.064,
+      "lon": 14.418
+    },
+    {
+      "id": "pick-prg-national-museum",
+      "title": "National Museum",
+      "nameLocal": "Národní muzeum",
+      "category": "museum",
+      "summary": "The neo-Renaissance museum crowning Wenceslas Square, with natural history halls and a glass dome open to visitors.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "National Museum, Prague",
+      "lat": 50.079,
+      "lon": 14.431
+    },
+    {
+      "id": "pick-prg-municipal-house",
+      "title": "Municipal House",
+      "nameLocal": "Obecní dům",
+      "category": "performance",
+      "summary": "An art nouveau palace with Mucha interiors and the Smetana Hall concert venue; its café is a grand stop for coffee.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Municipal House, Prague",
+      "lat": 50.088,
+      "lon": 14.428
+    },
+    {
+      "id": "pick-prg-dancing-house",
+      "title": "Dancing House",
+      "nameLocal": "Tančící dům",
+      "category": "landmark",
+      "summary": "Frank Gehry's 'Fred and Ginger' riverside building, with a rooftop bar and gallery that look up to the castle.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dancing House, Prague",
+      "lat": 50.075,
+      "lon": 14.414
+    },
+    {
+      "id": "pick-prg-lennon-wall",
+      "title": "Lennon Wall",
+      "nameLocal": "Lennonova zeď",
+      "category": "landmark",
+      "summary": "A Malá Strana wall covered in ever-changing graffiti and Beatles lyrics since the 1980s, beside the Kampa canal.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lennon Wall, Prague",
+      "lat": 50.086,
+      "lon": 14.407
+    },
+    {
+      "id": "pick-prg-wallenstein-garden",
+      "title": "Wallenstein Garden",
+      "nameLocal": "Valdštejnská zahrada",
+      "category": "park_garden",
+      "summary": "A baroque garden with peacocks, a dripstone wall and a sala terrena loggia, behind the Czech Senate.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wallenstein Garden, Prague",
+      "lat": 50.089,
+      "lon": 14.406
+    },
+    {
+      "id": "pick-prg-petrin",
+      "title": "Petřín Lookout Tower",
+      "nameLocal": "Petřínská rozhledna",
+      "category": "viewpoint",
+      "summary": "A mini Eiffel Tower on a wooded hill above Malá Strana, with orchards, a mirror maze and wide views over the roofs.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Petřín Lookout Tower, Prague",
+      "lat": 50.084,
+      "lon": 14.395
+    },
+    {
+      "id": "pick-prg-letna-park",
+      "title": "Letná Park",
+      "nameLocal": "Letenské sady",
+      "category": "park_garden",
+      "summary": "A plateau park with views over the bridges; the beer garden by the Hanavský Pavilion is packed on summer evenings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Letná Park, Prague",
+      "lat": 50.096,
+      "lon": 14.418
+    },
+    {
+      "id": "pick-prg-stromovka",
+      "title": "Stromovka",
+      "nameLocal": "Stromovka",
+      "category": "park_garden",
+      "summary": "Prague's largest park, a former royal game reserve with ponds and long avenues, next to the Výstaviště grounds.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stromovka, Prague",
+      "lat": 50.106,
+      "lon": 14.42
+    },
+    {
+      "id": "pick-prg-zizkov-tv-tower",
+      "title": "Žižkov Television Tower",
+      "nameLocal": "Žižkovská televizní věž",
+      "category": "viewpoint",
+      "summary": "A 216 m tower with David Černý's crawling babies on its legs and an observation deck over the city.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Žižkov Television Tower, Prague",
+      "lat": 50.081,
+      "lon": 14.451
+    },
+    {
+      "id": "pick-prg-u-fleku",
+      "title": "U Fleků",
+      "nameLocal": "U Fleků",
+      "category": "bar",
+      "summary": "A brewery tavern pouring its own dark lager since 1499, with beer halls, a garden and an accordion player.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "U Fleků, Prague",
+      "lat": 50.079,
+      "lon": 14.417
+    },
+    {
+      "id": "pick-prg-lokal-dlouha",
+      "title": "Lokál Dlouhááá",
+      "nameLocal": "Lokál Dlouhááá",
+      "category": "restaurant",
+      "summary": "A long canteen-style pub serving tank Pilsner Urquell with Czech classics like svíčková and fried cheese.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Lokál Dlouhááá, Prague",
+      "lat": 50.091,
+      "lon": 14.426
+    },
+    {
+      "id": "pick-prg-riegrovy-sady",
+      "title": "Riegrovy sady Beer Garden",
+      "nameLocal": "Riegrovy sady",
+      "category": "bar",
+      "summary": "A park beer garden in Vinohrady with long tables, big screens for matches and the castle lit up at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Riegrovy sady Beer Garden, Prague",
+      "lat": 50.079,
+      "lon": 14.444
+    },
+    {
+      "id": "pick-prg-naplavka-market",
+      "title": "Náplavka Farmers' Market",
+      "nameLocal": "Farmářské trhy Náplavka",
+      "category": "market",
+      "summary": "A Saturday farmers' market along the Vltava embankment, with sausages, pastries and coffee by the boats.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Náplavka Farmers' Market, Prague",
+      "lat": 50.072,
+      "lon": 14.414
+    },
+    {
+      "id": "pick-prg-cafe-louvre",
+      "title": "Café Louvre",
+      "nameLocal": "Café Louvre",
+      "category": "cafe",
+      "summary": "A first-floor coffee house on Národní třída open since 1902, once frequented by Kafka and Einstein, with a billiards room.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Louvre, Prague",
+      "lat": 50.082,
+      "lon": 14.418
+    },
+    {
+      "id": "pick-prg-cross-club",
+      "title": "Cross Club",
+      "nameLocal": "Cross Club",
+      "category": "nightlife",
+      "summary": "A Holešovice club and café built from scrap-metal sculptures and moving machinery, with several stages.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cross Club, Prague",
+      "lat": 50.108,
+      "lon": 14.443
+    },
+    {
+      "id": "pick-prg-dox",
+      "title": "DOX Centre for Contemporary Art",
+      "nameLocal": "DOX",
+      "category": "gallery",
+      "summary": "A large contemporary art centre in a converted factory, topped by the Gulliver airship, a wooden reading space.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "DOX Centre for Contemporary Art, Prague",
+      "lat": 50.107,
+      "lon": 14.448
+    },
+    {
+      "id": "pick-prg-kutna-hora",
+      "title": "Sedlec Ossuary, Kutná Hora",
+      "nameLocal": "Kostnice Sedlec",
+      "category": "place_of_worship",
+      "summary": "A chapel decorated with the bones of 40,000 people, near Kutná Hora's Gothic St Barbara's Cathedral, an hour by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sedlec Ossuary, Kutná Hora, Kutná Hora",
+      "dayTrip": true,
+      "lat": 49.962,
+      "lon": 15.288
+    },
+    {
+      "id": "pick-prg-karlstejn",
+      "title": "Karlštejn Castle",
+      "nameLocal": "Hrad Karlštejn",
+      "category": "castle_palace",
+      "summary": "A Gothic castle built by Charles IV for the crown jewels, a 40-minute train ride and uphill walk from Prague.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Karlštejn Castle, Karlštejn",
+      "dayTrip": true,
+      "lat": 49.939,
+      "lon": 14.188
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-prg-stare-mesto",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 50.087,
+      "lon": 14.421
+    },
+    {
+      "id": "area-prg-mala-strana",
+      "name": "Malá Strana",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 50.087,
+      "lon": 14.403
+    },
+    {
+      "id": "area-prg-vinohrady",
+      "name": "Vinohrady",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 50.076,
+      "lon": 14.44
+    },
+    {
+      "id": "area-prg-zizkov",
+      "name": "Žižkov",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 50.083,
+      "lon": 14.45
+    },
+    {
+      "id": "area-prg-holesovice",
+      "name": "Holešovice",
+      "vibes": [
+        "budget",
+        "culture"
+      ],
+      "lat": 50.103,
+      "lon": 14.44
+    }
+  ]
+}

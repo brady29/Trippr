@@ -1,0 +1,692 @@
+{
+  "city": "DEN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-den-red-rocks",
+      "title": "Red Rocks Park and Amphitheatre",
+      "category": "performance",
+      "summary": "Open-air amphitheatre set between giant red sandstone slabs in the foothills; see a concert or climb the steps by day.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Red Rocks Park and Amphitheatre, Denver",
+      "lat": 39.66555,
+      "lon": -105.20525,
+      "verified": {
+        "source": "overture",
+        "id": "9f840254-4ab6-4b9c-b3f6-e128a5e35128",
+        "name": "Red Rocks Park and Amphitheatre",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.665,
+        "authorLon": -105.205
+      }
+    },
+    {
+      "id": "pick-den-union-station",
+      "title": "Union Station",
+      "category": "landmark",
+      "summary": "Restored 1914 Beaux-Arts station whose great hall is now a lounge with bars and cafes, and the airport train terminus.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Union Station, Denver",
+      "lat": 39.75026,
+      "lon": -104.99516,
+      "verified": {
+        "source": "overture",
+        "id": "9a8a2a0a-8156-46cc-b59d-29981757c406",
+        "name": "Union Station",
+        "distanceM": 514,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.753,
+        "authorLon": -105.0
+      }
+    },
+    {
+      "id": "pick-den-larimer-square",
+      "title": "Larimer Square",
+      "category": "historic_site",
+      "summary": "Denver's oldest block of Victorian storefronts, strung with lights over the street and lined with restaurants.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Larimer Square, Denver",
+      "lat": 39.74752,
+      "lon": -104.99911,
+      "verified": {
+        "source": "overture",
+        "id": "a4565187-4403-4b49-a6c7-a788613d2cf7",
+        "name": "Larimer Square",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.748,
+        "authorLon": -104.999
+      }
+    },
+    {
+      "id": "pick-den-denver-art-museum",
+      "title": "Denver Art Museum",
+      "category": "museum",
+      "summary": "Strong Indigenous and Western American art collections split between a titanium-clad wing and a fortress-like tower.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Denver Art Museum, Denver",
+      "lat": 39.73737,
+      "lon": -104.98964,
+      "verified": {
+        "source": "overture",
+        "id": "c704c38b-2366-4599-9c5d-b4ff723569cd",
+        "name": "Denver Art Museum",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.737,
+        "authorLon": -104.989
+      }
+    },
+    {
+      "id": "pick-den-clyfford-still-museum",
+      "title": "Clyfford Still Museum",
+      "category": "museum",
+      "summary": "Museum devoted to one Abstract Expressionist, showing huge canvases in concrete galleries lit from above.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Clyfford Still Museum, Denver",
+      "lat": 39.73633,
+      "lon": -104.98981,
+      "verified": {
+        "source": "overture",
+        "id": "d5e84ee1-306b-4145-8777-1376271a6e2b",
+        "name": "Clyfford Still Museum",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.737,
+        "authorLon": -104.99
+      }
+    },
+    {
+      "id": "pick-den-colorado-state-capitol",
+      "title": "Colorado State Capitol",
+      "category": "historic_site",
+      "summary": "Gold-domed capitol with free tours; one of the west steps is marked as exactly one mile above sea level.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Colorado State Capitol, Denver",
+      "lat": 39.73925,
+      "lon": -104.98487,
+      "verified": {
+        "source": "overture",
+        "id": "339febd8-7961-48d4-9dee-97c8ae82900a",
+        "name": "Colorado State Capitol",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.739,
+        "authorLon": -104.985
+      }
+    },
+    {
+      "id": "pick-den-molly-brown-house",
+      "title": "Molly Brown House Museum",
+      "category": "museum",
+      "summary": "Victorian home of the Titanic survivor Margaret Brown, with guided tours on her life and Denver's mining boom.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Molly Brown House Museum, Denver",
+      "lat": 39.7375,
+      "lon": -104.98083,
+      "verified": {
+        "source": "overture",
+        "id": "99376ad5-a49e-42db-8128-536826febae2",
+        "name": "Molly Brown House Museum",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.737,
+        "authorLon": -104.981
+      }
+    },
+    {
+      "id": "pick-den-museum-of-nature-and-science",
+      "title": "Denver Museum of Nature & Science",
+      "category": "science_tech",
+      "summary": "Dinosaurs, gems, a planetarium and dioramas at the edge of City Park, with a skyline and mountain view from the steps.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Denver Museum of Nature & Science, Denver",
+      "lat": 39.74752,
+      "lon": -104.94283,
+      "verified": {
+        "source": "overture",
+        "id": "2138bf28-d450-43bd-ac15-161f65000726",
+        "name": "Denver Museum of Nature & Science",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.748,
+        "authorLon": -104.943
+      }
+    },
+    {
+      "id": "pick-den-denver-botanic-gardens",
+      "title": "Denver Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Themed gardens of alpine, Japanese and dry-climate plants, plus a tropical conservatory, in Cheesman Park's neighbourhood.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Denver Botanic Gardens, Denver",
+      "lat": 39.73209,
+      "lon": -104.96006,
+      "verified": {
+        "source": "overture",
+        "id": "ad96dd6f-5b2e-4eea-bec4-76c24fb3898f",
+        "name": "Denver Botanic Gardens",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.732,
+        "authorLon": -104.961
+      }
+    },
+    {
+      "id": "pick-den-washington-park",
+      "title": "Washington Park",
+      "category": "park_garden",
+      "summary": "Locals' favourite park with two lakes, a running loop and formal flower gardens copied from Washington's Mount Vernon.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Washington Park, Denver",
+      "lat": 39.70031,
+      "lon": -104.97101,
+      "verified": {
+        "source": "overture",
+        "id": "a58465c5-a4ab-443f-ab66-78e3e979e6ff",
+        "name": "Washington Park",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.7,
+        "authorLon": -104.971
+      }
+    },
+    {
+      "id": "pick-den-confluence-park",
+      "title": "Confluence Park",
+      "category": "park_garden",
+      "summary": "Meeting point of Cherry Creek and the South Platte River, with bike paths and a kayak chute beside REI's flagship.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Confluence Park, Denver",
+      "lat": 39.75466,
+      "lon": -105.00736,
+      "verified": {
+        "source": "overture",
+        "id": "2c5fa62a-3e9c-41c6-8e47-e3e3d9221d0d",
+        "name": "Confluence Park",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.755,
+        "authorLon": -105.007
+      }
+    },
+    {
+      "id": "pick-den-rino-art-district",
+      "title": "RiNo Art District",
+      "category": "gallery",
+      "summary": "Former warehouse district whose alleys are covered in large murals, now full of breweries, galleries and studios.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "RiNo Art District, Denver",
+      "lat": 39.7594,
+      "lon": -104.98463,
+      "verified": {
+        "source": "overture",
+        "id": "dc98ebf2-5318-4e24-b1fa-22669a072378",
+        "name": "RiNo Art District",
+        "distanceM": 1035,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.768,
+        "authorLon": -104.98
+      }
+    },
+    {
+      "id": "pick-den-meow-wolf",
+      "title": "Meow Wolf Convergence Station",
+      "category": "arcade_gaming",
+      "summary": "Four floors of interactive, surreal rooms built around a loose sci-fi story; book a timed entry.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Meow Wolf Convergence Station, Denver",
+      "lat": 39.74081,
+      "lon": -105.01566,
+      "verified": {
+        "source": "overture",
+        "id": "4e0542a0-b284-4e03-b83b-14f4fe30d351",
+        "name": "Meow Wolf Denver's Convergence Station",
+        "distanceM": 668,
+        "score": 0.881,
+        "release": "2026-12-16.0",
+        "authorLat": 39.742,
+        "authorLon": -105.008
+      }
+    },
+    {
+      "id": "pick-den-coors-field",
+      "title": "Coors Field",
+      "category": "sports_venue",
+      "summary": "Home of the Rockies in LoDo, with a row of purple seats marking 5,280 feet and mountain views from the upper deck.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Coors Field, Denver",
+      "lat": 39.75599,
+      "lon": -104.99419,
+      "verified": {
+        "source": "overture",
+        "id": "b6b46348-e29e-4ead-9c05-e8184a3e41ff",
+        "name": "Coors Field",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.756,
+        "authorLon": -104.994
+      }
+    },
+    {
+      "id": "pick-den-ogden-theatre",
+      "title": "Ogden Theatre",
+      "category": "performance",
+      "summary": "Restored 1917 theatre on East Colfax, now a standing-room venue for touring rock, indie and electronic acts.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ogden Theatre, Denver",
+      "lat": 39.74015,
+      "lon": -104.97533,
+      "verified": {
+        "source": "overture",
+        "id": "d45a134c-1ef1-4f6c-a025-4372f13bb47a",
+        "name": "The Ogden Theatre",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.74,
+        "authorLon": -104.976
+      }
+    },
+    {
+      "id": "pick-den-denver-central-market",
+      "title": "Denver Central Market",
+      "category": "street_food",
+      "summary": "Food hall in a 1920s RiNo warehouse with stalls for pizza, tacos, rotisserie chicken, pastry and gelato.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Denver Central Market, Denver",
+      "lat": 39.75933,
+      "lon": -104.98456,
+      "verified": {
+        "source": "overture",
+        "id": "ecf0f67f-ee07-4a36-961a-31b96adac69d",
+        "name": "The Denver Central Market",
+        "distanceM": 490,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.762,
+        "authorLon": -104.98
+      }
+    },
+    {
+      "id": "pick-den-avanti",
+      "title": "Avanti Food & Beverage",
+      "category": "street_food",
+      "summary": "Two-level food hall in LoHi with rotating restaurant stalls and a rooftop bar overlooking downtown.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Avanti Food & Beverage, Denver",
+      "lat": 39.76224,
+      "lon": -105.0061,
+      "verified": {
+        "source": "overture",
+        "id": "ccafa323-c3b1-4746-89c1-96504338e658",
+        "name": "Avanti Food & Beverage",
+        "distanceM": 417,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.76,
+        "authorLon": -105.01
+      }
+    },
+    {
+      "id": "pick-den-buckhorn-exchange",
+      "title": "Buckhorn Exchange",
+      "category": "restaurant",
+      "summary": "Denver's oldest restaurant, open since 1893, with walls of mounted game and steaks, elk and Rocky Mountain oysters.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Buckhorn Exchange, Denver",
+      "lat": 39.73226,
+      "lon": -105.0052,
+      "verified": {
+        "source": "overture",
+        "id": "798ddea8-c373-4ce5-9549-61566a1b83ff",
+        "name": "Buckhorn Exchange",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.732,
+        "authorLon": -105.004
+      }
+    },
+    {
+      "id": "pick-den-el-taco-de-mexico",
+      "title": "El Taco de Mexico",
+      "category": "restaurant",
+      "summary": "Small Santa Fe Drive counter known for smothered burritos and green chile, run by the same family for decades.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "El Taco de Mexico, Denver",
+      "lat": 39.72749,
+      "lon": -104.9983,
+      "verified": {
+        "source": "overture",
+        "id": "1ac6fd72-aede-41a9-a4f9-2a3c6431d54c",
+        "name": "El Taco De Mexico",
+        "distanceM": 395,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.731,
+        "authorLon": -104.999
+      }
+    },
+    {
+      "id": "pick-den-coors-brewery",
+      "title": "Coors Brewery Tour",
+      "category": "tour",
+      "summary": "Self-guided tour through the large Golden brewery with samples at the end; combine it with Golden's old main street.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 40,
+      "mapsQuery": "Coors Brewery Tour, Denver",
+      "lat": 39.75556,
+      "lon": -105.21694,
+      "verified": {
+        "source": "overture",
+        "id": "2b784c93-5dfa-4b70-a56f-5d083639d4ba",
+        "name": "Coors Brewery Tour",
+        "distanceM": 393,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.759,
+        "authorLon": -105.218
+      }
+    },
+    {
+      "id": "pick-den-chautauqua-park",
+      "title": "Chautauqua Park",
+      "category": "hike",
+      "summary": "Trailhead in Boulder for hikes into the meadows below the tilted Flatirons rock slabs, with a historic dining hall.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chautauqua Park, Denver",
+      "lat": 39.99984,
+      "lon": -105.28139,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "cf977e1c-003a-457d-9028-83e19ba588d9",
+        "name": "Chautauqua Coffee Co",
+        "distanceM": 99,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 39.999,
+        "authorLon": -105.281
+      }
+    },
+    {
+      "id": "pick-den-rocky-mountain-national-park",
+      "title": "Rocky Mountain National Park",
+      "category": "nature_spot",
+      "summary": "Alpine lakes, elk herds and Trail Ridge Road above the tree line; timed entry permits are needed in summer.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Rocky Mountain National Park, Denver",
+      "lat": 40.3665,
+      "lon": -105.56103,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "86419c85-a092-4eb9-a96e-773673d30abd",
+        "name": "Rocky Mountain National Park",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.366,
+        "authorLon": -105.561
+      }
+    },
+    {
+      "id": "pick-den-denver-zoo",
+      "title": "Denver Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Large zoo in City Park with an Asian Tropics elephant habitat and big predator ranges, next to the nature museum.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Denver Zoo, Denver",
+      "lat": 39.75019,
+      "lon": -104.94868,
+      "verified": {
+        "source": "overture",
+        "id": "6605a016-b1f3-4725-b831-39cbebebfd6c",
+        "name": "Denver Zoo Gift Shop",
+        "distanceM": 199,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 39.75,
+        "authorLon": -104.951
+      }
+    },
+    {
+      "id": "pick-den-dinosaur-ridge",
+      "title": "Dinosaur Ridge",
+      "category": "hike",
+      "summary": "Hogback road near Morrison where you walk past real dinosaur tracks and bones in the rock, close to Red Rocks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dinosaur Ridge, Denver",
+      "lat": 39.68,
+      "lon": -105.19,
+      "verified": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-den-lodo",
+      "name": "LoDo and Union Station",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 39.753,
+      "lon": -104.999
+    },
+    {
+      "id": "area-den-rino",
+      "name": "RiNo",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 39.768,
+      "lon": -104.979
+    },
+    {
+      "id": "area-den-capitol-hill",
+      "name": "Capitol Hill",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 39.733,
+      "lon": -104.977
+    },
+    {
+      "id": "area-den-highland",
+      "name": "Highland and LoHi",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 39.761,
+      "lon": -105.01
+    },
+    {
+      "id": "area-den-cherry-creek",
+      "name": "Cherry Creek",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 39.718,
+      "lon": -104.953
+    }
+  ]
+}

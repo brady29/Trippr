@@ -1,0 +1,470 @@
+{
+  "city": "SAN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-san-balboa-park",
+      "title": "Balboa Park",
+      "category": "park_garden",
+      "summary": "Spanish Colonial Revival pavilions, gardens and 17 museums along El Prado; the Botanical Building and lily pond are the classic photo.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Balboa Park, San Diego",
+      "lat": 32.731,
+      "lon": -117.146
+    },
+    {
+      "id": "pick-san-san-diego-zoo",
+      "title": "San Diego Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Big canyon-side zoo in Balboa Park; arrive at opening when the animals are active and ride the Skyfari aerial tram across.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 95,
+      "mapsQuery": "San Diego Zoo, San Diego",
+      "lat": 32.735,
+      "lon": -117.149
+    },
+    {
+      "id": "pick-san-san-diego-museum-of-art",
+      "title": "San Diego Museum of Art",
+      "category": "museum",
+      "summary": "Spanish old masters, South Asian paintings and Californian art behind a plateresque facade on Balboa Park's Plaza de Panama.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "San Diego Museum of Art, San Diego",
+      "lat": 32.732,
+      "lon": -117.15
+    },
+    {
+      "id": "pick-san-fleet-science-center",
+      "title": "Fleet Science Center",
+      "category": "science_tech",
+      "summary": "Hands-on science galleries and a dome theatre in Balboa Park, a good rainy-day stop with children.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Fleet Science Center, San Diego",
+      "lat": 32.731,
+      "lon": -117.147
+    },
+    {
+      "id": "pick-san-uss-midway-museum",
+      "title": "USS Midway Museum",
+      "category": "museum",
+      "summary": "Aircraft carrier moored on the bay with restored jets on the flight deck and veteran docents explaining life below.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "USS Midway Museum, San Diego",
+      "lat": 32.714,
+      "lon": -117.175
+    },
+    {
+      "id": "pick-san-old-town-state-historic-park",
+      "title": "Old Town San Diego State Historic Park",
+      "category": "historic_site",
+      "summary": "Adobe and timber buildings from the Mexican and early American town, with small free museums and tortilla makers.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old Town San Diego State Historic Park, San Diego",
+      "lat": 32.754,
+      "lon": -117.197
+    },
+    {
+      "id": "pick-san-cabrillo-national-monument",
+      "title": "Cabrillo National Monument",
+      "category": "viewpoint",
+      "summary": "Point Loma headland with an 1855 lighthouse, wide views over the bay and city, and tide pools below at low tide.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Cabrillo National Monument, San Diego",
+      "lat": 32.672,
+      "lon": -117.241
+    },
+    {
+      "id": "pick-san-sunset-cliffs",
+      "title": "Sunset Cliffs Natural Park",
+      "category": "viewpoint",
+      "summary": "Eroded sandstone cliffs above the Pacific in Ocean Beach; come for sunset and stay well back from the crumbling edge.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sunset Cliffs Natural Park, San Diego",
+      "lat": 32.716,
+      "lon": -117.255
+    },
+    {
+      "id": "pick-san-la-jolla-cove",
+      "title": "La Jolla Cove",
+      "category": "beach",
+      "summary": "Small sheltered cove with sea lions and harbor seals on the rocks; snorkellers see bright orange garibaldi in calm water.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "La Jolla Cove, San Diego",
+      "lat": 32.85,
+      "lon": -117.272
+    },
+    {
+      "id": "pick-san-torrey-pines",
+      "title": "Torrey Pines State Natural Reserve",
+      "category": "hike",
+      "summary": "Short trails through rare Torrey pines to sandstone bluffs; the Razor Point and Beach trails drop down to the sand.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Torrey Pines State Natural Reserve, San Diego",
+      "lat": 32.92,
+      "lon": -117.253
+    },
+    {
+      "id": "pick-san-birch-aquarium",
+      "title": "Birch Aquarium at Scripps",
+      "category": "aquarium_zoo",
+      "summary": "Scripps Institution of Oceanography's aquarium, with a kelp forest tank and a terrace looking down the La Jolla coast.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Birch Aquarium at Scripps, San Diego",
+      "lat": 32.866,
+      "lon": -117.251
+    },
+    {
+      "id": "pick-san-coronado-beach",
+      "title": "Coronado Beach",
+      "category": "beach",
+      "summary": "Broad, flat beach of glittering sand in front of the 1888 Hotel del Coronado; reach it by ferry or across the bay bridge.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Coronado Beach, San Diego",
+      "lat": 32.681,
+      "lon": -117.18
+    },
+    {
+      "id": "pick-san-ocean-beach-pier",
+      "title": "Ocean Beach Pier",
+      "category": "viewpoint",
+      "summary": "Long concrete pier over the surf at the end of Newport Avenue, with fishermen, surfers below and laid-back bars nearby.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ocean Beach Pier, San Diego",
+      "lat": 32.749,
+      "lon": -117.256
+    },
+    {
+      "id": "pick-san-belmont-park",
+      "title": "Belmont Park",
+      "category": "theme_park",
+      "summary": "Seaside amusement park on Mission Beach whose 1925 wooden Giant Dipper coaster still runs beside the boardwalk.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Belmont Park, San Diego",
+      "lat": 32.771,
+      "lon": -117.252
+    },
+    {
+      "id": "pick-san-mission-san-diego",
+      "title": "Mission Basilica San Diego de Alcalá",
+      "nameLocal": "Misión San Diego de Alcalá",
+      "category": "place_of_worship",
+      "summary": "First of California's Spanish missions, founded in 1769, with a whitewashed church, bell wall and quiet gardens.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mission Basilica San Diego de Alcalá, San Diego",
+      "lat": 32.784,
+      "lon": -117.106
+    },
+    {
+      "id": "pick-san-chicano-park",
+      "title": "Chicano Park",
+      "category": "monument",
+      "summary": "Huge murals painted on the pillars under the Coronado Bridge ramps in Barrio Logan, a landmark of Chicano art.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chicano Park, San Diego",
+      "lat": 32.7,
+      "lon": -117.142
+    },
+    {
+      "id": "pick-san-gaslamp-quarter",
+      "title": "Gaslamp Quarter",
+      "category": "nightlife",
+      "summary": "Victorian-era blocks downtown packed with bars, rooftop lounges and restaurants; Fifth Avenue is the main strip.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Gaslamp Quarter, San Diego",
+      "lat": 32.712,
+      "lon": -117.16
+    },
+    {
+      "id": "pick-san-petco-park",
+      "title": "Petco Park",
+      "category": "sports_venue",
+      "summary": "Downtown home of the Padres, built around the old Western Metal Supply building; the park-at-the-park lawn is cheap.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Petco Park, San Diego",
+      "lat": 32.707,
+      "lon": -117.157
+    },
+    {
+      "id": "pick-san-little-italy-mercato",
+      "title": "Little Italy Mercato",
+      "category": "market",
+      "summary": "Saturday farmers market on Date and Cedar streets with local produce, oysters, flowers and stands of ready-to-eat food.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Little Italy Mercato, San Diego",
+      "lat": 32.725,
+      "lon": -117.169
+    },
+    {
+      "id": "pick-san-liberty-public-market",
+      "title": "Liberty Public Market",
+      "category": "street_food",
+      "summary": "Food hall in a former Navy training-centre building at Liberty Station, with tacos, seafood, pasta and pastry stalls.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Liberty Public Market, San Diego",
+      "lat": 32.739,
+      "lon": -117.212
+    },
+    {
+      "id": "pick-san-convoy-street",
+      "title": "Convoy Street",
+      "category": "street_food",
+      "summary": "Kearny Mesa strip of Asian restaurants, ramen shops, Korean barbecue and boba cafes, the city's best for pan-Asian food.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Convoy Street, San Diego",
+      "lat": 32.823,
+      "lon": -117.155
+    },
+    {
+      "id": "pick-san-las-cuatro-milpas",
+      "title": "Las Cuatro Milpas",
+      "category": "restaurant",
+      "summary": "Barrio Logan counter serving tamales, rolled tacos and handmade tortillas since 1933; the line moves fast and it is cash only.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Las Cuatro Milpas, San Diego",
+      "lat": 32.7,
+      "lon": -117.15
+    },
+    {
+      "id": "pick-san-hodads",
+      "title": "Hodad's",
+      "category": "restaurant",
+      "summary": "Ocean Beach burger shack since 1969, its walls covered in licence plates; known for messy double bacon cheeseburgers.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hodad's, San Diego",
+      "lat": 32.748,
+      "lon": -117.25
+    },
+    {
+      "id": "pick-san-safari-park",
+      "title": "San Diego Zoo Safari Park",
+      "category": "aquarium_zoo",
+      "summary": "Wide savanna enclosures near Escondido where giraffes, rhinos and antelope roam; the Africa Tram tour covers the plains.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 95,
+      "mapsQuery": "San Diego Zoo Safari Park, San Diego",
+      "lat": 33.097,
+      "lon": -116.996,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-san-julian",
+      "title": "Julian",
+      "category": "historic_site",
+      "summary": "Old gold-mining town in the mountains east of the city, known for apple pie, cider and cool forest air in autumn.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Julian, San Diego",
+      "lat": 33.079,
+      "lon": -116.602,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-san-gaslamp",
+      "name": "Gaslamp Quarter",
+      "vibes": [
+        "central",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 32.712,
+      "lon": -117.16
+    },
+    {
+      "id": "area-san-little-italy",
+      "name": "Little Italy",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 32.724,
+      "lon": -117.169
+    },
+    {
+      "id": "area-san-la-jolla",
+      "name": "La Jolla",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 32.847,
+      "lon": -117.273
+    },
+    {
+      "id": "area-san-pacific-beach",
+      "name": "Pacific Beach",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 32.797,
+      "lon": -117.24
+    },
+    {
+      "id": "area-san-north-park",
+      "name": "North Park",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 32.748,
+      "lon": -117.13
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "city": "MFM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mfm-ruins-of-st-pauls",
+      "title": "Ruins of St. Paul's",
+      "nameLocal": "Ruínas de São Paulo",
+      "category": "historic_site",
+      "summary": "Stone facade of a 17th-century Jesuit church at the top of a grand stairway, with a crypt museum behind.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ruins of St. Paul's, Macau",
+      "lat": 22.197,
+      "lon": 113.541
+    },
+    {
+      "id": "pick-mfm-senado-square",
+      "title": "Senado Square",
+      "nameLocal": "Largo do Senado",
+      "category": "historic_site",
+      "summary": "Wavy Portuguese-tiled square framed by colonial facades, the starting point for the Historic Centre walk.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Senado Square, Macau",
+      "lat": 22.194,
+      "lon": 113.54
+    },
+    {
+      "id": "pick-mfm-st-dominics",
+      "title": "St. Dominic's Church",
+      "nameLocal": "Igreja de São Domingos",
+      "category": "place_of_worship",
+      "summary": "Yellow baroque church off Senado Square with a small museum of sacred art in its bell tower.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St. Dominic's Church, Macau",
+      "lat": 22.194,
+      "lon": 113.541
+    },
+    {
+      "id": "pick-mfm-monte-fort",
+      "title": "Mount Fortress and Macao Museum",
+      "nameLocal": "Fortaleza do Monte",
+      "category": "museum",
+      "summary": "Jesuit-built fort with cannons over the old city; the museum inside traces Macau's Chinese and Portuguese past.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Mount Fortress and Macao Museum, Macau",
+      "lat": 22.197,
+      "lon": 113.543
+    },
+    {
+      "id": "pick-mfm-a-ma-temple",
+      "title": "A-Ma Temple",
+      "nameLocal": "媽閣廟",
+      "category": "temple_shrine",
+      "summary": "Temple to the sea goddess on a rocky slope by the inner harbour, older than the city it gave its name to.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "A-Ma Temple, Macau",
+      "lat": 22.186,
+      "lon": 113.531
+    },
+    {
+      "id": "pick-mfm-mandarins-house",
+      "title": "Mandarin's House",
+      "nameLocal": "鄭家大屋",
+      "category": "historic_site",
+      "summary": "Large 19th-century Chinese family mansion of courtyards and moon gates, home of writer Zheng Guanying.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mandarin's House, Macau",
+      "lat": 22.188,
+      "lon": 113.533
+    },
+    {
+      "id": "pick-mfm-guia-fortress",
+      "title": "Guia Fortress",
+      "nameLocal": "Fortaleza da Guia",
+      "category": "viewpoint",
+      "summary": "Hilltop fort with a lighthouse and a frescoed chapel, at the highest point of the peninsula.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Guia Fortress, Macau",
+      "lat": 22.197,
+      "lon": 113.55
+    },
+    {
+      "id": "pick-mfm-lou-lim-ieoc",
+      "title": "Lou Lim Ieoc Garden",
+      "nameLocal": "盧廉若公園",
+      "category": "park_garden",
+      "summary": "Suzhou-style garden of rockeries, a lotus pond and a zigzag bridge, where locals play mahjong and practise tai chi.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lou Lim Ieoc Garden, Macau",
+      "lat": 22.201,
+      "lon": 113.547
+    },
+    {
+      "id": "pick-mfm-rua-da-felicidade",
+      "title": "Rua da Felicidade",
+      "nameLocal": "福隆新街",
+      "category": "historic_site",
+      "summary": "Former red-light street of red-shuttered houses, now selling almond cookies, jerky and noodles.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Rua da Felicidade, Macau",
+      "lat": 22.193,
+      "lon": 113.537
+    },
+    {
+      "id": "pick-mfm-macau-tower",
+      "title": "Macau Tower",
+      "nameLocal": "澳門旅遊塔",
+      "category": "viewpoint",
+      "summary": "338-metre tower with an observation deck and a skywalk around the rim, plus a famous bungee jump.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Macau Tower, Macau",
+      "lat": 22.18,
+      "lon": 113.537
+    },
+    {
+      "id": "pick-mfm-grand-prix-museum",
+      "title": "Macao Grand Prix Museum",
+      "nameLocal": "澳門大賽車博物館",
+      "category": "museum",
+      "summary": "Race cars and motorcycles from the street circuit's history, with driving simulators for visitors.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Macao Grand Prix Museum, Macau",
+      "lat": 22.197,
+      "lon": 113.558
+    },
+    {
+      "id": "pick-mfm-taipa-houses",
+      "title": "Taipa Houses Museum",
+      "nameLocal": "龍環葡韻住宅式博物館",
+      "category": "museum",
+      "summary": "Five green colonial villas on the old Taipa waterfront, restored as small museums facing the Cotai skyline.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taipa Houses Museum, Macau",
+      "lat": 22.154,
+      "lon": 113.56
+    },
+    {
+      "id": "pick-mfm-taipa-village",
+      "title": "Taipa Village",
+      "nameLocal": "氹仔舊城區",
+      "category": "street_food",
+      "summary": "Lanes of colonial houses on Taipa whose Rua do Cunha sells pork-chop buns, jerky and serradura.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Taipa Village, Macau",
+      "lat": 22.156,
+      "lon": 113.556
+    },
+    {
+      "id": "pick-mfm-venetian",
+      "title": "The Venetian Macao",
+      "nameLocal": "澳門威尼斯人",
+      "category": "shopping",
+      "summary": "Huge resort on the Cotai Strip with an indoor shopping canal and gondolas under a painted sky.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "The Venetian Macao, Macau",
+      "lat": 22.148,
+      "lon": 113.56
+    },
+    {
+      "id": "pick-mfm-coloane-village",
+      "title": "Coloane Village",
+      "nameLocal": "路環市區",
+      "category": "historic_site",
+      "summary": "Quiet village of the Chapel of St. Francis Xavier and stilted houses facing mainland China.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Coloane Village, Macau",
+      "lat": 22.117,
+      "lon": 113.551
+    },
+    {
+      "id": "pick-mfm-lord-stows",
+      "title": "Lord Stow's Bakery",
+      "nameLocal": "安德魯餅店",
+      "category": "dessert_bakery",
+      "summary": "The Coloane bakery that introduced the Portuguese-style egg tart to Macau in 1989; eat them warm.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lord Stow's Bakery, Macau",
+      "lat": 22.117,
+      "lon": 113.553
+    },
+    {
+      "id": "pick-mfm-hac-sa-beach",
+      "title": "Hac Sa Beach",
+      "nameLocal": "黑沙海灘",
+      "category": "beach",
+      "summary": "Long dark-sand beach on Coloane backed by pine trees, with Portuguese restaurants nearby.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hac Sa Beach, Macau",
+      "lat": 22.118,
+      "lon": 113.567
+    },
+    {
+      "id": "pick-mfm-panda-pavilion",
+      "title": "Macao Giant Panda Pavilion",
+      "nameLocal": "澳門大熊貓館",
+      "category": "aquarium_zoo",
+      "summary": "Giant pandas living in a pavilion inside Seac Pai Van Park on Coloane, beside a small garden zoo.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Macao Giant Panda Pavilion, Macau",
+      "lat": 22.128,
+      "lon": 113.559
+    },
+    {
+      "id": "pick-mfm-red-market",
+      "title": "Red Market",
+      "nameLocal": "紅街市",
+      "category": "market",
+      "summary": "Art deco red-brick market hall from 1936, busy with fish, meat and vegetable stalls each morning.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Red Market, Macau",
+      "lat": 22.208,
+      "lon": 113.547
+    },
+    {
+      "id": "pick-mfm-margarets-cafe",
+      "title": "Margaret's Café e Nata",
+      "nameLocal": "瑪嘉烈蛋撻",
+      "category": "dessert_bakery",
+      "summary": "Small bakery tucked in a lane off Avenida de Almeida Ribeiro, known for flaky egg tarts and sandwiches.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Margaret's Café e Nata, Macau",
+      "lat": 22.191,
+      "lon": 113.541
+    },
+    {
+      "id": "pick-mfm-wong-chi-kei",
+      "title": "Wong Chi Kei",
+      "nameLocal": "黃枝記",
+      "category": "restaurant",
+      "summary": "Noodle shop on Senado Square since the 1940s, known for bamboo-pressed egg noodles with wontons.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Wong Chi Kei, Macau",
+      "lat": 22.194,
+      "lon": 113.54
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mfm-historic-centre",
+      "name": "Historic Centre around Senado Square",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 22.194,
+      "lon": 113.54
+    },
+    {
+      "id": "area-mfm-taipa",
+      "name": "Taipa Village",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 22.155,
+      "lon": 113.556
+    },
+    {
+      "id": "area-mfm-cotai",
+      "name": "Cotai",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 22.145,
+      "lon": 113.565
+    }
+  ]
+}

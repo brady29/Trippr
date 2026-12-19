@@ -1,0 +1,666 @@
+{
+  "city": "CHI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-chi-art-institute",
+      "title": "Art Institute of Chicago",
+      "category": "museum",
+      "summary": "Seurat's Grande Jatte, Nighthawks and American Gothic in a vast collection beside Millennium Park; allow at least half a day.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Art Institute of Chicago, Chicago",
+      "lat": 41.87954,
+      "lon": -87.62405,
+      "verified": {
+        "source": "overture",
+        "id": "577fbbea-a5ab-42f6-a01e-7e277396f79b",
+        "name": "The Art Institute Of Chicago",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.88,
+        "authorLon": -87.624
+      }
+    },
+    {
+      "id": "pick-chi-field-museum",
+      "title": "Field Museum",
+      "category": "museum",
+      "summary": "Lakefront natural history museum, home to SUE the T. rex and a walk-through ancient Egyptian tomb.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Field Museum, Chicago",
+      "lat": 41.86625,
+      "lon": -87.61698,
+      "verified": {
+        "source": "overture",
+        "id": "ffab11df-79e9-46bb-bbad-19a42b8ac40c",
+        "name": "Field Museum",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.866,
+        "authorLon": -87.617
+      }
+    },
+    {
+      "id": "pick-chi-shedd-aquarium",
+      "title": "Shedd Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "Belugas, sea otters and a Caribbean reef tank on the Museum Campus, with skyline views from the lakeside steps.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Shedd Aquarium, Chicago",
+      "lat": 41.86758,
+      "lon": -87.6142,
+      "verified": {
+        "source": "overture",
+        "id": "7a97f28c-dc30-4fe2-b8d0-be3b7a79fc6a",
+        "name": "Shedd Aquarium",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.868,
+        "authorLon": -87.614
+      }
+    },
+    {
+      "id": "pick-chi-museum-of-science-and-industry",
+      "title": "Museum of Science and Industry",
+      "category": "science_tech",
+      "summary": "A captured U-505 submarine, a replica coal mine and a giant model railroad in Hyde Park's 1893 exposition building.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Museum of Science and Industry, Chicago",
+      "lat": 41.79048,
+      "lon": -87.58302,
+      "verified": {
+        "source": "overture",
+        "id": "98222e27-e783-4f04-a1a5-023de1c6064b",
+        "name": "Griffin Museum of Science and Industry",
+        "distanceM": 58,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 41.791,
+        "authorLon": -87.583
+      }
+    },
+    {
+      "id": "pick-chi-national-museum-of-mexican-art",
+      "title": "National Museum of Mexican Art",
+      "category": "museum",
+      "summary": "Free museum in Pilsen with Mexican art from antiquity to today; walk 18th Street afterwards for murals and taquerias.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Mexican Art, Chicago",
+      "lat": 41.85597,
+      "lon": -87.67281,
+      "verified": {
+        "source": "overture",
+        "id": "ca68d6e4-dd82-4230-b35c-47035f12ea20",
+        "name": "National Museum of Mexican Art",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.856,
+        "authorLon": -87.673
+      }
+    },
+    {
+      "id": "pick-chi-architecture-river-cruise",
+      "title": "Chicago Architecture Center River Cruise",
+      "category": "tour",
+      "summary": "Ninety-minute boat tour on the Chicago River with a docent explaining the skyscrapers; the best introduction to the city.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 65,
+      "mapsQuery": "Chicago's First Lady Cruises dock, Michigan Avenue Bridge, Chicago",
+      "lat": 41.88852,
+      "lon": -87.62386,
+      "verified": {
+        "source": "overture",
+        "id": "fd7477a6-9b14-478f-9cb1-0bd85922a230",
+        "name": "Chicago Architecture Center River Cruise",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.888,
+        "authorLon": -87.624
+      }
+    },
+    {
+      "id": "pick-chi-frank-lloyd-wright-home-and-studio",
+      "title": "Frank Lloyd Wright Home and Studio",
+      "category": "historic_site",
+      "summary": "Wright's own house and studio in Oak Park, with two dozen of his buildings on the surrounding streets to walk past.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 30,
+      "mapsQuery": "Frank Lloyd Wright Home and Studio, Chicago",
+      "lat": 41.89411,
+      "lon": -87.79971,
+      "verified": {
+        "source": "overture",
+        "id": "fc2a56af-8fe4-4e73-8ed2-c8a50ba52603",
+        "name": "Frank Lloyd Wright Home and Studio",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.894,
+        "authorLon": -87.8
+      }
+    },
+    {
+      "id": "pick-chi-second-city",
+      "title": "The Second City",
+      "category": "performance",
+      "summary": "Improv and sketch comedy theatre in Old Town where Bill Murray, Tina Fey and Stephen Colbert started out.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Second City, Chicago",
+      "lat": 41.91145,
+      "lon": -87.63517,
+      "verified": {
+        "source": "overture",
+        "id": "f529fe9b-ea18-46b2-8559-c8968ae0a157",
+        "name": "The Second City",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.911,
+        "authorLon": -87.635
+      }
+    },
+    {
+      "id": "pick-chi-green-mill",
+      "title": "Green Mill Cocktail Lounge",
+      "category": "performance",
+      "summary": "Uptown jazz lounge open since 1907, once a Capone haunt; on Sundays it hosts the long-running Uptown Poetry Slam.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Green Mill Cocktail Lounge, Chicago",
+      "lat": 41.969,
+      "lon": -87.66,
+      "verified": null
+    },
+    {
+      "id": "pick-chi-millennium-park",
+      "title": "Millennium Park",
+      "category": "park_garden",
+      "summary": "Downtown park with Anish Kapoor's Cloud Gate, the Crown Fountain faces and free summer concerts at Pritzker Pavilion.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Millennium Park, Chicago",
+      "lat": 41.88258,
+      "lon": -87.62259,
+      "verified": {
+        "source": "overture",
+        "id": "cc610977-72c6-49e0-a217-277ed430974c",
+        "name": "Millennium Park",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.883,
+        "authorLon": -87.623
+      }
+    },
+    {
+      "id": "pick-chi-chicago-riverwalk",
+      "title": "Chicago Riverwalk",
+      "category": "park_garden",
+      "summary": "Path along the river's south bank with wine bars, kayak rentals and close-up views of the bascule bridges.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chicago Riverwalk, Chicago",
+      "lat": 41.88702,
+      "lon": -87.63023,
+      "verified": {
+        "source": "overture",
+        "id": "9efd4af3-841c-482f-9d8d-4d4b92cf4c2b",
+        "name": "Chicago Riverwalk",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.888,
+        "authorLon": -87.627
+      }
+    },
+    {
+      "id": "pick-chi-skydeck",
+      "title": "Skydeck Chicago",
+      "category": "viewpoint",
+      "summary": "103rd-floor views from Willis Tower, with The Ledge glass boxes jutting out over the street far below.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Skydeck Chicago, Chicago",
+      "lat": 41.87886,
+      "lon": -87.6359,
+      "verified": {
+        "source": "overture",
+        "id": "5da7cf14-87fe-4d89-bc83-cdf18b08b27e",
+        "name": "Skydeck Chicago",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.879,
+        "authorLon": -87.636
+      }
+    },
+    {
+      "id": "pick-chi-navy-pier",
+      "title": "Navy Pier",
+      "category": "landmark",
+      "summary": "Lakefront pier with the Centennial Wheel, boat tours and summer fireworks; walk to the end for a skyline view.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Navy Pier, Chicago",
+      "lat": 41.89186,
+      "lon": -87.60502,
+      "verified": {
+        "source": "overture",
+        "id": "fbe3e345-9b22-4627-848a-9fa5ff46f000",
+        "name": "Navy Pier",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.892,
+        "authorLon": -87.604
+      }
+    },
+    {
+      "id": "pick-chi-lakefront-trail",
+      "title": "Lakefront Trail",
+      "category": "hike",
+      "summary": "An 18-mile paved path along Lake Michigan; rent a Divvy bike and ride north from Navy Pier to North Avenue Beach.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lakefront Trail, Chicago",
+      "lat": 41.89307,
+      "lon": -87.61375,
+      "verified": {
+        "source": "overture",
+        "id": "0ee6e606-1efb-4867-b52d-974b84bb8f21",
+        "name": "Lakefront Trail",
+        "distanceM": 928,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.9,
+        "authorLon": -87.62
+      }
+    },
+    {
+      "id": "pick-chi-north-avenue-beach",
+      "title": "North Avenue Beach",
+      "category": "beach",
+      "summary": "City beach with a skyline backdrop, volleyball nets and a boathouse bar; busiest on hot summer weekends.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "North Avenue Beach, Chicago",
+      "lat": 41.9135,
+      "lon": -87.62413,
+      "verified": {
+        "source": "overture",
+        "id": "651efc22-8ebb-47c4-b12e-eeaf9f7386fe",
+        "name": "North Avenue Beach House",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.914,
+        "authorLon": -87.625
+      }
+    },
+    {
+      "id": "pick-chi-lincoln-park-zoo",
+      "title": "Lincoln Park Zoo",
+      "category": "aquarium_zoo",
+      "summary": "One of the few free zoos in the US, set in Lincoln Park near the lake and the glasshouses of the conservatory.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lincoln Park Zoo, Chicago",
+      "lat": 41.92161,
+      "lon": -87.63369,
+      "verified": {
+        "source": "overture",
+        "id": "5e91b53f-6a0e-4151-a88d-5fdf3088839c",
+        "name": "Lincoln Park Zoo",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.921,
+        "authorLon": -87.634
+      }
+    },
+    {
+      "id": "pick-chi-the-606",
+      "title": "The 606",
+      "category": "park_garden",
+      "summary": "Elevated rail trail through Wicker Park and Bucktown, a 2.7-mile linear park for walking, running and biking.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "The 606, Chicago",
+      "lat": 41.914,
+      "lon": -87.68,
+      "verified": null
+    },
+    {
+      "id": "pick-chi-pizzeria-uno",
+      "title": "Pizzeria Uno",
+      "category": "restaurant",
+      "summary": "River North restaurant where deep-dish pizza was born in 1943; allow 45 minutes for it to bake.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Pizzeria Uno, Chicago",
+      "lat": 41.89227,
+      "lon": -87.62692,
+      "verified": {
+        "source": "overture",
+        "id": "f502eef7-6db3-4639-abb4-a52f052503c4",
+        "name": "Pizzeria Uno",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.892,
+        "authorLon": -87.627
+      }
+    },
+    {
+      "id": "pick-chi-als-italian-beef",
+      "title": "Al's #1 Italian Beef",
+      "category": "restaurant",
+      "summary": "The 1938 Taylor Street stand for Italian beef sandwiches in Little Italy; order it dipped with hot giardiniera.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Al's #1 Italian Beef, Chicago",
+      "lat": 41.86938,
+      "lon": -87.65402,
+      "verified": {
+        "source": "overture",
+        "id": "d0cfca87-c9b8-451c-86dc-e6271fca8dc9",
+        "name": "Al's #1 Italian Beef",
+        "distanceM": 414,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.869,
+        "authorLon": -87.659
+      }
+    },
+    {
+      "id": "pick-chi-superdawg",
+      "title": "Superdawg Drive-In",
+      "category": "restaurant",
+      "summary": "1948 drive-in on Milwaukee Avenue with carhop service and Chicago-style hot dogs served in a little box.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Superdawg Drive-In, Chicago",
+      "lat": 41.99681,
+      "lon": -87.78696,
+      "verified": {
+        "source": "overture",
+        "id": "f9839385-05bf-44cc-b122-256e2b90ea11",
+        "name": "Superdawg Drive-In",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.996,
+        "authorLon": -87.787
+      }
+    },
+    {
+      "id": "pick-chi-lou-mitchells",
+      "title": "Lou Mitchell's",
+      "category": "restaurant",
+      "summary": "Diner near Union Station serving breakfast since 1923, with free Milk Duds for the queue and double-yolk omelettes.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lou Mitchell's, Chicago",
+      "lat": 41.87791,
+      "lon": -87.64215,
+      "verified": {
+        "source": "overture",
+        "id": "6b423e37-5c7c-445e-ad4e-a96fd775ec67",
+        "name": "Lou Mitchell's",
+        "distanceM": 215,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.879,
+        "authorLon": -87.64
+      }
+    },
+    {
+      "id": "pick-chi-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Bakeries, dim sum halls and hot pot along Wentworth Avenue and Chinatown Square, next to riverside Ping Tom Park.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, Chicago",
+      "lat": 41.85207,
+      "lon": -87.63171,
+      "verified": {
+        "source": "overture",
+        "id": "47fa9d08-56dc-4e72-8bff-23df36a4b7d0",
+        "name": "Chinatown",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.852,
+        "authorLon": -87.632
+      }
+    },
+    {
+      "id": "pick-chi-wrigley-field",
+      "title": "Wrigley Field",
+      "category": "sports_venue",
+      "summary": "Cubs ballpark since 1914 with ivy-covered outfield walls, ringed by the rooftop bleachers and bars of Wrigleyville.",
+      "durationMin": 210,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Wrigley Field, Chicago",
+      "lat": 41.94847,
+      "lon": -87.65533,
+      "verified": {
+        "source": "overture",
+        "id": "3e05332e-539b-46ad-8a73-0e7ae9ad1a48",
+        "name": "Wrigley Field",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.948,
+        "authorLon": -87.655
+      }
+    },
+    {
+      "id": "pick-chi-magnificent-mile",
+      "title": "Magnificent Mile",
+      "category": "shopping",
+      "summary": "Michigan Avenue's department stores and flagships between the river and Oak Street, past the Water Tower.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Magnificent Mile, Chicago",
+      "lat": 41.89814,
+      "lon": -87.62411,
+      "verified": {
+        "source": "overture",
+        "id": "92cfd13b-892c-4a25-a469-9b863c6fe2c9",
+        "name": "The Magnificent Mile",
+        "distanceM": 350,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.895,
+        "authorLon": -87.624
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-chi-the-loop",
+      "name": "The Loop",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 41.881,
+      "lon": -87.63
+    },
+    {
+      "id": "area-chi-river-north",
+      "name": "River North",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 41.892,
+      "lon": -87.634
+    },
+    {
+      "id": "area-chi-wicker-park",
+      "name": "Wicker Park",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 41.909,
+      "lon": -87.677
+    },
+    {
+      "id": "area-chi-lincoln-park",
+      "name": "Lincoln Park",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 41.922,
+      "lon": -87.648
+    }
+  ]
+}

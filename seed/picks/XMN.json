@@ -1,0 +1,355 @@
+{
+  "city": "XMN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-xmn-gulangyu",
+      "title": "Gulangyu",
+      "nameLocal": "鼓浪屿",
+      "category": "historic_site",
+      "summary": "Car-free island of colonial villas, banyans and piano history a short ferry ride from the city; book the ferry ahead.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Gulangyu, Xiamen",
+      "lat": 24.448,
+      "lon": 118.067
+    },
+    {
+      "id": "pick-xmn-sunlight-rock",
+      "title": "Sunlight Rock",
+      "nameLocal": "日光岩",
+      "category": "viewpoint",
+      "summary": "Highest point on Gulangyu, a granite outcrop with steps to a lookout over the island and across to Xiamen.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Sunlight Rock, Xiamen",
+      "lat": 24.447,
+      "lon": 118.069
+    },
+    {
+      "id": "pick-xmn-shuzhuang-garden",
+      "title": "Shuzhuang Garden",
+      "nameLocal": "菽庄花园",
+      "category": "park_garden",
+      "summary": "Seaside garden on Gulangyu with zigzag bridges over the water and a piano museum inside.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Shuzhuang Garden, Xiamen",
+      "lat": 24.443,
+      "lon": 118.069
+    },
+    {
+      "id": "pick-xmn-longtou-road",
+      "title": "Longtou Road",
+      "nameLocal": "龙头路",
+      "category": "street_food",
+      "summary": "Gulangyu's main lane of snack shops for fish balls, oyster omelettes and mango cakes, just up from the ferry pier.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Longtou Road, Xiamen",
+      "lat": 24.449,
+      "lon": 118.071
+    },
+    {
+      "id": "pick-xmn-nanputuo-temple",
+      "title": "Nanputuo Temple",
+      "nameLocal": "南普陀寺",
+      "category": "temple_shrine",
+      "summary": "Busy Buddhist temple at the foot of Wulao Peaks with a vegetarian restaurant; paths climb behind it to the hilltops.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nanputuo Temple, Xiamen",
+      "lat": 24.443,
+      "lon": 118.098
+    },
+    {
+      "id": "pick-xmn-xiamen-university",
+      "title": "Xiamen University",
+      "nameLocal": "厦门大学",
+      "category": "landmark",
+      "summary": "Seaside campus of Tan Kah Kee's 1920s buildings around Furong Lake; visitors must reserve entry online in advance.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Xiamen University, Xiamen",
+      "lat": 24.437,
+      "lon": 118.097
+    },
+    {
+      "id": "pick-xmn-yanwu-bridge",
+      "title": "Yanwu Bridge Viewing Platform",
+      "nameLocal": "演武大桥观景平台",
+      "category": "viewpoint",
+      "summary": "Low sea-level bridge by Xiamen University with a platform for sunset views of Gulangyu and the harbour.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yanwu Bridge Viewing Platform, Xiamen",
+      "lat": 24.436,
+      "lon": 118.094
+    },
+    {
+      "id": "pick-xmn-hulishan-fortress",
+      "title": "Hulishan Fortress",
+      "nameLocal": "胡里山炮台",
+      "category": "historic_site",
+      "summary": "Qing-dynasty coastal fort holding a 19th-century Krupp cannon, looking out towards the Kinmen islands.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Hulishan Fortress, Xiamen",
+      "lat": 24.429,
+      "lon": 118.106
+    },
+    {
+      "id": "pick-xmn-huandao-road",
+      "title": "Huandao Road Cycle Path",
+      "nameLocal": "环岛路",
+      "category": "sport_activity",
+      "summary": "Seafront road and cycle lane wrapping the south of Xiamen Island past beaches; rent bikes near Baicheng Beach.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Huandao Road Cycle Path, Xiamen",
+      "lat": 24.433,
+      "lon": 118.104
+    },
+    {
+      "id": "pick-xmn-zengcuoan",
+      "title": "Zengcuoan",
+      "nameLocal": "曾厝垵",
+      "category": "street_food",
+      "summary": "Former fishing village of narrow lanes now packed with snack stalls, guesthouses and small bars near the beach.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Zengcuoan, Xiamen",
+      "lat": 24.428,
+      "lon": 118.13
+    },
+    {
+      "id": "pick-xmn-shapowei",
+      "title": "Shapowei",
+      "nameLocal": "沙坡尾",
+      "category": "bar",
+      "summary": "Old typhoon shelter harbour turned arts district, with craft-beer bars, cafés and design shops in warehouses.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shapowei, Xiamen",
+      "lat": 24.442,
+      "lon": 118.09
+    },
+    {
+      "id": "pick-xmn-zhongshan-road",
+      "title": "Zhongshan Road Pedestrian Street",
+      "nameLocal": "中山路步行街",
+      "category": "shopping",
+      "summary": "Arcaded shopping street of 1920s qilou buildings running down to the Lujiang waterfront, bright with lights at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Zhongshan Road Pedestrian Street, Xiamen",
+      "lat": 24.457,
+      "lon": 118.081
+    },
+    {
+      "id": "pick-xmn-huangzehe",
+      "title": "Huangzehe Peanut Soup",
+      "nameLocal": "黄则和花生汤",
+      "category": "dessert_bakery",
+      "summary": "Old Zhongshan Road shop serving the sweet, silky peanut soup Xiamen is known for, with fried dough sticks.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Huangzehe Peanut Soup, Xiamen",
+      "lat": 24.457,
+      "lon": 118.082
+    },
+    {
+      "id": "pick-xmn-bashi-market",
+      "title": "Bashi Market",
+      "nameLocal": "第八市场",
+      "category": "market",
+      "summary": "Xiamen's oldest wet market, a long lane of seafood stalls with small eateries selling satay noodles and fish balls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bashi Market, Xiamen",
+      "lat": 24.461,
+      "lon": 118.077
+    },
+    {
+      "id": "pick-xmn-wanshi-botanical-garden",
+      "title": "Xiamen Botanical Garden",
+      "nameLocal": "厦门园林植物园",
+      "category": "park_garden",
+      "summary": "Hillside garden of cacti, palms and rainforest plants, with trails up to the rocky Wanshi lake and city views.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Xiamen Botanical Garden, Xiamen",
+      "lat": 24.451,
+      "lon": 118.104
+    },
+    {
+      "id": "pick-xmn-bailuzhou-park",
+      "title": "Bailuzhou Park",
+      "nameLocal": "白鹭洲公园",
+      "category": "park_garden",
+      "summary": "Island park on Yundang Lake with lawns, egret statues and evening fountains and music.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bailuzhou Park, Xiamen",
+      "lat": 24.477,
+      "lon": 118.105
+    },
+    {
+      "id": "pick-xmn-jimei-school-village",
+      "title": "Jimei School Village",
+      "nameLocal": "集美学村",
+      "category": "historic_site",
+      "summary": "Campus founded by Tan Kah Kee with swallowtail-roofed buildings, Turtle Garden and Longzhou Pool.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jimei School Village, Xiamen",
+      "lat": 24.575,
+      "lon": 118.105
+    },
+    {
+      "id": "pick-xmn-tianluokeng-tulou",
+      "title": "Tianluokeng Tulou Cluster",
+      "nameLocal": "田螺坑土楼群",
+      "category": "historic_site",
+      "summary": "Five round and square Hakka earthen fortresses in a valley, best known as the four dishes and a soup.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Tianluokeng Tulou Cluster, Xiamen",
+      "dayTrip": true,
+      "lat": 24.583,
+      "lon": 117.057
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-xmn-gulangyu",
+      "name": "Gulangyu",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 24.448,
+      "lon": 118.067
+    },
+    {
+      "id": "area-xmn-zengcuoan",
+      "name": "Zengcuoan",
+      "vibes": [
+        "beach",
+        "budget",
+        "food"
+      ],
+      "lat": 24.428,
+      "lon": 118.13
+    },
+    {
+      "id": "area-xmn-zhongshan-road",
+      "name": "Zhongshan Road and Lujiang",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 24.457,
+      "lon": 118.08
+    }
+  ]
+}

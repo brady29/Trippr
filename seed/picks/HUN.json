@@ -1,0 +1,293 @@
+{
+  "city": "HUN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hun-dongdamen",
+      "title": "Dongdamen Night Market",
+      "nameLocal": "東大門夜市",
+      "category": "street_food",
+      "summary": "Big night market in central Hualien with Indigenous grilled meats, millet wine and Hakka snack stalls.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Dongdamen Night Market, Hualien",
+      "lat": 23.976,
+      "lon": 121.611
+    },
+    {
+      "id": "pick-hun-qixingtan",
+      "title": "Qixingtan Beach",
+      "nameLocal": "七星潭",
+      "category": "beach",
+      "summary": "Long crescent of pebbles facing the Pacific with mountains behind; swimming is unsafe, but sunrise here is fine.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Qixingtan Beach, Hualien",
+      "lat": 24.029,
+      "lon": 121.626
+    },
+    {
+      "id": "pick-hun-coastal-bikeway",
+      "title": "Hualien Coastal Bikeway",
+      "nameLocal": "花蓮海岸自行車道",
+      "category": "hike",
+      "summary": "Seaside cycle and walking path from Nanbin Park north past the port to Qixingtan; bikes can be hired in town.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hualien Coastal Bikeway, Hualien",
+      "lat": 23.98,
+      "lon": 121.618
+    },
+    {
+      "id": "pick-hun-pine-garden",
+      "title": "Pine Garden",
+      "nameLocal": "松園別館",
+      "category": "historic_site",
+      "summary": "1940s Japanese military house among old pines on a rise above the harbour, with a small café and exhibitions.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Pine Garden, Hualien",
+      "lat": 23.981,
+      "lon": 121.616
+    },
+    {
+      "id": "pick-hun-cultural-park",
+      "title": "Hualien Cultural and Creative Industries Park",
+      "nameLocal": "花蓮文化創意產業園區",
+      "category": "cultural_centre",
+      "summary": "Japanese-era winery buildings now used for craft shops, exhibitions and weekend markets.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hualien Cultural and Creative Industries Park, Hualien",
+      "lat": 23.974,
+      "lon": 121.609
+    },
+    {
+      "id": "pick-hun-railway-park",
+      "title": "Hualien Railway Culture Park",
+      "nameLocal": "花蓮鐵道文化園區",
+      "category": "museum",
+      "summary": "Old railway offices of the eastern line, restored with displays on the narrow-gauge railway era.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hualien Railway Culture Park, Hualien",
+      "lat": 23.977,
+      "lon": 121.608
+    },
+    {
+      "id": "pick-hun-meilun-park",
+      "title": "Meilun Mountain Park",
+      "nameLocal": "美崙山公園",
+      "category": "park_garden",
+      "summary": "Wooded hill in the city with short trails and lookouts over the port and the coastal mountains.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Meilun Mountain Park, Hualien",
+      "lat": 23.987,
+      "lon": 121.612
+    },
+    {
+      "id": "pick-hun-jing-si-hall",
+      "title": "Tzu Chi Jing Si Hall",
+      "nameLocal": "慈濟靜思堂",
+      "category": "place_of_worship",
+      "summary": "Headquarters hall of the Tzu Chi Buddhist charity, with exhibitions on its relief work and grand architecture.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tzu Chi Jing Si Hall, Hualien",
+      "lat": 23.993,
+      "lon": 121.59
+    },
+    {
+      "id": "pick-hun-whale-watching",
+      "title": "Hualien Port Whale Watching",
+      "nameLocal": "花蓮港賞鯨",
+      "category": "tour",
+      "summary": "Boat trips from Hualien Port to see dolphins and, in summer, whales off the coast; the calmest seas are April to October.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hualien Port Whale Watching, Hualien",
+      "lat": 23.983,
+      "lon": 121.63
+    },
+    {
+      "id": "pick-hun-gongzheng-baozi",
+      "title": "Gongzheng Baozi",
+      "nameLocal": "公正包子",
+      "category": "restaurant",
+      "summary": "Long-running steamed bun and dumpling counter, a Hualien institution where fresh baskets come out of the steamers nonstop.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gongzheng Baozi, Hualien",
+      "lat": 23.977,
+      "lon": 121.606
+    },
+    {
+      "id": "pick-hun-yexiang-wonton",
+      "title": "Yexiang Wonton",
+      "nameLocal": "液香扁食",
+      "category": "restaurant",
+      "summary": "Decades-old shop serving only one dish, pork wonton soup, which became a Hualien staple.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Yexiang Wonton, Hualien",
+      "lat": 23.976,
+      "lon": 121.606
+    },
+    {
+      "id": "pick-hun-taroko-gorge",
+      "title": "Taroko Gorge",
+      "nameLocal": "太魯閣國家公園",
+      "category": "nature_spot",
+      "summary": "Marble gorge north of the city; parts stay closed after the 2024 earthquake, so check open trails with the park first.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taroko Gorge, Hualien",
+      "lat": 24.159,
+      "lon": 121.62,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hun-liyu-lake",
+      "title": "Liyu Lake",
+      "nameLocal": "鯉魚潭",
+      "category": "nature_spot",
+      "summary": "Lake south-west of the city ringed by a walking path and forest, with pedal boats and fireflies in spring.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Liyu Lake, Hualien",
+      "lat": 23.928,
+      "lon": 121.508,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hun-farglory-ocean-park",
+      "title": "Farglory Ocean Park",
+      "nameLocal": "遠雄海洋公園",
+      "category": "theme_park",
+      "summary": "Seaside amusement park on a hill south of the city with rides, marine animal shows and a cable car.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 39,
+      "mapsQuery": "Farglory Ocean Park, Hualien",
+      "lat": 23.893,
+      "lon": 121.6,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hun-shitiping",
+      "title": "Shitiping",
+      "nameLocal": "石梯坪",
+      "category": "nature_spot",
+      "summary": "Terraces of eroded coral and volcanic rock on the East Coast Highway, with tide pools and a campsite.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shitiping, Hualien",
+      "lat": 23.484,
+      "lon": 121.51,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hun-qixingtan",
+      "name": "Qixingtan",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 24.027,
+      "lon": 121.626
+    },
+    {
+      "id": "area-hun-station",
+      "name": "Hualien Station area",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 23.993,
+      "lon": 121.601
+    }
+  ]
+}

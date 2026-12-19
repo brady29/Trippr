@@ -1,0 +1,345 @@
+{
+  "city": "SZG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-szg-hohensalzburg",
+      "title": "Hohensalzburg Fortress",
+      "nameLocal": "Festung Hohensalzburg",
+      "category": "castle_palace",
+      "summary": "One of Europe's largest intact medieval castles, reached by funicular from the old town, with views to the Alps.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Hohensalzburg Fortress, Salzburg",
+      "lat": 47.795,
+      "lon": 13.048
+    },
+    {
+      "id": "pick-szg-salzburg-cathedral",
+      "title": "Salzburg Cathedral",
+      "nameLocal": "Salzburger Dom",
+      "category": "place_of_worship",
+      "summary": "An early baroque cathedral where Mozart was baptised, with five organs and a museum in the archbishops' quarters.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Salzburg Cathedral, Salzburg",
+      "lat": 47.798,
+      "lon": 13.047
+    },
+    {
+      "id": "pick-szg-mozart-birthplace",
+      "title": "Mozart's Birthplace",
+      "nameLocal": "Mozarts Geburtshaus",
+      "category": "museum",
+      "summary": "The yellow house on Getreidegasse where Mozart was born in 1756, with his childhood violin and family portraits.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Mozart's Birthplace, Salzburg",
+      "lat": 47.8,
+      "lon": 13.043
+    },
+    {
+      "id": "pick-szg-st-peter",
+      "title": "St. Peter's Abbey and Cemetery",
+      "nameLocal": "Stift St. Peter",
+      "category": "place_of_worship",
+      "summary": "A monastery founded around 700, with an ornate church and a cemetery of wrought-iron graves and catacombs in the rock face.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St. Peter's Abbey and Cemetery, Salzburg",
+      "lat": 47.797,
+      "lon": 13.046
+    },
+    {
+      "id": "pick-szg-festspielhaus",
+      "title": "Salzburg Festival Halls",
+      "nameLocal": "Festspielhäuser",
+      "category": "performance",
+      "summary": "The halls of the Salzburg Festival, partly carved into the Mönchsberg; guided tours run when there are no performances.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Salzburg Festival Halls, Salzburg",
+      "lat": 47.798,
+      "lon": 13.04
+    },
+    {
+      "id": "pick-szg-hangar-7",
+      "title": "Hangar-7",
+      "nameLocal": "Hangar-7",
+      "category": "museum",
+      "summary": "Red Bull's glass hangar at the airport, displaying historic aircraft, Formula 1 cars and the Flying Bulls fleet.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hangar-7, Salzburg",
+      "lat": 47.794,
+      "lon": 13.001
+    },
+    {
+      "id": "pick-szg-hellbrunn",
+      "title": "Hellbrunn Palace and Trick Fountains",
+      "nameLocal": "Schloss Hellbrunn",
+      "category": "castle_palace",
+      "summary": "An archbishop's pleasure palace with 17th-century trick fountains that soak visitors; bus 25 runs from the centre.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Hellbrunn Palace and Trick Fountains, Salzburg",
+      "lat": 47.763,
+      "lon": 13.061
+    },
+    {
+      "id": "pick-szg-mirabell-gardens",
+      "title": "Mirabell Gardens",
+      "nameLocal": "Mirabellgarten",
+      "category": "park_garden",
+      "summary": "Baroque gardens with flower beds aligned on the fortress across the river; the Pegasus fountain appears in The Sound of Music.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirabell Gardens, Salzburg",
+      "lat": 47.806,
+      "lon": 13.042
+    },
+    {
+      "id": "pick-szg-moenchsberg",
+      "title": "Mönchsberg",
+      "nameLocal": "Mönchsberg",
+      "category": "viewpoint",
+      "summary": "A forested ridge above the old town; take the MönchsbergAufzug lift and walk the ridge path toward the fortress.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Mönchsberg, Salzburg",
+      "lat": 47.8,
+      "lon": 13.038
+    },
+    {
+      "id": "pick-szg-kapuzinerberg",
+      "title": "Kapuzinerberg",
+      "nameLocal": "Kapuzinerberg",
+      "category": "hike",
+      "summary": "Stone steps from Linzer Gasse climb to a Capuchin monastery and forest paths with views back across the old town.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kapuzinerberg, Salzburg",
+      "lat": 47.803,
+      "lon": 13.051
+    },
+    {
+      "id": "pick-szg-untersberg",
+      "title": "Untersberg Cable Car",
+      "nameLocal": "Untersbergbahn",
+      "category": "viewpoint",
+      "summary": "A cable car from St. Leonhard rises 1,300 m to the Geiereck summit, with trails and views over Salzburg and Berchtesgaden.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Untersberg Cable Car, Salzburg",
+      "lat": 47.721,
+      "lon": 13.004
+    },
+    {
+      "id": "pick-szg-getreidegasse",
+      "title": "Getreidegasse",
+      "nameLocal": "Getreidegasse",
+      "category": "shopping",
+      "summary": "A narrow old-town lane of tall houses whose shops all hang wrought-iron guild signs, linked by passageways to the river.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Getreidegasse, Salzburg",
+      "lat": 47.8,
+      "lon": 13.042
+    },
+    {
+      "id": "pick-szg-augustiner-braeu",
+      "title": "Augustiner Bräu Mülln",
+      "nameLocal": "Augustiner Bräustübl",
+      "category": "bar",
+      "summary": "A monastery brewery with Austria's largest beer garden; take a stone mug from the rack and fill it straight from the barrel.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Augustiner Bräu Mülln, Salzburg",
+      "lat": 47.806,
+      "lon": 13.035
+    },
+    {
+      "id": "pick-szg-cafe-tomaselli",
+      "title": "Café Tomaselli",
+      "nameLocal": "Café Tomaselli",
+      "category": "cafe",
+      "summary": "One of Austria's oldest coffee houses, open on the Alter Markt since 1705; waiters carry cake trays between the tables.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Tomaselli, Salzburg",
+      "lat": 47.799,
+      "lon": 13.044
+    },
+    {
+      "id": "pick-szg-gruenmarkt",
+      "title": "Grünmarkt",
+      "nameLocal": "Grünmarkt",
+      "category": "market",
+      "summary": "A daily produce market on Universitätsplatz beside the baroque Collegiate Church, with sausage stands and farmhouse bread.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Grünmarkt, Salzburg",
+      "lat": 47.799,
+      "lon": 13.042
+    },
+    {
+      "id": "pick-szg-hallstatt",
+      "title": "Hallstatt",
+      "nameLocal": "Hallstatt",
+      "category": "nature_spot",
+      "summary": "A lakeside village in the Salzkammergut under steep mountains, with a salt mine above; go early to beat the tour buses.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hallstatt, Hallstatt",
+      "dayTrip": true,
+      "lat": 47.562,
+      "lon": 13.649
+    },
+    {
+      "id": "pick-szg-eagles-nest",
+      "title": "Eagle's Nest",
+      "nameLocal": "Kehlsteinhaus",
+      "category": "viewpoint",
+      "summary": "A mountaintop house built for Hitler above Berchtesgaden, reached by special bus and a brass-lined lift; open in summer.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Eagle's Nest, Berchtesgaden",
+      "dayTrip": true,
+      "lat": 47.611,
+      "lon": 13.041
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-szg-altstadt",
+      "name": "Altstadt",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 47.799,
+      "lon": 13.044
+    },
+    {
+      "id": "area-szg-neustadt",
+      "name": "Neustadt and Mirabell",
+      "vibes": [
+        "transit",
+        "food"
+      ],
+      "lat": 47.806,
+      "lon": 13.043
+    },
+    {
+      "id": "area-szg-nonntal",
+      "name": "Nonntal",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 47.793,
+      "lon": 13.05
+    },
+    {
+      "id": "area-szg-elisabeth-vorstadt",
+      "name": "Elisabeth-Vorstadt",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 47.815,
+      "lon": 13.044
+    }
+  ]
+}

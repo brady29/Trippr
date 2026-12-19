@@ -1,0 +1,690 @@
+{
+  "city": "WAS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-was-lincoln-memorial",
+      "title": "Lincoln Memorial",
+      "category": "monument",
+      "summary": "The seated Lincoln looks down the Reflecting Pool to the Washington Monument; come at dusk when the lights come on.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lincoln Memorial, Washington, DC",
+      "lat": 38.88927,
+      "lon": -77.05014,
+      "verified": {
+        "source": "overture",
+        "id": "87996049-13db-4790-b523-a1dd7a2fc1d3",
+        "name": "Lincoln Memorial",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.889,
+        "authorLon": -77.05
+      }
+    },
+    {
+      "id": "pick-was-us-capitol",
+      "title": "United States Capitol",
+      "category": "historic_site",
+      "summary": "Free guided tours start at the underground Visitor Center and take in the Rotunda and National Statuary Hall.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "U.S. Capitol Visitor Center, Washington DC",
+      "lat": 38.88757,
+      "lon": -77.01524,
+      "verified": {
+        "source": "overture",
+        "id": "48499871-0b40-4850-8ac9-42dfd320f5e9",
+        "name": "United States Capitol",
+        "distanceM": 604,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.89,
+        "authorLon": -77.009
+      }
+    },
+    {
+      "id": "pick-was-library-of-congress",
+      "title": "Library of Congress",
+      "category": "historic_site",
+      "summary": "The Thomas Jefferson Building's painted Great Hall and the overlook into the domed Main Reading Room are free to see.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Library of Congress, Washington, DC",
+      "lat": 38.88873,
+      "lon": -77.00571,
+      "verified": {
+        "source": "overture",
+        "id": "58b3fa4d-d97e-4887-8d57-ba022683dc0e",
+        "name": "Library of Congress Library Shop",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.889,
+        "authorLon": -77.005
+      }
+    },
+    {
+      "id": "pick-was-white-house",
+      "title": "The White House",
+      "category": "landmark",
+      "summary": "See the north façade from Lafayette Square or the south side from the Ellipse; public tours need a congressional request.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "The White House, Washington, DC",
+      "lat": 38.8977,
+      "lon": -77.03654,
+      "verified": {
+        "source": "overture",
+        "id": "cf38b9af-1ab0-4112-a352-d18685415d0c",
+        "name": "The White House",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.898,
+        "authorLon": -77.037
+      }
+    },
+    {
+      "id": "pick-was-national-air-and-space-museum",
+      "title": "National Air and Space Museum",
+      "category": "museum",
+      "summary": "The Wright Flyer, Apollo 11's command module and the Spirit of St. Louis; free timed passes are needed.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Air and Space Museum, Washington, DC",
+      "lat": 38.8877,
+      "lon": -77.01067,
+      "verified": {
+        "source": "overture",
+        "id": "1d6f0607-73e6-44b6-84f1-559be5db5c8c",
+        "name": "National Air and Space Museum",
+        "distanceM": 808,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.888,
+        "authorLon": -77.02
+      }
+    },
+    {
+      "id": "pick-was-natural-history-museum",
+      "title": "National Museum of Natural History",
+      "category": "museum",
+      "summary": "The Hope Diamond, a fossil hall with a T. rex and an African elephant in the rotunda, all free on the Mall.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Natural History, Washington, DC",
+      "lat": 38.90136,
+      "lon": -77.0257,
+      "verified": {
+        "source": "overture",
+        "id": "33f5b6f5-125d-49ba-bdb0-768e13dea62f",
+        "name": "National Museum Of Natural History Cafe",
+        "distanceM": 1152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.891,
+        "authorLon": -77.026
+      }
+    },
+    {
+      "id": "pick-was-nmaahc",
+      "title": "National Museum of African American History and Culture",
+      "category": "museum",
+      "summary": "Bronze-latticed museum tracing Black American history from slavery to today; start at the lowest level and work up.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of African American History and Culture, Washington, DC",
+      "lat": 38.89118,
+      "lon": -77.03275,
+      "verified": {
+        "source": "overture",
+        "id": "934d4af6-5528-4ae0-8fcf-c71d07cf2396",
+        "name": "National Museum Of African American History And Culture",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.891,
+        "authorLon": -77.033
+      }
+    },
+    {
+      "id": "pick-was-national-gallery-of-art",
+      "title": "National Gallery of Art",
+      "category": "museum",
+      "summary": "Free galleries with the only Leonardo da Vinci painting in the Americas, plus a sculpture garden with a winter ice rink.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Gallery of Art, Washington, DC",
+      "lat": 38.89131,
+      "lon": -77.01991,
+      "verified": {
+        "source": "overture",
+        "id": "ae3d6544-ddc2-4ea1-891f-549b210ef2bd",
+        "name": "National Gallery of Art",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.891,
+        "authorLon": -77.02
+      }
+    },
+    {
+      "id": "pick-was-holocaust-memorial-museum",
+      "title": "United States Holocaust Memorial Museum",
+      "category": "museum",
+      "summary": "A sobering permanent exhibition told through survivors' objects and testimony; allow time to recover afterwards.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "United States Holocaust Memorial Museum, Washington, DC",
+      "lat": 38.8867,
+      "lon": -77.03259,
+      "verified": {
+        "source": "overture",
+        "id": "f502ac43-170d-4f5f-b1ee-71b6ba50bdf2",
+        "name": "United States Holocaust Memorial Museum",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.887,
+        "authorLon": -77.033
+      }
+    },
+    {
+      "id": "pick-was-arlington-national-cemetery",
+      "title": "Arlington National Cemetery",
+      "category": "monument",
+      "summary": "Hillside cemetery across the Potomac with JFK's eternal flame and the Changing of the Guard at the Tomb of the Unknown Soldier.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arlington National Cemetery, Washington, DC",
+      "lat": 38.87566,
+      "lon": -77.07944,
+      "verified": {
+        "source": "overture",
+        "id": "a8c56a56-93c5-4ef8-833a-48991682f63e",
+        "name": "Arlington National Cemetery",
+        "distanceM": 661,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.877,
+        "authorLon": -77.072
+      }
+    },
+    {
+      "id": "pick-was-mount-vernon",
+      "title": "George Washington's Mount Vernon",
+      "category": "historic_site",
+      "summary": "Washington's estate above the Potomac, with the mansion, gardens, farm and his tomb; allow half a day.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "George Washington's Mount Vernon, Washington, DC",
+      "lat": 38.70798,
+      "lon": -77.08619,
+      "verified": {
+        "source": "overture",
+        "id": "d9347e1a-59fc-411a-891f-17150c46276c",
+        "name": "George Washington's Mount Vernon",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.708,
+        "authorLon": -77.086
+      }
+    },
+    {
+      "id": "pick-was-tidal-basin",
+      "title": "Tidal Basin",
+      "category": "park_garden",
+      "summary": "Loop past the Jefferson, FDR and MLK memorials; in late March and early April the shore is lined with cherry blossoms.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tidal Basin, Washington, DC",
+      "lat": 38.88436,
+      "lon": -77.03928,
+      "verified": {
+        "source": "overture",
+        "id": "96e0a25c-bdba-4e22-99ef-cd7156e61788",
+        "name": "Tidal Basin",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.884,
+        "authorLon": -77.036
+      }
+    },
+    {
+      "id": "pick-was-theodore-roosevelt-island",
+      "title": "Theodore Roosevelt Island",
+      "category": "nature_spot",
+      "summary": "Wooded island in the Potomac with a loop trail and a memorial plaza, reached by footbridge from the Virginia shore.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Theodore Roosevelt Island, Washington, DC",
+      "lat": 38.89668,
+      "lon": -77.06302,
+      "verified": {
+        "source": "overture",
+        "id": "f66be3b1-affa-4f69-b88b-119f5637619b",
+        "name": "Theodore Roosevelt Island",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.897,
+        "authorLon": -77.064
+      }
+    },
+    {
+      "id": "pick-was-rock-creek-park",
+      "title": "Rock Creek Park",
+      "category": "park_garden",
+      "summary": "A wooded stream valley twice the size of Central Park, with trails, the old Peirce Mill and a creekside path.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Rock Creek Park, Washington, DC",
+      "lat": 38.95613,
+      "lon": -77.04588,
+      "verified": {
+        "source": "overture",
+        "id": "f777f6a9-a64e-40f7-81c9-1cfd4312a497",
+        "name": "Rock Creek Park",
+        "distanceM": 437,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.96,
+        "authorLon": -77.045
+      }
+    },
+    {
+      "id": "pick-was-great-falls-park",
+      "title": "Great Falls Park",
+      "category": "nature_spot",
+      "summary": "The Potomac squeezes through Mather Gorge in a series of rapids; the Virginia side has the best overlooks.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Great Falls Park, Washington, DC",
+      "lat": 38.99522,
+      "lon": -77.25541,
+      "verified": {
+        "source": "overture",
+        "id": "aff9da5c-2bc7-4cda-a6ea-28f7ba808240",
+        "name": "Great Falls Park",
+        "distanceM": 311,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.998,
+        "authorLon": -77.255
+      }
+    },
+    {
+      "id": "pick-was-shenandoah-national-park",
+      "title": "Shenandoah National Park",
+      "category": "hike",
+      "summary": "Skyline Drive follows the Blue Ridge for 105 miles; enter at Front Royal and hike to a waterfall or overlook.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Front Royal Entrance Station, Shenandoah National Park",
+      "dayTrip": true,
+      "lat": 38.87107,
+      "lon": -78.20457,
+      "verified": {
+        "source": "overture",
+        "id": "32d3d7a2-991a-4eae-91e0-daf984e5a1f4",
+        "name": "Shenandoah National Park",
+        "distanceM": 4011,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.906,
+        "authorLon": -78.193
+      }
+    },
+    {
+      "id": "pick-was-eastern-market",
+      "title": "Eastern Market",
+      "category": "market",
+      "summary": "Capitol Hill's 1873 market hall with butchers and bakers inside and a weekend flea and craft market outside.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Eastern Market, Washington, DC",
+      "lat": 38.88658,
+      "lon": -76.99657,
+      "verified": {
+        "source": "overture",
+        "id": "bba9dc23-3e5f-4a5e-85b9-a3b64144dd0b",
+        "name": "Eastern Market",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.886,
+        "authorLon": -76.996
+      }
+    },
+    {
+      "id": "pick-was-union-market",
+      "title": "Union Market",
+      "category": "street_food",
+      "summary": "Food hall in a former wholesale market building in NoMa, with dozens of local vendors and a busy weekend crowd.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Union Market, Washington, DC",
+      "lat": 38.90846,
+      "lon": -76.9976,
+      "verified": {
+        "source": "overture",
+        "id": "805dea77-7c4e-4dbb-9d05-d5c8c3b2f097",
+        "name": "Union Market",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.908,
+        "authorLon": -76.998
+      }
+    },
+    {
+      "id": "pick-was-maine-avenue-fish-market",
+      "title": "Municipal Fish Market",
+      "category": "market",
+      "summary": "Open-air fish market at the Wharf, trading since 1805; buy steamed crabs or fried fish and eat by the water.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Maine Avenue Fish Market, Washington DC",
+      "lat": 38.88123,
+      "lon": -77.02771,
+      "verified": {
+        "source": "overture",
+        "id": "fcc48bb1-aa3a-420e-90fa-70e1f4634b6b",
+        "name": "Municipal Fish Market",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.88,
+        "authorLon": -77.029
+      }
+    },
+    {
+      "id": "pick-was-bens-chili-bowl",
+      "title": "Ben's Chili Bowl",
+      "category": "restaurant",
+      "summary": "U Street diner serving the half-smoke, a smoky sausage under chili and onions, since 1958.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ben's Chili Bowl, Washington, DC",
+      "lat": 38.91713,
+      "lon": -77.0288,
+      "verified": {
+        "source": "overture",
+        "id": "782e5182-6577-4ca3-9bc9-e49c94807170",
+        "name": "Ben's Chili Bowl",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.917,
+        "authorLon": -77.029
+      }
+    },
+    {
+      "id": "pick-was-old-ebbitt-grill",
+      "title": "Old Ebbitt Grill",
+      "category": "restaurant",
+      "summary": "Saloon-style restaurant near the White House, founded in 1856, known for its oyster bar and political lunch crowd.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Old Ebbitt Grill, Washington, DC",
+      "lat": 38.89794,
+      "lon": -77.03339,
+      "verified": {
+        "source": "overture",
+        "id": "b2fe8280-7554-4d17-9b91-21e0001bed0b",
+        "name": "Old Ebbitt Grill",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.898,
+        "authorLon": -77.033
+      }
+    },
+    {
+      "id": "pick-was-930-club",
+      "title": "9:30 Club",
+      "category": "performance",
+      "summary": "Long-running live music club on V Street, where touring indie and rock bands play to a standing crowd.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "9:30 Club, Washington, DC",
+      "lat": 38.91789,
+      "lon": -77.02376,
+      "verified": {
+        "source": "overture",
+        "id": "f4f8a2a8-b1fe-48c9-833e-2d540d7b440f",
+        "name": "9:30 Club",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.918,
+        "authorLon": -77.024
+      }
+    },
+    {
+      "id": "pick-was-georgetown",
+      "title": "Georgetown",
+      "category": "shopping",
+      "summary": "Federal-era rowhouses, shops along M Street and the start of the C&O Canal towpath beside the Potomac.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Georgetown, Washington, DC",
+      "lat": 38.9047,
+      "lon": -77.06307,
+      "verified": {
+        "source": "overture",
+        "id": "c40100ad-bed9-412c-bc6a-2bee24f61cc4",
+        "name": "Georgetown Park",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.905,
+        "authorLon": -77.063
+      }
+    },
+    {
+      "id": "pick-was-nationals-park",
+      "title": "Nationals Park",
+      "category": "sports_venue",
+      "summary": "Riverside home of the Washington Nationals in Navy Yard, with bars and the Yards Park boardwalk around it.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nationals Park, Washington, DC",
+      "lat": 38.87301,
+      "lon": -77.00744,
+      "verified": {
+        "source": "overture",
+        "id": "a7f8db68-95aa-46e3-af89-fd78cb7bfe91",
+        "name": "Nationals Park",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.873,
+        "authorLon": -77.007
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-was-dupont-circle",
+      "name": "Dupont Circle",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 38.91,
+      "lon": -77.043
+    },
+    {
+      "id": "area-was-capitol-hill",
+      "name": "Capitol Hill",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 38.887,
+      "lon": -76.998
+    },
+    {
+      "id": "area-was-penn-quarter",
+      "name": "Penn Quarter",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 38.898,
+      "lon": -77.022
+    },
+    {
+      "id": "area-was-georgetown",
+      "name": "Georgetown",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 38.906,
+      "lon": -77.065
+    },
+    {
+      "id": "area-was-u-street",
+      "name": "U Street",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 38.917,
+      "lon": -77.029
+    }
+  ]
+}

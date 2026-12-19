@@ -1,0 +1,717 @@
+{
+  "city": "HKG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hkg-victoria-peak",
+      "title": "Victoria Peak",
+      "nameLocal": "太平山頂",
+      "category": "viewpoint",
+      "summary": "Summit ridge above Central reached by the Peak Tram; the free Lugard Road loop gives the best harbour view.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Victoria Peak, Hong Kong",
+      "lat": 22.27105,
+      "lon": 114.14999,
+      "verified": {
+        "source": "overture",
+        "id": "b2e59fa7-712c-47f1-8fdd-f9abd6b29676",
+        "name": "太平山頂",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.271,
+        "authorLon": 114.15
+      }
+    },
+    {
+      "id": "pick-hkg-star-ferry",
+      "title": "Star Ferry",
+      "nameLocal": "天星小輪",
+      "category": "tour",
+      "summary": "Green-and-white ferries crossing Victoria Harbour between Tsim Sha Tsui and Central since 1888, for a few coins.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Star Ferry, Hong Kong",
+      "lat": 22.29403,
+      "lon": 114.16846,
+      "verified": {
+        "source": "overture",
+        "id": "e650c195-6eb5-468c-bfb1-38302fff7fb9",
+        "name": "Star Ferry Pier",
+        "distanceM": 47,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 22.294,
+        "authorLon": 114.168
+      }
+    },
+    {
+      "id": "pick-hkg-tst-promenade",
+      "title": "Tsim Sha Tsui Promenade",
+      "nameLocal": "尖沙咀海濱長廊",
+      "category": "viewpoint",
+      "summary": "Harbourfront walk from the Clock Tower to the Avenue of Stars, facing the Hong Kong Island skyline.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tsim Sha Tsui Promenade, Hong Kong",
+      "lat": 22.29322,
+      "lon": 114.17242,
+      "verified": {
+        "source": "overture",
+        "id": "aa7dba89-84f1-4c45-9207-91d34d8c2c86",
+        "name": "Tsim Sha Tsui Promenade",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.293,
+        "authorLon": 114.174
+      }
+    },
+    {
+      "id": "pick-hkg-m-plus",
+      "title": "M+",
+      "nameLocal": "M+博物館",
+      "category": "museum",
+      "summary": "Museum of visual culture in West Kowloon with Asian contemporary art and design and a roof garden over the harbour.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 21,
+      "mapsQuery": "M+, Hong Kong",
+      "lat": 22.30095,
+      "lon": 114.15938,
+      "verified": {
+        "source": "overture",
+        "id": "7cd0c2c4-dd53-41bc-94d4-eb6cad1b6bd4",
+        "name": "M+",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.302,
+        "authorLon": 114.16
+      }
+    },
+    {
+      "id": "pick-hkg-palace-museum",
+      "title": "Hong Kong Palace Museum",
+      "nameLocal": "香港故宮文化博物館",
+      "category": "museum",
+      "summary": "Treasures on loan from Beijing's Palace Museum, shown in galleries beside the West Kowloon waterfront park.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hong Kong Palace Museum, Hong Kong",
+      "lat": 22.3018,
+      "lon": 114.1596,
+      "verified": {
+        "source": "overture",
+        "id": "3ef884c9-13ca-408f-9b4f-e6585ca79853",
+        "name": "Hong Kong Palace Museum",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.301,
+        "authorLon": 114.157
+      }
+    },
+    {
+      "id": "pick-hkg-tai-kwun",
+      "title": "Tai Kwun",
+      "nameLocal": "大館",
+      "category": "cultural_centre",
+      "summary": "Old Central police station and prison turned into galleries, courtyards, bars and restaurants.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tai Kwun, Hong Kong",
+      "lat": 22.28133,
+      "lon": 114.15407,
+      "verified": {
+        "source": "overture",
+        "id": "4623f096-1c12-43c1-88dd-aee29a88dbe3",
+        "name": "Tai Kwun",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.281,
+        "authorLon": 114.154
+      }
+    },
+    {
+      "id": "pick-hkg-man-mo-temple",
+      "title": "Man Mo Temple",
+      "nameLocal": "文武廟",
+      "category": "temple_shrine",
+      "summary": "1840s temple on Hollywood Road hung with giant incense coils, dedicated to the gods of literature and war.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Man Mo Temple, Hong Kong",
+      "lat": 22.28402,
+      "lon": 114.15017,
+      "verified": {
+        "source": "overture",
+        "id": "ada7996e-2e35-4b9b-9047-ccc87a006442",
+        "name": "Man Mo Temple",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.284,
+        "authorLon": 114.15
+      }
+    },
+    {
+      "id": "pick-hkg-chi-lin-nunnery",
+      "title": "Chi Lin Nunnery and Nan Lian Garden",
+      "nameLocal": "志蓮淨苑",
+      "category": "temple_shrine",
+      "summary": "Tang-style timber Buddhist complex built without nails, joined to a landscaped garden with a golden pavilion.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chi Lin Nunnery and Nan Lian Garden, Hong Kong",
+      "lat": 22.34,
+      "lon": 114.205,
+      "verified": null
+    },
+    {
+      "id": "pick-hkg-wong-tai-sin",
+      "title": "Wong Tai Sin Temple",
+      "nameLocal": "嗇色園黃大仙祠",
+      "category": "temple_shrine",
+      "summary": "Busy Taoist temple where people shake fortune sticks, with fortune-tellers' stalls beside it.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wong Tai Sin Temple, Hong Kong",
+      "lat": 22.34336,
+      "lon": 114.19535,
+      "verified": {
+        "source": "overture",
+        "id": "ec702215-9e6a-434d-96ee-386d18e4e203",
+        "name": "Wong Tai Sin Car Park",
+        "distanceM": 285,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 22.342,
+        "authorLon": 114.193
+      }
+    },
+    {
+      "id": "pick-hkg-dragons-back",
+      "title": "Dragon's Back",
+      "nameLocal": "龍脊",
+      "category": "hike",
+      "summary": "Ridge trail with sea views on Hong Kong Island's south-east, ending at Big Wave Bay beach; start at To Tei Wan bus stop.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dragon's Back, Hong Kong",
+      "lat": 22.23693,
+      "lon": 114.24323,
+      "verified": {
+        "source": "overture",
+        "id": "519d52d1-dfdc-4d4e-8079-226e595b8404",
+        "name": "Dragon's Back",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.237,
+        "authorLon": 114.243
+      }
+    },
+    {
+      "id": "pick-hkg-lamma-island",
+      "title": "Lamma Island",
+      "nameLocal": "南丫島",
+      "category": "hike",
+      "summary": "Car-free island where a path links Yung Shue Wan and Sok Kwu Wan past beaches; finish with seafood by the pier.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lamma Island, Hong Kong",
+      "lat": 22.23276,
+      "lon": 114.12341,
+      "verified": {
+        "source": "overture",
+        "id": "5effffee-6086-46f5-9d86-4a64cf12352a",
+        "name": "南丫島",
+        "distanceM": 837,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.226,
+        "authorLon": 114.127
+      }
+    },
+    {
+      "id": "pick-hkg-hong-kong-park",
+      "title": "Hong Kong Park",
+      "nameLocal": "香港公園",
+      "category": "park_garden",
+      "summary": "Green pocket in Admiralty with a walk-through aviary, a greenhouse and the Flagstaff House tea ware museum.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hong Kong Park, Hong Kong",
+      "lat": 22.27763,
+      "lon": 114.16196,
+      "verified": {
+        "source": "overture",
+        "id": "bb411aca-b997-41d4-8563-1ba40b44a53d",
+        "name": "香港公園",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.277,
+        "authorLon": 114.161
+      }
+    },
+    {
+      "id": "pick-hkg-ocean-park",
+      "title": "Ocean Park",
+      "nameLocal": "海洋公園",
+      "category": "theme_park",
+      "summary": "Hillside marine theme park with a cable car over the sea, an aquarium, giant pandas and roller coasters.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 90,
+      "mapsQuery": "Ocean Park, Hong Kong",
+      "lat": 22.2474,
+      "lon": 114.17632,
+      "verified": {
+        "source": "overture",
+        "id": "9ccd9dc0-59e4-4820-9856-706cc049b74f",
+        "name": "Ocean Park",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.246,
+        "authorLon": 114.175
+      }
+    },
+    {
+      "id": "pick-hkg-stanley",
+      "title": "Stanley Market",
+      "nameLocal": "赤柱市集",
+      "category": "shopping",
+      "summary": "Seaside village of souvenir stalls, a waterfront promenade and the relocated Murray House, on the south side.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Stanley Market, Hong Kong",
+      "lat": 22.21817,
+      "lon": 114.21269,
+      "verified": {
+        "source": "overture",
+        "id": "9adae441-7028-466a-a4a4-ad56fe07a966",
+        "name": "赤柱市集",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.218,
+        "authorLon": 114.212
+      }
+    },
+    {
+      "id": "pick-hkg-sai-kung",
+      "title": "Sai Kung Waterfront",
+      "nameLocal": "西貢海傍",
+      "category": "restaurant",
+      "summary": "Harbour town in the New Territories where restaurants cook seafood picked from tanks, and boats leave for beaches.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sai Kung Waterfront, Hong Kong",
+      "lat": 22.38245,
+      "lon": 114.27443,
+      "verified": {
+        "source": "overture",
+        "id": "31013583-3dce-49ea-8f19-0969178d8213",
+        "name": "Sai Kung Waterfront Park",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.382,
+        "authorLon": 114.273
+      }
+    },
+    {
+      "id": "pick-hkg-temple-street",
+      "title": "Temple Street Night Market",
+      "nameLocal": "廟街夜市",
+      "category": "market",
+      "summary": "Night market in Yau Ma Tei of cheap goods, fortune-tellers and dai pai dong seafood and clay-pot rice.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Temple Street Night Market, Hong Kong",
+      "lat": 22.30671,
+      "lon": 114.17004,
+      "verified": {
+        "source": "overture",
+        "id": "d11b8146-6d44-4a87-9adb-0906666902c4",
+        "name": "Temple Street Night Market",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.307,
+        "authorLon": 114.17
+      }
+    },
+    {
+      "id": "pick-hkg-graham-street",
+      "title": "Graham Street Market",
+      "nameLocal": "嘉咸街街市",
+      "category": "market",
+      "summary": "Central's open-air wet market, trading for over 170 years along a steep lane below the escalator.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Graham Street Market, Hong Kong",
+      "lat": 22.28309,
+      "lon": 114.15377,
+      "verified": {
+        "source": "overture",
+        "id": "80e2e1e0-df5e-4137-98f5-c21405068ca7",
+        "name": "HPP64 Graham Street Market",
+        "distanceM": 26,
+        "score": 0.878,
+        "release": "2026-12-16.0",
+        "authorLat": 22.283,
+        "authorLon": 114.154
+      }
+    },
+    {
+      "id": "pick-hkg-luk-yu",
+      "title": "Luk Yu Tea House",
+      "nameLocal": "陸羽茶室",
+      "category": "restaurant",
+      "summary": "Old-school Cantonese teahouse from 1933 with wood panels and ceiling fans, known for its dim sum and pork liver siu mai.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Luk Yu Tea House, Hong Kong",
+      "lat": 22.28224,
+      "lon": 114.15558,
+      "verified": {
+        "source": "overture",
+        "id": "38165e88-3745-4d40-9cf8-f795c5dc5269",
+        "name": "Luk Yu Tea House",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.283,
+        "authorLon": 114.155
+      }
+    },
+    {
+      "id": "pick-hkg-kau-kee",
+      "title": "Kau Kee",
+      "nameLocal": "九記牛腩",
+      "category": "restaurant",
+      "summary": "Small Gough Street shop famous for beef brisket in clear broth or curry with noodles; expect a queue at lunch.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kau Kee, Hong Kong",
+      "lat": 22.28421,
+      "lon": 114.15252,
+      "verified": {
+        "source": "overture",
+        "id": "40861838-9ff4-4c13-8980-d7f5bbb628d2",
+        "name": "Kau Kee",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.284,
+        "authorLon": 114.152
+      }
+    },
+    {
+      "id": "pick-hkg-australia-dairy",
+      "title": "Australia Dairy Company",
+      "nameLocal": "澳洲牛奶公司",
+      "category": "restaurant",
+      "summary": "Jordan cha chaan teng known for steamed milk pudding and scrambled egg sandwiches served at speed.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Australia Dairy Company, Hong Kong",
+      "lat": 22.30462,
+      "lon": 114.17056,
+      "verified": {
+        "source": "overture",
+        "id": "63a40fde-2786-4b27-bb2a-b2809a239479",
+        "name": "Australia Dairy Company",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.305,
+        "authorLon": 114.17
+      }
+    },
+    {
+      "id": "pick-hkg-apliu-street",
+      "title": "Apliu Street",
+      "nameLocal": "鴨寮街",
+      "category": "electronics",
+      "summary": "Sham Shui Po flea market of used phones, cables, radios and gadgets, near the fabric streets of the district.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Apliu Street, Hong Kong",
+      "lat": 22.33039,
+      "lon": 114.1619,
+      "verified": {
+        "source": "overture",
+        "id": "94c5e680-36fe-4645-9135-aa665effb762",
+        "name": "Apliu Street",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.33,
+        "authorLon": 114.162
+      }
+    },
+    {
+      "id": "pick-hkg-lan-kwai-fong",
+      "title": "Lan Kwai Fong",
+      "nameLocal": "蘭桂坊",
+      "category": "nightlife",
+      "summary": "Steep L-shaped lanes of bars and clubs in Central, spilling into the street on Friday and Saturday nights.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Lan Kwai Fong, Hong Kong",
+      "lat": 22.28511,
+      "lon": 114.15501,
+      "verified": {
+        "source": "overture",
+        "id": "f1f97c38-7a95-402b-97ce-c37f1a0a6f34",
+        "name": "蘭桂坊",
+        "distanceM": 457,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.281,
+        "authorLon": 114.155
+      }
+    },
+    {
+      "id": "pick-hkg-happy-valley",
+      "title": "Happy Valley Racecourse",
+      "nameLocal": "跑馬地馬場",
+      "category": "sports_venue",
+      "summary": "Wednesday-night horse racing under floodlights, ringed by towers; the public enclosure is cheap and lively.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Happy Valley Racecourse, Hong Kong",
+      "lat": 22.27285,
+      "lon": 114.18172,
+      "verified": {
+        "source": "overture",
+        "id": "b22eba65-2cef-4acf-9d10-14cb38118704",
+        "name": "跑馬地馬場",
+        "distanceM": 162,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.272,
+        "authorLon": 114.183
+      }
+    },
+    {
+      "id": "pick-hkg-tian-tan-buddha",
+      "title": "Tian Tan Buddha",
+      "nameLocal": "天壇大佛",
+      "category": "temple_shrine",
+      "summary": "Bronze seated Buddha above Po Lin Monastery on Lantau, reached by the Ngong Ping 360 cable car from Tung Chung.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Tian Tan Buddha, Hong Kong",
+      "lat": 22.25549,
+      "lon": 113.90808,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4e04c1c9-426f-4787-a58a-7664ceaa6998",
+        "name": "Tian Tan Buddha",
+        "distanceM": 358,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.254,
+        "authorLon": 113.905
+      }
+    },
+    {
+      "id": "pick-hkg-tai-o",
+      "title": "Tai O",
+      "nameLocal": "大澳",
+      "category": "historic_site",
+      "summary": "Fishing village on Lantau's west coast with stilt houses over the creek and stalls of dried seafood and shrimp paste.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tai O, Hong Kong",
+      "lat": 22.25472,
+      "lon": 113.86307,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "aaee719f-9254-4002-bef3-7da64a80a6a9",
+        "name": "Tai O Bakery",
+        "distanceM": 221,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.253,
+        "authorLon": 113.862
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hkg-central",
+      "name": "Central",
+      "vibes": [
+        "central",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 22.281,
+      "lon": 114.158
+    },
+    {
+      "id": "area-hkg-causeway-bay",
+      "name": "Causeway Bay",
+      "vibes": [
+        "food",
+        "transit"
+      ],
+      "lat": 22.28,
+      "lon": 114.184
+    },
+    {
+      "id": "area-hkg-mong-kok",
+      "name": "Mong Kok and Yau Ma Tei",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 22.316,
+      "lon": 114.17
+    }
+  ]
+}

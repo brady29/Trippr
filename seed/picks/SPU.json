@@ -1,0 +1,370 @@
+{
+  "city": "SPU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-spu-diocletians-palace",
+      "title": "Diocletian's Palace",
+      "nameLocal": "Dioklecijanova palača",
+      "category": "historic_site",
+      "summary": "A Roman emperor's retirement palace whose walls now hold the old town's lanes, shops and homes; enter by the Bronze Gate.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dioklecijanova palača, Split",
+      "lat": 43.508,
+      "lon": 16.44
+    },
+    {
+      "id": "pick-spu-cathedral-domnius",
+      "title": "Cathedral of Saint Domnius",
+      "nameLocal": "Katedrala svetog Duje",
+      "category": "place_of_worship",
+      "summary": "Diocletian's mausoleum turned cathedral, with a Romanesque bell tower climb that looks over the palace and harbour.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Katedrala svetog Duje, Split",
+      "lat": 43.508,
+      "lon": 16.44
+    },
+    {
+      "id": "pick-spu-palace-cellars",
+      "title": "Palace Substructures",
+      "nameLocal": "Podrumi Dioklecijanove palače",
+      "category": "historic_site",
+      "summary": "The vaulted Roman halls under the palace, almost intact, that show the plan of the vanished imperial rooms above.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Podrumi Dioklecijanove palače, Split",
+      "lat": 43.507,
+      "lon": 16.44
+    },
+    {
+      "id": "pick-spu-gregory-of-nin",
+      "title": "Gregory of Nin Statue",
+      "nameLocal": "Grgur Ninski",
+      "category": "monument",
+      "summary": "Ivan Meštrović's giant bronze bishop by the Golden Gate; rubbing his polished big toe is said to bring luck.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grgur Ninski, Split",
+      "lat": 43.51,
+      "lon": 16.44
+    },
+    {
+      "id": "pick-spu-mestrovic-gallery",
+      "title": "Meštrović Gallery",
+      "nameLocal": "Galerija Meštrović",
+      "category": "gallery",
+      "summary": "The sculptor's seaside villa and garden, filled with his marble and bronze works, a walk west along the Marjan shore.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Galerija Meštrović, Split",
+      "lat": 43.504,
+      "lon": 16.42
+    },
+    {
+      "id": "pick-spu-salona",
+      "title": "Salona",
+      "category": "historic_site",
+      "summary": "Ruins of the Roman provincial capital in Solin, with an amphitheatre, basilicas and city walls among the fields.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 9,
+      "mapsQuery": "Salona, Split",
+      "lat": 43.54,
+      "lon": 16.483
+    },
+    {
+      "id": "pick-spu-klis-fortress",
+      "title": "Klis Fortress",
+      "nameLocal": "Tvrđava Klis",
+      "category": "castle_palace",
+      "summary": "A fortress strung along a ridge in a mountain pass above Split, with a sweeping view of the coast and islands.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Tvrđava Klis, Split",
+      "lat": 43.56,
+      "lon": 16.524
+    },
+    {
+      "id": "pick-spu-trogir",
+      "title": "Trogir",
+      "category": "historic_site",
+      "summary": "A tiny walled island town of Romanesque and Renaissance stone, with a cathedral portal carved by Master Radovan.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Trogir, Split",
+      "lat": 43.517,
+      "lon": 16.251
+    },
+    {
+      "id": "pick-spu-poljud",
+      "title": "Poljud Stadium",
+      "nameLocal": "Stadion Poljud",
+      "category": "sports_venue",
+      "summary": "Home of Hajduk Split, with a shell-shaped roof and some of Croatia's loudest football crowds on match nights.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Stadion Poljud, Split",
+      "lat": 43.519,
+      "lon": 16.432
+    },
+    {
+      "id": "pick-spu-marjan",
+      "title": "Marjan Hill",
+      "nameLocal": "Park šuma Marjan",
+      "category": "park_garden",
+      "summary": "A pine-forest hill on the city's western tip; climb the steps from Varoš to the Vidilica café viewpoint, then on to the summit.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Park šuma Marjan, Split",
+      "lat": 43.511,
+      "lon": 16.415
+    },
+    {
+      "id": "pick-spu-bacvice",
+      "title": "Bačvice Beach",
+      "nameLocal": "Bačvice",
+      "category": "beach",
+      "summary": "A shallow sandy beach a few minutes from the old town, home of picigin, the local game of keeping a small ball in the air.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bačvice, Split",
+      "lat": 43.502,
+      "lon": 16.446
+    },
+    {
+      "id": "pick-spu-kasjuni",
+      "title": "Kašjuni Beach",
+      "nameLocal": "Kašjuni",
+      "category": "beach",
+      "summary": "A pebble cove below Marjan's southern cliffs with clear water, quieter than the city beaches and reachable by bus or bike.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kašjuni, Split",
+      "lat": 43.502,
+      "lon": 16.404
+    },
+    {
+      "id": "pick-spu-krka",
+      "title": "Krka National Park",
+      "nameLocal": "Nacionalni park Krka",
+      "category": "nature_spot",
+      "summary": "Travertine waterfalls and boardwalks along the Krka river, with the cascades of Skradinski buk as the highlight.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Nacionalni park Krka, Split",
+      "lat": 43.805,
+      "lon": 15.972,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-spu-hvar",
+      "title": "Hvar Town",
+      "nameLocal": "Hvar",
+      "category": "nature_spot",
+      "summary": "An island harbour town reached by catamaran, with a Spanish fortress above, a Renaissance square and swimming coves.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hvar, Split",
+      "lat": 43.172,
+      "lon": 16.443,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-spu-green-market",
+      "title": "Green Market",
+      "nameLocal": "Pazar",
+      "category": "market",
+      "summary": "The open-air market outside the palace's Silver Gate, selling figs, cheese, lavender and dried fruit from the hinterland.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pazar, Split",
+      "lat": 43.509,
+      "lon": 16.442
+    },
+    {
+      "id": "pick-spu-fish-market",
+      "title": "Fish Market",
+      "nameLocal": "Ribarnica",
+      "category": "market",
+      "summary": "A covered fish market where Adriatic catch is sold each morning; sulphur springs underneath keep the flies away, locals say.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ribarnica, Split",
+      "lat": 43.509,
+      "lon": 16.436
+    },
+    {
+      "id": "pick-spu-luxor",
+      "title": "Café Luxor",
+      "category": "cafe",
+      "summary": "A café inside the Peristyle where you sit on cushions on the Roman steps; evening live music echoes off the columns.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Café Luxor, Split",
+      "lat": 43.508,
+      "lon": 16.44
+    },
+    {
+      "id": "pick-spu-riva",
+      "title": "Riva Promenade",
+      "nameLocal": "Riva",
+      "category": "landmark",
+      "summary": "The palm-lined waterfront along the palace's southern wall, the place for morning coffee and the evening stroll.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Riva, Split",
+      "lat": 43.507,
+      "lon": 16.439
+    },
+    {
+      "id": "pick-spu-marmontova",
+      "title": "Marmontova Street",
+      "nameLocal": "Marmontova ulica",
+      "category": "shopping",
+      "summary": "A broad pedestrian shopping street from the sea to the theatre, running past the fish market and Prokurative square.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Marmontova ulica, Split",
+      "lat": 43.509,
+      "lon": 16.437
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-spu-old-town",
+      "name": "Old Town (Palace)",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 43.508,
+      "lon": 16.44
+    },
+    {
+      "id": "area-spu-varos",
+      "name": "Varoš",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 43.51,
+      "lon": 16.433
+    },
+    {
+      "id": "area-spu-bacvice",
+      "name": "Bačvice",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 43.503,
+      "lon": 16.446
+    },
+    {
+      "id": "area-spu-meje",
+      "name": "Meje",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 43.505,
+      "lon": 16.425
+    }
+  ]
+}

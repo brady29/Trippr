@@ -1,0 +1,672 @@
+{
+  "city": "MCO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mco-magic-kingdom",
+      "title": "Magic Kingdom",
+      "category": "theme_park",
+      "summary": "Cinderella Castle, Space Mountain and the evening fireworks at Walt Disney World's original park; arrive for rope drop.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 200,
+      "mapsQuery": "Magic Kingdom Park, Walt Disney World",
+      "dayTrip": true,
+      "lat": 28.41195,
+      "lon": -81.57747,
+      "verified": {
+        "source": "overture",
+        "id": "38d312fe-4542-4f3c-84a8-e87fe6029e8f",
+        "name": "Magic Kingdom",
+        "distanceM": 756,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.418,
+        "authorLon": -81.581
+      }
+    },
+    {
+      "id": "pick-mco-epcot",
+      "title": "EPCOT",
+      "category": "theme_park",
+      "summary": "Disney's park of rides and World Showcase pavilions, with eleven countries' food and architecture around a lagoon.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 190,
+      "mapsQuery": "EPCOT, Walt Disney World",
+      "dayTrip": true,
+      "lat": 28.371,
+      "lon": -81.55,
+      "verified": {
+        "source": "overture",
+        "id": "cdaf8140-c52c-4d5e-ab50-219bc7612f8b",
+        "name": "Epcot",
+        "distanceM": 456,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.375,
+        "authorLon": -81.549
+      }
+    },
+    {
+      "id": "pick-mco-animal-kingdom",
+      "title": "Disney's Animal Kingdom",
+      "category": "theme_park",
+      "summary": "A safari ride among giraffes and lions, the Avatar-themed Pandora and Expedition Everest coaster; go early for the animals.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 190,
+      "mapsQuery": "Disney's Animal Kingdom, Orlando",
+      "dayTrip": true,
+      "lat": 28.36281,
+      "lon": -81.56898,
+      "verified": {
+        "source": "overture",
+        "id": "4f7d64bc-7ec3-46aa-8259-bff34fd8ca92",
+        "name": "Disney's Animal Kingdom",
+        "distanceM": 2125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.358,
+        "authorLon": -81.59
+      }
+    },
+    {
+      "id": "pick-mco-universal-studios-florida",
+      "title": "Universal Studios Florida",
+      "category": "theme_park",
+      "summary": "Film-themed rides and Diagon Alley, linked to Islands of Adventure by the Hogwarts Express for park-to-park ticket holders.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 170,
+      "mapsQuery": "Universal Studios Florida, Orlando",
+      "lat": 28.47305,
+      "lon": -81.47002,
+      "verified": {
+        "source": "overture",
+        "id": "51bfe921-7d33-460c-91d8-6e730c0cb0e1",
+        "name": "Universal Studios Florida",
+        "distanceM": 293,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.475,
+        "authorLon": -81.468
+      }
+    },
+    {
+      "id": "pick-mco-islands-of-adventure",
+      "title": "Universal Islands of Adventure",
+      "category": "theme_park",
+      "summary": "Hogsmeade, the VelociCoaster and Hagrid's motorbike ride make this Universal's thrill-ride park.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 170,
+      "mapsQuery": "Universal Islands of Adventure, Orlando",
+      "lat": 28.47226,
+      "lon": -81.47133,
+      "verified": {
+        "source": "overture",
+        "id": "9531cab2-8ec6-4333-a5b3-1a958a1dcc2e",
+        "name": "Universal's Islands of Adventure",
+        "distanceM": 43,
+        "score": 0.98,
+        "release": "2026-12-16.0",
+        "authorLat": 28.472,
+        "authorLon": -81.471
+      }
+    },
+    {
+      "id": "pick-mco-epic-universe",
+      "title": "Universal Epic Universe",
+      "category": "theme_park",
+      "summary": "Universal's newest park, opened in 2025, with Super Nintendo World, a How to Train Your Dragon land and Ministry of Magic.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 190,
+      "mapsQuery": "Universal Epic Universe, Orlando",
+      "lat": 28.4387,
+      "lon": -81.44568,
+      "verified": {
+        "source": "overture",
+        "id": "bf1af309-b269-4274-aab3-ffa83e11697b",
+        "name": "Universal Epic Universe",
+        "distanceM": 1523,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.425,
+        "authorLon": -81.446
+      }
+    },
+    {
+      "id": "pick-mco-seaworld",
+      "title": "SeaWorld Orlando",
+      "category": "theme_park",
+      "summary": "Marine park with big coasters like Mako and Pipeline alongside penguin, dolphin and sea lion habitats.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 130,
+      "mapsQuery": "SeaWorld Orlando, Orlando",
+      "lat": 28.41104,
+      "lon": -81.46124,
+      "verified": {
+        "source": "overture",
+        "id": "720d860f-3b66-4f26-82ab-4a5c95efb5fc",
+        "name": "SeaWorld Orlando",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.411,
+        "authorLon": -81.462
+      }
+    },
+    {
+      "id": "pick-mco-kennedy-space-center",
+      "title": "Kennedy Space Center Visitor Complex",
+      "category": "science_tech",
+      "summary": "The Space Shuttle Atlantis, a Saturn V rocket and bus tours past launch pads on the coast an hour east.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 110,
+      "mapsQuery": "Kennedy Space Center Visitor Complex, Orlando",
+      "dayTrip": true,
+      "lat": 28.52192,
+      "lon": -80.68156,
+      "verified": {
+        "source": "overture",
+        "id": "a8da0c6d-580f-4f0f-a583-ada5857ee03e",
+        "name": "Kennedy Space Center Visitor Complex",
+        "distanceM": 236,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.524,
+        "authorLon": -80.682
+      }
+    },
+    {
+      "id": "pick-mco-orlando-science-center",
+      "title": "Orlando Science Center",
+      "category": "science_tech",
+      "summary": "Four floors of hands-on exhibits, a dinosaur hall and a giant-dome theatre in Loch Haven Park.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Orlando Science Center, Orlando",
+      "lat": 28.57235,
+      "lon": -81.36833,
+      "verified": {
+        "source": "overture",
+        "id": "4e5980c9-978b-48aa-baa8-df68e65372ce",
+        "name": "Orlando Science Center",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.572,
+        "authorLon": -81.368
+      }
+    },
+    {
+      "id": "pick-mco-morse-museum",
+      "title": "Charles Hosmer Morse Museum of American Art",
+      "category": "museum",
+      "summary": "The largest collection of Louis Comfort Tiffany's work, including the chapel he built for the 1893 World's Fair.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Charles Hosmer Morse Museum of American Art, Orlando",
+      "lat": 28.598,
+      "lon": -81.351,
+      "verified": null
+    },
+    {
+      "id": "pick-mco-dr-phillips-center",
+      "title": "Dr. Phillips Center for the Performing Arts",
+      "category": "performance",
+      "summary": "Downtown's performing arts centre for touring Broadway shows, concerts and the Orlando Ballet.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dr. Phillips Center for the Performing Arts, Orlando",
+      "lat": 28.53756,
+      "lon": -81.37675,
+      "verified": {
+        "source": "overture",
+        "id": "9f67a4e7-fe83-479c-b497-c1ba8c3dc06b",
+        "name": "Dr. Phillips Center for the Performing Arts",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.538,
+        "authorLon": -81.377
+      }
+    },
+    {
+      "id": "pick-mco-lake-eola-park",
+      "title": "Lake Eola Park",
+      "category": "park_garden",
+      "summary": "Downtown lake loop with swan boats and a lit fountain; the Sunday farmers market sets up along the shore.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lake Eola Park, Orlando",
+      "lat": 28.54211,
+      "lon": -81.37232,
+      "verified": {
+        "source": "overture",
+        "id": "7ed75477-bf97-4df5-bfef-3917e053bf18",
+        "name": "Pizza@ Lake Eola",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.543,
+        "authorLon": -81.373
+      }
+    },
+    {
+      "id": "pick-mco-harry-p-leu-gardens",
+      "title": "Harry P. Leu Gardens",
+      "category": "park_garden",
+      "summary": "Fifty acres of camellias, roses and palms around a historic house beside Lake Rowena.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "Harry P. Leu Gardens, Orlando",
+      "lat": 28.56777,
+      "lon": -81.35726,
+      "verified": {
+        "source": "overture",
+        "id": "718d048e-5091-459d-829f-e329465f6ba5",
+        "name": "Harry P Leu Gardens",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.57,
+        "authorLon": -81.357
+      }
+    },
+    {
+      "id": "pick-mco-winter-park-boat-tour",
+      "title": "Scenic Boat Tour",
+      "category": "tour",
+      "summary": "Hour-long pontoon ride through Winter Park's chain of lakes and narrow canals past lakeside mansions, running since 1938.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Scenic Boat Tour, Winter Park, Florida",
+      "lat": 28.5979,
+      "lon": -81.34684,
+      "verified": {
+        "source": "overture",
+        "id": "0d1d74d6-67ee-426d-865e-309852b8c8dc",
+        "name": "Scenic Boat Tour",
+        "distanceM": 362,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.6,
+        "authorLon": -81.344
+      }
+    },
+    {
+      "id": "pick-mco-gatorland",
+      "title": "Gatorland",
+      "category": "aquarium_zoo",
+      "summary": "Old-Florida alligator park since 1949 with wrestling shows, a breeding-marsh boardwalk and a zip line over the gators.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Gatorland, Orlando",
+      "lat": 28.3553,
+      "lon": -81.40343,
+      "verified": {
+        "source": "overture",
+        "id": "f79e1a85-96f3-443f-8a17-79be7a3b519d",
+        "name": "Gatorland",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.356,
+        "authorLon": -81.403
+      }
+    },
+    {
+      "id": "pick-mco-wekiwa-springs",
+      "title": "Wekiwa Springs State Park",
+      "category": "nature_spot",
+      "summary": "Clear spring pool for swimming plus kayak and canoe rentals down the Wekiva River north of the city.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Wekiwa Springs State Park, Orlando",
+      "lat": 28.71161,
+      "lon": -81.46075,
+      "verified": {
+        "source": "overture",
+        "id": "857f43bc-159d-467d-b668-555fcc82283d",
+        "name": "Wekiva Springs State Park",
+        "distanceM": 49,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 28.712,
+        "authorLon": -81.461
+      }
+    },
+    {
+      "id": "pick-mco-blue-spring",
+      "title": "Blue Spring State Park",
+      "category": "nature_spot",
+      "summary": "Winter refuge for hundreds of manatees in a clear spring run; a boardwalk follows it to the boil.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Blue Spring State Park, Orlando",
+      "dayTrip": true,
+      "lat": 28.9453,
+      "lon": -81.338,
+      "verified": {
+        "source": "overture",
+        "id": "10b29a81-f943-40e5-8506-90d260fc03c9",
+        "name": "Blue Spring State Park",
+        "distanceM": 272,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.947,
+        "authorLon": -81.34
+      }
+    },
+    {
+      "id": "pick-mco-the-wheel",
+      "title": "The Wheel at ICON Park",
+      "category": "viewpoint",
+      "summary": "400-foot observation wheel on International Drive, with views as far as the theme parks on a clear evening.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "The Wheel at ICON Park, Orlando",
+      "lat": 28.443,
+      "lon": -81.468,
+      "verified": null
+    },
+    {
+      "id": "pick-mco-disney-springs",
+      "title": "Disney Springs",
+      "category": "shopping",
+      "summary": "Waterfront district of shops, restaurants and bars at Walt Disney World, free to enter with no park ticket.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Disney Springs, Orlando",
+      "lat": 28.37056,
+      "lon": -81.51937,
+      "verified": {
+        "source": "overture",
+        "id": "c374422f-c247-41da-bd14-124044825e4d",
+        "name": "Disney Springs",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.371,
+        "authorLon": -81.519
+      }
+    },
+    {
+      "id": "pick-mco-park-avenue-winter-park",
+      "title": "Park Avenue",
+      "category": "shopping",
+      "summary": "Winter Park's brick-paved main street of boutiques and cafés facing Central Park and its Sunday market lawn.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Park Avenue, Winter Park, Florida",
+      "lat": 28.59731,
+      "lon": -81.35085,
+      "verified": {
+        "source": "overture",
+        "id": "b78486be-03c7-428f-ae50-c50575047ecb",
+        "name": "Park Avenue",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.597,
+        "authorLon": -81.351
+      }
+    },
+    {
+      "id": "pick-mco-east-end-market",
+      "title": "East End Market",
+      "category": "street_food",
+      "summary": "Audubon Park food hall with local stalls and a demonstration garden, a short drive from downtown.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "East End Market, Orlando",
+      "lat": 28.56835,
+      "lon": -81.34377,
+      "verified": {
+        "source": "overture",
+        "id": "047a7b94-ebd6-411d-bb99-824cbbc878c7",
+        "name": "East End Market",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.567,
+        "authorLon": -81.346
+      }
+    },
+    {
+      "id": "pick-mco-mills-50",
+      "title": "Mills 50",
+      "category": "street_food",
+      "summary": "Vietnamese pho, banh mi and Asian bakeries around Mills Avenue and Colonial Drive, Orlando's Little Saigon.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mills 50 District, Orlando",
+      "lat": 28.56188,
+      "lon": -81.36428,
+      "verified": {
+        "source": "overture",
+        "id": "6dd55a7e-6fb1-46b9-b396-2d8a9b7a6c6f",
+        "name": "The District at Mills 50",
+        "distanceM": 990,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.553,
+        "authorLon": -81.365
+      }
+    },
+    {
+      "id": "pick-mco-church-street",
+      "title": "Church Street",
+      "category": "nightlife",
+      "summary": "Brick-paved downtown block of bars and clubs by the old railway station, busiest on weekend nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Church Street Station, Orlando",
+      "lat": 28.53916,
+      "lon": -81.3808,
+      "verified": {
+        "source": "overture",
+        "id": "6de4b74d-03e4-4b22-801d-67f8ec166b99",
+        "name": "Sunrail Church Street Station",
+        "distanceM": 122,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 28.54,
+        "authorLon": -81.38
+      }
+    },
+    {
+      "id": "pick-mco-kia-center",
+      "title": "Kia Center",
+      "category": "sports_venue",
+      "summary": "Downtown arena of the Orlando Magic NBA team, also hosting big touring concerts.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kia Center, Orlando",
+      "lat": 28.53916,
+      "lon": -81.38385,
+      "verified": {
+        "source": "overture",
+        "id": "0b3fe13b-4f60-4cb6-90b2-95c5a81a294a",
+        "name": "Kia Center",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 28.539,
+        "authorLon": -81.384
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mco-downtown",
+      "name": "Downtown Orlando",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 28.541,
+      "lon": -81.379
+    },
+    {
+      "id": "area-mco-international-drive",
+      "name": "International Drive",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 28.446,
+      "lon": -81.469
+    },
+    {
+      "id": "area-mco-lake-buena-vista",
+      "name": "Lake Buena Vista",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 28.379,
+      "lon": -81.513
+    },
+    {
+      "id": "area-mco-winter-park",
+      "name": "Winter Park",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 28.597,
+      "lon": -81.351
+    }
+  ]
+}

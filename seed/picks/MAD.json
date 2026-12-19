@@ -1,0 +1,456 @@
+{
+  "city": "MAD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mad-prado",
+      "title": "Prado Museum",
+      "nameLocal": "Museo del Prado",
+      "category": "museum",
+      "summary": "Velázquez's Las Meninas, Goya's black paintings and Bosch's Garden of Earthly Delights; plan the rooms you want before going.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Museo del Prado, Madrid",
+      "lat": 40.414,
+      "lon": -3.692
+    },
+    {
+      "id": "pick-mad-reina-sofia",
+      "title": "Reina Sofía Museum",
+      "nameLocal": "Museo Nacional Centro de Arte Reina Sofía",
+      "category": "museum",
+      "summary": "Spain's modern art museum, built around Picasso's Guernica, with Dalí and Miró in a former hospital with glass lifts.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Museo Nacional Centro de Arte Reina Sofía, Madrid",
+      "lat": 40.408,
+      "lon": -3.694
+    },
+    {
+      "id": "pick-mad-thyssen",
+      "title": "Thyssen-Bornemisza Museum",
+      "nameLocal": "Museo Nacional Thyssen-Bornemisza",
+      "category": "museum",
+      "summary": "A private collection walked in chronological order from Italian primitives to Pop Art, filling the gaps between the Prado and Reina Sofía.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Museo Nacional Thyssen-Bornemisza, Madrid",
+      "lat": 40.416,
+      "lon": -3.695
+    },
+    {
+      "id": "pick-mad-royal-palace",
+      "title": "Royal Palace",
+      "nameLocal": "Palacio Real de Madrid",
+      "category": "castle_palace",
+      "summary": "The official royal residence, with a throne room, a Stradivarius quartet and the Royal Armoury; the Sabatini Gardens are free.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Palacio Real de Madrid, Madrid",
+      "lat": 40.418,
+      "lon": -3.714
+    },
+    {
+      "id": "pick-mad-plaza-mayor",
+      "title": "Plaza Mayor",
+      "category": "historic_site",
+      "summary": "A 17th-century arcaded square once used for bullfights and trials; the squid-sandwich bars sit in the lanes just off it.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Mayor, Madrid",
+      "lat": 40.4155,
+      "lon": -3.7074
+    },
+    {
+      "id": "pick-mad-retiro",
+      "title": "Retiro Park",
+      "nameLocal": "Parque del Buen Retiro",
+      "category": "park_garden",
+      "summary": "Madrid's great park, with rowing boats on the Estanque, the glass Palacio de Cristal and a rose garden in May.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque del Buen Retiro, Madrid",
+      "lat": 40.415,
+      "lon": -3.684
+    },
+    {
+      "id": "pick-mad-temple-of-debod",
+      "title": "Temple of Debod",
+      "nameLocal": "Templo de Debod",
+      "category": "historic_site",
+      "summary": "A 2nd-century BC Egyptian temple rebuilt on a ridge above the Casa de Campo; the park around it is the city's sunset spot.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Templo de Debod, Madrid",
+      "lat": 40.424,
+      "lon": -3.718
+    },
+    {
+      "id": "pick-mad-madrid-rio",
+      "title": "Madrid Río",
+      "category": "park_garden",
+      "summary": "A long riverside park built over a buried motorway, with bike paths, playgrounds and bridges along the Manzanares.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Madrid Río, Madrid",
+      "lat": 40.402,
+      "lon": -3.718
+    },
+    {
+      "id": "pick-mad-sorolla",
+      "title": "Sorolla Museum",
+      "nameLocal": "Museo Sorolla",
+      "category": "museum",
+      "summary": "The painter's own house and Andalusian-style garden, hung with his bright beach scenes exactly as he lived among them.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Sorolla, Madrid",
+      "lat": 40.435,
+      "lon": -3.692
+    },
+    {
+      "id": "pick-mad-circulo-rooftop",
+      "title": "Círculo de Bellas Artes Rooftop",
+      "nameLocal": "Azotea del Círculo de Bellas Artes",
+      "category": "viewpoint",
+      "summary": "A rooftop terrace on an arts centre over Calle Alcalá, looking straight at the Metrópolis building dome and Gran Vía.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Azotea del Círculo de Bellas Artes, Madrid",
+      "lat": 40.418,
+      "lon": -3.697
+    },
+    {
+      "id": "pick-mad-bernabeu",
+      "title": "Santiago Bernabéu Stadium",
+      "nameLocal": "Estadio Santiago Bernabéu",
+      "category": "sports_venue",
+      "summary": "Real Madrid's rebuilt stadium; the tour covers the trophy museum, dressing rooms and a panoramic walk above the pitch.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Estadio Santiago Bernabéu, Madrid",
+      "lat": 40.453,
+      "lon": -3.688
+    },
+    {
+      "id": "pick-mad-teatro-real",
+      "title": "Teatro Real",
+      "category": "performance",
+      "summary": "The national opera house facing the Royal Palace; guided tours run by day, and the season mixes classics with new staging.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Real, Madrid",
+      "lat": 40.418,
+      "lon": -3.711
+    },
+    {
+      "id": "pick-mad-corral-de-la-moreria",
+      "title": "Corral de la Morería",
+      "category": "performance",
+      "summary": "A flamenco tablao running since 1956 near the Viaducto, with dinner seating close to the stage; book the later show.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Corral de la Morería, Madrid",
+      "lat": 40.4128,
+      "lon": -3.7147
+    },
+    {
+      "id": "pick-mad-mercado-san-miguel",
+      "title": "Mercado de San Miguel",
+      "category": "street_food",
+      "summary": "An iron-and-glass 1916 market hall turned into tapas stalls, busy with oysters, croquetas and vermouth by the glass.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Miguel, Madrid",
+      "lat": 40.4154,
+      "lon": -3.709
+    },
+    {
+      "id": "pick-mad-mercado-san-anton",
+      "title": "Mercado de San Antón",
+      "category": "market",
+      "summary": "A Chueca market with produce stalls downstairs, tapas counters above and a rooftop terrace bar.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Antón, Madrid",
+      "lat": 40.4214,
+      "lon": -3.6979
+    },
+    {
+      "id": "pick-mad-cava-baja",
+      "title": "Calle de la Cava Baja",
+      "category": "street_food",
+      "summary": "La Latina's tavern street, where tapas bars and old inns line both sides; the Sunday crawl after the Rastro is a local habit.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle de la Cava Baja, Madrid",
+      "lat": 40.4122,
+      "lon": -3.7085
+    },
+    {
+      "id": "pick-mad-san-gines",
+      "title": "Chocolatería San Ginés",
+      "category": "dessert_bakery",
+      "summary": "Churros and thick hot chocolate served since 1894 in a passage off Calle Arenal, busiest after midnight.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Chocolatería San Ginés, Madrid",
+      "lat": 40.4169,
+      "lon": -3.7068
+    },
+    {
+      "id": "pick-mad-botin",
+      "title": "Sobrino de Botín",
+      "category": "restaurant",
+      "summary": "A restaurant open since 1725 and listed as the world's oldest, known for suckling pig roasted in its original wood oven.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sobrino de Botín, Madrid",
+      "lat": 40.4141,
+      "lon": -3.7081
+    },
+    {
+      "id": "pick-mad-el-rastro",
+      "title": "El Rastro",
+      "category": "market",
+      "summary": "A huge Sunday-morning flea market spilling down Ribera de Curtidores, with antiques shops open in the side streets too.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "El Rastro, Madrid",
+      "lat": 40.4087,
+      "lon": -3.7075
+    },
+    {
+      "id": "pick-mad-gran-via",
+      "title": "Gran Vía",
+      "category": "shopping",
+      "summary": "The early-20th-century boulevard of grand facades, flagship stores and theatres showing Spanish versions of musicals.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Gran Vía, Madrid",
+      "lat": 40.42,
+      "lon": -3.705
+    },
+    {
+      "id": "pick-mad-dos-de-mayo",
+      "title": "Plaza del Dos de Mayo",
+      "category": "nightlife",
+      "summary": "The heart of Malasaña, where terraces fill at dusk and the surrounding streets are packed with bars and indie clubs.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza del Dos de Mayo, Madrid",
+      "lat": 40.4268,
+      "lon": -3.7047
+    },
+    {
+      "id": "pick-mad-toledo",
+      "title": "Toledo",
+      "category": "historic_site",
+      "summary": "A hilltop city of churches, synagogues and mosques inside a bend of the Tagus; the high-speed train takes about half an hour.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Toledo",
+      "dayTrip": true,
+      "lat": 39.857,
+      "lon": -4.024
+    },
+    {
+      "id": "pick-mad-segovia",
+      "title": "Segovia",
+      "category": "historic_site",
+      "summary": "A Roman aqueduct, a cathedral and a fairy-tale Alcázar on one ridge; stay for roast suckling pig at lunch.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Segovia",
+      "dayTrip": true,
+      "lat": 40.948,
+      "lon": -4.118
+    },
+    {
+      "id": "pick-mad-el-escorial",
+      "title": "Monastery of El Escorial",
+      "nameLocal": "Real Monasterio de San Lorenzo de El Escorial",
+      "category": "castle_palace",
+      "summary": "Philip II's granite monastery-palace at the foot of the Guadarrama, with royal tombs and a frescoed library.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Real Monasterio de San Lorenzo de El Escorial",
+      "dayTrip": true,
+      "lat": 40.589,
+      "lon": -4.148
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mad-sol-centro",
+      "name": "Sol and Centro",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 40.417,
+      "lon": -3.704
+    },
+    {
+      "id": "area-mad-la-latina",
+      "name": "La Latina",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 40.411,
+      "lon": -3.709
+    },
+    {
+      "id": "area-mad-malasana",
+      "name": "Malasaña",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 40.426,
+      "lon": -3.704
+    },
+    {
+      "id": "area-mad-barrio-de-las-letras",
+      "name": "Barrio de las Letras",
+      "vibes": [
+        "culture",
+        "food",
+        "central"
+      ],
+      "lat": 40.414,
+      "lon": -3.698
+    }
+  ]
+}

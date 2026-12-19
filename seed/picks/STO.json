@@ -1,0 +1,423 @@
+{
+  "city": "STO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sto-gamla-stan",
+      "title": "Gamla Stan",
+      "nameLocal": "Gamla stan",
+      "category": "historic_site",
+      "summary": "The medieval island core of narrow lanes and ochre merchant houses around Stortorget; wander off Västerlånggatan for quiet.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gamla stan, Stockholm",
+      "lat": 59.325,
+      "lon": 18.071
+    },
+    {
+      "id": "pick-sto-vasa-museum",
+      "title": "Vasa Museum",
+      "nameLocal": "Vasamuseet",
+      "category": "museum",
+      "summary": "A 17th-century warship that sank on its maiden voyage and was raised almost whole, shown in a hall built around it.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 29,
+      "mapsQuery": "Vasamuseet, Stockholm",
+      "lat": 59.328,
+      "lon": 18.091
+    },
+    {
+      "id": "pick-sto-skansen",
+      "title": "Skansen",
+      "category": "museum",
+      "summary": "An open-air museum of old Swedish farmsteads and town streets, with Nordic animals like elk and bears on Djurgården.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Skansen, Stockholm",
+      "lat": 59.326,
+      "lon": 18.104
+    },
+    {
+      "id": "pick-sto-abba-museum",
+      "title": "ABBA The Museum",
+      "category": "museum",
+      "summary": "Costumes, studio recreations and karaoke booths where you can sing as the fifth member of the band; hugely fun for fans.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "ABBA The Museum, Stockholm",
+      "lat": 59.325,
+      "lon": 18.096
+    },
+    {
+      "id": "pick-sto-fotografiska",
+      "title": "Fotografiska",
+      "category": "gallery",
+      "summary": "Photography exhibitions in an Art Nouveau customs house on the Södermalm shore, with a top-floor café over the water.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Fotografiska, Stockholm",
+      "lat": 59.318,
+      "lon": 18.085
+    },
+    {
+      "id": "pick-sto-royal-palace",
+      "title": "Royal Palace",
+      "nameLocal": "Kungliga slottet",
+      "category": "castle_palace",
+      "summary": "One of Europe's largest palaces, with state apartments and the Treasury; the changing of the guard happens in the outer courtyard.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 26,
+      "mapsQuery": "Kungliga slottet, Stockholm",
+      "lat": 59.327,
+      "lon": 18.072
+    },
+    {
+      "id": "pick-sto-city-hall",
+      "title": "Stockholm City Hall",
+      "nameLocal": "Stadshuset",
+      "category": "landmark",
+      "summary": "The brick tower hall of the Nobel banquet, with a gold-mosaic room seen on guided tours; climb the tower for the view.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Stadshuset, Stockholm",
+      "lat": 59.327,
+      "lon": 18.054
+    },
+    {
+      "id": "pick-sto-moderna-museet",
+      "title": "Moderna Museet",
+      "nameLocal": "Moderna museet",
+      "category": "gallery",
+      "summary": "Modern art on Skeppsholmen from Picasso and Dalí to Swedish artists, with sculptures by Niki de Saint Phalle outside.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Moderna museet, Stockholm",
+      "lat": 59.326,
+      "lon": 18.085
+    },
+    {
+      "id": "pick-sto-nobel-prize-museum",
+      "title": "Nobel Prize Museum",
+      "nameLocal": "Nobelprismuseet",
+      "category": "museum",
+      "summary": "A compact museum on Stortorget about the prize and its laureates, in the old Stock Exchange building.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Nobelprismuseet, Stockholm",
+      "lat": 59.325,
+      "lon": 18.071
+    },
+    {
+      "id": "pick-sto-drottningholm",
+      "title": "Drottningholm Palace",
+      "nameLocal": "Drottningholms slott",
+      "category": "castle_palace",
+      "summary": "The royal family's home on Lovön, with Baroque gardens and an 18th-century court theatre; summer boats go from City Hall.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Drottningholms slott, Stockholm",
+      "lat": 59.322,
+      "lon": 17.886
+    },
+    {
+      "id": "pick-sto-kungstradgarden-station",
+      "title": "Kungsträdgården Metro Station",
+      "nameLocal": "Kungsträdgården tunnelbanestation",
+      "category": "gallery",
+      "summary": "The blue-line station painted as an excavated garden in green and red; Stockholm's metro is called the world's longest gallery.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kungsträdgården tunnelbanestation, Stockholm",
+      "lat": 59.331,
+      "lon": 18.073
+    },
+    {
+      "id": "pick-sto-djurgarden",
+      "title": "Djurgården",
+      "category": "park_garden",
+      "summary": "A green royal island of oak meadows and waterside paths, home to the main museums; rent a bike or canoe at the bridge.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Djurgården, Stockholm",
+      "lat": 59.326,
+      "lon": 18.115
+    },
+    {
+      "id": "pick-sto-monteliusvagen",
+      "title": "Monteliusvägen",
+      "category": "viewpoint",
+      "summary": "A cliff-top walking path on Södermalm with a view over Riddarfjärden to City Hall and Gamla Stan; best at sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Monteliusvägen, Stockholm",
+      "lat": 59.321,
+      "lon": 18.063
+    },
+    {
+      "id": "pick-sto-langholmen",
+      "title": "Långholmen",
+      "category": "park_garden",
+      "summary": "A wooded island with a former prison turned hotel, small swimming beaches and rock ledges along the shore.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Långholmen, Stockholm",
+      "lat": 59.32,
+      "lon": 18.03
+    },
+    {
+      "id": "pick-sto-vaxholm",
+      "title": "Vaxholm",
+      "category": "nature_spot",
+      "summary": "An archipelago town of wooden summer houses and a fortress, an hour by ferry from Strömkajen through the islands.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Vaxholm, Stockholm",
+      "lat": 59.402,
+      "lon": 18.351,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-sto-ostermalms-saluhall",
+      "title": "Östermalms Saluhall",
+      "nameLocal": "Östermalms saluhall",
+      "category": "market",
+      "summary": "A 19th-century food hall of fishmongers, cheese and game counters; eat shrimp sandwiches or herring at the stalls.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Östermalms saluhall, Stockholm",
+      "lat": 59.336,
+      "lon": 18.078
+    },
+    {
+      "id": "pick-sto-hotorgshallen",
+      "title": "Hötorgshallen",
+      "category": "market",
+      "summary": "A basement food hall under Hötorget's outdoor fruit market, with Middle Eastern and Swedish delis and lunch counters.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hötorgshallen, Stockholm",
+      "lat": 59.335,
+      "lon": 18.063
+    },
+    {
+      "id": "pick-sto-vete-katten",
+      "title": "Vete-Katten",
+      "category": "dessert_bakery",
+      "summary": "A konditori open since 1928 where Stockholmers take fika with cinnamon buns and princess cake in old-fashioned rooms.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Vete-Katten, Stockholm",
+      "lat": 59.336,
+      "lon": 18.062
+    },
+    {
+      "id": "pick-sto-rosendals-tradgard",
+      "title": "Rosendals Trädgård",
+      "nameLocal": "Rosendals trädgård",
+      "category": "cafe",
+      "summary": "An organic garden on Djurgården with a greenhouse café and bakery; eat among the fruit trees in summer.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Rosendals trädgård, Stockholm",
+      "lat": 59.327,
+      "lon": 18.116
+    },
+    {
+      "id": "pick-sto-sofo",
+      "title": "SoFo",
+      "category": "shopping",
+      "summary": "The blocks south of Folkungagatan on Södermalm with vintage, design and record shops and cafés around Nytorget.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "SoFo, Stockholm",
+      "lat": 59.313,
+      "lon": 18.077
+    },
+    {
+      "id": "pick-sto-centralbadet",
+      "title": "Centralbadet",
+      "category": "onsen_spa",
+      "summary": "An Art Nouveau bathhouse from 1904 with a pool, saunas and a garden courtyard, a short walk from Hötorget.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Centralbadet, Stockholm",
+      "lat": 59.335,
+      "lon": 18.059
+    },
+    {
+      "id": "pick-sto-stureplan",
+      "title": "Stureplan",
+      "category": "nightlife",
+      "summary": "The square at the heart of Östermalm's upmarket club and cocktail-bar district, with dress codes and queues at weekends.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Stureplan, Stockholm",
+      "lat": 59.336,
+      "lon": 18.074
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sto-norrmalm",
+      "name": "Norrmalm",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 59.334,
+      "lon": 18.062
+    },
+    {
+      "id": "area-sto-gamla-stan",
+      "name": "Gamla Stan",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 59.325,
+      "lon": 18.071
+    },
+    {
+      "id": "area-sto-sodermalm",
+      "name": "Södermalm",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 59.315,
+      "lon": 18.072
+    },
+    {
+      "id": "area-sto-ostermalm",
+      "name": "Östermalm",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 59.338,
+      "lon": 18.083
+    }
+  ]
+}

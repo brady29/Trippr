@@ -1,0 +1,453 @@
+{
+  "city": "LIS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lis-belem-tower",
+      "title": "Belém Tower",
+      "nameLocal": "Torre de Belém",
+      "category": "historic_site",
+      "summary": "A 16th-century fortress on the Tagus, carved with ropes and armillary spheres; the queue is shortest at opening.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Torre de Belém, Lisbon",
+      "lat": 38.692,
+      "lon": -9.216
+    },
+    {
+      "id": "pick-lis-jeronimos",
+      "title": "Jerónimos Monastery",
+      "nameLocal": "Mosteiro dos Jerónimos",
+      "category": "place_of_worship",
+      "summary": "A Manueline monastery with a lacework stone cloister and Vasco da Gama's tomb in the church, which is free.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Mosteiro dos Jerónimos, Lisbon",
+      "lat": 38.698,
+      "lon": -9.206
+    },
+    {
+      "id": "pick-lis-padrao",
+      "title": "Monument to the Discoveries",
+      "nameLocal": "Padrão dos Descobrimentos",
+      "category": "monument",
+      "summary": "A 52 m riverside monument shaped like a caravel prow; the lift to the top looks down on a giant compass rose.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Padrão dos Descobrimentos, Lisbon",
+      "lat": 38.6936,
+      "lon": -9.2057
+    },
+    {
+      "id": "pick-lis-pasteis-de-belem",
+      "title": "Pastéis de Belém",
+      "category": "dessert_bakery",
+      "summary": "The bakery making custard tarts since 1837 to a secret recipe; skip the takeaway queue and eat in the tiled rooms.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pastéis de Belém, Lisbon",
+      "lat": 38.6975,
+      "lon": -9.2032
+    },
+    {
+      "id": "pick-lis-sao-jorge-castle",
+      "title": "São Jorge Castle",
+      "nameLocal": "Castelo de São Jorge",
+      "category": "castle_palace",
+      "summary": "A Moorish castle on the highest hill of the old city, with ramparts and the broadest view across the Baixa and river.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Castelo de São Jorge, Lisbon",
+      "lat": 38.7139,
+      "lon": -9.1335
+    },
+    {
+      "id": "pick-lis-alfama",
+      "title": "Alfama",
+      "category": "historic_site",
+      "summary": "The oldest quarter of stairways, laundry lines and fado houses tumbling from the castle to the river.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Alfama, Lisbon",
+      "lat": 38.7115,
+      "lon": -9.13
+    },
+    {
+      "id": "pick-lis-senhora-do-monte",
+      "title": "Miradouro da Senhora do Monte",
+      "category": "viewpoint",
+      "summary": "The highest viewpoint in the city, looking over the castle, Baixa and river, and quieter than Graça's main terrace.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Miradouro da Senhora do Monte, Lisbon",
+      "lat": 38.719,
+      "lon": -9.1328
+    },
+    {
+      "id": "pick-lis-sao-pedro-de-alcantara",
+      "title": "Miradouro de São Pedro de Alcântara",
+      "category": "viewpoint",
+      "summary": "A garden terrace at the top of the Glória funicular, facing the castle across the Baixa valley.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Miradouro de São Pedro de Alcântara, Lisbon",
+      "lat": 38.7155,
+      "lon": -9.144
+    },
+    {
+      "id": "pick-lis-tram-28",
+      "title": "Tram 28",
+      "nameLocal": "Elétrico 28",
+      "category": "tour",
+      "summary": "The yellow tram that rattles through Graça, Alfama and Estrela; board at Martim Moniz early to get a seat.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Elétrico 28, Lisbon",
+      "lat": 38.716,
+      "lon": -9.1365
+    },
+    {
+      "id": "pick-lis-praca-do-comercio",
+      "title": "Praça do Comércio",
+      "category": "landmark",
+      "summary": "The riverfront square rebuilt after the 1755 earthquake; walk up the Rua Augusta arch for a view down the Baixa grid.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praça do Comércio, Lisbon",
+      "lat": 38.7075,
+      "lon": -9.1365
+    },
+    {
+      "id": "pick-lis-gulbenkian",
+      "title": "Calouste Gulbenkian Museum",
+      "nameLocal": "Museu Calouste Gulbenkian",
+      "category": "museum",
+      "summary": "An oil magnate's collection from Egyptian art to Lalique jewellery, set in a modernist park with ponds.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Museu Calouste Gulbenkian, Lisbon",
+      "lat": 38.7375,
+      "lon": -9.1545
+    },
+    {
+      "id": "pick-lis-tile-museum",
+      "title": "National Tile Museum",
+      "nameLocal": "Museu Nacional do Azulejo",
+      "category": "museum",
+      "summary": "Five centuries of Portuguese azulejos in a former convent, including a tiled panorama of Lisbon before 1755.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museu Nacional do Azulejo, Lisbon",
+      "lat": 38.7247,
+      "lon": -9.1137
+    },
+    {
+      "id": "pick-lis-oceanarium",
+      "title": "Lisbon Oceanarium",
+      "nameLocal": "Oceanário de Lisboa",
+      "category": "aquarium_zoo",
+      "summary": "A huge central ocean tank surrounded by four coastal habitats, with sea otters, rays and sunfish; at Parque das Nações.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 37,
+      "mapsQuery": "Oceanário de Lisboa, Lisbon",
+      "lat": 38.7635,
+      "lon": -9.0937
+    },
+    {
+      "id": "pick-lis-time-out-market",
+      "title": "Time Out Market",
+      "nameLocal": "Mercado da Ribeira",
+      "category": "street_food",
+      "summary": "The 1892 Ribeira market hall turned into a food court of stalls from well-known Lisbon chefs and bakeries.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado da Ribeira, Lisbon",
+      "lat": 38.7068,
+      "lon": -9.1458
+    },
+    {
+      "id": "pick-lis-cervejaria-ramiro",
+      "title": "Cervejaria Ramiro",
+      "category": "restaurant",
+      "summary": "A seafood beer hall open since 1956, serving garlic prawns and clams; finish with a steak sandwich, as locals do.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Cervejaria Ramiro, Lisbon",
+      "lat": 38.7205,
+      "lon": -9.1355
+    },
+    {
+      "id": "pick-lis-ginjinha",
+      "title": "A Ginjinha",
+      "category": "bar",
+      "summary": "A one-counter bar on Largo de São Domingos pouring cherry liqueur shots since 1840, drunk standing in the square.",
+      "durationMin": 15,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "A Ginjinha, Lisbon",
+      "lat": 38.7142,
+      "lon": -9.1385
+    },
+    {
+      "id": "pick-lis-tasca-do-chico",
+      "title": "Tasca do Chico",
+      "category": "performance",
+      "summary": "A tiny Bairro Alto tavern where amateur and professional singers take turns at fado; arrive early.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Tasca do Chico, Lisbon",
+      "lat": 38.7125,
+      "lon": -9.1448
+    },
+    {
+      "id": "pick-lis-bairro-alto",
+      "title": "Bairro Alto",
+      "category": "nightlife",
+      "summary": "A grid of narrow streets where the bars spill into the lanes at night and drinks are carried outside.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bairro Alto, Lisbon",
+      "lat": 38.713,
+      "lon": -9.1455
+    },
+    {
+      "id": "pick-lis-pink-street",
+      "title": "Pink Street",
+      "nameLocal": "Rua Nova do Carvalho",
+      "category": "nightlife",
+      "summary": "A pink-painted street in Cais do Sodré lined with bars and clubs in old sailors' haunts, busiest after midnight.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rua Nova do Carvalho, Lisbon",
+      "lat": 38.707,
+      "lon": -9.144
+    },
+    {
+      "id": "pick-lis-feira-da-ladra",
+      "title": "Feira da Ladra",
+      "category": "market",
+      "summary": "A flea market behind São Vicente de Fora on Tuesday and Saturday mornings, selling tiles, records and odds and ends.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Feira da Ladra, Lisbon",
+      "lat": 38.7155,
+      "lon": -9.126
+    },
+    {
+      "id": "pick-lis-lx-factory",
+      "title": "LX Factory",
+      "category": "shopping",
+      "summary": "A former textile mill under the 25 de Abril bridge, filled with design shops, a bookshop and cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "LX Factory, Lisbon",
+      "lat": 38.7034,
+      "lon": -9.1785
+    },
+    {
+      "id": "pick-lis-livraria-bertrand",
+      "title": "Livraria Bertrand",
+      "category": "shopping",
+      "summary": "A Chiado bookshop open since 1732, recognised as the oldest operating bookshop in the world.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Livraria Bertrand, Lisbon",
+      "lat": 38.7108,
+      "lon": -9.1418
+    },
+    {
+      "id": "pick-lis-pena-palace",
+      "title": "Pena Palace",
+      "nameLocal": "Palácio Nacional da Pena",
+      "category": "castle_palace",
+      "summary": "A hilltop palace painted yellow and red above Sintra, with romantic forest gardens; take the train from Rossio.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Palácio Nacional da Pena",
+      "dayTrip": true,
+      "lat": 38.7876,
+      "lon": -9.3906
+    },
+    {
+      "id": "pick-lis-cascais",
+      "title": "Cascais",
+      "category": "beach",
+      "summary": "A seaside town with sandy coves and a cliff walk to the Boca do Inferno rock arch, by train along the coast.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cascais",
+      "dayTrip": true,
+      "lat": 38.6979,
+      "lon": -9.4215
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lis-baixa",
+      "name": "Baixa and Chiado",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 38.711,
+      "lon": -9.139
+    },
+    {
+      "id": "area-lis-alfama",
+      "name": "Alfama",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 38.712,
+      "lon": -9.13
+    },
+    {
+      "id": "area-lis-principe-real",
+      "name": "Príncipe Real",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 38.717,
+      "lon": -9.149
+    },
+    {
+      "id": "area-lis-cais-do-sodre",
+      "name": "Cais do Sodré",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 38.706,
+      "lon": -9.144
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "city": "VCA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vca-cai-rang-floating-market",
+      "title": "Cai Rang Floating Market",
+      "nameLocal": "Chợ nổi Cái Răng",
+      "category": "market",
+      "summary": "The Mekong Delta's largest floating market, where boats hang samples of produce from poles; go at dawn by boat from Ninh Kieu.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Chợ nổi Cái Răng, Can Tho",
+      "lat": 10.001,
+      "lon": 105.747
+    },
+    {
+      "id": "pick-vca-phong-dien-floating-market",
+      "title": "Phong Dien Floating Market",
+      "nameLocal": "Chợ nổi Phong Điền",
+      "category": "market",
+      "summary": "A smaller, more local floating market upriver, usually combined with a boat trip through orchard canals.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chợ nổi Phong Điền, Can Tho",
+      "lat": 9.998,
+      "lon": 105.675
+    },
+    {
+      "id": "pick-vca-ninh-kieu-wharf",
+      "title": "Ninh Kieu Wharf",
+      "nameLocal": "Bến Ninh Kiều",
+      "category": "landmark",
+      "summary": "The riverside promenade with the Ho Chi Minh statue where boat trips start and the city strolls in the evening breeze.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bến Ninh Kiều, Can Tho",
+      "lat": 10.034,
+      "lon": 105.788
+    },
+    {
+      "id": "pick-vca-walking-bridge",
+      "title": "Ninh Kieu Pedestrian Bridge",
+      "nameLocal": "Cầu đi bộ Ninh Kiều",
+      "category": "landmark",
+      "summary": "A lotus-shaped footbridge across the Can Tho River that lights up in changing colours after dark.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu đi bộ Ninh Kiều, Can Tho",
+      "lat": 10.032,
+      "lon": 105.79
+    },
+    {
+      "id": "pick-vca-night-market",
+      "title": "Ninh Kieu Night Market",
+      "nameLocal": "Chợ đêm Ninh Kiều",
+      "category": "street_food",
+      "summary": "An evening market by the wharf with snack stalls, grilled seafood and sweet soups.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm Ninh Kiều, Can Tho",
+      "lat": 10.032,
+      "lon": 105.787
+    },
+    {
+      "id": "pick-vca-old-market",
+      "title": "Can Tho Ancient Market",
+      "nameLocal": "Chợ cổ Cần Thơ",
+      "category": "market",
+      "summary": "A restored market hall from the early 1900s on the riverfront, with handicraft stalls and a small food area.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ cổ Cần Thơ, Can Tho",
+      "lat": 10.034,
+      "lon": 105.788
+    },
+    {
+      "id": "pick-vca-ong-pagoda",
+      "title": "Ong Pagoda",
+      "nameLocal": "Chùa Ông",
+      "category": "temple_shrine",
+      "summary": "A Cantonese assembly hall from 1894 on the riverfront, its hall filled with incense coils and carved altars.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Ông, Can Tho",
+      "lat": 10.034,
+      "lon": 105.787
+    },
+    {
+      "id": "pick-vca-munirangsyaram",
+      "title": "Munirangsyaram Pagoda",
+      "nameLocal": "Chùa Munirangsyaram",
+      "category": "temple_shrine",
+      "summary": "A Khmer Theravada temple in the city centre with gilded roofs and nagas, serving the delta's Khmer community.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Munirangsyaram, Can Tho",
+      "lat": 10.03,
+      "lon": 105.78
+    },
+    {
+      "id": "pick-vca-binh-thuy-house",
+      "title": "Binh Thuy Ancient House",
+      "nameLocal": "Nhà cổ Bình Thủy",
+      "category": "historic_site",
+      "summary": "An 1870 family mansion mixing French and Vietnamese design, with tiled floors, carved wood and a bonsai garden.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Nhà cổ Bình Thủy, Can Tho",
+      "lat": 10.072,
+      "lon": 105.751
+    },
+    {
+      "id": "pick-vca-can-tho-museum",
+      "title": "Can Tho Museum",
+      "nameLocal": "Bảo tàng Thành phố Cần Thơ",
+      "category": "museum",
+      "summary": "A city museum on Hoa Binh boulevard covering delta life, Khmer and Chinese culture and a reconstructed traditional house.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bảo tàng Thành phố Cần Thơ, Can Tho",
+      "lat": 10.033,
+      "lon": 105.782
+    },
+    {
+      "id": "pick-vca-truc-lam-phuong-nam",
+      "title": "Truc Lam Phuong Nam Monastery",
+      "nameLocal": "Thiền viện Trúc Lâm Phương Nam",
+      "category": "temple_shrine",
+      "summary": "A large Zen monastery in the Phong Dien countryside built in Ly-dynasty style, often on the way back from the floating market.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Thiền viện Trúc Lâm Phương Nam, Can Tho",
+      "lat": 10.0,
+      "lon": 105.68
+    },
+    {
+      "id": "pick-vca-my-khanh",
+      "title": "My Khanh Tourist Village",
+      "nameLocal": "Làng du lịch Mỹ Khánh",
+      "category": "tour",
+      "summary": "An orchard garden village with fruit trees, a rice-cake workshop, pig racing and boat rides, popular with families.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Làng du lịch Mỹ Khánh, Can Tho",
+      "lat": 10.023,
+      "lon": 105.717
+    },
+    {
+      "id": "pick-vca-dinner-cruise",
+      "title": "Can Tho River dinner cruise",
+      "nameLocal": "Du thuyền Ninh Kiều",
+      "category": "tour",
+      "summary": "Evening boats leave Ninh Kieu Wharf for a slow loop of the river with dinner and traditional don ca tai tu music.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Bến tàu du lịch Ninh Kiều",
+      "lat": 10.034,
+      "lon": 105.789
+    },
+    {
+      "id": "pick-vca-bang-lang-stork-garden",
+      "title": "Bang Lang Stork Sanctuary",
+      "nameLocal": "Vườn cò Bằng Lăng",
+      "category": "nature_spot",
+      "summary": "A private grove in Thot Not where thousands of storks and herons roost; climb the lookout tower at dusk.",
+      "durationMin": 360,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Vườn cò Bằng Lăng, Thốt Nốt",
+      "lat": 10.19,
+      "lon": 105.57,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vca-ninh-kieu",
+      "name": "Ninh Kieu riverside",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 10.033,
+      "lon": 105.787
+    },
+    {
+      "id": "area-vca-cai-khe",
+      "name": "Cai Khe",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 10.045,
+      "lon": 105.785
+    },
+    {
+      "id": "area-vca-cai-rang",
+      "name": "Cai Rang",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 10.005,
+      "lon": 105.755
+    }
+  ]
+}

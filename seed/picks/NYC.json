@@ -1,0 +1,719 @@
+{
+  "city": "NYC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nyc-metropolitan-museum-of-art",
+      "title": "The Metropolitan Museum of Art",
+      "category": "museum",
+      "summary": "Five thousand years of art from the Temple of Dendur to Vermeer; pick two or three wings rather than trying to see it all.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 42,
+      "mapsQuery": "The Metropolitan Museum of Art, New York",
+      "lat": 40.77943,
+      "lon": -73.96324,
+      "verified": {
+        "source": "overture",
+        "id": "f89c8c7e-4bd8-4f8f-951f-e6005441074f",
+        "name": "The Metropolitan Museum of Art",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.779,
+        "authorLon": -73.963
+      }
+    },
+    {
+      "id": "pick-nyc-moma",
+      "title": "Museum of Modern Art",
+      "category": "museum",
+      "summary": "Van Gogh's Starry Night, Monet's water lilies and Warhol's soup cans across six floors of modern and contemporary work.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 42,
+      "mapsQuery": "Museum of Modern Art, New York",
+      "lat": 40.76135,
+      "lon": -73.97768,
+      "verified": {
+        "source": "overture",
+        "id": "f2abeb7c-f075-4dd4-8b80-87fd8d982417",
+        "name": "Museum of Modern Art",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.761,
+        "authorLon": -73.978
+      }
+    },
+    {
+      "id": "pick-nyc-american-museum-of-natural-history",
+      "title": "American Museum of Natural History",
+      "category": "museum",
+      "summary": "Dinosaur halls, the hanging blue whale and the Rose Center planetarium on the Upper West Side; an easy full morning with kids.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "American Museum of Natural History, New York",
+      "lat": 40.78132,
+      "lon": -73.97398,
+      "verified": {
+        "source": "overture",
+        "id": "40b69843-9dcf-4999-b282-3ac22f8be326",
+        "name": "American Museum of Natural History",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.781,
+        "authorLon": -73.974
+      }
+    },
+    {
+      "id": "pick-nyc-the-met-cloisters",
+      "title": "The Met Cloisters",
+      "category": "museum",
+      "summary": "The Met's medieval branch in Fort Tryon Park, with the Unicorn Tapestries and cloister gardens high above the Hudson.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 42,
+      "mapsQuery": "The Met Cloisters, New York",
+      "lat": 40.86485,
+      "lon": -73.93172,
+      "verified": {
+        "source": "overture",
+        "id": "e6566bdd-ba05-4424-bb0a-803bb23f43eb",
+        "name": "The Met Cloisters",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.865,
+        "authorLon": -73.932
+      }
+    },
+    {
+      "id": "pick-nyc-statue-of-liberty",
+      "title": "Statue of Liberty",
+      "category": "monument",
+      "summary": "Ferries from Battery Park stop at Liberty Island and then Ellis Island's immigration museum; book pedestal tickets ahead.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Statue of Liberty, New York",
+      "lat": 40.69457,
+      "lon": -74.05256,
+      "verified": {
+        "source": "overture",
+        "id": "9e8e8c96-60c4-44b6-9d21-57c5fd989b29",
+        "name": "Statue Of Liberty",
+        "distanceM": 889,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.689,
+        "authorLon": -74.045
+      }
+    },
+    {
+      "id": "pick-nyc-911-memorial",
+      "title": "9/11 Memorial & Museum",
+      "category": "monument",
+      "summary": "Two reflecting pools in the footprints of the Twin Towers, with the museum underground beside the original slurry wall.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "9/11 Memorial & Museum, New York",
+      "lat": 40.71157,
+      "lon": -74.01254,
+      "verified": {
+        "source": "overture",
+        "id": "569c60c5-7ba2-4c55-b811-31c0a3cbaa38",
+        "name": "9/11 Memorial & Museum",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.711,
+        "authorLon": -74.013
+      }
+    },
+    {
+      "id": "pick-nyc-brooklyn-bridge",
+      "title": "Brooklyn Bridge",
+      "category": "landmark",
+      "summary": "Walk the 1883 bridge's raised promenade from City Hall to DUMBO for skyline views; go early before the crowds build.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brooklyn Bridge, New York",
+      "lat": 40.70596,
+      "lon": -73.99671,
+      "verified": {
+        "source": "overture",
+        "id": "ca930aec-061f-4f5c-8e2e-701f24459466",
+        "name": "Brooklyn Bridge",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.706,
+        "authorLon": -73.997
+      }
+    },
+    {
+      "id": "pick-nyc-empire-state-building",
+      "title": "Empire State Building",
+      "category": "landmark",
+      "summary": "The 1931 Art Deco tower's open-air 86th-floor deck, with exhibits on its construction on the way up.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 62,
+      "mapsQuery": "Empire State Building, New York",
+      "lat": 40.74914,
+      "lon": -73.98663,
+      "verified": {
+        "source": "overture",
+        "id": "91b41dc1-59cb-4822-af8b-bb45d3b96f42",
+        "name": "Empire State Building",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.748,
+        "authorLon": -73.986
+      }
+    },
+    {
+      "id": "pick-nyc-top-of-the-rock",
+      "title": "Top of the Rock",
+      "category": "viewpoint",
+      "summary": "Rockefeller Center's open-air decks look straight at the Empire State Building and down the length of Central Park.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Top of the Rock, New York",
+      "lat": 40.75899,
+      "lon": -73.97906,
+      "verified": {
+        "source": "overture",
+        "id": "65c91923-3a69-4c26-87f3-94d525be023f",
+        "name": "Top of the Rock",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.759,
+        "authorLon": -73.979
+      }
+    },
+    {
+      "id": "pick-nyc-grand-central-terminal",
+      "title": "Grand Central Terminal",
+      "category": "landmark",
+      "summary": "Beaux-Arts station with a constellation ceiling over the main concourse and the whispering gallery outside the Oyster Bar.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Grand Central Terminal, New York",
+      "lat": 40.75237,
+      "lon": -73.97742,
+      "verified": {
+        "source": "overture",
+        "id": "6c12a2a3-54fc-4c7c-a23a-c5d7ac9c5ba1",
+        "name": "Grand Central Terminal",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.753,
+        "authorLon": -73.977
+      }
+    },
+    {
+      "id": "pick-nyc-central-park",
+      "title": "Central Park",
+      "category": "park_garden",
+      "summary": "843 acres of lawns, lakes and paths; Bethesda Terrace, the Mall and Bow Bridge make a good loop from the south end.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Central Park, New York",
+      "lat": 40.78261,
+      "lon": -73.96555,
+      "verified": {
+        "source": "overture",
+        "id": "93e8cf9b-1ec8-48ec-ae76-87692f8252a6",
+        "name": "Central Park",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.782,
+        "authorLon": -73.966
+      }
+    },
+    {
+      "id": "pick-nyc-high-line",
+      "title": "The High Line",
+      "category": "park_garden",
+      "summary": "An elevated freight line turned planted walkway on the West Side, running from Gansevoort Street up to Hudson Yards.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The High Line, New York",
+      "lat": 40.74802,
+      "lon": -74.00476,
+      "verified": {
+        "source": "overture",
+        "id": "ff9017fe-c814-4d45-a941-2ad8f2ad16b8",
+        "name": "The High Line",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.748,
+        "authorLon": -74.005
+      }
+    },
+    {
+      "id": "pick-nyc-brooklyn-bridge-park",
+      "title": "Brooklyn Bridge Park",
+      "category": "park_garden",
+      "summary": "Waterfront piers under the Brooklyn and Manhattan bridges with lawns, Jane's Carousel and a wide view of the Manhattan skyline.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brooklyn Bridge Park, New York",
+      "lat": 40.70225,
+      "lon": -73.99587,
+      "verified": {
+        "source": "overture",
+        "id": "b83aca11-f92b-4fdb-9e21-55b6e8813b4b",
+        "name": "Brooklyn Bridge Park",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.702,
+        "authorLon": -73.996
+      }
+    },
+    {
+      "id": "pick-nyc-staten-island-ferry",
+      "title": "Staten Island Ferry",
+      "category": "tour",
+      "summary": "A free 25-minute crossing past the Statue of Liberty and the harbour; ride it at sunset and come straight back.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Staten Island Ferry, New York",
+      "lat": 40.70139,
+      "lon": -74.01311,
+      "verified": {
+        "source": "overture",
+        "id": "975e9a38-4407-4d6f-9821-bddf21d4d146",
+        "name": "Bar Staten Island Ferry Terminal",
+        "distanceM": 44,
+        "score": 0.81,
+        "release": "2026-12-16.0",
+        "authorLat": 40.701,
+        "authorLon": -74.013
+      }
+    },
+    {
+      "id": "pick-nyc-coney-island",
+      "title": "Coney Island",
+      "category": "beach",
+      "summary": "Boardwalk, beach, the 1927 Cyclone coaster and Nathan's hot dogs at the end of the subway line in south Brooklyn.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Coney Island, New York",
+      "lat": 40.57565,
+      "lon": -73.97897,
+      "verified": {
+        "source": "overture",
+        "id": "482e6345-9ccc-410b-a84c-392c5e3af203",
+        "name": "Coney Island Pizza",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.575,
+        "authorLon": -73.979
+      }
+    },
+    {
+      "id": "pick-nyc-chelsea-market",
+      "title": "Chelsea Market",
+      "category": "street_food",
+      "summary": "A former Nabisco factory turned food hall, good for tacos, lobster rolls and bakery stops right beside the High Line.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chelsea Market, New York",
+      "lat": 40.74226,
+      "lon": -74.00463,
+      "verified": {
+        "source": "overture",
+        "id": "adbcf699-096f-40f0-baed-912927f9840a",
+        "name": "Chelsea Market",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.742,
+        "authorLon": -74.006
+      }
+    },
+    {
+      "id": "pick-nyc-katzs-delicatessen",
+      "title": "Katz's Delicatessen",
+      "category": "restaurant",
+      "summary": "Lower East Side deli carving pastrami on rye since 1888; hold on to the ticket you get at the door and tip the carver.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Katz's Delicatessen, New York",
+      "lat": 40.72227,
+      "lon": -73.98741,
+      "verified": {
+        "source": "overture",
+        "id": "15c08dfa-997f-401a-b721-30305e23b91f",
+        "name": "Katz's Delicatessen",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.722,
+        "authorLon": -73.987
+      }
+    },
+    {
+      "id": "pick-nyc-essex-market",
+      "title": "Essex Market",
+      "category": "market",
+      "summary": "Lower East Side public market since 1940, now in a new building with butchers, cheese shops and cheap lunch counters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Essex Market, New York",
+      "lat": 40.718,
+      "lon": -73.9882,
+      "verified": {
+        "source": "overture",
+        "id": "ac36f46e-d1b7-4666-92f3-405bb733825f",
+        "name": "Essex Market",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.718,
+        "authorLon": -73.988
+      }
+    },
+    {
+      "id": "pick-nyc-joes-pizza",
+      "title": "Joe's Pizza",
+      "category": "restaurant",
+      "summary": "A plain cheese slice from this Greenwich Village counter, open since 1975, is the benchmark New York slice.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Joe's Pizza, 7 Carmine Street, New York",
+      "lat": 40.73058,
+      "lon": -74.00214,
+      "verified": {
+        "source": "overture",
+        "id": "145ae43a-bd91-4bc8-9e57-f096e347967e",
+        "name": "Joe's Pizza",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.731,
+        "authorLon": -74.002
+      }
+    },
+    {
+      "id": "pick-nyc-chinatown",
+      "title": "Chinatown",
+      "category": "street_food",
+      "summary": "Dumplings, roast duck and bakeries along Mott, Pell and Doyers Streets; Nom Wah Tea Parlor has served dim sum since 1920.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown, New York",
+      "lat": 40.71379,
+      "lon": -73.99735,
+      "verified": {
+        "source": "overture",
+        "id": "3fb2aaae-7647-4546-b7bc-347894cf600c",
+        "name": "E Noodle Chinatown",
+        "distanceM": 251,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 40.716,
+        "authorLon": -73.998
+      }
+    },
+    {
+      "id": "pick-nyc-arthur-avenue",
+      "title": "Arthur Avenue",
+      "category": "market",
+      "summary": "The Bronx's Little Italy: old pork stores, bakeries and the indoor Retail Market, a more local take than Mulberry Street.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Arthur Avenue, New York",
+      "lat": 40.85442,
+      "lon": -73.88496,
+      "verified": {
+        "source": "overture",
+        "id": "b8d17c91-6a77-4bd4-a490-d3a2c9b47bd6",
+        "name": "Arthur Avenue",
+        "distanceM": 263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.855,
+        "authorLon": -73.888
+      }
+    },
+    {
+      "id": "pick-nyc-broadway-theater-district",
+      "title": "Broadway Theater District",
+      "category": "performance",
+      "summary": "About 40 large theatres between 41st and 54th Streets; the TKTS booth in Times Square sells same-day discount seats.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Broadway Theater District, New York",
+      "lat": 40.75932,
+      "lon": -73.987,
+      "verified": {
+        "source": "overture",
+        "id": "3db61b12-9cef-490f-8284-a50d1e242e44",
+        "name": "Broadway Theater District Tour",
+        "distanceM": 91,
+        "score": 0.92,
+        "release": "2026-12-16.0",
+        "authorLat": 40.759,
+        "authorLon": -73.986
+      }
+    },
+    {
+      "id": "pick-nyc-village-vanguard",
+      "title": "Village Vanguard",
+      "category": "performance",
+      "summary": "A basement jazz club in the West Village running since 1935, where Coltrane and Bill Evans recorded live albums.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Village Vanguard, New York",
+      "lat": 40.73602,
+      "lon": -74.0016,
+      "verified": {
+        "source": "overture",
+        "id": "162bc5e6-5f8a-4787-8be9-b85deaabef37",
+        "name": "Village Vanguard",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.736,
+        "authorLon": -74.002
+      }
+    },
+    {
+      "id": "pick-nyc-madison-square-garden",
+      "title": "Madison Square Garden",
+      "category": "sports_venue",
+      "summary": "Knicks and Rangers home games and big concerts on top of Penn Station; a Knicks night is a city ritual.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Madison Square Garden, New York",
+      "lat": 40.75055,
+      "lon": -73.99355,
+      "verified": {
+        "source": "overture",
+        "id": "b6f9621c-192c-4c65-8bb2-8629f330ba44",
+        "name": "Madison Square Garden",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.751,
+        "authorLon": -73.993
+      }
+    },
+    {
+      "id": "pick-nyc-fifth-avenue",
+      "title": "Fifth Avenue",
+      "category": "shopping",
+      "summary": "Flagship stores from Saks to Tiffany between 49th and 60th Streets, with St. Patrick's Cathedral along the way.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Fifth Avenue, New York",
+      "lat": 40.76458,
+      "lon": -73.97229,
+      "verified": {
+        "source": "overture",
+        "id": "ad855ab4-c209-4a52-a938-5502f3616a9a",
+        "name": "Fifth Avenue",
+        "distanceM": 558,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.76,
+        "authorLon": -73.975
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nyc-midtown",
+      "name": "Midtown Manhattan",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 40.754,
+      "lon": -73.984
+    },
+    {
+      "id": "area-nyc-lower-east-side",
+      "name": "Lower East Side",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 40.716,
+      "lon": -73.986
+    },
+    {
+      "id": "area-nyc-greenwich-village",
+      "name": "Greenwich Village",
+      "vibes": [
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 40.733,
+      "lon": -74.0
+    },
+    {
+      "id": "area-nyc-williamsburg",
+      "name": "Williamsburg",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 40.714,
+      "lon": -73.957
+    },
+    {
+      "id": "area-nyc-upper-west-side",
+      "name": "Upper West Side",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 40.787,
+      "lon": -73.975
+    }
+  ]
+}

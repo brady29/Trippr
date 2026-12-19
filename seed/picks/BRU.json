@@ -1,0 +1,609 @@
+{
+  "city": "BRU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bru-grand-place",
+      "title": "Grand-Place",
+      "nameLocal": "Grote Markt",
+      "category": "historic_site",
+      "summary": "A square framed by guildhalls and the Gothic town hall, lit up after dark; every other August it is carpeted in flowers.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Grote Markt, Brussels",
+      "lat": 50.8467,
+      "lon": 4.3525,
+      "verified": {
+        "source": "overture",
+        "id": "4486f659-7d20-4f7e-8199-44135f0cd33f",
+        "name": "Grote Markt",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8467,
+        "authorLon": 4.3525
+      }
+    },
+    {
+      "id": "pick-bru-manneken-pis",
+      "title": "Manneken Pis",
+      "category": "monument",
+      "summary": "A small bronze statue of a peeing boy, dressed in one of his hundreds of costumes on many days of the year.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manneken Pis, Brussels",
+      "lat": 50.84495,
+      "lon": 4.34976,
+      "verified": {
+        "source": "overture",
+        "id": "cc1bc9de-75c0-443e-a8f3-e023ac9dfb7a",
+        "name": "Manneken Pis Cafe",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.845,
+        "authorLon": 4.35
+      }
+    },
+    {
+      "id": "pick-bru-atomium",
+      "title": "Atomium",
+      "category": "landmark",
+      "summary": "A steel model of an iron crystal built for the 1958 expo; ride the lift to the top sphere for the view.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Atomium, Brussels",
+      "lat": 50.89509,
+      "lon": 4.34155,
+      "verified": {
+        "source": "overture",
+        "id": "85316317-8c30-41df-8dd2-f2269ba7c61e",
+        "name": "Atomium Restaurant",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8949,
+        "authorLon": 4.3415
+      }
+    },
+    {
+      "id": "pick-bru-magritte-museum",
+      "title": "Magritte Museum",
+      "nameLocal": "Musée Magritte Museum",
+      "category": "museum",
+      "summary": "The largest collection of René Magritte's surrealist work, in the Royal Museums of Fine Arts complex.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée Magritte Museum, Brussels",
+      "lat": 50.84616,
+      "lon": 4.3514,
+      "verified": {
+        "source": "overture",
+        "id": "b811fb1a-6b0a-49f3-b348-77204cf70186",
+        "name": "Bar Magritte",
+        "distanceM": 617,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8425,
+        "authorLon": 4.358
+      }
+    },
+    {
+      "id": "pick-bru-mim",
+      "title": "Musical Instruments Museum",
+      "nameLocal": "Musée des Instruments de Musique",
+      "category": "museum",
+      "summary": "Instruments from across the world in an art nouveau store, with headphones that play each piece; the top floor café has views.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Musée des Instruments de Musique, Brussels",
+      "lat": 50.84287,
+      "lon": 4.35893,
+      "verified": {
+        "source": "overture",
+        "id": "f2afb654-1bd6-407a-96bb-d62cec088f3f",
+        "name": "Musical Instruments Museum",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.843,
+        "authorLon": 4.3575
+      }
+    },
+    {
+      "id": "pick-bru-comic-strip-center",
+      "title": "Belgian Comic Strip Center",
+      "nameLocal": "Centre Belge de la Bande Dessinée",
+      "category": "museum",
+      "summary": "A Horta-designed art nouveau building telling the story of Tintin, the Smurfs and Belgian comics.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Centre Belge de la Bande Dessinée, Brussels",
+      "lat": 50.851,
+      "lon": 4.3595,
+      "verified": null
+    },
+    {
+      "id": "pick-bru-horta-museum",
+      "title": "Horta Museum",
+      "nameLocal": "Musée Horta",
+      "category": "museum",
+      "summary": "Victor Horta's own art nouveau house and studio in Saint-Gilles, with a sinuous staircase and stained glass.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Musée Horta, Brussels",
+      "lat": 50.8242,
+      "lon": 4.35553,
+      "verified": {
+        "source": "overture",
+        "id": "b0b4588a-f052-4a6b-8277-4104f682dc0a",
+        "name": "Horta Museum",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.824,
+        "authorLon": 4.3555
+      }
+    },
+    {
+      "id": "pick-bru-st-michael-and-st-gudula",
+      "title": "Cathedral of St. Michael and St. Gudula",
+      "nameLocal": "Cathédrale des Saints-Michel-et-Gudule",
+      "category": "place_of_worship",
+      "summary": "A white Gothic cathedral on a hillside with 16th-century stained-glass windows and a Baroque pulpit.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathédrale des Saints-Michel-et-Gudule, Brussels",
+      "lat": 50.84784,
+      "lon": 4.36003,
+      "verified": {
+        "source": "overture",
+        "id": "1c413a55-5fba-485d-9d84-e3fb0be550ca",
+        "name": "Cathedral of St. Michael and St. Gudula",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8478,
+        "authorLon": 4.36
+      }
+    },
+    {
+      "id": "pick-bru-galeries-saint-hubert",
+      "title": "Royal Galleries of Saint Hubert",
+      "nameLocal": "Galeries Royales Saint-Hubert",
+      "category": "shopping",
+      "summary": "A glass-roofed 1847 arcade of chocolate shops, bookshops and cafés running off the Grand-Place.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Galeries Royales Saint-Hubert, Brussels",
+      "lat": 50.8478,
+      "lon": 4.3545,
+      "verified": null
+    },
+    {
+      "id": "pick-bru-mont-des-arts",
+      "title": "Mont des Arts",
+      "category": "viewpoint",
+      "summary": "A terraced garden between the upper and lower town with a view over the city to the town hall spire.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mont des Arts, Brussels",
+      "lat": 50.84464,
+      "lon": 4.35688,
+      "verified": {
+        "source": "overture",
+        "id": "c97d782f-a2b9-4839-8100-18f4a4fae0d0",
+        "name": "SUMAC Mont Des Arts",
+        "distanceM": 108,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8437,
+        "authorLon": 4.3565
+      }
+    },
+    {
+      "id": "pick-bru-parlamentarium",
+      "title": "Parlamentarium",
+      "category": "museum",
+      "summary": "The European Parliament's visitor centre, with interactive exhibits on how the EU works; free.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parlamentarium, Brussels",
+      "lat": 50.83987,
+      "lon": 4.3739,
+      "verified": {
+        "source": "overture",
+        "id": "38204f79-1b53-4635-9f54-3f88cbcd15db",
+        "name": "Parlamentarium",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8385,
+        "authorLon": 4.3755
+      }
+    },
+    {
+      "id": "pick-bru-cinquantenaire",
+      "title": "Parc du Cinquantenaire",
+      "category": "park_garden",
+      "summary": "A park built for the 1880 jubilee, with a triumphal arch and museums of art, cars and military history.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc du Cinquantenaire, Brussels",
+      "lat": 50.84139,
+      "lon": 4.39048,
+      "verified": {
+        "source": "overture",
+        "id": "8600fd87-a76b-4c94-8e62-e1743fe14539",
+        "name": "Parc du Cinquantenaire",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8405,
+        "authorLon": 4.3925
+      }
+    },
+    {
+      "id": "pick-bru-bois-de-la-cambre",
+      "title": "Bois de la Cambre",
+      "category": "park_garden",
+      "summary": "A large wooded park with a lake and an island chalet, joining the Sonian Forest on the south of the city.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bois de la Cambre, Brussels",
+      "lat": 50.81166,
+      "lon": 4.37127,
+      "verified": {
+        "source": "overture",
+        "id": "9a41f387-de21-4b5d-80ff-b2e86f0d4e80",
+        "name": "Bois de la Cambre",
+        "distanceM": 178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8105,
+        "authorLon": 4.373
+      }
+    },
+    {
+      "id": "pick-bru-grand-sablon",
+      "title": "Place du Grand Sablon",
+      "category": "shopping",
+      "summary": "A square of antique dealers and chocolatiers, including Wittamer and Pierre Marcolini, with a weekend antiques market.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Place du Grand Sablon, Brussels",
+      "lat": 50.84125,
+      "lon": 4.35456,
+      "verified": {
+        "source": "overture",
+        "id": "a598575b-93be-44c7-a270-4d797ffe940f",
+        "name": "Grand Sablon",
+        "distanceM": 106,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8405,
+        "authorLon": 4.3555
+      }
+    },
+    {
+      "id": "pick-bru-jeu-de-balle",
+      "title": "Place du Jeu de Balle Flea Market",
+      "nameLocal": "Place du Jeu de Balle",
+      "category": "market",
+      "summary": "A daily flea market in the Marolles where junk dealers lay out furniture, records and bric-a-brac on the cobbles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Place du Jeu de Balle, Brussels",
+      "lat": 50.83704,
+      "lon": 4.34588,
+      "verified": {
+        "source": "overture",
+        "id": "5ace6e04-0275-4aa6-ab40-006590d3d4cb",
+        "name": "Place du Jeu de Balle",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.837,
+        "authorLon": 4.346
+      }
+    },
+    {
+      "id": "pick-bru-maison-dandoy",
+      "title": "Maison Dandoy",
+      "category": "dessert_bakery",
+      "summary": "A biscuit maker since 1829 known for speculoos; its tea room near the Grand-Place serves waffles.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Maison Dandoy, Brussels",
+      "lat": 50.84719,
+      "lon": 4.35144,
+      "verified": {
+        "source": "overture",
+        "id": "b3b12cc7-478c-415e-bfd6-91b7383d6f80",
+        "name": "Maison Dandoy",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.847,
+        "authorLon": 4.353
+      }
+    },
+    {
+      "id": "pick-bru-maison-antoine",
+      "title": "Maison Antoine",
+      "category": "street_food",
+      "summary": "A frites kiosk on Place Jourdan since 1948; nearby bars let you eat your cone with a beer.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Maison Antoine, Brussels",
+      "lat": 50.83683,
+      "lon": 4.38153,
+      "verified": {
+        "source": "overture",
+        "id": "f717a710-14f8-46f3-97a9-7cb5c1da63f3",
+        "name": "Maison Antoine",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.837,
+        "authorLon": 4.3795
+      }
+    },
+    {
+      "id": "pick-bru-delirium-cafe",
+      "title": "Delirium Café",
+      "category": "bar",
+      "summary": "A sprawling beer bar in an alley off Rue des Bouchers, with thousands of beers on its list.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Delirium Café, Brussels",
+      "lat": 50.8485,
+      "lon": 4.354,
+      "verified": null
+    },
+    {
+      "id": "pick-bru-mort-subite",
+      "title": "À la Mort Subite",
+      "category": "bar",
+      "summary": "A long art nouveau-era café since 1928, named after a dice game and pouring lambic and gueuze beers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "À la Mort Subite, Brussels",
+      "lat": 50.84864,
+      "lon": 4.35622,
+      "verified": {
+        "source": "overture",
+        "id": "735225c2-6efb-49f1-bf84-4f0b2a29f977",
+        "name": "À La Mort Subite",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.8475,
+        "authorLon": 4.3555
+      }
+    },
+    {
+      "id": "pick-bru-saint-gery",
+      "title": "Saint-Géry",
+      "category": "nightlife",
+      "summary": "A square of bars around a former market hall in the old town, the centre of a busy night scene.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Saint-Géry, Brussels",
+      "lat": 50.84797,
+      "lon": 4.34786,
+      "verified": {
+        "source": "overture",
+        "id": "590e40ca-112f-4ad2-8f9e-fb2a902a99cf",
+        "name": "Hotel Saint-Gery",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.848,
+        "authorLon": 4.348
+      }
+    },
+    {
+      "id": "pick-bru-ghent",
+      "title": "Ghent",
+      "category": "historic_site",
+      "summary": "A medieval canal city with the Ghent Altarpiece in St Bavo's Cathedral and the Gravensteen castle, 30 minutes by train.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ghent",
+      "dayTrip": true,
+      "lat": 51.05737,
+      "lon": 3.7274,
+      "verified": {
+        "source": "overture",
+        "id": "7e6eb2e1-7074-4481-a72b-2a4ee980d965",
+        "name": "Ghent",
+        "distanceM": 778,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.0543,
+        "authorLon": 3.7174
+      }
+    },
+    {
+      "id": "pick-bru-antwerp",
+      "title": "Antwerp",
+      "category": "historic_site",
+      "summary": "A port city of Rubens' house, a grand cathedral and a station ranked among the world's finest, under an hour by train.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Antwerp",
+      "dayTrip": true,
+      "lat": 51.21553,
+      "lon": 4.40654,
+      "verified": {
+        "source": "overture",
+        "id": "943205b2-4e32-489e-8b44-8c087997925f",
+        "name": "Garden Antwerp",
+        "distanceM": 514,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2194,
+        "authorLon": 4.4025
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bru-grand-place",
+      "name": "Grand-Place and Îlot Sacré",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 50.847,
+      "lon": 4.352
+    },
+    {
+      "id": "area-bru-sainte-catherine",
+      "name": "Sainte-Catherine and Dansaert",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 50.851,
+      "lon": 4.347
+    },
+    {
+      "id": "area-bru-sablon",
+      "name": "Sablon",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 50.84,
+      "lon": 4.356
+    },
+    {
+      "id": "area-bru-ixelles",
+      "name": "Ixelles",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 50.828,
+      "lon": 4.372
+    }
+  ]
+}

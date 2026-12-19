@@ -1,0 +1,227 @@
+{
+  "city": "YZY",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yzy-great-buddha-temple",
+      "title": "Great Buddha Temple",
+      "nameLocal": "张掖大佛寺",
+      "category": "temple_shrine",
+      "summary": "Western Xia temple housing China's largest indoor reclining Buddha, 35 m long, in a wooden hall.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Great Buddha Temple, Zhangye",
+      "lat": 38.931,
+      "lon": 100.452
+    },
+    {
+      "id": "pick-yzy-wooden-pagoda",
+      "title": "Wooden Pagoda Temple",
+      "nameLocal": "木塔寺",
+      "category": "temple_shrine",
+      "summary": "Nine-storey wooden pagoda in a temple compound in the centre of town.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Wooden Pagoda Temple, Zhangye",
+      "lat": 38.937,
+      "lon": 100.453
+    },
+    {
+      "id": "pick-yzy-drum-tower",
+      "title": "Zhenyuan Tower",
+      "nameLocal": "镇远楼",
+      "category": "historic_site",
+      "summary": "Ming-era drum tower at the crossroads of the old town, lit up at night.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Zhenyuan Tower, Zhangye",
+      "lat": 38.934,
+      "lon": 100.452
+    },
+    {
+      "id": "pick-yzy-mingqing-street",
+      "title": "Mingqing Street",
+      "nameLocal": "明清街",
+      "category": "shopping",
+      "summary": "Pedestrian street of rebuilt Ming and Qing-style buildings with snack and souvenir shops.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mingqing Street, Zhangye",
+      "lat": 38.93,
+      "lon": 100.455
+    },
+    {
+      "id": "pick-yzy-ganzhou-market",
+      "title": "Ganzhou Market",
+      "nameLocal": "甘州市场",
+      "category": "street_food",
+      "summary": "Food market serving Zhangye dishes such as cuoyuzi noodles, beef noodles and lamb skewers.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ganzhou Market, Zhangye",
+      "lat": 38.935,
+      "lon": 100.456
+    },
+    {
+      "id": "pick-yzy-wetland-park",
+      "title": "Zhangye National Wetland Park",
+      "nameLocal": "张掖国家湿地公园",
+      "category": "park_garden",
+      "summary": "Reed beds and boardwalks on the edge of town where migrating birds gather in spring and autumn.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Zhangye National Wetland Park, Zhangye",
+      "lat": 38.96,
+      "lon": 100.45
+    },
+    {
+      "id": "pick-yzy-qicai-danxia",
+      "title": "Zhangye Danxia National Geopark",
+      "nameLocal": "七彩丹霞",
+      "category": "nature_spot",
+      "summary": "Rainbow-striped sandstone hills seen from boardwalk viewpoints; the colours glow most at sunset.",
+      "durationMin": 300,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Zhangye Danxia National Geopark, Zhangye",
+      "dayTrip": true,
+      "lat": 38.95,
+      "lon": 100.08
+    },
+    {
+      "id": "pick-yzy-binggou-danxia",
+      "title": "Binggou Danxia",
+      "nameLocal": "冰沟丹霞",
+      "category": "nature_spot",
+      "summary": "Cliffs, towers and arches of eroded sandstone with boardwalks, more sculptural than the striped Rainbow Mountains.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Binggou Danxia, Zhangye",
+      "dayTrip": true,
+      "lat": 38.97,
+      "lon": 99.96
+    },
+    {
+      "id": "pick-yzy-pingshanhu-canyon",
+      "title": "Pingshanhu Grand Canyon",
+      "nameLocal": "平山湖大峡谷",
+      "category": "nature_spot",
+      "summary": "Huge red canyon in the desert north of Zhangye with viewing platforms and trails into the gorge.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pingshanhu Grand Canyon, Zhangye",
+      "dayTrip": true,
+      "lat": 39.23,
+      "lon": 100.71
+    },
+    {
+      "id": "pick-yzy-mati-temple",
+      "title": "Mati Temple",
+      "nameLocal": "马蹄寺",
+      "category": "temple_shrine",
+      "summary": "Buddhist cave temples cut into a sandstone cliff in the Qilian foothills, in Yugur grasslands.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Mati Temple, Zhangye",
+      "dayTrip": true,
+      "lat": 38.48,
+      "lon": 100.42
+    },
+    {
+      "id": "pick-yzy-zhuoer-mountain",
+      "title": "Zhuoer Mountain",
+      "nameLocal": "卓尔山",
+      "category": "viewpoint",
+      "summary": "Red hills above Qilian town with views of snowy peaks and summer fields of rapeseed.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Zhuoer Mountain, Zhangye",
+      "dayTrip": true,
+      "lat": 38.19,
+      "lon": 100.25
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yzy-drum-tower",
+      "name": "Around the Drum Tower",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 38.934,
+      "lon": 100.452
+    },
+    {
+      "id": "area-yzy-west-station",
+      "name": "Near Zhangye West Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 38.947,
+      "lon": 100.39
+    },
+    {
+      "id": "area-yzy-wetland",
+      "name": "Wetland Park",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 38.96,
+      "lon": 100.45
+    }
+  ]
+}

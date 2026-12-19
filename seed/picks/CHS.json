@@ -1,0 +1,622 @@
+{
+  "city": "CHS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-chs-the-battery",
+      "title": "The Battery and White Point Garden",
+      "category": "park_garden",
+      "summary": "Seawall promenade at the tip of the peninsula, with grand mansions on one side and harbour views to Fort Sumter.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Battery and White Point Garden, Charleston",
+      "lat": 32.77,
+      "lon": -79.93,
+      "verified": null
+    },
+    {
+      "id": "pick-chs-rainbow-row",
+      "title": "Rainbow Row",
+      "category": "historic_site",
+      "summary": "Row of 13 pastel 18th-century merchant houses on East Bay Street; walk on through the lanes south of Broad.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Rainbow Row, Charleston",
+      "lat": 32.77548,
+      "lon": -79.92728,
+      "verified": {
+        "source": "overture",
+        "id": "18361523-d586-481d-a8f9-f13dd50b2e73",
+        "name": "Rainbow Row",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.774,
+        "authorLon": -79.927
+      }
+    },
+    {
+      "id": "pick-chs-waterfront-park",
+      "title": "Waterfront Park",
+      "category": "park_garden",
+      "summary": "Harbourside park with the Pineapple Fountain children splash in, porch swings on the pier and sunset views.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Waterfront Park, Charleston",
+      "lat": 32.77896,
+      "lon": -79.92554,
+      "verified": {
+        "source": "overture",
+        "id": "f0323361-3d9e-4bec-b97e-6afdc5cf43f7",
+        "name": "Waterfront Park",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.778,
+        "authorLon": -79.926
+      }
+    },
+    {
+      "id": "pick-chs-fort-sumter",
+      "title": "Fort Sumter National Monument",
+      "category": "historic_site",
+      "summary": "Island fort where the Civil War's first shots were fired, reached by ferry from Liberty Square downtown.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Fort Sumter National Monument, Charleston",
+      "lat": 32.75236,
+      "lon": -79.87473,
+      "verified": {
+        "source": "overture",
+        "id": "2c3f7b99-196e-41cf-87f0-c3d5ea1121bc",
+        "name": "Fort Sumter National Monument",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.752,
+        "authorLon": -79.874
+      }
+    },
+    {
+      "id": "pick-chs-nathaniel-russell-house",
+      "title": "Nathaniel Russell House",
+      "category": "museum",
+      "summary": "Neoclassical townhouse of 1808 famous for its free-flying spiral staircase, with tours on its enslaved household.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Nathaniel Russell House, Charleston",
+      "lat": 32.77399,
+      "lon": -79.93102,
+      "verified": {
+        "source": "overture",
+        "id": "c51cb1ef-67be-45f3-96f0-14e98205fed0",
+        "name": "Nathaniel Russell House Museum",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.773,
+        "authorLon": -79.931
+      }
+    },
+    {
+      "id": "pick-chs-old-slave-mart-museum",
+      "title": "Old Slave Mart Museum",
+      "category": "museum",
+      "summary": "Small museum in an 1859 auction gallery, one of the few surviving sites of the domestic slave trade.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Old Slave Mart Museum, Charleston",
+      "lat": 32.77781,
+      "lon": -79.92844,
+      "verified": {
+        "source": "overture",
+        "id": "efad1b75-3b88-487e-8b2c-acbbe64cb237",
+        "name": "Old Slave Mart Museum",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.777,
+        "authorLon": -79.929
+      }
+    },
+    {
+      "id": "pick-chs-gibbes-museum",
+      "title": "Gibbes Museum of Art",
+      "category": "museum",
+      "summary": "Beaux-Arts museum with portrait miniatures and Charleston Renaissance paintings of the city's lanes and markets.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Gibbes Museum of Art, Charleston",
+      "lat": 32.77853,
+      "lon": -79.93192,
+      "verified": {
+        "source": "overture",
+        "id": "dd5066b0-8138-45fa-9205-39152a0e3d1c",
+        "name": "Gibbes Museum of Art",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.779,
+        "authorLon": -79.931
+      }
+    },
+    {
+      "id": "pick-chs-charleston-museum",
+      "title": "The Charleston Museum",
+      "category": "museum",
+      "summary": "America's first museum, founded in 1773, on the Lowcountry's history, crafts and silver, near Marion Square.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "The Charleston Museum, Charleston",
+      "lat": 32.78954,
+      "lon": -79.93584,
+      "verified": {
+        "source": "overture",
+        "id": "c6d8196b-18be-4c73-9e80-bd1a43e57565",
+        "name": "The Charleston Museum",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.789,
+        "authorLon": -79.935
+      }
+    },
+    {
+      "id": "pick-chs-st-michaels-church",
+      "title": "St. Michael's Church",
+      "category": "place_of_worship",
+      "summary": "White-steepled 1761 church at the Four Corners of Law, with box pews where George Washington once worshipped.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St. Michael's Church, Charleston",
+      "lat": 32.77633,
+      "lon": -79.93071,
+      "verified": {
+        "source": "overture",
+        "id": "97279cfc-a032-4685-93ca-0c61b2b4c510",
+        "name": "Saint Michael's Church",
+        "distanceM": 76,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 32.776,
+        "authorLon": -79.93
+      }
+    },
+    {
+      "id": "pick-chs-mcleod-plantation",
+      "title": "McLeod Plantation Historic Site",
+      "category": "historic_site",
+      "summary": "James Island plantation whose tours centre the Gullah Geechee people who lived and worked there.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 25,
+      "mapsQuery": "McLeod Plantation Historic Site, Charleston",
+      "lat": 32.763,
+      "lon": -79.97262,
+      "verified": {
+        "source": "overture",
+        "id": "4eb9b2fd-dc7c-48e6-9db1-9b632484723b",
+        "name": "McLeod Plantation Historic Site",
+        "distanceM": 446,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.762,
+        "authorLon": -79.968
+      }
+    },
+    {
+      "id": "pick-chs-patriots-point",
+      "title": "Patriots Point Naval & Maritime Museum",
+      "category": "museum",
+      "summary": "The aircraft carrier USS Yorktown and other ships moored in Mount Pleasant, with planes on the deck to explore.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Patriots Point Naval & Maritime Museum, Charleston",
+      "lat": 32.79053,
+      "lon": -79.90549,
+      "verified": {
+        "source": "overture",
+        "id": "6c99da6a-e9da-4026-998e-931cd7dad97a",
+        "name": "Patriots Point Naval & Maritime Museum",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.79,
+        "authorLon": -79.907
+      }
+    },
+    {
+      "id": "pick-chs-magnolia-plantation",
+      "title": "Magnolia Plantation and Gardens",
+      "category": "park_garden",
+      "summary": "Romantic gardens of azaleas, camellias and swamp walks along the Ashley River, with tours on its enslaved workers.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 45,
+      "mapsQuery": "Magnolia Plantation and Gardens, Charleston",
+      "lat": 32.87353,
+      "lon": -80.08379,
+      "verified": {
+        "source": "overture",
+        "id": "af9d971d-0c27-400c-9625-c47efb9846dc",
+        "name": "Magnolia Plantation and Gardens",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.874,
+        "authorLon": -80.083
+      }
+    },
+    {
+      "id": "pick-chs-middleton-place",
+      "title": "Middleton Place",
+      "category": "park_garden",
+      "summary": "Formal 18th-century landscaped gardens with terraces and butterfly lakes, plus stableyards and a house museum.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 45,
+      "mapsQuery": "Middleton Place, Charleston",
+      "lat": 32.89927,
+      "lon": -80.13669,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "79d339d0-425d-4408-93c3-f2272119625f",
+        "name": "The Restaurant at Middleton Place",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.9,
+        "authorLon": -80.137
+      }
+    },
+    {
+      "id": "pick-chs-angel-oak",
+      "title": "Angel Oak Tree",
+      "category": "nature_spot",
+      "summary": "Live oak on Johns Island estimated to be hundreds of years old, its huge limbs sprawling across the ground.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Angel Oak Tree, Charleston",
+      "lat": 32.71737,
+      "lon": -80.08068,
+      "verified": {
+        "source": "overture",
+        "id": "c286adaf-953a-4657-a8f9-7218b7803a75",
+        "name": "Angel Oak Tree",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.717,
+        "authorLon": -80.081
+      }
+    },
+    {
+      "id": "pick-chs-folly-beach",
+      "title": "Folly Beach",
+      "category": "beach",
+      "summary": "Laid-back surf beach with a long fishing pier and views of the Morris Island lighthouse from the north end.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Folly Beach, Charleston",
+      "lat": 32.65483,
+      "lon": -79.93966,
+      "verified": {
+        "source": "overture",
+        "id": "27c8d824-8f60-463f-8beb-bfc7c1048d03",
+        "name": "Folly Beach",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.655,
+        "authorLon": -79.94
+      }
+    },
+    {
+      "id": "pick-chs-sullivans-island",
+      "title": "Sullivan's Island",
+      "category": "beach",
+      "summary": "Quiet residential barrier island with a long beach, Fort Moultrie and small restaurants on Middle Street.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sullivan's Island, Charleston",
+      "lat": 32.75824,
+      "lon": -79.84274,
+      "verified": {
+        "source": "overture",
+        "id": "560a776e-e3bb-4d61-9589-9e499cee262c",
+        "name": "Sullivan's Island",
+        "distanceM": 754,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.763,
+        "authorLon": -79.837
+      }
+    },
+    {
+      "id": "pick-chs-city-market",
+      "title": "Charleston City Market",
+      "category": "market",
+      "summary": "Long open-sided sheds from the 1800s where Gullah artisans weave sweetgrass baskets beside souvenir stalls.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Charleston City Market, Charleston",
+      "lat": 32.78082,
+      "lon": -79.93052,
+      "verified": {
+        "source": "overture",
+        "id": "045f74f9-170c-47bf-8e09-f8957169f3ed",
+        "name": "Charleston City Market",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.781,
+        "authorLon": -79.931
+      }
+    },
+    {
+      "id": "pick-chs-farmers-market-marion-square",
+      "title": "Charleston Farmers Market",
+      "category": "market",
+      "summary": "Saturday market in Marion Square with Lowcountry produce, crafts and stalls selling crepes, grits and boiled peanuts.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Charleston Farmers Market, Charleston",
+      "lat": 32.78672,
+      "lon": -79.93633,
+      "verified": {
+        "source": "overture",
+        "id": "61ebeb73-9e75-47ad-b3c1-715c6313b524",
+        "name": "Charleston Farmers Market",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.787,
+        "authorLon": -79.935
+      }
+    },
+    {
+      "id": "pick-chs-bowens-island",
+      "title": "Bowens Island Restaurant",
+      "category": "restaurant",
+      "summary": "Marsh-side seafood shack since 1946, famous for roasted oyster buckets with sunset views over the creek.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Bowens Island Restaurant, Charleston",
+      "lat": 32.67533,
+      "lon": -79.96468,
+      "verified": {
+        "source": "overture",
+        "id": "1af9a7fc-dccf-44dd-aba6-1511c9f15268",
+        "name": "Bowens Island Restaurant",
+        "distanceM": 543,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.68,
+        "authorLon": -79.963
+      }
+    },
+    {
+      "id": "pick-chs-rodney-scotts",
+      "title": "Rodney Scott's BBQ",
+      "category": "restaurant",
+      "summary": "Whole-hog barbecue mopped with vinegar pepper sauce on upper King Street, from a pitmaster raised on South Carolina pig.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Rodney Scott's BBQ, Charleston",
+      "lat": 32.80343,
+      "lon": -79.95139,
+      "verified": {
+        "source": "overture",
+        "id": "e3dc2742-d655-445a-83e8-6ccbd6b80e9c",
+        "name": "Rodney Scott's Bbq",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.802,
+        "authorLon": -79.949
+      }
+    },
+    {
+      "id": "pick-chs-king-street",
+      "title": "King Street",
+      "category": "shopping",
+      "summary": "Charleston's main shopping street, with antiques on lower King, fashion in the middle and bars further north.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "King Street, Charleston",
+      "lat": 32.7819,
+      "lon": -79.93334,
+      "verified": {
+        "source": "overture",
+        "id": "be76db13-e54e-4536-a0b9-deae98ad68ef",
+        "name": "King Street",
+        "distanceM": 277,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.783,
+        "authorLon": -79.936
+      }
+    },
+    {
+      "id": "pick-chs-upper-king-nightlife",
+      "title": "Upper King Street",
+      "category": "nightlife",
+      "summary": "Blocks of cocktail bars, rooftops and late kitchens above Calhoun Street, busiest with students and visitors on weekends.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Upper King Street, Charleston",
+      "lat": 32.79534,
+      "lon": -79.94345,
+      "verified": {
+        "source": "overture",
+        "id": "690cd953-4d3e-4c27-8191-4edfe86dcfdb",
+        "name": "The Upper King Street Market",
+        "distanceM": 580,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 32.791,
+        "authorLon": -79.94
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-chs-south-of-broad",
+      "name": "Historic District",
+      "vibes": [
+        "culture",
+        "quiet",
+        "central"
+      ],
+      "lat": 32.774,
+      "lon": -79.932
+    },
+    {
+      "id": "area-chs-upper-king",
+      "name": "Upper King",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 32.788,
+      "lon": -79.938
+    },
+    {
+      "id": "area-chs-mount-pleasant",
+      "name": "Mount Pleasant",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 32.794,
+      "lon": -79.862
+    },
+    {
+      "id": "area-chs-folly-beach",
+      "name": "Folly Beach",
+      "vibes": [
+        "beach",
+        "budget"
+      ],
+      "lat": 32.655,
+      "lon": -79.94
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "city": "PHL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-phl-independence-hall",
+      "title": "Independence Hall",
+      "category": "historic_site",
+      "summary": "Brick hall where the Declaration of Independence and the Constitution were debated and signed; free timed-ticket tours.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Hall, Philadelphia",
+      "lat": 39.949,
+      "lon": -75.15
+    },
+    {
+      "id": "pick-phl-liberty-bell",
+      "title": "Liberty Bell Center",
+      "category": "monument",
+      "summary": "The cracked bell, symbol of abolition and civil rights, displayed in a glass hall facing Independence Hall.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Liberty Bell Center, Philadelphia",
+      "lat": 39.95,
+      "lon": -75.15
+    },
+    {
+      "id": "pick-phl-museum-of-the-american-revolution",
+      "title": "Museum of the American Revolution",
+      "category": "museum",
+      "summary": "Galleries on the war for independence, built around George Washington's original field tent.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Museum of the American Revolution, Philadelphia",
+      "lat": 39.948,
+      "lon": -75.146
+    },
+    {
+      "id": "pick-phl-elfreths-alley",
+      "title": "Elfreth's Alley",
+      "category": "historic_site",
+      "summary": "Narrow cobbled lane of 18th-century row houses, one of the oldest continuously lived-in streets in the country.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Elfreth's Alley, Philadelphia",
+      "lat": 39.953,
+      "lon": -75.142
+    },
+    {
+      "id": "pick-phl-philadelphia-art-museum",
+      "title": "Philadelphia Art Museum",
+      "category": "museum",
+      "summary": "Huge collection from medieval cloisters to Duchamp; run up the east steps made famous by Rocky for the skyline view.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Philadelphia Art Museum, Philadelphia",
+      "lat": 39.966,
+      "lon": -75.181
+    },
+    {
+      "id": "pick-phl-barnes-foundation",
+      "title": "Barnes Foundation",
+      "category": "museum",
+      "summary": "Renoirs, Cézannes and Matisses hung in dense, quirky ensembles exactly as the collector Albert Barnes arranged them.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Barnes Foundation, Philadelphia",
+      "lat": 39.961,
+      "lon": -75.173
+    },
+    {
+      "id": "pick-phl-eastern-state-penitentiary",
+      "title": "Eastern State Penitentiary",
+      "category": "historic_site",
+      "summary": "Crumbling 1829 radial prison that once held Al Capone; the audio tour walks the cellblocks and solitary cells.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Eastern State Penitentiary, Philadelphia",
+      "lat": 39.968,
+      "lon": -75.173
+    },
+    {
+      "id": "pick-phl-magic-gardens",
+      "title": "Philadelphia's Magic Gardens",
+      "category": "gallery",
+      "summary": "Isaiah Zagar's maze of mosaics built from tiles, bottles and bicycle wheels, covering a half-block off South Street.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Philadelphia's Magic Gardens, Philadelphia",
+      "lat": 39.943,
+      "lon": -75.159
+    },
+    {
+      "id": "pick-phl-franklin-institute",
+      "title": "The Franklin Institute",
+      "category": "science_tech",
+      "summary": "Science museum with a giant walk-through heart, a planetarium and Benjamin Franklin memorial rotunda.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "The Franklin Institute, Philadelphia",
+      "lat": 39.958,
+      "lon": -75.173
+    },
+    {
+      "id": "pick-phl-city-hall-tower",
+      "title": "City Hall Tower",
+      "category": "viewpoint",
+      "summary": "Ride to the observation deck under William Penn's statue atop the huge Second Empire City Hall for a 360-degree view.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "City Hall Tower, Philadelphia",
+      "lat": 39.952,
+      "lon": -75.164
+    },
+    {
+      "id": "pick-phl-boathouse-row",
+      "title": "Boathouse Row",
+      "category": "viewpoint",
+      "summary": "Victorian rowing clubhouses on the Schuylkill, outlined in lights after dark; walk over from the art museum.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Boathouse Row, Philadelphia",
+      "lat": 39.969,
+      "lon": -75.187
+    },
+    {
+      "id": "pick-phl-schuylkill-river-trail",
+      "title": "Schuylkill River Trail",
+      "category": "hike",
+      "summary": "Riverside path with a boardwalk over the water, linking Center City to the art museum and Fairmount Park.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Schuylkill River Trail, Philadelphia",
+      "lat": 39.95,
+      "lon": -75.18
+    },
+    {
+      "id": "pick-phl-rittenhouse-square",
+      "title": "Rittenhouse Square",
+      "category": "park_garden",
+      "summary": "Leafy square in the poshest part of Center City, ringed by cafes and a good place to watch the neighbourhood go by.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rittenhouse Square, Philadelphia",
+      "lat": 39.949,
+      "lon": -75.172
+    },
+    {
+      "id": "pick-phl-wissahickon-valley-park",
+      "title": "Wissahickon Valley Park",
+      "category": "hike",
+      "summary": "Wooded gorge in the city with the gravel Forbidden Drive along the creek; start at the Valley Green Inn.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wissahickon Valley Park, Philadelphia",
+      "lat": 40.056,
+      "lon": -75.218
+    },
+    {
+      "id": "pick-phl-reading-terminal-market",
+      "title": "Reading Terminal Market",
+      "category": "market",
+      "summary": "Bustling 1893 market hall where Amish stalls sell pretzels and pies beside roast pork, cheesesteak and doughnut counters.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Reading Terminal Market, Philadelphia",
+      "lat": 39.953,
+      "lon": -75.159
+    },
+    {
+      "id": "pick-phl-italian-market",
+      "title": "Italian Market",
+      "category": "market",
+      "summary": "South Ninth Street's open-air market of produce stands, cheese shops, butchers and Mexican taquerias under awnings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Italian Market, Philadelphia",
+      "lat": 39.938,
+      "lon": -75.158
+    },
+    {
+      "id": "pick-phl-pats-king-of-steaks",
+      "title": "Pat's King of Steaks",
+      "category": "restaurant",
+      "summary": "Corner stand claiming to have invented the cheesesteak in 1930; order fast, naming the cheese and wit or wit-out onions.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pat's King of Steaks, Philadelphia",
+      "lat": 39.933,
+      "lon": -75.159
+    },
+    {
+      "id": "pick-phl-johns-roast-pork",
+      "title": "John's Roast Pork",
+      "category": "restaurant",
+      "summary": "South Philly shack open since 1930, famous for roast pork sandwiches with sharp provolone and greens; weekday lunch only.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "John's Roast Pork, Philadelphia",
+      "lat": 39.921,
+      "lon": -75.145
+    },
+    {
+      "id": "pick-phl-termini-bros",
+      "title": "Termini Bros Bakery",
+      "category": "dessert_bakery",
+      "summary": "Italian bakery since 1921 filling cannoli to order near the Italian Market; also known for butter cookies.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Termini Bros Bakery, Philadelphia",
+      "lat": 39.93,
+      "lon": -75.157
+    },
+    {
+      "id": "pick-phl-kimmel-center",
+      "title": "Kimmel Center",
+      "category": "performance",
+      "summary": "Glass-vaulted home of the Philadelphia Orchestra on the Avenue of the Arts, with a rooftop garden open to visitors.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kimmel Center, Philadelphia",
+      "lat": 39.947,
+      "lon": -75.165
+    },
+    {
+      "id": "pick-phl-johnny-brendas",
+      "title": "Johnny Brenda's",
+      "category": "performance",
+      "summary": "Fishtown bar with a small upstairs stage for indie bands; the neighbourhood's bars and breweries line Frankford Avenue.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Johnny Brenda's, Philadelphia",
+      "lat": 39.969,
+      "lon": -75.134
+    },
+    {
+      "id": "pick-phl-citizens-bank-park",
+      "title": "Citizens Bank Park",
+      "category": "sports_venue",
+      "summary": "Home of the Phillies in South Philadelphia, with cheesesteaks on Ashburn Alley and a loud, devoted crowd.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Citizens Bank Park, Philadelphia",
+      "lat": 39.906,
+      "lon": -75.166
+    },
+    {
+      "id": "pick-phl-south-street",
+      "title": "South Street",
+      "category": "shopping",
+      "summary": "Long-running strip of record shops, tattoo parlours, cheesesteak stands and bars between Front and 10th streets.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "South Street, Philadelphia",
+      "lat": 39.941,
+      "lon": -75.15
+    },
+    {
+      "id": "pick-phl-longwood-gardens",
+      "title": "Longwood Gardens",
+      "category": "park_garden",
+      "summary": "Du Pont family's showpiece gardens, with a vast conservatory, fountain shows and seasonal light displays.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Longwood Gardens, Philadelphia",
+      "lat": 39.871,
+      "lon": -75.675,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-phl-valley-forge",
+      "title": "Valley Forge National Historical Park",
+      "category": "historic_site",
+      "summary": "Rolling fields where Washington's army wintered in 1777–78, with reconstructed huts and his stone headquarters.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Valley Forge National Historical Park, Philadelphia",
+      "lat": 40.097,
+      "lon": -75.437,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-phl-old-city",
+      "name": "Old City",
+      "vibes": [
+        "culture",
+        "central"
+      ],
+      "lat": 39.951,
+      "lon": -75.145
+    },
+    {
+      "id": "area-phl-rittenhouse",
+      "name": "Rittenhouse and Center City",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 39.949,
+      "lon": -75.17
+    },
+    {
+      "id": "area-phl-fishtown",
+      "name": "Fishtown",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 39.972,
+      "lon": -75.133
+    },
+    {
+      "id": "area-phl-fairmount",
+      "name": "Fairmount",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 39.967,
+      "lon": -75.174
+    }
+  ]
+}

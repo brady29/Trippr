@@ -1,0 +1,331 @@
+{
+  "city": "DLU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dlu-old-town",
+      "title": "Dali Old Town",
+      "nameLocal": "大理古城",
+      "category": "historic_site",
+      "summary": "Walled Bai town on a grid of stone lanes, with streams running down from the Cangshan range and cafés in old courtyards.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dali Old Town, Dali",
+      "lat": 25.693,
+      "lon": 100.162
+    },
+    {
+      "id": "pick-dlu-three-pagodas",
+      "title": "Three Pagodas of Chongsheng Temple",
+      "nameLocal": "崇圣寺三塔",
+      "category": "temple_shrine",
+      "summary": "Three white pagodas from the Nanzhao era with a vast rebuilt temple behind; the reflection pool gives the classic photo.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Three Pagodas of Chongsheng Temple, Dali",
+      "lat": 25.711,
+      "lon": 100.146
+    },
+    {
+      "id": "pick-dlu-wuhua-tower",
+      "title": "Wuhua Tower",
+      "nameLocal": "五华楼",
+      "category": "landmark",
+      "summary": "Reconstructed gate tower in the middle of the old town, a handy landmark and the meeting point of the main lanes.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wuhua Tower, Dali",
+      "lat": 25.692,
+      "lon": 100.162
+    },
+    {
+      "id": "pick-dlu-south-gate",
+      "title": "South Gate and City Wall",
+      "nameLocal": "大理古城南门",
+      "category": "historic_site",
+      "summary": "Main gate of the old town, where you can walk part of the wall for views over tiled roofs to the mountains.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "South Gate and City Wall, Dali",
+      "lat": 25.689,
+      "lon": 100.163
+    },
+    {
+      "id": "pick-dlu-fuxing-road",
+      "title": "Fuxing Road",
+      "nameLocal": "复兴路",
+      "category": "shopping",
+      "summary": "Main pedestrian spine of the old town, with silver, tie-dye and tea shops and stalls grilling rubing cheese.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fuxing Road, Dali",
+      "lat": 25.693,
+      "lon": 100.163
+    },
+    {
+      "id": "pick-dlu-foreigner-street",
+      "title": "Foreigner Street",
+      "nameLocal": "洋人街",
+      "category": "bar",
+      "summary": "Huguo Road's strip of Western-style cafés and bars that grew from Dali's backpacker days in the 1980s.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Huguo Road Foreigner Street, Dali",
+      "lat": 25.694,
+      "lon": 100.161
+    },
+    {
+      "id": "pick-dlu-renmin-road",
+      "title": "Renmin Road",
+      "nameLocal": "人民路",
+      "category": "nightlife",
+      "summary": "Sloping street of small bars, live-music venues and night stalls where Dali's resident artists and musicians gather.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Renmin Road, Dali",
+      "lat": 25.692,
+      "lon": 100.164
+    },
+    {
+      "id": "pick-dlu-cangshan-jade-belt-road",
+      "title": "Cangshan Jade Belt Road",
+      "nameLocal": "苍山玉带路",
+      "category": "hike",
+      "summary": "Level trail contouring along the Cangshan slopes high above Erhai Lake, reached by chairlift or a steep climb.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cangshan Jade Belt Road, Dali",
+      "lat": 25.703,
+      "lon": 100.128
+    },
+    {
+      "id": "pick-dlu-longkan-pier",
+      "title": "Longkan Pier",
+      "nameLocal": "龙龛码头",
+      "category": "viewpoint",
+      "summary": "Lakeshore jetty east of the old town and a favourite spot for sunrise over Erhai.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Longkan Pier, Dali",
+      "lat": 25.7,
+      "lon": 100.197
+    },
+    {
+      "id": "pick-dlu-erhai-corridor",
+      "title": "Erhai Lake Ecological Corridor",
+      "nameLocal": "洱海生态廊道",
+      "category": "sport_activity",
+      "summary": "Cycle path along the west shore of Erhai through villages and wetlands; rent a bike or e-bike in Caicun.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Erhai Lake Ecological Corridor, Dali",
+      "lat": 25.682,
+      "lon": 100.203
+    },
+    {
+      "id": "pick-dlu-xizhou",
+      "title": "Xizhou Ancient Town",
+      "nameLocal": "喜洲古镇",
+      "category": "historic_site",
+      "summary": "Bai merchant town of carved courtyard houses set among rice fields, including the Yan family compound.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Xizhou Ancient Town, Dali",
+      "dayTrip": true,
+      "lat": 25.853,
+      "lon": 100.133
+    },
+    {
+      "id": "pick-dlu-xizhou-baba",
+      "title": "Xizhou Baba Stalls",
+      "nameLocal": "喜洲粑粑",
+      "category": "street_food",
+      "summary": "Round flatbreads, sweet or savoury, baked in charcoal ovens around Xizhou's square and eaten hot.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Xizhou Baba Stalls, Dali",
+      "dayTrip": true,
+      "lat": 25.853,
+      "lon": 100.132
+    },
+    {
+      "id": "pick-dlu-zhoucheng",
+      "title": "Zhoucheng Village",
+      "nameLocal": "周城",
+      "category": "cultural_centre",
+      "summary": "Largest Bai village in the area, known for indigo tie-dye workshops where you can watch and try the process.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Zhoucheng Village, Dali",
+      "dayTrip": true,
+      "lat": 25.88,
+      "lon": 100.112
+    },
+    {
+      "id": "pick-dlu-butterfly-spring",
+      "title": "Butterfly Spring",
+      "nameLocal": "蝴蝶泉",
+      "category": "park_garden",
+      "summary": "Spring pool under an old tree at the north end of the plain, tied to a Bai love legend and a butterfly museum.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Butterfly Spring, Dali",
+      "dayTrip": true,
+      "lat": 25.9,
+      "lon": 100.112
+    },
+    {
+      "id": "pick-dlu-shuanglang",
+      "title": "Shuanglang",
+      "nameLocal": "双廊",
+      "category": "nature_spot",
+      "summary": "Fishing village on the east shore of Erhai with lake-edge guesthouses and views back to the Cangshan range.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shuanglang, Dali",
+      "dayTrip": true,
+      "lat": 25.904,
+      "lon": 100.193
+    },
+    {
+      "id": "pick-dlu-weishan",
+      "title": "Weishan Ancient Town",
+      "nameLocal": "巍山古城",
+      "category": "historic_site",
+      "summary": "Quiet Ming-era town south of Dali centred on the Gongchen Tower, known for its breakfast noodles and Yi culture.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Weishan Ancient Town, Dali",
+      "dayTrip": true,
+      "lat": 25.227,
+      "lon": 100.307
+    },
+    {
+      "id": "pick-dlu-shaxi",
+      "title": "Shaxi Ancient Town",
+      "nameLocal": "沙溪古镇",
+      "category": "historic_site",
+      "summary": "Restored market town on the Tea Horse Road with a theatre stage, old temple and Friday market; worth an overnight.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shaxi Ancient Town, Dali",
+      "dayTrip": true,
+      "lat": 26.318,
+      "lon": 99.848
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dlu-xiaguan",
+      "name": "Xiaguan",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 25.606,
+      "lon": 100.236
+    },
+    {
+      "id": "area-dlu-xizhou",
+      "name": "Xizhou",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 25.853,
+      "lon": 100.133
+    },
+    {
+      "id": "area-dlu-shuanglang",
+      "name": "Shuanglang",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 25.904,
+      "lon": 100.193
+    }
+  ]
+}

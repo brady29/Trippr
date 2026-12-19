@@ -1,0 +1,389 @@
+{
+  "city": "WUH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-wuh-yellow-crane-tower",
+      "title": "Yellow Crane Tower",
+      "nameLocal": "黄鹤楼",
+      "category": "landmark",
+      "summary": "Rebuilt five-storey tower on Snake Hill, celebrated in Tang poetry, with wide views over the Yangtze and its bridges.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Yellow Crane Tower, Wuhan",
+      "lat": 30.545,
+      "lon": 114.302
+    },
+    {
+      "id": "pick-wuh-hubei-museum",
+      "title": "Hubei Provincial Museum",
+      "nameLocal": "湖北省博物馆",
+      "category": "museum",
+      "summary": "Free museum holding the Marquis Yi of Zeng's bronze chime bells, with short live concerts played on replicas.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hubei Provincial Museum, Wuhan",
+      "lat": 30.561,
+      "lon": 114.366
+    },
+    {
+      "id": "pick-wuh-east-lake-greenway",
+      "title": "East Lake Greenway",
+      "nameLocal": "东湖绿道",
+      "category": "park_garden",
+      "summary": "Over 100 kilometres of cycling and walking paths around and across East Lake; rent a bike near Moshan or Tingtao.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "East Lake Greenway, Wuhan",
+      "lat": 30.552,
+      "lon": 114.406
+    },
+    {
+      "id": "pick-wuh-moshan",
+      "title": "Moshan Hill",
+      "nameLocal": "磨山",
+      "category": "viewpoint",
+      "summary": "Hill on the shore of East Lake with Chu-style gates and towers, a cherry blossom garden in spring and lake views.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Moshan Hill, Wuhan",
+      "lat": 30.546,
+      "lon": 114.414
+    },
+    {
+      "id": "pick-wuh-wuhan-university",
+      "title": "Wuhan University",
+      "nameLocal": "武汉大学",
+      "category": "landmark",
+      "summary": "Campus of 1930s buildings with green-tiled roofs on Luojia Hill, packed during cherry blossom season in March.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wuhan University, Wuhan",
+      "lat": 30.54,
+      "lon": 114.365
+    },
+    {
+      "id": "pick-wuh-yangtze-river-bridge",
+      "title": "Wuhan Yangtze River Bridge",
+      "nameLocal": "武汉长江大桥",
+      "category": "landmark",
+      "summary": "The first bridge across the Yangtze, opened in 1957; walk the footway from the Yellow Crane Tower side to Hanyang.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wuhan Yangtze River Bridge, Wuhan",
+      "lat": 30.549,
+      "lon": 114.29
+    },
+    {
+      "id": "pick-wuh-red-building",
+      "title": "Wuchang Uprising Memorial",
+      "nameLocal": "辛亥革命武昌起义纪念馆",
+      "category": "museum",
+      "summary": "Red-brick building where the 1911 revolution that ended imperial rule broke out, now a free museum.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wuchang Uprising Memorial, Wuhan",
+      "lat": 30.543,
+      "lon": 114.305
+    },
+    {
+      "id": "pick-wuh-tanhualin",
+      "title": "Tanhualin",
+      "nameLocal": "昙华林",
+      "category": "historic_site",
+      "summary": "Old Wuchang street of mission schools, churches and Republican-era houses with small cafes and studios.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tanhualin, Wuhan",
+      "lat": 30.552,
+      "lon": 114.311
+    },
+    {
+      "id": "pick-wuh-guiyuan-temple",
+      "title": "Guiyuan Temple",
+      "nameLocal": "归元寺",
+      "category": "temple_shrine",
+      "summary": "Buddhist temple in Hanyang famed for its hall of 500 arhat statues; count your way along a row to have your fortune told.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Guiyuan Temple, Wuhan",
+      "lat": 30.548,
+      "lon": 114.265
+    },
+    {
+      "id": "pick-wuh-guqin-terrace",
+      "title": "Guqin Terrace",
+      "nameLocal": "古琴台",
+      "category": "historic_site",
+      "summary": "Small garden by Moon Lake where the musician Yu Boya is said to have played for his friend Zhong Ziqi.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Guqin Terrace, Wuhan",
+      "lat": 30.553,
+      "lon": 114.272
+    },
+    {
+      "id": "pick-wuh-qintai-grand-theatre",
+      "title": "Qintai Grand Theatre",
+      "nameLocal": "琴台大剧院",
+      "category": "performance",
+      "summary": "Large theatre on Moon Lake shaped like a guqin and silk drapery, home to opera, ballet and concerts.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Qintai Grand Theatre, Wuhan",
+      "lat": 30.556,
+      "lon": 114.263
+    },
+    {
+      "id": "pick-wuh-hankou-riverside",
+      "title": "Hankou Riverside Park",
+      "nameLocal": "汉口江滩",
+      "category": "park_garden",
+      "summary": "Long riverside park on the Hankou bank, with lawns, sculptures and the old customs house as a backdrop.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hankou Riverside Park, Wuhan",
+      "lat": 30.59,
+      "lon": 114.3
+    },
+    {
+      "id": "pick-wuh-lihuangpi-road",
+      "title": "Lihuangpi Road",
+      "nameLocal": "黎黄陂路",
+      "category": "historic_site",
+      "summary": "Tree-lined street in the old Russian concession with European villas, small museums and cafes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lihuangpi Road, Wuhan",
+      "lat": 30.59,
+      "lon": 114.296
+    },
+    {
+      "id": "pick-wuh-jianghan-road",
+      "title": "Jianghan Road Pedestrian Street",
+      "nameLocal": "江汉路步行街",
+      "category": "shopping",
+      "summary": "Shopping street of early 20th-century bank and department store facades running down to the Hankou riverside.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jianghan Road Pedestrian Street, Wuhan",
+      "lat": 30.58,
+      "lon": 114.29
+    },
+    {
+      "id": "pick-wuh-chu-river-han-street",
+      "title": "Chu River and Han Street",
+      "nameLocal": "楚河汉街",
+      "category": "shopping",
+      "summary": "Republican-style shopping street along a canal between East Lake and Shahu Lake, with cinemas and restaurants.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chu River and Han Street, Wuhan",
+      "lat": 30.558,
+      "lon": 114.343
+    },
+    {
+      "id": "pick-wuh-hubu-alley",
+      "title": "Hubu Alley",
+      "nameLocal": "户部巷",
+      "category": "street_food",
+      "summary": "Breakfast lane by the Yellow Crane Tower for hot dry noodles, doupi and soup dumplings; go early when stalls are freshest.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hubu Alley, Wuhan",
+      "lat": 30.548,
+      "lon": 114.3
+    },
+    {
+      "id": "pick-wuh-jiqing-street",
+      "title": "Jiqing Street",
+      "nameLocal": "吉庆街",
+      "category": "street_food",
+      "summary": "Hankou dining street known for crayfish, duck neck and late-night barbecue, with street musicians in the evenings.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jiqing Street, Wuhan",
+      "lat": 30.586,
+      "lon": 114.29
+    },
+    {
+      "id": "pick-wuh-wansongyuan",
+      "title": "Wansongyuan",
+      "nameLocal": "万松园",
+      "category": "street_food",
+      "summary": "Hankou neighbourhood of local snack shops and food stalls where residents go for crayfish and doupi.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Wansongyuan, Wuhan",
+      "lat": 30.59,
+      "lon": 114.27
+    },
+    {
+      "id": "pick-wuh-cai-lin-ji",
+      "title": "Cai Lin Ji",
+      "nameLocal": "蔡林记",
+      "category": "restaurant",
+      "summary": "Hot dry noodle shop dating back to the 1930s; a bowl of reganmian with sesame paste is Wuhan's essential breakfast.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cai Lin Ji, Wuhan",
+      "lat": 30.579,
+      "lon": 114.289
+    },
+    {
+      "id": "pick-wuh-mulan-mountain",
+      "title": "Mulan Mountain",
+      "nameLocal": "木兰山",
+      "category": "hike",
+      "summary": "Temple-topped mountain north of the city linked to the legend of Hua Mulan, with steep stone paths and broad views.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Mulan Mountain, Wuhan",
+      "lat": 31.1,
+      "lon": 114.42
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-wuh-jianghan-road",
+      "name": "Jianghan Road",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 30.58,
+      "lon": 114.29
+    },
+    {
+      "id": "area-wuh-shouyi-square",
+      "name": "Shouyi Square and Yellow Crane Tower",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 30.543,
+      "lon": 114.302
+    },
+    {
+      "id": "area-wuh-chu-river-han-street",
+      "name": "Chu River and Han Street",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 30.558,
+      "lon": 114.343
+    }
+  ]
+}

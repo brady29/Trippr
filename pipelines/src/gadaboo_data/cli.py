@@ -221,6 +221,7 @@ def cmd_picks_verify(args: argparse.Namespace, _registry: Registry, _out: Path) 
         reader=args.reader,
         release=args.release,
         only_unverified=args.only_unverified,
+        suggest=args.suggest,
         report=args.report,
     )
     missed = [m for r in summary["results"] for m in r["missed"]]
@@ -321,6 +322,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reader", choices=["duckdb", "pyarrow"], default="duckdb", help="how to read Overture")
     p.add_argument("--only-unverified", action="store_true", help="leave picks already found alone")
     p.add_argument("--report", type=Path, help="write the counts and the picks not found to this JSON file")
+    p.add_argument(
+        "--suggest",
+        action="store_true",
+        help="for picks not found, list the closest Overture names within 12 km",
+    )
 
     register_enrich(sub)  # enrich, enrich-status, eval-enrich
     register_embed(sub)

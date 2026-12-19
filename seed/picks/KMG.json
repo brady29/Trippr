@@ -1,0 +1,444 @@
+{
+  "city": "KMG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kmg-green-lake-park",
+      "title": "Green Lake Park",
+      "nameLocal": "翠湖公园",
+      "category": "park_garden",
+      "summary": "Lotus ponds and willow causeways in the city centre; from November to March, crowds gather to feed the black-headed gulls from Siberia.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Green Lake Park, Kunming",
+      "lat": 25.047,
+      "lon": 102.705
+    },
+    {
+      "id": "pick-kmg-yunnan-provincial-museum",
+      "title": "Yunnan Provincial Museum",
+      "nameLocal": "云南省博物馆",
+      "category": "museum",
+      "summary": "Large modern museum in Guandu covering Dian Kingdom bronzes, Nanzhao Buddhist art and the province's many ethnic groups.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yunnan Provincial Museum, Kunming",
+      "lat": 24.96,
+      "lon": 102.757
+    },
+    {
+      "id": "pick-kmg-yuantong-temple",
+      "title": "Yuantong Temple",
+      "nameLocal": "圆通寺",
+      "category": "temple_shrine",
+      "summary": "Tang-era Buddhist temple sunk below street level, with a pond and bridges leading to the main hall; monks chant in the early morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Yuantong Temple, Kunming",
+      "lat": 25.052,
+      "lon": 102.712
+    },
+    {
+      "id": "pick-kmg-western-hills-dragon-gate",
+      "title": "Western Hills and Dragon Gate",
+      "nameLocal": "西山龙门",
+      "category": "hike",
+      "summary": "Cliff paths and grottoes carved into the hillside above Dianchi Lake, ending at the Dragon Gate with wide views of the water.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Western Hills and Dragon Gate, Kunming",
+      "lat": 24.955,
+      "lon": 102.627
+    },
+    {
+      "id": "pick-kmg-haigeng-dam",
+      "title": "Haigeng Dam",
+      "nameLocal": "海埂大坝",
+      "category": "viewpoint",
+      "summary": "Lakeside embankment facing the Western Hills across Dianchi; in winter thousands of gulls wheel over the water at feeding time.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Haigeng Dam, Kunming",
+      "lat": 24.962,
+      "lon": 102.66
+    },
+    {
+      "id": "pick-kmg-yunnan-nationalities-village",
+      "title": "Yunnan Nationalities Village",
+      "nameLocal": "云南民族村",
+      "category": "cultural_centre",
+      "summary": "Open-air park on Dianchi with replica villages of Dai, Bai, Naxi, Yi and other peoples, plus daily dance and music performances.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Yunnan Nationalities Village, Kunming",
+      "lat": 24.968,
+      "lon": 102.663
+    },
+    {
+      "id": "pick-kmg-yunnan-nationalities-museum",
+      "title": "Yunnan Nationalities Museum",
+      "nameLocal": "云南民族博物馆",
+      "category": "museum",
+      "summary": "Costume, textile and craft galleries for Yunnan's 25 ethnic minorities, a short walk from the Nationalities Village.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yunnan Nationalities Museum, Kunming",
+      "lat": 24.96,
+      "lon": 102.668
+    },
+    {
+      "id": "pick-kmg-golden-temple",
+      "title": "Golden Temple",
+      "nameLocal": "金殿",
+      "category": "temple_shrine",
+      "summary": "Ming-era Daoist hall cast entirely in bronze, set in pine forest on Mingfeng Hill with a camellia garden and bell tower.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Golden Temple, Kunming",
+      "lat": 25.083,
+      "lon": 102.784
+    },
+    {
+      "id": "pick-kmg-bamboo-temple",
+      "title": "Bamboo Temple",
+      "nameLocal": "筇竹寺",
+      "category": "temple_shrine",
+      "summary": "Hill temple famous for its 500 lifelike clay arhats from the 1880s, each with a wildly different face and pose.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Bamboo Temple, Kunming",
+      "lat": 25.064,
+      "lon": 102.622
+    },
+    {
+      "id": "pick-kmg-stone-forest",
+      "title": "Stone Forest",
+      "nameLocal": "石林",
+      "category": "nature_spot",
+      "summary": "Maze of grey limestone pinnacles in Sani Yi country, an easy high-speed train and shuttle ride from Kunming; walk past the main loop for quiet.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Stone Forest, Kunming",
+      "dayTrip": true,
+      "lat": 24.817,
+      "lon": 103.327
+    },
+    {
+      "id": "pick-kmg-jinma-biji-archways",
+      "title": "Jinma Biji Archways",
+      "nameLocal": "金马碧鸡坊",
+      "category": "landmark",
+      "summary": "Pair of painted wooden memorial gates at the heart of the old commercial district, lit up at night and ringed by snack shops.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jinma Biji Archways, Kunming",
+      "lat": 25.035,
+      "lon": 102.709
+    },
+    {
+      "id": "pick-kmg-army-academy",
+      "title": "Yunnan Military Academy",
+      "nameLocal": "云南陆军讲武堂",
+      "category": "historic_site",
+      "summary": "Yellow-walled 1909 courtyard on Green Lake where Zhu De studied; exhibits trace Yunnan's role in the 1911 revolution.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Yunnan Military Academy, Kunming",
+      "lat": 25.049,
+      "lon": 102.707
+    },
+    {
+      "id": "pick-kmg-yunnan-railway-museum",
+      "title": "Yunnan Railway Museum",
+      "nameLocal": "云南铁路博物馆",
+      "category": "museum",
+      "summary": "Steam locomotives and the story of the French-built metre-gauge line to Hanoi, beside Kunming North Station.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yunnan Railway Museum, Kunming",
+      "lat": 25.064,
+      "lon": 102.725
+    },
+    {
+      "id": "pick-kmg-daguan-park",
+      "title": "Daguan Park",
+      "nameLocal": "大观公园",
+      "category": "park_garden",
+      "summary": "Lakeside garden around the Daguan Pavilion, which carries the 180-character Long Couplet praising Dianchi's scenery.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Daguan Park, Kunming",
+      "lat": 24.998,
+      "lon": 102.668
+    },
+    {
+      "id": "pick-kmg-black-dragon-pool",
+      "title": "Black Dragon Pool",
+      "nameLocal": "黑龙潭公园",
+      "category": "park_garden",
+      "summary": "Spring-fed pools, Daoist temples and old plum trees in the northern hills, next to the Kunming Botanical Garden.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Black Dragon Pool, Kunming",
+      "lat": 25.142,
+      "lon": 102.75
+    },
+    {
+      "id": "pick-kmg-kunming-zoo",
+      "title": "Kunming Zoo",
+      "nameLocal": "昆明动物园",
+      "category": "aquarium_zoo",
+      "summary": "Hilltop zoo on Yuantong Hill, best known locally for its cherry-blossom avenue in March.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Kunming Zoo, Kunming",
+      "lat": 25.054,
+      "lon": 102.715
+    },
+    {
+      "id": "pick-kmg-guandu-ancient-town",
+      "title": "Guandu Ancient Town",
+      "nameLocal": "官渡古镇",
+      "category": "historic_site",
+      "summary": "Old lakeside town with temples, a Lamaist stupa and stalls selling Guandu baba flatbreads and rice-noodle snacks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Guandu Ancient Town, Kunming",
+      "lat": 24.958,
+      "lon": 102.752
+    },
+    {
+      "id": "pick-kmg-dounan-flower-market",
+      "title": "Dounan Flower Market",
+      "nameLocal": "斗南花卉市场",
+      "category": "market",
+      "summary": "Asia's biggest cut-flower market, where armfuls of roses sell for pocket change; the trading floor is busiest in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dounan Flower Market, Kunming",
+      "lat": 24.898,
+      "lon": 102.783
+    },
+    {
+      "id": "pick-kmg-zhuanxin-market",
+      "title": "Zhuanxin Farmers Market",
+      "nameLocal": "篆新农贸市场",
+      "category": "market",
+      "summary": "Busy produce market full of wild mushrooms, edible flowers, cured ham and stalls cooking rice noodles and grilled snacks.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Zhuanxin Farmers Market, Kunming",
+      "lat": 25.043,
+      "lon": 102.687
+    },
+    {
+      "id": "pick-kmg-jianxin-yuan",
+      "title": "Jianxin Yuan",
+      "nameLocal": "建新园",
+      "category": "restaurant",
+      "summary": "Century-old noodle house serving crossing-the-bridge rice noodles and small-pot rice noodles to a local crowd.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Jianxin Yuan, Kunming",
+      "lat": 25.039,
+      "lon": 102.713
+    },
+    {
+      "id": "pick-kmg-wenlin-street",
+      "title": "Wenlin Street and Wenhua Lane",
+      "nameLocal": "文林街",
+      "category": "cafe",
+      "summary": "Student quarter by Yunnan University packed with cafés, bookshops and cheap Yunnan eateries in old low-rise buildings.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Wenlin Street and Wenhua Lane, Kunming",
+      "lat": 25.051,
+      "lon": 102.703
+    },
+    {
+      "id": "pick-kmg-nanping-pedestrian-street",
+      "title": "Nanping Pedestrian Street",
+      "nameLocal": "南屏步行街",
+      "category": "shopping",
+      "summary": "Main shopping street of central Kunming, lined with department stores and snack counters selling flower cakes.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nanping Pedestrian Street, Kunming",
+      "lat": 25.04,
+      "lon": 102.711
+    },
+    {
+      "id": "pick-kmg-kundu-night-market",
+      "title": "Kundu",
+      "nameLocal": "昆都",
+      "category": "nightlife",
+      "summary": "Long-running bar and club district on Xichang Road where Kunming's nightlife concentrates after dark.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kundu, Kunming",
+      "lat": 25.036,
+      "lon": 102.695
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kmg-nanping",
+      "name": "Nanping Street and Dongfeng Square",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 25.039,
+      "lon": 102.713
+    },
+    {
+      "id": "area-kmg-wenlin",
+      "name": "Wenlin Street and Yunnan University",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 25.053,
+      "lon": 102.703
+    },
+    {
+      "id": "area-kmg-railway-station",
+      "name": "Around Kunming Railway Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 25.018,
+      "lon": 102.722
+    }
+  ]
+}

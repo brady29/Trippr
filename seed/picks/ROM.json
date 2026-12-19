@@ -1,0 +1,724 @@
+{
+  "city": "ROM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rom-colosseum",
+      "title": "Colosseum",
+      "nameLocal": "Colosseo",
+      "category": "historic_site",
+      "summary": "The 50,000-seat amphitheatre of ancient Rome; the timed ticket also covers the Forum and Palatine, so book the earliest slot.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Colosseo, Rome",
+      "lat": 41.89121,
+      "lon": 12.49145,
+      "verified": {
+        "source": "overture",
+        "id": "fda9d253-c738-4c53-b1f9-74e4dda4eb1e",
+        "name": "Colosseo",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.89,
+        "authorLon": 12.492
+      }
+    },
+    {
+      "id": "pick-rom-roman-forum",
+      "title": "Roman Forum and Palatine Hill",
+      "nameLocal": "Foro Romano e Palatino",
+      "category": "historic_site",
+      "summary": "Temples, arches and the Senate house of ancient Rome, with the imperial palaces above; the Palatine gardens look down on it all.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Foro Romano e Palatino, Rome",
+      "lat": 41.89469,
+      "lon": 12.49236,
+      "verified": {
+        "source": "overture",
+        "id": "3292e517-0e3b-404d-8a22-36efe456c45e",
+        "name": "Colosseo + Palatino + Foro Romano",
+        "distanceM": 605,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 41.892,
+        "authorLon": 12.486
+      }
+    },
+    {
+      "id": "pick-rom-pantheon",
+      "title": "Pantheon",
+      "category": "place_of_worship",
+      "summary": "A 2,000-year-old temple whose unreinforced concrete dome is open to the sky at the oculus; still a working church.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Pantheon, Rome",
+      "lat": 41.89938,
+      "lon": 12.47752,
+      "verified": {
+        "source": "overture",
+        "id": "d2c60b32-20f6-40cc-a806-c3aa27d6cb22",
+        "name": "Hotel Pantheon",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.899,
+        "authorLon": 12.477
+      }
+    },
+    {
+      "id": "pick-rom-vatican-museums",
+      "title": "Vatican Museums",
+      "nameLocal": "Musei Vaticani",
+      "category": "museum",
+      "summary": "Papal collections spanning miles of galleries, from the Raphael Rooms to the Sistine Chapel ceiling; booking ahead is essential.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Musei Vaticani, Rome",
+      "lat": 41.9067,
+      "lon": 12.44603,
+      "verified": {
+        "source": "overture",
+        "id": "daf3fa03-0bb0-4ac0-94ee-3d603de78121",
+        "name": "Ai Musei Vaticani Bb",
+        "distanceM": 664,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 41.906,
+        "authorLon": 12.454
+      }
+    },
+    {
+      "id": "pick-rom-st-peters-basilica",
+      "title": "St Peter's Basilica",
+      "nameLocal": "Basilica di San Pietro",
+      "category": "place_of_worship",
+      "summary": "Michelangelo's dome over the largest church in Christendom, holding his Pietà; the climb to the cupola costs extra and is worth it.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di San Pietro, Rome",
+      "lat": 41.90213,
+      "lon": 12.45358,
+      "verified": {
+        "source": "overture",
+        "id": "e8fd3030-7bad-4f59-a65d-880ed17b2048",
+        "name": "Basilica di San Pietro",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.902,
+        "authorLon": 12.453
+      }
+    },
+    {
+      "id": "pick-rom-trevi-fountain",
+      "title": "Trevi Fountain",
+      "nameLocal": "Fontana di Trevi",
+      "category": "monument",
+      "summary": "Baroque fountain of Neptune and sea horses filling a small piazza; come early morning to see it without the crowds and toss a coin.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Fontana di Trevi, Rome",
+      "lat": 41.90109,
+      "lon": 12.48325,
+      "verified": {
+        "source": "overture",
+        "id": "e9373345-c5ce-4196-bc2a-d1d4f5436bfa",
+        "name": "Bar Fontana Di Trevi",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.901,
+        "authorLon": 12.483
+      }
+    },
+    {
+      "id": "pick-rom-spanish-steps",
+      "title": "Spanish Steps",
+      "nameLocal": "Scalinata di Trinità dei Monti",
+      "category": "landmark",
+      "summary": "A 135-step baroque staircase from Piazza di Spagna to the Trinità dei Monti church; sitting on the steps is banned, so keep walking.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Scalinata di Trinità dei Monti, Rome",
+      "lat": 41.90535,
+      "lon": 12.48249,
+      "verified": {
+        "source": "overture",
+        "id": "27d65169-68ae-412f-8183-44009cd25862",
+        "name": "Spanish Steps",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.906,
+        "authorLon": 12.483
+      }
+    },
+    {
+      "id": "pick-rom-galleria-borghese",
+      "title": "Borghese Gallery",
+      "nameLocal": "Galleria Borghese",
+      "category": "gallery",
+      "summary": "A cardinal's villa of Bernini sculptures and Caravaggio paintings, visited in two-hour timed slots that must be booked.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Galleria Borghese, Rome",
+      "lat": 41.91414,
+      "lon": 12.49207,
+      "verified": {
+        "source": "overture",
+        "id": "e3916c79-7ea5-43d4-a857-816de8a05c3b",
+        "name": "Galleria Borghese",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.914,
+        "authorLon": 12.492
+      }
+    },
+    {
+      "id": "pick-rom-castel-sant-angelo",
+      "title": "Castel Sant'Angelo",
+      "category": "castle_palace",
+      "summary": "Hadrian's tomb turned papal fortress, with a terrace that looks along the Tiber to St Peter's dome.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Castel Sant'Angelo, Rome",
+      "lat": 41.90264,
+      "lon": 12.46637,
+      "verified": {
+        "source": "overture",
+        "id": "232cef31-4520-4005-81ea-c9c64f164a37",
+        "name": "Castel Sant'angelo",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.903,
+        "authorLon": 12.466
+      }
+    },
+    {
+      "id": "pick-rom-piazza-navona",
+      "title": "Piazza Navona",
+      "category": "landmark",
+      "summary": "An oval piazza on the footprint of a Roman stadium, centred on Bernini's Fountain of the Four Rivers.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazza Navona, Rome",
+      "lat": 41.9077,
+      "lon": 12.45978,
+      "verified": {
+        "source": "overture",
+        "id": "f963f9cf-7a29-469c-ae64-c66c5f3ce65a",
+        "name": "Piazza Navona",
+        "distanceM": 1461,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.899,
+        "authorLon": 12.473
+      }
+    },
+    {
+      "id": "pick-rom-santa-maria-in-trastevere",
+      "title": "Basilica of Santa Maria in Trastevere",
+      "nameLocal": "Basilica di Santa Maria in Trastevere",
+      "category": "place_of_worship",
+      "summary": "One of Rome's oldest churches, with glittering 12th-century apse mosaics, on the piazza at the heart of Trastevere's evening life.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Basilica di Santa Maria in Trastevere, Rome",
+      "lat": 41.8895,
+      "lon": 12.46976,
+      "verified": {
+        "source": "overture",
+        "id": "4007d97e-e60d-47f9-8b87-519a7ecb8bb5",
+        "name": "Basilica di Santa Maria in Trastevere",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.889,
+        "authorLon": 12.47
+      }
+    },
+    {
+      "id": "pick-rom-capitoline-museums",
+      "title": "Capitoline Museums",
+      "nameLocal": "Musei Capitolini",
+      "category": "museum",
+      "summary": "The world's oldest public museum, on Michelangelo's Campidoglio, with the bronze she-wolf and a terrace over the Forum.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Musei Capitolini, Rome",
+      "lat": 41.89305,
+      "lon": 12.4825,
+      "verified": {
+        "source": "overture",
+        "id": "edd16dc2-336d-4317-bc15-11b23b291379",
+        "name": "Musei Capitolini",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.893,
+        "authorLon": 12.483
+      }
+    },
+    {
+      "id": "pick-rom-pincio-terrace",
+      "title": "Pincio Terrace",
+      "nameLocal": "Terrazza del Pincio",
+      "category": "viewpoint",
+      "summary": "A balustraded terrace above Piazza del Popolo at the edge of Villa Borghese park; a classic spot for sunset over the domes.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Terrazza del Pincio, Rome",
+      "lat": 41.91015,
+      "lon": 12.47715,
+      "verified": {
+        "source": "overture",
+        "id": "35715ade-e792-4cb3-9eea-dd6f6c32a543",
+        "name": "Terrazza Del Pincio",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.911,
+        "authorLon": 12.479
+      }
+    },
+    {
+      "id": "pick-rom-giardino-degli-aranci",
+      "title": "Orange Garden",
+      "nameLocal": "Giardino degli Aranci",
+      "category": "viewpoint",
+      "summary": "A walled orange grove on the Aventine overlooking the Tiber; peek through the Knights of Malta keyhole a few steps away.",
+      "durationMin": 40,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Giardino degli Aranci, Rome",
+      "lat": 41.88499,
+      "lon": 12.47985,
+      "verified": {
+        "source": "overture",
+        "id": "b99fe4b5-9262-45cb-a991-4281abc5b4e3",
+        "name": "Giardino degli Aranci",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.885,
+        "authorLon": 12.48
+      }
+    },
+    {
+      "id": "pick-rom-gianicolo",
+      "title": "Janiculum Terrace",
+      "nameLocal": "Terrazza del Gianicolo",
+      "category": "viewpoint",
+      "summary": "The hill above Trastevere with a sweeping view over Rome; a cannon fires at noon below the Garibaldi monument.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Terrazza del Gianicolo, Rome",
+      "lat": 41.89162,
+      "lon": 12.46109,
+      "verified": {
+        "source": "overture",
+        "id": "a702495c-b931-4776-80df-c20f362c7ddb",
+        "name": "Terrazza Gianicolo Roma",
+        "distanceM": 102,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 41.891,
+        "authorLon": 12.462
+      }
+    },
+    {
+      "id": "pick-rom-appia-antica",
+      "title": "Appian Way",
+      "nameLocal": "Via Appia Antica",
+      "category": "hike",
+      "summary": "The ancient Roman road, lined with tombs, pines and catacombs; rent a bike near the visitor centre and ride the cobbles south.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Via Appia Antica, Rome",
+      "lat": 41.85175,
+      "lon": 12.52124,
+      "verified": {
+        "source": "overture",
+        "id": "da1c2c26-9297-4c1d-9dea-7a0296ed5930",
+        "name": "Via Appia Antica",
+        "distanceM": 1112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.859,
+        "authorLon": 12.512
+      }
+    },
+    {
+      "id": "pick-rom-villa-d-este",
+      "title": "Villa d'Este",
+      "category": "park_garden",
+      "summary": "A Renaissance garden in Tivoli with hundreds of fountains, including an organ fountain that plays music; combine with Hadrian's Villa.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Villa d'Este, Tivoli",
+      "dayTrip": true,
+      "lat": 41.96324,
+      "lon": 12.79586,
+      "verified": {
+        "source": "overture",
+        "id": "b3dd1243-d80a-4037-9c1b-fdf3da69d47b",
+        "name": "Villa d'Este",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.963,
+        "authorLon": 12.796
+      }
+    },
+    {
+      "id": "pick-rom-ostia-antica",
+      "title": "Ostia Antica",
+      "category": "historic_site",
+      "summary": "Rome's ancient port city, with streets of shops, apartment blocks and a theatre, a quiet half hour by train from Piramide.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Ostia Antica, Ostia",
+      "dayTrip": true,
+      "lat": 41.76027,
+      "lon": 12.30168,
+      "verified": {
+        "source": "overture",
+        "id": "5f5dc45d-72f0-4f5e-b325-e764894eb0c2",
+        "name": "Ostia Antica",
+        "distanceM": 994,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.755,
+        "authorLon": 12.292
+      }
+    },
+    {
+      "id": "pick-rom-campo-de-fiori",
+      "title": "Campo de' Fiori",
+      "category": "market",
+      "summary": "A morning produce market under the hooded statue of Giordano Bruno that turns into a busy bar square by night.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Campo de' Fiori, Rome",
+      "lat": 41.8956,
+      "lon": 12.47217,
+      "verified": {
+        "source": "overture",
+        "id": "dd35fd58-d46b-49d8-a854-8f1821f333cf",
+        "name": "Campo de' Fiori",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.896,
+        "authorLon": 12.472
+      }
+    },
+    {
+      "id": "pick-rom-mercato-testaccio",
+      "title": "Testaccio Market",
+      "nameLocal": "Mercato di Testaccio",
+      "category": "market",
+      "summary": "A modern covered market where locals shop; its street-food stalls serve sandwiches of tripe, meatballs and porchetta.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercato di Testaccio, Rome",
+      "lat": 41.87969,
+      "lon": 12.47759,
+      "verified": {
+        "source": "overture",
+        "id": "53e458b7-6586-4292-91b8-9a012d4bef5f",
+        "name": "Ex Mercato di Testaccio",
+        "distanceM": 368,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": 41.877,
+        "authorLon": 12.475
+      }
+    },
+    {
+      "id": "pick-rom-antico-forno-roscioli",
+      "title": "Antico Forno Roscioli",
+      "category": "dessert_bakery",
+      "summary": "A family bakery near Campo de' Fiori selling pizza bianca and pizza rossa by weight from long trays.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Antico Forno Roscioli, Rome",
+      "lat": 41.89457,
+      "lon": 12.47429,
+      "verified": {
+        "source": "overture",
+        "id": "1fefc0a4-5e28-45d2-8c17-2b4a3dbfccf8",
+        "name": "Antico Forno Roscioli",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.894,
+        "authorLon": 12.474
+      }
+    },
+    {
+      "id": "pick-rom-giolitti",
+      "title": "Giolitti",
+      "category": "dessert_bakery",
+      "summary": "A gelateria near the Pantheon since 1900; pay at the till first, then order your flavours topped with whipped cream.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Giolitti, Rome",
+      "lat": 41.90106,
+      "lon": 12.47723,
+      "verified": {
+        "source": "overture",
+        "id": "6ae25bc9-3cb0-4330-b267-351aeea547ce",
+        "name": "Giolitti",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.901,
+        "authorLon": 12.477
+      }
+    },
+    {
+      "id": "pick-rom-sant-eustachio",
+      "title": "Sant'Eustachio Il Caffè",
+      "category": "cafe",
+      "summary": "A 1938 espresso bar famous for its gran caffè, whipped with sugar to a thick crema; drink it standing at the counter.",
+      "durationMin": 15,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sant'Eustachio Il Caffè, Rome",
+      "lat": 41.8983,
+      "lon": 12.47542,
+      "verified": {
+        "source": "overture",
+        "id": "cabfc961-c1a7-43bb-9c83-9fdfd2adab5b",
+        "name": "Sant' Eustachio Il Caffè",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.898,
+        "authorLon": 12.475
+      }
+    },
+    {
+      "id": "pick-rom-da-remo",
+      "title": "Pizzeria Da Remo",
+      "category": "restaurant",
+      "summary": "Testaccio pizzeria serving thin, crisp Roman pizza from a wood oven at loud, crowded tables; expect a queue after 8pm.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pizzeria Da Remo, Rome",
+      "lat": 41.88,
+      "lon": 12.476,
+      "verified": null
+    },
+    {
+      "id": "pick-rom-via-dei-condotti",
+      "title": "Via dei Condotti",
+      "category": "shopping",
+      "summary": "The luxury fashion street leading to the Spanish Steps, home of the 1760 Antico Caffè Greco.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Via dei Condotti, Rome",
+      "lat": 41.90511,
+      "lon": 12.48055,
+      "verified": {
+        "source": "overture",
+        "id": "5ffa433e-d0e9-4f4c-8b3d-6d027239314f",
+        "name": "Via condotti",
+        "distanceM": 39,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 41.905,
+        "authorLon": 12.481
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rom-centro-storico",
+      "name": "Centro Storico",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 41.898,
+      "lon": 12.474
+    },
+    {
+      "id": "area-rom-trastevere",
+      "name": "Trastevere",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 41.889,
+      "lon": 12.469
+    },
+    {
+      "id": "area-rom-monti",
+      "name": "Monti",
+      "vibes": [
+        "central",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 41.895,
+      "lon": 12.492
+    },
+    {
+      "id": "area-rom-termini",
+      "name": "Termini and Esquilino",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 41.899,
+      "lon": 12.502
+    },
+    {
+      "id": "area-rom-prati",
+      "name": "Prati",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 41.907,
+      "lon": 12.462
+    }
+  ]
+}

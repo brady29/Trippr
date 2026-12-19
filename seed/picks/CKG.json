@@ -1,0 +1,464 @@
+{
+  "city": "CKG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ckg-hongyadong",
+      "title": "Hongyadong",
+      "nameLocal": "洪崖洞",
+      "category": "landmark",
+      "summary": "Stilted cliffside complex of shops and restaurants above the Jialing River, lit gold after dark; view it from Qiansimen Bridge.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hongyadong, Chongqing",
+      "lat": 29.564,
+      "lon": 106.579
+    },
+    {
+      "id": "pick-ckg-jiefangbei",
+      "title": "Jiefangbei",
+      "nameLocal": "解放碑",
+      "category": "shopping",
+      "summary": "Liberation Monument at the centre of a pedestrian shopping district of malls and towers in the heart of the Yuzhong peninsula.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jiefangbei, Chongqing",
+      "lat": 29.557,
+      "lon": 106.577
+    },
+    {
+      "id": "pick-ckg-yangtze-cableway",
+      "title": "Yangtze River Cableway",
+      "nameLocal": "长江索道",
+      "category": "tour",
+      "summary": "Cable car swinging over the Yangtze from Xinhua Road to the south bank; expect long queues and go early or late.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Yangtze River Cableway, Chongqing",
+      "lat": 29.554,
+      "lon": 106.585
+    },
+    {
+      "id": "pick-ckg-ciqikou",
+      "title": "Ciqikou Ancient Town",
+      "nameLocal": "磁器口古镇",
+      "category": "historic_site",
+      "summary": "Old porcelain port on the Jialing River with stone lanes of teahouses, chilli shops and stalls of chen mahua twisted dough.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ciqikou Ancient Town, Chongqing",
+      "lat": 29.581,
+      "lon": 106.449
+    },
+    {
+      "id": "pick-ckg-liziba",
+      "title": "Liziba Station",
+      "nameLocal": "李子坝站",
+      "category": "landmark",
+      "summary": "Elevated stop where Line 2 monorail trains run straight through a residential building; watch from the viewing platform below.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Liziba Station, Chongqing",
+      "lat": 29.553,
+      "lon": 106.534
+    },
+    {
+      "id": "pick-ckg-three-gorges-museum",
+      "title": "Three Gorges Museum",
+      "nameLocal": "重庆中国三峡博物馆",
+      "category": "museum",
+      "summary": "Free museum on the history of Chongqing and the Three Gorges, with Ba culture bronzes and a panorama of the old river.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Three Gorges Museum, Chongqing",
+      "lat": 29.562,
+      "lon": 106.551
+    },
+    {
+      "id": "pick-ckg-peoples-assembly-hall",
+      "title": "Great Hall of the People",
+      "nameLocal": "重庆市人民大礼堂",
+      "category": "landmark",
+      "summary": "1950s hall modelled on Beijing's Temple of Heaven, with a green-tiled dome facing the Three Gorges Museum across a square.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Great Hall of the People, Chongqing",
+      "lat": 29.563,
+      "lon": 106.553
+    },
+    {
+      "id": "pick-ckg-eling-park",
+      "title": "Eling Park",
+      "nameLocal": "鹅岭公园",
+      "category": "viewpoint",
+      "summary": "Hilltop garden on the Yuzhong ridge whose tower looks over both rivers; the Eling Erchang creative park is next door.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Eling Park, Chongqing",
+      "lat": 29.553,
+      "lon": 106.539
+    },
+    {
+      "id": "pick-ckg-yikeshu",
+      "title": "Yikeshu Viewing Platform",
+      "nameLocal": "一棵树观景台",
+      "category": "viewpoint",
+      "summary": "Nanshan lookout with a sweeping night view of the Yuzhong peninsula skyline and the meeting of the Yangtze and Jialing.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Yikeshu Viewing Platform, Chongqing",
+      "lat": 29.548,
+      "lon": 106.605
+    },
+    {
+      "id": "pick-ckg-chaotianmen",
+      "title": "Chaotianmen",
+      "nameLocal": "朝天门",
+      "category": "viewpoint",
+      "summary": "Tip of the peninsula where the muddy Jialing meets the Yangtze, under the Raffles City skyscrapers; cruises leave from here.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chaotianmen, Chongqing",
+      "lat": 29.566,
+      "lon": 106.588
+    },
+    {
+      "id": "pick-ckg-two-rivers-cruise",
+      "title": "Two Rivers Night Cruise",
+      "nameLocal": "两江游",
+      "category": "tour",
+      "summary": "Evening boat trip from Chaotianmen past the lit-up skylines of both rivers and the bridges of the city centre.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Two Rivers Night Cruise, Chongqing",
+      "lat": 29.567,
+      "lon": 106.586
+    },
+    {
+      "id": "pick-ckg-shibati",
+      "title": "Shibati",
+      "nameLocal": "十八梯",
+      "category": "historic_site",
+      "summary": "Rebuilt stairway neighbourhood linking the upper and lower town, with snack stalls and teahouses along the steps.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shibati, Chongqing",
+      "lat": 29.553,
+      "lon": 106.573
+    },
+    {
+      "id": "pick-ckg-huguang-guild-hall",
+      "title": "Huguang Guild Hall",
+      "nameLocal": "湖广会馆",
+      "category": "historic_site",
+      "summary": "Qing-dynasty guild halls of migrants from Hubei and Guangdong, with carved opera stages above the Dongshuimen riverbank.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Huguang Guild Hall, Chongqing",
+      "lat": 29.56,
+      "lon": 106.587
+    },
+    {
+      "id": "pick-ckg-longmenhao",
+      "title": "Longmenhao Old Street",
+      "nameLocal": "龙门浩老街",
+      "category": "historic_site",
+      "summary": "Restored riverside street of old foreign consulates and warehouses on the south bank, facing Jiefangbei across the Yangtze.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Longmenhao Old Street, Chongqing",
+      "lat": 29.556,
+      "lon": 106.59
+    },
+    {
+      "id": "pick-ckg-bayi-road",
+      "title": "Bayi Road Food Street",
+      "nameLocal": "八一路好吃街",
+      "category": "street_food",
+      "summary": "Snack lane off Jiefangbei for suanla fen, chaoshou dumplings and skewers; a quick, cheap introduction to Chongqing spice.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bayi Road Food Street, Chongqing",
+      "lat": 29.556,
+      "lon": 106.576
+    },
+    {
+      "id": "pick-ckg-jiaochangkou-night-market",
+      "title": "Jiaochangkou Night Market",
+      "nameLocal": "较场口夜市",
+      "category": "street_food",
+      "summary": "Night market near Shibati serving grilled fish, skewers and noodles to late crowds after the rest of the centre quietens.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jiaochangkou Night Market, Chongqing",
+      "lat": 29.553,
+      "lon": 106.574
+    },
+    {
+      "id": "pick-ckg-guanyinqiao",
+      "title": "Guanyinqiao",
+      "nameLocal": "观音桥",
+      "category": "shopping",
+      "summary": "Busy Jiangbei shopping hub of malls, a central plaza and food streets, a less touristy alternative to Jiefangbei.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Guanyinqiao, Chongqing",
+      "lat": 29.575,
+      "lon": 106.531
+    },
+    {
+      "id": "pick-ckg-jiujie",
+      "title": "Jiujie Bar Street",
+      "nameLocal": "九街",
+      "category": "nightlife",
+      "summary": "Cluster of bars, clubs and late-night barbecue near Guanyinqiao, one of the city's main places to go out.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jiujie Bar Street, Chongqing",
+      "lat": 29.577,
+      "lon": 106.529
+    },
+    {
+      "id": "pick-ckg-huangjueping",
+      "title": "Huangjueping Graffiti Street",
+      "nameLocal": "黄桷坪涂鸦艺术街",
+      "category": "gallery",
+      "summary": "Blocks of apartment buildings covered in murals beside the Sichuan Fine Arts Institute's old campus and studio warehouses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Huangjueping Graffiti Street, Chongqing",
+      "lat": 29.495,
+      "lon": 106.523
+    },
+    {
+      "id": "pick-ckg-chongqing-zoo",
+      "title": "Chongqing Zoo",
+      "nameLocal": "重庆动物园",
+      "category": "aquarium_zoo",
+      "summary": "City zoo with a large panda house and red pandas, a cheaper and quicker panda visit than the bases around Chengdu.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Chongqing Zoo, Chongqing",
+      "lat": 29.508,
+      "lon": 106.511
+    },
+    {
+      "id": "pick-ckg-zhazidong",
+      "title": "Zhazidong Prison",
+      "nameLocal": "渣滓洞",
+      "category": "historic_site",
+      "summary": "Former Kuomintang prison at the foot of Gele Mountain, now a memorial to the communists held and executed there in 1949.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Zhazidong Prison, Chongqing",
+      "lat": 29.565,
+      "lon": 106.437
+    },
+    {
+      "id": "pick-ckg-jinyun-mountain",
+      "title": "Jinyun Mountain",
+      "nameLocal": "缙云山",
+      "category": "hike",
+      "summary": "Forested peaks above Beibei with stone paths, temples and views of the Jialing gorge, a cool escape from summer heat.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Jinyun Mountain, Chongqing",
+      "lat": 29.833,
+      "lon": 106.385
+    },
+    {
+      "id": "pick-ckg-dazu-rock-carvings",
+      "title": "Dazu Rock Carvings",
+      "nameLocal": "大足石刻",
+      "category": "temple_shrine",
+      "summary": "Brightly painted Buddhist cliff carvings at Baodingshan, including a reclining Buddha and a thousand-armed Guanyin.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 26,
+      "dayTrip": true,
+      "mapsQuery": "Dazu Rock Carvings, Chongqing",
+      "lat": 29.752,
+      "lon": 105.795
+    },
+    {
+      "id": "pick-ckg-wulong-karst",
+      "title": "Wulong Three Natural Bridges",
+      "nameLocal": "武隆天生三桥",
+      "category": "nature_spot",
+      "summary": "Three giant limestone arches spanning a deep gorge, reached by lift and a walkway along the canyon floor.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Wulong Three Natural Bridges, Chongqing",
+      "lat": 29.434,
+      "lon": 107.797
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ckg-guanyinqiao",
+      "name": "Guanyinqiao",
+      "vibes": [
+        "food",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 29.575,
+      "lon": 106.531
+    },
+    {
+      "id": "area-ckg-nanbin-road",
+      "name": "Nanbin Road",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 29.553,
+      "lon": 106.59
+    },
+    {
+      "id": "area-ckg-shapingba",
+      "name": "Shapingba",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 29.558,
+      "lon": 106.457
+    }
+  ]
+}

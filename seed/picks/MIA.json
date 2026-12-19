@@ -1,0 +1,577 @@
+{
+  "city": "MIA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mia-south-beach",
+      "title": "South Beach",
+      "category": "beach",
+      "summary": "Wide white sand with pastel lifeguard towers along Lummus Park, across Ocean Drive from the Art Deco hotels.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lummus Park Beach, Miami Beach",
+      "lat": 25.7817,
+      "lon": -80.13305,
+      "verified": {
+        "source": "overture",
+        "id": "681f72a8-7023-4437-b32a-80770d7e6385",
+        "name": "The Garden Hotel South Beach",
+        "distanceM": 359,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.78,
+        "authorLon": -80.13
+      }
+    },
+    {
+      "id": "pick-mia-art-deco-historic-district",
+      "title": "Art Deco Historic District",
+      "category": "historic_site",
+      "summary": "Pastel 1930s hotels along Ocean Drive and Collins Avenue; walking tours leave from the Art Deco Welcome Center.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Art Deco Welcome Center, Miami Beach",
+      "lat": 25.78032,
+      "lon": -80.13044,
+      "verified": {
+        "source": "overture",
+        "id": "81cfffdb-81e3-466e-b856-3edb7e47efd0",
+        "name": "Art Deco Welcome Center",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.779,
+        "authorLon": -80.13
+      }
+    },
+    {
+      "id": "pick-mia-wynwood-walls",
+      "title": "Wynwood Walls",
+      "category": "gallery",
+      "summary": "Outdoor park of large rotating murals; the warehouse blocks around it are covered in more street art to see for free.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Wynwood Walls, Miami",
+      "lat": 25.80132,
+      "lon": -80.19974,
+      "verified": {
+        "source": "overture",
+        "id": "2f46b32e-1b71-4e21-95e2-9887320aae4d",
+        "name": "Wynwood Walls Shop",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.801,
+        "authorLon": -80.199
+      }
+    },
+    {
+      "id": "pick-mia-vizcaya",
+      "title": "Vizcaya Museum and Gardens",
+      "category": "castle_palace",
+      "summary": "1916 Italianate villa on Biscayne Bay with formal gardens, a stone breakwater barge and rooms of European antiques.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Vizcaya Museum and Gardens, Miami",
+      "lat": 25.74438,
+      "lon": -80.21047,
+      "verified": {
+        "source": "overture",
+        "id": "6cfcd24a-c485-4f9e-a83d-0a62fd0e9095",
+        "name": "Vizcaya Museum and Gardens",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.744,
+        "authorLon": -80.211
+      }
+    },
+    {
+      "id": "pick-mia-perez-art-museum",
+      "title": "Pérez Art Museum Miami",
+      "category": "museum",
+      "summary": "Contemporary art in a Herzog & de Meuron building on the bay, with hanging gardens shading the terrace.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Pérez Art Museum Miami, Miami",
+      "lat": 25.78532,
+      "lon": -80.18782,
+      "verified": {
+        "source": "overture",
+        "id": "5c5df21f-5e1d-4976-a203-7c02da05b83f",
+        "name": "Pérez Art Museum Miami",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.786,
+        "authorLon": -80.186
+      }
+    },
+    {
+      "id": "pick-mia-frost-science",
+      "title": "Phillip and Patricia Frost Museum of Science",
+      "category": "science_tech",
+      "summary": "Science museum and planetarium next to PAMM, with a three-level aquarium you can look into from below.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Phillip and Patricia Frost Museum of Science, Miami",
+      "lat": 25.78539,
+      "lon": -80.18796,
+      "verified": {
+        "source": "overture",
+        "id": "188d6fa2-5e94-4bf2-810c-12855be4a874",
+        "name": "Phillip and Patricia Frost Museum of Science",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.785,
+        "authorLon": -80.188
+      }
+    },
+    {
+      "id": "pick-mia-the-bass",
+      "title": "The Bass",
+      "category": "museum",
+      "summary": "Contemporary art museum in a 1930s Art Deco building in Collins Park, a short walk from the beach.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "The Bass, Miami",
+      "lat": 25.79749,
+      "lon": -80.13014,
+      "verified": {
+        "source": "overture",
+        "id": "8f48d406-5d82-4b93-9d68-c76a635058b2",
+        "name": "The Bass",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.8,
+        "authorLon": -80.13
+      }
+    },
+    {
+      "id": "pick-mia-ball-and-chain",
+      "title": "Ball & Chain",
+      "category": "performance",
+      "summary": "Calle Ocho bar and salsa venue dating to 1935, with live Latin bands on a pineapple-shaped stage.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ball & Chain, Miami",
+      "lat": 25.76582,
+      "lon": -80.21978,
+      "verified": {
+        "source": "overture",
+        "id": "aeb1ee5e-3b30-462b-97b0-a0e0039a9d62",
+        "name": "Ball & Chain",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.766,
+        "authorLon": -80.217
+      }
+    },
+    {
+      "id": "pick-mia-bill-baggs-cape-florida",
+      "title": "Bill Baggs Cape Florida State Park",
+      "category": "beach",
+      "summary": "Key Biscayne's southern tip with a quiet beach, bike trails and the 1825 Cape Florida Lighthouse.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Bill Baggs Cape Florida State Park, Miami",
+      "lat": 25.66953,
+      "lon": -80.15611,
+      "verified": {
+        "source": "overture",
+        "id": "2a8bdeb8-380a-4efd-b201-b754a5fc4038",
+        "name": "Bill Baggs Cape Florida State Park",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.667,
+        "authorLon": -80.157
+      }
+    },
+    {
+      "id": "pick-mia-crandon-park",
+      "title": "Crandon Park",
+      "category": "beach",
+      "summary": "Calm, shallow beach on Key Biscayne behind an offshore sandbar, with palm shade and space for families.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Crandon Park, Miami",
+      "lat": 25.70944,
+      "lon": -80.15617,
+      "verified": {
+        "source": "overture",
+        "id": "3786d926-b314-4f70-a25a-693d9a9ac18e",
+        "name": "Crandon Park",
+        "distanceM": 308,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.712,
+        "authorLon": -80.155
+      }
+    },
+    {
+      "id": "pick-mia-fairchild-tropical-botanic-garden",
+      "title": "Fairchild Tropical Botanic Garden",
+      "category": "park_garden",
+      "summary": "Palms, cycads and a rainforest walk over 83 acres in Coral Gables, with a butterfly conservatory.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Fairchild Tropical Botanic Garden, Miami",
+      "lat": 25.6768,
+      "lon": -80.27203,
+      "verified": {
+        "source": "overture",
+        "id": "fab1dc04-8efe-4e53-b290-b4c5eb5f58f3",
+        "name": "Fairchild Tropical Botanic Garden",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.677,
+        "authorLon": -80.273
+      }
+    },
+    {
+      "id": "pick-mia-everglades-shark-valley",
+      "title": "Shark Valley",
+      "category": "nature_spot",
+      "summary": "A 15-mile tram or bike loop through Everglades sawgrass with alligators beside the road and an observation tower.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Shark Valley Visitor Center, Everglades National Park",
+      "dayTrip": true,
+      "lat": 25.757,
+      "lon": -80.766,
+      "verified": null
+    },
+    {
+      "id": "pick-mia-biscayne-national-park",
+      "title": "Biscayne National Park",
+      "category": "nature_spot",
+      "summary": "A mostly underwater park south of the city; boat and paddle trips leave Convoy Point for the reefs and keys.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Dante Fascell Visitor Center, Biscayne National Park",
+      "dayTrip": true,
+      "lat": 25.46244,
+      "lon": -80.34683,
+      "verified": {
+        "source": "overture",
+        "id": "855348cf-cb30-4aaf-9cc3-e8a7fd1a2b59",
+        "name": "Biscayne National Park",
+        "distanceM": 1201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.464,
+        "authorLon": -80.335
+      }
+    },
+    {
+      "id": "pick-mia-calle-ocho",
+      "title": "Little Havana",
+      "nameLocal": "Calle Ocho",
+      "category": "street_food",
+      "summary": "Cuban cafés, cigar rollers and domino players at Máximo Gómez Park along SW 8th Street.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Calle Ocho, Little Havana, Miami",
+      "lat": 25.76576,
+      "lon": -80.21901,
+      "verified": {
+        "source": "overture",
+        "id": "bbcfe444-2d7d-4313-8a1d-8667df27d49d",
+        "name": "Litle Havana",
+        "distanceM": 26,
+        "score": 0.94,
+        "release": "2026-12-16.0",
+        "authorLat": 25.766,
+        "authorLon": -80.219
+      }
+    },
+    {
+      "id": "pick-mia-versailles",
+      "title": "Versailles Restaurant",
+      "category": "restaurant",
+      "summary": "Cuban institution on Calle Ocho since 1971; order a cafecito and croquetas at the ventanita window outside.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Versailles Restaurant, Miami",
+      "lat": 25.76513,
+      "lon": -80.2524,
+      "verified": {
+        "source": "overture",
+        "id": "4b0bea14-1a00-4abe-a9a1-3745da78e3a5",
+        "name": "Versailles Bakery",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.765,
+        "authorLon": -80.253
+      }
+    },
+    {
+      "id": "pick-mia-joes-stone-crab",
+      "title": "Joe's Stone Crab",
+      "category": "restaurant",
+      "summary": "South Beach dining room open since 1913, serving stone crab claws in season and key lime pie.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Joe's Stone Crab, Miami",
+      "lat": 25.76886,
+      "lon": -80.13506,
+      "verified": {
+        "source": "overture",
+        "id": "9bf3b08f-9215-44af-a1f9-9726e62a76f3",
+        "name": "Joe's Stone Crab",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.769,
+        "authorLon": -80.135
+      }
+    },
+    {
+      "id": "pick-mia-garcias-seafood",
+      "title": "Garcia's Seafood Grille & Fish Market",
+      "category": "restaurant",
+      "summary": "Family fish market and restaurant on the Miami River, serving fried snapper and stone crab on a dock since 1966.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Garcia's Seafood Grille & Fish Market, Miami",
+      "lat": 25.77748,
+      "lon": -80.20382,
+      "verified": {
+        "source": "overture",
+        "id": "880144e9-3754-4638-9900-a2f76e2370a2",
+        "name": "Garcia's Seafood Grille & Fish Market",
+        "distanceM": 395,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.775,
+        "authorLon": -80.201
+      }
+    },
+    {
+      "id": "pick-mia-lincoln-road",
+      "title": "Lincoln Road",
+      "category": "shopping",
+      "summary": "Pedestrian mall in South Beach with shops, outdoor cafés and Morris Lapidus's 1960s shade follies.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Lincoln Road, Miami",
+      "lat": 25.79059,
+      "lon": -80.13718,
+      "verified": {
+        "source": "overture",
+        "id": "c70c709c-dda1-4a14-a618-cbf99932cef5",
+        "name": "Lincoln Road",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.791,
+        "authorLon": -80.137
+      }
+    },
+    {
+      "id": "pick-mia-miami-design-district",
+      "title": "Miami Design District",
+      "category": "shopping",
+      "summary": "Luxury flagships and public art, including Buckminster Fuller's Fly's Eye Dome, a short drive north of Wynwood.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Miami Design District, Miami",
+      "lat": 25.81201,
+      "lon": -80.19225,
+      "verified": {
+        "source": "overture",
+        "id": "3a79b12c-3a8c-4100-912f-7986c08c5d64",
+        "name": "Miami Design District",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.813,
+        "authorLon": -80.193
+      }
+    },
+    {
+      "id": "pick-mia-liv",
+      "title": "LIV",
+      "category": "nightlife",
+      "summary": "The Fontainebleau's big nightclub, where top-name DJs play to a dressed-up crowd late into the night.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "LIV, Fontainebleau Miami Beach",
+      "lat": 25.819,
+      "lon": -80.122,
+      "verified": null
+    },
+    {
+      "id": "pick-mia-kaseya-center",
+      "title": "Kaseya Center",
+      "category": "sports_venue",
+      "summary": "Bayfront arena of the Miami Heat, also a big concert venue, next to Bayside Marketplace downtown.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kaseya Center, Miami",
+      "lat": 25.78136,
+      "lon": -80.18796,
+      "verified": {
+        "source": "overture",
+        "id": "37a227cf-b823-4812-bd40-e624fe65821c",
+        "name": "Kaseya Center",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.781,
+        "authorLon": -80.187
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mia-south-beach",
+      "name": "South Beach",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "food"
+      ],
+      "lat": 25.782,
+      "lon": -80.133
+    },
+    {
+      "id": "area-mia-brickell",
+      "name": "Brickell",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 25.761,
+      "lon": -80.193
+    },
+    {
+      "id": "area-mia-wynwood",
+      "name": "Wynwood",
+      "vibes": [
+        "nightlife",
+        "culture",
+        "food"
+      ],
+      "lat": 25.801,
+      "lon": -80.199
+    },
+    {
+      "id": "area-mia-coconut-grove",
+      "name": "Coconut Grove",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 25.728,
+      "lon": -80.242
+    }
+  ]
+}

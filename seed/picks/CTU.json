@@ -1,0 +1,477 @@
+{
+  "city": "CTU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ctu-panda-base",
+      "title": "Chengdu Research Base of Giant Panda Breeding",
+      "nameLocal": "成都大熊猫繁育研究基地",
+      "category": "aquarium_zoo",
+      "summary": "Bamboo-forest enclosures of giant and red pandas north of the city; arrive at opening when the pandas feed and are most active.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Chengdu Research Base of Giant Panda Breeding, Chengdu",
+      "lat": 30.735,
+      "lon": 104.146
+    },
+    {
+      "id": "pick-ctu-wenshu-monastery",
+      "title": "Wenshu Monastery",
+      "nameLocal": "文殊院",
+      "category": "temple_shrine",
+      "summary": "Active Zen monastery with incense-filled courtyards, a vegetarian restaurant and a busy teahouse in its gardens.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wenshu Monastery, Chengdu",
+      "lat": 30.675,
+      "lon": 104.073
+    },
+    {
+      "id": "pick-ctu-kuanzhai-alley",
+      "title": "Kuanzhai Alley",
+      "nameLocal": "宽窄巷子",
+      "category": "historic_site",
+      "summary": "Three parallel Qing-era lanes of courtyard houses now holding teahouses, snack shops and ear-cleaning stalls.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kuanzhai Alley, Chengdu",
+      "lat": 30.67,
+      "lon": 104.055
+    },
+    {
+      "id": "pick-ctu-jinli",
+      "title": "Jinli Ancient Street",
+      "nameLocal": "锦里",
+      "category": "street_food",
+      "summary": "Lantern-hung lane beside the Wuhou Shrine full of Sichuan snack stalls, prettiest and liveliest in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Jinli Ancient Street, Chengdu",
+      "lat": 30.645,
+      "lon": 104.049
+    },
+    {
+      "id": "pick-ctu-wuhou-shrine",
+      "title": "Wuhou Shrine",
+      "nameLocal": "武侯祠",
+      "category": "temple_shrine",
+      "summary": "Temple to the Three Kingdoms strategist Zhuge Liang and his ruler Liu Bei, with red-walled bamboo alleys and painted statues.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Wuhou Shrine, Chengdu",
+      "lat": 30.646,
+      "lon": 104.047
+    },
+    {
+      "id": "pick-ctu-du-fu-cottage",
+      "title": "Du Fu Thatched Cottage",
+      "nameLocal": "杜甫草堂",
+      "category": "historic_site",
+      "summary": "Garden park around a recreated cottage of the Tang poet Du Fu, with bamboo groves, plum trees and quiet ponds.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Du Fu Thatched Cottage, Chengdu",
+      "lat": 30.66,
+      "lon": 104.028
+    },
+    {
+      "id": "pick-ctu-peoples-park",
+      "title": "People's Park",
+      "nameLocal": "人民公园",
+      "category": "park_garden",
+      "summary": "Central park where locals dance, sing and post matchmaking ads; sip covered-bowl tea at the old Heming Teahouse by the lake.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "People's Park, Chengdu",
+      "lat": 30.657,
+      "lon": 104.057
+    },
+    {
+      "id": "pick-ctu-jinsha-site-museum",
+      "title": "Jinsha Site Museum",
+      "nameLocal": "金沙遗址博物馆",
+      "category": "museum",
+      "summary": "Excavated 3,000-year-old Shu kingdom site with an open dig hall and gold sun-bird disc, the emblem of Chinese heritage.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Jinsha Site Museum, Chengdu",
+      "lat": 30.681,
+      "lon": 104.012
+    },
+    {
+      "id": "pick-ctu-sichuan-museum",
+      "title": "Sichuan Museum",
+      "nameLocal": "四川博物院",
+      "category": "museum",
+      "summary": "Free provincial museum with Han tomb figures, Buddhist statues and Tibetan art, near the Du Fu Cottage.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sichuan Museum, Chengdu",
+      "lat": 30.66,
+      "lon": 104.035
+    },
+    {
+      "id": "pick-ctu-chengdu-museum",
+      "title": "Chengdu Museum",
+      "nameLocal": "成都博物馆",
+      "category": "museum",
+      "summary": "Modern free museum on Tianfu Square with city history, shadow puppets and a large collection of Han pottery figures.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chengdu Museum, Chengdu",
+      "lat": 30.66,
+      "lon": 104.064
+    },
+    {
+      "id": "pick-ctu-qingyang-palace",
+      "title": "Qingyang Palace",
+      "nameLocal": "青羊宫",
+      "category": "temple_shrine",
+      "summary": "One of south-west China's oldest Taoist temples, with an eight-sided pavilion and two bronze goats said to cure ailments.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Qingyang Palace, Chengdu",
+      "lat": 30.664,
+      "lon": 104.04
+    },
+    {
+      "id": "pick-ctu-shufeng-yayun",
+      "title": "Shufeng Yayun Sichuan Opera",
+      "nameLocal": "蜀风雅韵",
+      "category": "performance",
+      "summary": "Variety show in the Culture Park teahouse with Sichuan opera face-changing, fire-spitting and shadow puppetry.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Shufeng Yayun Sichuan Opera, Chengdu",
+      "lat": 30.668,
+      "lon": 104.039
+    },
+    {
+      "id": "pick-ctu-wangjiang-pavilion",
+      "title": "Wangjiang Pavilion Park",
+      "nameLocal": "望江楼公园",
+      "category": "park_garden",
+      "summary": "Riverside park with over a hundred kinds of bamboo around a Qing pavilion dedicated to the Tang poet Xue Tao.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wangjiang Pavilion Park, Chengdu",
+      "lat": 30.632,
+      "lon": 104.091
+    },
+    {
+      "id": "pick-ctu-taikoo-li",
+      "title": "Taikoo Li and Chunxi Road",
+      "nameLocal": "成都远洋太古里",
+      "category": "shopping",
+      "summary": "Low-rise shopping quarter around Daci Temple, joined to the Chunxi Road malls; look up for the giant panda climbing IFS.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Taikoo Li and Chunxi Road, Chengdu",
+      "lat": 30.654,
+      "lon": 104.083
+    },
+    {
+      "id": "pick-ctu-chen-mapo-tofu",
+      "title": "Chen Mapo Tofu",
+      "nameLocal": "陈麻婆豆腐",
+      "category": "restaurant",
+      "summary": "Restaurant tracing its roots to the 1862 creator of mapo tofu, still the dish to order with numbing Sichuan pepper.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chen Mapo Tofu, Chengdu",
+      "lat": 30.668,
+      "lon": 104.042
+    },
+    {
+      "id": "pick-ctu-jianshe-road",
+      "title": "Jianshe Road Food Street",
+      "nameLocal": "建设路",
+      "category": "street_food",
+      "summary": "Long eastern street of snack stalls where students queue for fried skewers, rabbit heads and spicy noodles.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jianshe Road Food Street, Chengdu",
+      "lat": 30.672,
+      "lon": 104.11
+    },
+    {
+      "id": "pick-ctu-kuixinglou-street",
+      "title": "Kuixinglou Street",
+      "nameLocal": "奎星楼街",
+      "category": "street_food",
+      "summary": "Short lane near Kuanzhai Alley lined with local favourite noodle shops, skewer joints and small bars.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kuixinglou Street, Chengdu",
+      "lat": 30.668,
+      "lon": 104.058
+    },
+    {
+      "id": "pick-ctu-little-bar",
+      "title": "Little Bar",
+      "nameLocal": "小酒馆",
+      "category": "bar",
+      "summary": "Live-music bar in Yulin open since the late 1990s and central to Chengdu's indie rock scene.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Little Bar, Chengdu",
+      "lat": 30.633,
+      "lon": 104.061
+    },
+    {
+      "id": "pick-ctu-jiuyanqiao",
+      "title": "Jiuyanqiao Bar Street",
+      "nameLocal": "九眼桥酒吧街",
+      "category": "nightlife",
+      "summary": "Strip of bars and clubs along the Jinjiang River by the Anshun Bridge, busy until the small hours.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Jiuyanqiao Bar Street, Chengdu",
+      "lat": 30.64,
+      "lon": 104.089
+    },
+    {
+      "id": "pick-ctu-eastern-suburb-memory",
+      "title": "Eastern Suburb Memory",
+      "nameLocal": "东郊记忆",
+      "category": "cultural_centre",
+      "summary": "Former electronics factory turned into a music and arts park with live venues, galleries and cafes among old chimneys.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Eastern Suburb Memory, Chengdu",
+      "lat": 30.669,
+      "lon": 104.125
+    },
+    {
+      "id": "pick-ctu-huanglongxi",
+      "title": "Huanglongxi Ancient Town",
+      "nameLocal": "黄龙溪古镇",
+      "category": "historic_site",
+      "summary": "River town south of the city with stilt houses, old banyans and snack stalls along stone lanes; avoid public holidays.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Huanglongxi Ancient Town, Chengdu",
+      "lat": 30.316,
+      "lon": 103.972
+    },
+    {
+      "id": "pick-ctu-dujiangyan",
+      "title": "Dujiangyan Irrigation System",
+      "nameLocal": "都江堰",
+      "category": "historic_site",
+      "summary": "Third-century-BC irrigation scheme still watering the Chengdu plain, crossed on a swaying chain bridge.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 16,
+      "dayTrip": true,
+      "mapsQuery": "Dujiangyan Irrigation System, Chengdu",
+      "lat": 31.002,
+      "lon": 103.606
+    },
+    {
+      "id": "pick-ctu-mount-qingcheng",
+      "title": "Mount Qingcheng",
+      "nameLocal": "青城山",
+      "category": "hike",
+      "summary": "Forested Taoist mountain with temples tucked along stone paths; the front mountain has a cable car, the back is quieter.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Mount Qingcheng, Chengdu",
+      "lat": 30.9,
+      "lon": 103.57
+    },
+    {
+      "id": "pick-ctu-leshan-giant-buddha",
+      "title": "Leshan Giant Buddha",
+      "nameLocal": "乐山大佛",
+      "category": "monument",
+      "summary": "A 71-metre Buddha carved into a riverside cliff in the 8th century; descend the narrow stairway beside it to reach its feet.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 16,
+      "dayTrip": true,
+      "mapsQuery": "Leshan Giant Buddha, Chengdu",
+      "lat": 29.545,
+      "lon": 103.769
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ctu-chunxi-road",
+      "name": "Chunxi Road and Taikoo Li",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 30.654,
+      "lon": 104.083
+    },
+    {
+      "id": "area-ctu-kuanzhai",
+      "name": "Kuanzhai Alley",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 30.67,
+      "lon": 104.058
+    },
+    {
+      "id": "area-ctu-wenshu",
+      "name": "Wenshu Monastery",
+      "vibes": [
+        "culture",
+        "quiet",
+        "budget"
+      ],
+      "lat": 30.675,
+      "lon": 104.073
+    },
+    {
+      "id": "area-ctu-yulin",
+      "name": "Yulin",
+      "vibes": [
+        "food",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 30.63,
+      "lon": 104.06
+    }
+  ]
+}

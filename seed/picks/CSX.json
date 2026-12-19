@@ -1,0 +1,397 @@
+{
+  "city": "CSX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-csx-orange-isle",
+      "title": "Orange Isle",
+      "nameLocal": "橘子洲",
+      "category": "park_garden",
+      "summary": "Long island park in the Xiang River with the giant granite bust of young Mao at its southern tip; ride the sightseeing cart.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Orange Isle, Changsha",
+      "lat": 28.185,
+      "lon": 112.959
+    },
+    {
+      "id": "pick-csx-yuelu-mountain",
+      "title": "Yuelu Mountain",
+      "nameLocal": "岳麓山",
+      "category": "hike",
+      "summary": "Forested hill on the west bank with temples and a summit view across the river; take the chairlift up and walk down.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yuelu Mountain, Changsha",
+      "lat": 28.185,
+      "lon": 112.935
+    },
+    {
+      "id": "pick-csx-aiwan-pavilion",
+      "title": "Aiwan Pavilion",
+      "nameLocal": "爱晚亭",
+      "category": "landmark",
+      "summary": "Eighteenth-century pavilion in a maple valley on Yuelu Mountain, named for a Tang poem and at its best in autumn.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Aiwan Pavilion, Changsha",
+      "lat": 28.185,
+      "lon": 112.937
+    },
+    {
+      "id": "pick-csx-yuelu-academy",
+      "title": "Yuelu Academy",
+      "nameLocal": "岳麓书院",
+      "category": "historic_site",
+      "summary": "One of China's four great academies, teaching since 976, with lecture halls and courtyards at the foot of Yuelu Mountain.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Yuelu Academy, Changsha",
+      "lat": 28.182,
+      "lon": 112.941
+    },
+    {
+      "id": "pick-csx-hunan-museum",
+      "title": "Hunan Museum",
+      "nameLocal": "湖南博物院",
+      "category": "museum",
+      "summary": "Home of the Mawangdui Han tombs, including Lady Xin Zhui's preserved body and silk garments; book free tickets early.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hunan Museum, Changsha",
+      "lat": 28.211,
+      "lon": 112.993
+    },
+    {
+      "id": "pick-csx-martyrs-park",
+      "title": "Martyrs' Park",
+      "nameLocal": "烈士公园",
+      "category": "park_garden",
+      "summary": "Big park next to the Hunan Museum built around a lake, with a memorial tower and space for morning tai chi.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Martyrs' Park, Changsha",
+      "lat": 28.215,
+      "lon": 112.995
+    },
+    {
+      "id": "pick-csx-tianxin-pavilion",
+      "title": "Tianxin Pavilion",
+      "nameLocal": "天心阁",
+      "category": "historic_site",
+      "summary": "Three-storey pavilion on the only surviving stretch of the old city wall, with a park around it.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Tianxin Pavilion, Changsha",
+      "lat": 28.187,
+      "lon": 112.981
+    },
+    {
+      "id": "pick-csx-kaifu-temple",
+      "title": "Kaifu Temple",
+      "nameLocal": "开福寺",
+      "category": "temple_shrine",
+      "summary": "Buddhist temple founded in the tenth century in the north of the city, with a lively vegetarian restaurant.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Kaifu Temple, Changsha",
+      "lat": 28.226,
+      "lon": 112.982
+    },
+    {
+      "id": "pick-csx-taiping-street",
+      "title": "Taiping Street",
+      "nameLocal": "太平街",
+      "category": "historic_site",
+      "summary": "Restored old street of Qing shophouses and gates between Wuyi Avenue and the river, with Jia Yi's former residence.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Taiping Street, Changsha",
+      "lat": 28.195,
+      "lon": 112.97
+    },
+    {
+      "id": "pick-csx-huogongdian",
+      "title": "Huogongdian",
+      "nameLocal": "火宫殿",
+      "category": "restaurant",
+      "summary": "Hunan food institution on Pozi Street, dating back over 250 years, for stinky tofu and plates of small local dishes.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Huogongdian, Changsha",
+      "lat": 28.193,
+      "lon": 112.974
+    },
+    {
+      "id": "pick-csx-pozi-street",
+      "title": "Pozi Street",
+      "nameLocal": "坡子街",
+      "category": "street_food",
+      "summary": "Snack street near the river for stinky tofu, sugar-oil buns and spicy skewers, busiest late in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Pozi Street, Changsha",
+      "lat": 28.193,
+      "lon": 112.972
+    },
+    {
+      "id": "pick-csx-nanmenkou",
+      "title": "Nanmenkou",
+      "nameLocal": "南门口",
+      "category": "street_food",
+      "summary": "Old southern gate area known among locals for night stalls of grilled fish, crayfish and fried snacks.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nanmenkou, Changsha",
+      "lat": 28.183,
+      "lon": 112.975
+    },
+    {
+      "id": "pick-csx-huangxing-road",
+      "title": "Huangxing Road Pedestrian Street",
+      "nameLocal": "黄兴路步行街",
+      "category": "shopping",
+      "summary": "Main pedestrian shopping street in the centre, linking malls, snack shops and Pozi Street.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Huangxing Road Pedestrian Street, Changsha",
+      "lat": 28.195,
+      "lon": 112.977
+    },
+    {
+      "id": "pick-csx-ifs-changsha",
+      "title": "Changsha IFS",
+      "nameLocal": "长沙国金中心",
+      "category": "shopping",
+      "summary": "Twin-tower mall whose rooftop garden holds giant KAWS sculptures and views over Wuyi Square.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Changsha IFS, Changsha",
+      "lat": 28.197,
+      "lon": 112.979
+    },
+    {
+      "id": "pick-csx-jiefang-west-road",
+      "title": "Jiefang West Road",
+      "nameLocal": "解放西路",
+      "category": "nightlife",
+      "summary": "Street of packed clubs and bars that make Changsha one of China's liveliest party cities, busy well after midnight.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Jiefang West Road, Changsha",
+      "lat": 28.194,
+      "lon": 112.975
+    },
+    {
+      "id": "pick-csx-du-fu-river-pavilion",
+      "title": "Du Fu River Pavilion",
+      "nameLocal": "杜甫江阁",
+      "category": "viewpoint",
+      "summary": "Riverside pavilion honouring the Tang poet Du Fu, facing Orange Isle; walk the river path at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Du Fu River Pavilion, Changsha",
+      "lat": 28.193,
+      "lon": 112.963
+    },
+    {
+      "id": "pick-csx-meixi-lake-arts-centre",
+      "title": "Meixi Lake International Culture and Arts Centre",
+      "nameLocal": "梅溪湖国际文化艺术中心",
+      "category": "performance",
+      "summary": "Zaha Hadid-designed flowing white theatre and art museum on Meixi Lake, staging opera, ballet and concerts.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Meixi Lake International Culture and Arts Centre, Changsha",
+      "lat": 28.2,
+      "lon": 112.885
+    },
+    {
+      "id": "pick-csx-tongguan-kiln",
+      "title": "Tongguan Ancient Town",
+      "nameLocal": "铜官窑古镇",
+      "category": "historic_site",
+      "summary": "Riverside pottery town on the Tang Tongguan kiln site, with ceramic workshops, rebuilt streets and evening shows.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Tongguan Ancient Town, Changsha",
+      "lat": 28.44,
+      "lon": 112.83
+    },
+    {
+      "id": "pick-csx-shaoshan",
+      "title": "Shaoshan",
+      "nameLocal": "韶山",
+      "category": "historic_site",
+      "summary": "Mao Zedong's home village, with his family farmhouse, a memorial museum and a large bronze statue.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Shaoshan, Changsha",
+      "lat": 27.917,
+      "lon": 112.525
+    },
+    {
+      "id": "pick-csx-mount-heng",
+      "title": "Mount Heng",
+      "nameLocal": "衡山",
+      "category": "hike",
+      "summary": "Southern sacred Taoist and Buddhist mountain with temples on the way up to Zhurong Peak; reached by high-speed train.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Mount Heng, Changsha",
+      "lat": 27.27,
+      "lon": 112.7
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-csx-wuyi-square",
+      "name": "Wuyi Square",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 28.196,
+      "lon": 112.978
+    },
+    {
+      "id": "area-csx-yuelu",
+      "name": "Yuelu and Hunan University",
+      "vibes": [
+        "quiet",
+        "culture",
+        "budget"
+      ],
+      "lat": 28.18,
+      "lon": 112.945
+    },
+    {
+      "id": "area-csx-martyrs-park",
+      "name": "Martyrs' Park and Hunan Museum",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 28.21,
+      "lon": 112.99
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "city": "SZX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-szx-huaqiangbei",
+      "title": "Huaqiangbei Electronics Market",
+      "nameLocal": "华强北",
+      "category": "electronics",
+      "summary": "Multi-storey markets of phone parts, drones, gadgets and components; SEG Electronics Market is the biggest building.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Huaqiangbei Electronics Market, Shenzhen",
+      "lat": 22.545,
+      "lon": 114.085
+    },
+    {
+      "id": "pick-szx-oct-loft",
+      "title": "OCT Loft Creative Culture Park",
+      "nameLocal": "华侨城创意文化园",
+      "category": "gallery",
+      "summary": "Former factory buildings in Overseas Chinese Town turned into galleries, design shops, cafes and live-music venues.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "OCT Loft Creative Culture Park, Shenzhen",
+      "lat": 22.54,
+      "lon": 113.996
+    },
+    {
+      "id": "pick-szx-window-of-the-world",
+      "title": "Window of the World",
+      "nameLocal": "世界之窗",
+      "category": "theme_park",
+      "summary": "Theme park of scaled-down world landmarks, from a 108-metre Eiffel Tower to the pyramids, with evening shows.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Window of the World, Shenzhen",
+      "lat": 22.535,
+      "lon": 113.973
+    },
+    {
+      "id": "pick-szx-splendid-china",
+      "title": "Splendid China Folk Village",
+      "nameLocal": "锦绣中华民俗村",
+      "category": "theme_park",
+      "summary": "Miniatures of Chinese landmarks next to a village of ethnic-minority houses, dances and an evening spectacle.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Splendid China Folk Village, Shenzhen",
+      "lat": 22.53,
+      "lon": 113.983
+    },
+    {
+      "id": "pick-szx-lianhuashan-park",
+      "title": "Lianhuashan Park",
+      "nameLocal": "莲花山公园",
+      "category": "viewpoint",
+      "summary": "Hill park above Futian with a Deng Xiaoping statue at the top and a view down the Civic Center axis to the towers.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lianhuashan Park, Shenzhen",
+      "lat": 22.555,
+      "lon": 114.058
+    },
+    {
+      "id": "pick-szx-shenzhen-museum",
+      "title": "Shenzhen Museum",
+      "nameLocal": "深圳博物馆",
+      "category": "museum",
+      "summary": "Free museum in the Civic Center telling how a fishing county became a megacity after the 1980 reforms.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shenzhen Museum, Shenzhen",
+      "lat": 22.543,
+      "lon": 114.059
+    },
+    {
+      "id": "pick-szx-moca-shenzhen",
+      "title": "Museum of Contemporary Art and Planning Exhibition",
+      "nameLocal": "深圳当代艺术与城市规划馆",
+      "category": "gallery",
+      "summary": "Shimmering building in Futian combining contemporary art galleries with exhibitions on the city's urban growth.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museum of Contemporary Art and Planning Exhibition, Shenzhen",
+      "lat": 22.541,
+      "lon": 114.062
+    },
+    {
+      "id": "pick-szx-concert-hall",
+      "title": "Shenzhen Concert Hall",
+      "nameLocal": "深圳音乐厅",
+      "category": "performance",
+      "summary": "Home of the Shenzhen Symphony Orchestra in the Civic Center, beside the library, with regular weekend concerts.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Shenzhen Concert Hall, Shenzhen",
+      "lat": 22.546,
+      "lon": 114.058
+    },
+    {
+      "id": "pick-szx-free-sky",
+      "title": "Ping An Finance Centre Free Sky",
+      "nameLocal": "平安金融中心",
+      "category": "viewpoint",
+      "summary": "Observation deck near the top of the 599-metre Ping An tower, the city's tallest, looking across to Hong Kong.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "mapsQuery": "Ping An Finance Centre Free Sky, Shenzhen",
+      "lat": 22.534,
+      "lon": 114.055
+    },
+    {
+      "id": "pick-szx-shenzhen-bay-park",
+      "title": "Shenzhen Bay Park",
+      "nameLocal": "深圳湾公园",
+      "category": "park_garden",
+      "summary": "Waterfront park running for kilometres along the bay, with cycling paths, mangroves and Hong Kong's hills opposite.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shenzhen Bay Park, Shenzhen",
+      "lat": 22.515,
+      "lon": 113.955
+    },
+    {
+      "id": "pick-szx-talent-park",
+      "title": "Shenzhen Talent Park",
+      "nameLocal": "人才公园",
+      "category": "park_garden",
+      "summary": "Lakeside park in Houhai with a running track and bridges facing the lit-up towers of Nanshan after dark.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shenzhen Talent Park, Shenzhen",
+      "lat": 22.511,
+      "lon": 113.943
+    },
+    {
+      "id": "pick-szx-spring-cocoon",
+      "title": "Shenzhen Bay Sports Center",
+      "nameLocal": "深圳湾体育中心",
+      "category": "sports_venue",
+      "summary": "White latticed stadium and arena nicknamed Spring Cocoon by the bay, hosting football, concerts and basketball.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Shenzhen Bay Sports Center, Shenzhen",
+      "lat": 22.513,
+      "lon": 113.946
+    },
+    {
+      "id": "pick-szx-sea-world-shekou",
+      "title": "Sea World Shekou",
+      "nameLocal": "海上世界",
+      "category": "nightlife",
+      "summary": "Plaza around a former cruise ship turned into bars and restaurants, with the Shekou expat bar scene nearby.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Sea World Shekou, Shenzhen",
+      "lat": 22.483,
+      "lon": 113.912
+    },
+    {
+      "id": "pick-szx-design-society",
+      "title": "Design Society",
+      "nameLocal": "设计互联",
+      "category": "gallery",
+      "summary": "Design museum in the Sea World Culture Arts Center by Shekou harbour, with changing exhibitions and terraces over the water.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Design Society, Shenzhen",
+      "lat": 22.482,
+      "lon": 113.913
+    },
+    {
+      "id": "pick-szx-nantou-ancient-city",
+      "title": "Nantou Ancient City",
+      "nameLocal": "南头古城",
+      "category": "historic_site",
+      "summary": "Walled town older than Shenzhen itself, with a restored Ming gate and lanes of small shops and cafes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nantou Ancient City, Shenzhen",
+      "lat": 22.543,
+      "lon": 113.92
+    },
+    {
+      "id": "pick-szx-dafen-village",
+      "title": "Dafen Oil Painting Village",
+      "nameLocal": "大芬油画村",
+      "category": "gallery",
+      "summary": "Village of studios where painters copy masterpieces and make originals to order; watch them working in the lanes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dafen Oil Painting Village, Shenzhen",
+      "lat": 22.616,
+      "lon": 114.137
+    },
+    {
+      "id": "pick-szx-dongmen",
+      "title": "Dongmen Pedestrian Street",
+      "nameLocal": "东门步行街",
+      "category": "shopping",
+      "summary": "Busy old shopping district of Luohu with cheap clothing, bargain malls and snack stalls in the lanes around the pedestrian street.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Dongmen Pedestrian Street, Shenzhen",
+      "lat": 22.547,
+      "lon": 114.12
+    },
+    {
+      "id": "pick-szx-shuiwei-1368",
+      "title": "Shuiwei 1368",
+      "nameLocal": "水围1368文化街区",
+      "category": "street_food",
+      "summary": "Old Futian village turned into a lane of small restaurants and snack shops, close to the Hong Kong border.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shuiwei 1368, Shenzhen",
+      "lat": 22.523,
+      "lon": 114.068
+    },
+    {
+      "id": "pick-szx-fairy-lake",
+      "title": "Fairy Lake Botanical Garden",
+      "nameLocal": "仙湖植物园",
+      "category": "park_garden",
+      "summary": "Large botanical garden at the foot of Wutong Mountain with a fossil forest, lakeside temple and tropical plant houses.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Fairy Lake Botanical Garden, Shenzhen",
+      "lat": 22.578,
+      "lon": 114.172
+    },
+    {
+      "id": "pick-szx-wutong-mountain",
+      "title": "Wutong Mountain",
+      "nameLocal": "梧桐山",
+      "category": "hike",
+      "summary": "The city's highest peak, a steep stair climb through forest to views over Shenzhen and Hong Kong's New Territories.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wutong Mountain, Shenzhen",
+      "lat": 22.582,
+      "lon": 114.204
+    },
+    {
+      "id": "pick-szx-dameisha",
+      "title": "Dameisha Beach",
+      "nameLocal": "大梅沙",
+      "category": "beach",
+      "summary": "Free public beach on Dapeng Bay with a promenade, the nearest sand to the city centre and busy on summer weekends.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Dameisha Beach, Shenzhen",
+      "lat": 22.594,
+      "lon": 114.304
+    },
+    {
+      "id": "pick-szx-dapeng-fortress",
+      "title": "Dapeng Fortress",
+      "nameLocal": "大鹏所城",
+      "category": "historic_site",
+      "summary": "Ming coastal fort town on the Dapeng Peninsula, with old generals' mansions and quiet lanes inside the walls.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "dayTrip": true,
+      "mapsQuery": "Dapeng Fortress, Shenzhen",
+      "lat": 22.596,
+      "lon": 114.512
+    },
+    {
+      "id": "pick-szx-xichong-beach",
+      "title": "Xichong Beach",
+      "nameLocal": "西涌",
+      "category": "beach",
+      "summary": "Long, clean beach at the far end of the Dapeng Peninsula, popular for camping and surfing in summer.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Xichong Beach, Shenzhen",
+      "lat": 22.478,
+      "lon": 114.548
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-szx-luohu",
+      "name": "Luohu",
+      "vibes": [
+        "transit",
+        "budget",
+        "food"
+      ],
+      "lat": 22.54,
+      "lon": 114.117
+    },
+    {
+      "id": "area-szx-oct",
+      "name": "Overseas Chinese Town",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 22.538,
+      "lon": 113.985
+    }
+  ]
+}

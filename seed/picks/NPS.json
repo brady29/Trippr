@@ -1,0 +1,642 @@
+{
+  "city": "NPS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nps-archaeological-museum",
+      "title": "National Archaeological Museum",
+      "nameLocal": "Museo Archeologico Nazionale di Napoli",
+      "category": "museum",
+      "summary": "The finest collection of Roman art anywhere, with the frescoes and mosaics lifted from Pompeii and the Farnese marbles.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Museo Archeologico Nazionale di Napoli, Naples",
+      "lat": 40.85517,
+      "lon": 14.25573,
+      "verified": {
+        "source": "overture",
+        "id": "0580d261-f08c-49eb-b2c2-b2d3a05472e6",
+        "name": "Museo Archeologico Nazionale Napoli",
+        "distanceM": 465,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.853,
+        "authorLon": 14.251
+      }
+    },
+    {
+      "id": "pick-nps-napoli-sotterranea",
+      "title": "Naples Underground",
+      "nameLocal": "Napoli Sotterranea",
+      "category": "tour",
+      "summary": "Guided descent into Greek-Roman cisterns and WWII air-raid shelters 40 m below the old town, through narrow candlelit passages.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Napoli Sotterranea, Naples",
+      "lat": 40.85099,
+      "lon": 14.25699,
+      "verified": {
+        "source": "overture",
+        "id": "a77aefb1-5a2d-4c28-9bee-dca8cacfb7e0",
+        "name": "Napoli Sotterranea",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.851,
+        "authorLon": 14.256
+      }
+    },
+    {
+      "id": "pick-nps-spaccanapoli",
+      "title": "Spaccanapoli",
+      "category": "historic_site",
+      "summary": "The dead-straight street that splits the historic centre, lined with churches, pastry shops and street altars.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Spaccanapoli, Naples",
+      "lat": 40.84985,
+      "lon": 14.25971,
+      "verified": {
+        "source": "overture",
+        "id": "b1695732-70a6-4473-83ae-5049d8d0fc66",
+        "name": "Spaccanapoli",
+        "distanceM": 490,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.849,
+        "authorLon": 14.254
+      }
+    },
+    {
+      "id": "pick-nps-cappella-sansevero",
+      "title": "Sansevero Chapel Museum",
+      "nameLocal": "Museo Cappella Sansevero",
+      "category": "museum",
+      "summary": "A small baroque chapel holding Sammartino's Veiled Christ, a marble figure seemingly draped in transparent cloth.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Cappella Sansevero, Naples",
+      "lat": 40.84943,
+      "lon": 14.25477,
+      "verified": {
+        "source": "overture",
+        "id": "e0e922d9-3cd6-45b9-b471-4dd963dadd61",
+        "name": "Museo Cappella Sansevero",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.849,
+        "authorLon": 14.255
+      }
+    },
+    {
+      "id": "pick-nps-capodimonte",
+      "title": "Museo di Capodimonte",
+      "category": "gallery",
+      "summary": "A Bourbon royal palace of paintings from Titian to Caravaggio, set in a huge hilltop park with views to the bay.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Museo di Capodimonte, Naples",
+      "lat": 40.86905,
+      "lon": 14.24398,
+      "verified": {
+        "source": "overture",
+        "id": "755400da-052f-49ee-a547-e94e274ea570",
+        "name": "Museo Di Campodimonte",
+        "distanceM": 555,
+        "score": 0.885,
+        "release": "2026-12-16.0",
+        "authorLat": 40.867,
+        "authorLon": 14.25
+      }
+    },
+    {
+      "id": "pick-nps-castel-sant-elmo",
+      "title": "Castel Sant'Elmo",
+      "category": "castle_palace",
+      "summary": "A star-shaped fortress on Vomero hill whose ramparts give a full panorama of the bay, Vesuvius and the old town.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Castel Sant'Elmo, Naples",
+      "lat": 40.8452,
+      "lon": 14.23828,
+      "verified": {
+        "source": "overture",
+        "id": "ac10fc7a-f91c-4bda-b8c7-6bb58486789f",
+        "name": "Castel Sant'Elmo",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.844,
+        "authorLon": 14.239
+      }
+    },
+    {
+      "id": "pick-nps-teatro-san-carlo",
+      "title": "Teatro di San Carlo",
+      "category": "performance",
+      "summary": "The oldest continuously active opera house in Europe, opened in 1737; guided tours run on days without rehearsals.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro di San Carlo, Naples",
+      "lat": 40.83765,
+      "lon": 14.24986,
+      "verified": {
+        "source": "overture",
+        "id": "d9466d62-4385-419d-b81b-b480787ade7d",
+        "name": "Teatro San Carlo Café",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.837,
+        "authorLon": 14.25
+      }
+    },
+    {
+      "id": "pick-nps-piazza-del-plebiscito",
+      "title": "Piazza del Plebiscito",
+      "category": "landmark",
+      "summary": "The city's grand square between the Royal Palace and the colonnaded San Francesco di Paola church.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazza del Plebiscito, Naples",
+      "lat": 40.83536,
+      "lon": 14.24633,
+      "verified": {
+        "source": "overture",
+        "id": "d5a61ce2-1454-4d0f-ac4f-1d26530f27e3",
+        "name": "B&B Piazza Plebiscito",
+        "distanceM": 157,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 40.836,
+        "authorLon": 14.248
+      }
+    },
+    {
+      "id": "pick-nps-castel-dell-ovo",
+      "title": "Castel dell'Ovo",
+      "category": "castle_palace",
+      "summary": "The oldest castle in Naples, on an islet joined to the seafront; walk the Lungomare from here towards Mergellina at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Castel dell'Ovo, Naples",
+      "lat": 40.82831,
+      "lon": 14.24761,
+      "verified": {
+        "source": "overture",
+        "id": "a978799b-3f58-4f06-8ce8-c710f4c16bb2",
+        "name": "Castel dell'Ovo",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.828,
+        "authorLon": 14.248
+      }
+    },
+    {
+      "id": "pick-nps-toledo-metro",
+      "title": "Toledo Metro Station",
+      "nameLocal": "Stazione Toledo",
+      "category": "landmark",
+      "summary": "A Line 1 metro station tiled in deep blue mosaics like the sea; the Crater de Luz tunnel is worth riding the escalator for.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stazione Toledo, Naples",
+      "lat": 40.83654,
+      "lon": 14.24662,
+      "verified": {
+        "source": "overture",
+        "id": "0cfc2a3c-5b84-458c-84d4-29f581c54c1d",
+        "name": "Stazione Metro Toledo",
+        "distanceM": 727,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": 40.843,
+        "authorLon": 14.248
+      }
+    },
+    {
+      "id": "pick-nps-san-gregorio-armeno",
+      "title": "Via San Gregorio Armeno",
+      "category": "shopping",
+      "summary": "The street of nativity-scene workshops, selling handmade shepherds, saints and caricatures of celebrities all year.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Via San Gregorio Armeno, Naples",
+      "lat": 40.84999,
+      "lon": 14.25758,
+      "verified": {
+        "source": "overture",
+        "id": "47c6263e-01d7-4a62-95cc-9e546899f50d",
+        "name": "San Gregorio Armeno",
+        "distanceM": 48,
+        "score": 0.919,
+        "release": "2026-12-16.0",
+        "authorLat": 40.85,
+        "authorLon": 14.257
+      }
+    },
+    {
+      "id": "pick-nps-pompeii",
+      "title": "Pompeii",
+      "nameLocal": "Scavi di Pompei",
+      "category": "historic_site",
+      "summary": "The Roman city buried by Vesuvius in AD 79, with whole streets, houses and frescoes; take the Circumvesuviana and bring water.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Scavi di Pompei, Pompei",
+      "lat": 40.75016,
+      "lon": 14.48447,
+      "verified": {
+        "source": "overture",
+        "id": "4504de4a-10a2-472b-a07c-fd58ef33c357",
+        "name": "Pompeii Restaurant",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.749,
+        "authorLon": 14.485
+      }
+    },
+    {
+      "id": "pick-nps-herculaneum",
+      "title": "Herculaneum",
+      "nameLocal": "Scavi di Ercolano",
+      "category": "historic_site",
+      "summary": "A smaller, better-preserved Roman town than Pompeii, with carbonised wood beams and upper floors still standing.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Scavi di Ercolano, Ercolano",
+      "lat": 40.80524,
+      "lon": 14.34794,
+      "verified": {
+        "source": "overture",
+        "id": "edb42df3-069d-4514-8386-3bf38db36546",
+        "name": "Scavi di Ercolano",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.806,
+        "authorLon": 14.348
+      }
+    },
+    {
+      "id": "pick-nps-vesuvius",
+      "title": "Mount Vesuvius",
+      "nameLocal": "Vesuvio",
+      "category": "hike",
+      "summary": "A 30-minute gravel path up to the crater rim of the active volcano, with views over the bay; book the trail ticket ahead.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Vesuvio, Naples",
+      "lat": 40.82368,
+      "lon": 14.42745,
+      "verified": {
+        "source": "overture",
+        "id": "57f191dc-da34-46c2-88c5-f58b35ba3394",
+        "name": "Il Vesuvio",
+        "distanceM": 223,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 40.822,
+        "authorLon": 14.426
+      }
+    },
+    {
+      "id": "pick-nps-parco-virgiliano",
+      "title": "Parco Virgiliano",
+      "category": "viewpoint",
+      "summary": "Clifftop park at the end of Posillipo with views over the islands of Nisida, Procida and Ischia.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco Virgiliano, Naples",
+      "lat": 40.7993,
+      "lon": 14.1805,
+      "verified": {
+        "source": "overture",
+        "id": "31e3c4e3-8dc6-4085-8cdd-431fc57b3185",
+        "name": "Parco Virgiliano",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.799,
+        "authorLon": 14.183
+      }
+    },
+    {
+      "id": "pick-nps-positano",
+      "title": "Positano",
+      "category": "nature_spot",
+      "summary": "Amalfi Coast village of pastel houses tumbling down to a pebbled beach; reach it by ferry in summer or by bus via Sorrento.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Positano, Positano",
+      "dayTrip": true,
+      "lat": 40.62783,
+      "lon": 14.48519,
+      "verified": {
+        "source": "overture",
+        "id": "3e0361b0-f566-4b30-9704-a4a9307604c9",
+        "name": "Cafe Positano",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.628,
+        "authorLon": 14.485
+      }
+    },
+    {
+      "id": "pick-nps-capri",
+      "title": "Capri",
+      "category": "nature_spot",
+      "summary": "Limestone island 50 minutes by fast ferry, with the Piazzetta, the Gardens of Augustus and boat trips to the Blue Grotto.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Capri, Italy",
+      "dayTrip": true,
+      "lat": 40.55008,
+      "lon": 14.24029,
+      "verified": {
+        "source": "overture",
+        "id": "8a5fc775-1e72-405c-ae2b-baca5ba07283",
+        "name": "Capri Garden Bar",
+        "distanceM": 229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.55,
+        "authorLon": 14.243
+      }
+    },
+    {
+      "id": "pick-nps-da-michele",
+      "title": "L'Antica Pizzeria da Michele",
+      "category": "restaurant",
+      "summary": "A spartan pizzeria baking only margherita and marinara since 1870; take a numbered ticket at the door and wait your turn.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "L'Antica Pizzeria da Michele, Naples",
+      "lat": 40.84976,
+      "lon": 14.26334,
+      "verified": {
+        "source": "overture",
+        "id": "929717ce-ed0a-4b54-9f7f-e9077c0c4530",
+        "name": "L'Antica Pizzeria Da Michele",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.85,
+        "authorLon": 14.263
+      }
+    },
+    {
+      "id": "pick-nps-sorbillo",
+      "title": "Gino e Toto Sorbillo",
+      "category": "restaurant",
+      "summary": "A family pizzeria on Via dei Tribunali turning out oversized, soft-edged Neapolitan pizzas; queues form at mealtimes.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gino e Toto Sorbillo, Naples",
+      "lat": 40.85,
+      "lon": 14.255,
+      "verified": null
+    },
+    {
+      "id": "pick-nps-attanasio",
+      "title": "Sfogliatelle Attanasio",
+      "category": "dessert_bakery",
+      "summary": "A bakery by the main station serving sfogliatelle, the crisp shell-shaped ricotta pastries, warm from the oven.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sfogliatelle Attanasio, Naples",
+      "lat": 40.8532,
+      "lon": 14.26902,
+      "verified": {
+        "source": "overture",
+        "id": "aff25766-ecf5-4086-971e-cce4af1a567b",
+        "name": "Sfogliatelle Attanasio",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.853,
+        "authorLon": 14.272
+      }
+    },
+    {
+      "id": "pick-nps-gambrinus",
+      "title": "Gran Caffè Gambrinus",
+      "category": "cafe",
+      "summary": "A Belle Époque café off Piazza del Plebiscito, all mirrors and frescoes; order an espresso and a babà at the counter.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gran Caffè Gambrinus, Naples",
+      "lat": 40.83682,
+      "lon": 14.24848,
+      "verified": {
+        "source": "overture",
+        "id": "9def5acc-b1e0-418b-9e60-5536593f07c6",
+        "name": "Gran Caffè Gambrinus",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.837,
+        "authorLon": 14.249
+      }
+    },
+    {
+      "id": "pick-nps-porta-nolana",
+      "title": "Porta Nolana Market",
+      "nameLocal": "Mercato di Porta Nolana",
+      "category": "market",
+      "summary": "A raucous street market of fishmongers and fry stalls beside an Aragonese gate near the station; best early in the morning.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato di Porta Nolana, Naples",
+      "lat": 40.849,
+      "lon": 14.268,
+      "verified": null
+    },
+    {
+      "id": "pick-nps-stadio-maradona",
+      "title": "Stadio Diego Armando Maradona",
+      "category": "sports_venue",
+      "summary": "SSC Napoli's stadium in Fuorigrotta, renamed for the Argentine hero; match nights are loud, passionate and full of flares.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Stadio Diego Armando Maradona, Naples",
+      "lat": 40.82241,
+      "lon": 14.19385,
+      "verified": {
+        "source": "overture",
+        "id": "f27c9a3c-602c-4a9b-a07a-3dc73e6439bc",
+        "name": "Stadio Diego Armando Maradona",
+        "distanceM": 626,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.828,
+        "authorLon": 14.193
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nps-centro-storico",
+      "name": "Centro Storico",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 40.85,
+      "lon": 14.256
+    },
+    {
+      "id": "area-nps-chiaia",
+      "name": "Chiaia",
+      "vibes": [
+        "quiet",
+        "nightlife",
+        "food"
+      ],
+      "lat": 40.836,
+      "lon": 14.24
+    },
+    {
+      "id": "area-nps-toledo",
+      "name": "Toledo and Municipio",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 40.84,
+      "lon": 14.249
+    },
+    {
+      "id": "area-nps-vomero",
+      "name": "Vomero",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 40.846,
+      "lon": 14.232
+    }
+  ]
+}

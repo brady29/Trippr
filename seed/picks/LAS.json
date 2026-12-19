@@ -1,0 +1,638 @@
+{
+  "city": "LAS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-las-bellagio-fountains",
+      "title": "Fountains of Bellagio",
+      "category": "landmark",
+      "summary": "Water show set to music on the lake in front of the Bellagio, repeating every few minutes after dark; watch from the bridge.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fountains of Bellagio, Las Vegas",
+      "lat": 36.113,
+      "lon": -115.174,
+      "verified": null
+    },
+    {
+      "id": "pick-las-bellagio-conservatory",
+      "title": "Bellagio Conservatory & Botanical Gardens",
+      "category": "park_garden",
+      "summary": "Seasonal flower displays under a glass roof off the Bellagio lobby, changed several times a year and free to walk through.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bellagio Conservatory & Botanical Gardens, Las Vegas",
+      "lat": 36.11195,
+      "lon": -115.17667,
+      "verified": {
+        "source": "overture",
+        "id": "71dd390b-6c0c-4290-948f-aa989a4709b2",
+        "name": "Bellagio Conservatory and Botanical Gardens",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.112,
+        "authorLon": -115.175
+      }
+    },
+    {
+      "id": "pick-las-fremont-street-experience",
+      "title": "Fremont Street Experience",
+      "category": "nightlife",
+      "summary": "Downtown's pedestrian mall under an LED canopy, with old casinos, a zip line and free bands on outdoor stages at night.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fremont Street Experience, Las Vegas",
+      "lat": 36.1707,
+      "lon": -115.14392,
+      "verified": {
+        "source": "overture",
+        "id": "1009e2f5-4877-489d-90b7-f9c711babc81",
+        "name": "Fremont Street Experience",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.17,
+        "authorLon": -115.143
+      }
+    },
+    {
+      "id": "pick-las-neon-museum",
+      "title": "The Neon Museum",
+      "category": "museum",
+      "summary": "A boneyard of rescued casino signs north of downtown; the evening tours light many of them back up.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 35,
+      "mapsQuery": "The Neon Museum, Las Vegas",
+      "lat": 36.17695,
+      "lon": -115.13531,
+      "verified": {
+        "source": "overture",
+        "id": "174419c0-3df9-40ab-9658-c583c4c100e6",
+        "name": "The Neon Museum",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.177,
+        "authorLon": -115.135
+      }
+    },
+    {
+      "id": "pick-las-mob-museum",
+      "title": "The Mob Museum",
+      "category": "museum",
+      "summary": "Organised crime and law enforcement history in the 1933 federal courthouse, with a speakeasy and distillery downstairs.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 50,
+      "mapsQuery": "The Mob Museum, Las Vegas",
+      "lat": 36.17277,
+      "lon": -115.14128,
+      "verified": {
+        "source": "overture",
+        "id": "addf3f41-b7d4-4d2a-a83d-7406c0f3344a",
+        "name": "The Mob Museum",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.173,
+        "authorLon": -115.141
+      }
+    },
+    {
+      "id": "pick-las-arts-district",
+      "title": "Las Vegas Arts District",
+      "category": "gallery",
+      "summary": "Galleries, breweries and vintage shops in the 18b blocks south of downtown; the First Friday art walk fills the streets monthly.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Las Vegas Arts District, Las Vegas",
+      "lat": 36.15958,
+      "lon": -115.1525,
+      "verified": {
+        "source": "overture",
+        "id": "ede184c7-d877-49b1-b717-902db20ce032",
+        "name": "Las Vegas Arts District",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.159,
+        "authorLon": -115.153
+      }
+    },
+    {
+      "id": "pick-las-springs-preserve",
+      "title": "Springs Preserve",
+      "category": "park_garden",
+      "summary": "Botanical gardens, desert trails and museums on the site of the springs that gave Las Vegas its name.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Springs Preserve, Las Vegas",
+      "lat": 36.16936,
+      "lon": -115.1907,
+      "verified": {
+        "source": "overture",
+        "id": "15479bbc-a2f9-4c90-acee-39aa8cdd0a30",
+        "name": "Springs Preserve",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.171,
+        "authorLon": -115.191
+      }
+    },
+    {
+      "id": "pick-las-sphere",
+      "title": "Sphere",
+      "category": "performance",
+      "summary": "A 366-foot LED-covered globe east of the Venetian; shows inside play on a wraparound 16K screen.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sphere, Las Vegas",
+      "lat": 36.12121,
+      "lon": -115.16206,
+      "verified": {
+        "source": "overture",
+        "id": "201da68a-bc51-4bfc-965c-24839be811f4",
+        "name": "Sphere",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.121,
+        "authorLon": -115.162
+      }
+    },
+    {
+      "id": "pick-las-o-cirque-du-soleil",
+      "title": "O by Cirque du Soleil",
+      "category": "performance",
+      "summary": "Cirque du Soleil's water show in a theatre built around a pool, running at the Bellagio since 1998.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "O Theatre, Bellagio, Las Vegas",
+      "lat": 36.11314,
+      "lon": -115.17627,
+      "verified": {
+        "source": "overture",
+        "id": "73a67447-0632-4ab2-a5d6-3d3abff25b88",
+        "name": "\"o\" By Cirque Du Soleil",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.113,
+        "authorLon": -115.176
+      }
+    },
+    {
+      "id": "pick-las-high-roller",
+      "title": "High Roller",
+      "category": "viewpoint",
+      "summary": "A 550-foot observation wheel at the LINQ with half-hour rotations; the night ride shows the whole Strip lit up.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "High Roller, Las Vegas",
+      "lat": 36.11765,
+      "lon": -115.16841,
+      "verified": {
+        "source": "overture",
+        "id": "f49523c9-420a-4ce6-9b0f-2f62c7e225dc",
+        "name": "High Roller Vegas",
+        "distanceM": 53,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 36.118,
+        "authorLon": -115.168
+      }
+    },
+    {
+      "id": "pick-las-welcome-sign",
+      "title": "Welcome to Fabulous Las Vegas Sign",
+      "category": "landmark",
+      "summary": "The 1959 neon sign at the south end of the Strip, with a small parking lot for photos; queues are shortest late at night.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Welcome to Fabulous Las Vegas Sign, Las Vegas",
+      "lat": 36.08203,
+      "lon": -115.17281,
+      "verified": {
+        "source": "overture",
+        "id": "32d733e8-af4f-4d0c-9662-1cc328421f89",
+        "name": "Welcome to Fabulous Las Vegas Sign",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.082,
+        "authorLon": -115.173
+      }
+    },
+    {
+      "id": "pick-las-venetian-gondolas",
+      "title": "Gondola Rides at The Venetian",
+      "category": "tour",
+      "summary": "Gondoliers sing along an indoor canal under a painted sky in the Grand Canal Shoppes, styled on Venice.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Gondola Rides at The Venetian, Las Vegas",
+      "lat": 36.122,
+      "lon": -115.17,
+      "verified": null
+    },
+    {
+      "id": "pick-las-forum-shops",
+      "title": "The Forum Shops at Caesars",
+      "category": "shopping",
+      "summary": "Roman-themed mall attached to Caesars Palace, with a painted sky ceiling and big-name boutiques along curving streets.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Forum Shops at Caesars, Las Vegas",
+      "lat": 36.1189,
+      "lon": -115.17608,
+      "verified": {
+        "source": "overture",
+        "id": "619a9f98-a41d-44bd-a8b0-5ad8a0709abc",
+        "name": "The Forum Shops at Caesars Palace",
+        "distanceM": 100,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 36.118,
+        "authorLon": -115.176
+      }
+    },
+    {
+      "id": "pick-las-downtown-container-park",
+      "title": "Downtown Container Park",
+      "category": "shopping",
+      "summary": "Shops and bars built from shipping containers off Fremont East, with a fire-breathing praying mantis sculpture out front.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Downtown Container Park, Las Vegas",
+      "lat": 36.16769,
+      "lon": -115.1385,
+      "verified": {
+        "source": "overture",
+        "id": "b0c5db49-da2c-4e40-ba50-adfd3ecc382c",
+        "name": "Downtown Container Park",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.168,
+        "authorLon": -115.14
+      }
+    },
+    {
+      "id": "pick-las-pinball-hall-of-fame",
+      "title": "Pinball Hall of Fame",
+      "category": "arcade_gaming",
+      "summary": "Hundreds of playable pinball and arcade machines from the 1950s on, played for coins, near the Welcome sign.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pinball Hall of Fame, Las Vegas",
+      "lat": 36.08475,
+      "lon": -115.17135,
+      "verified": {
+        "source": "overture",
+        "id": "8c2a29c1-6d62-4e35-87f6-e38140a8808f",
+        "name": "Pinball Hall of Fame",
+        "distanceM": 587,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.09,
+        "authorLon": -115.172
+      }
+    },
+    {
+      "id": "pick-las-bacchanal-buffet",
+      "title": "Bacchanal Buffet",
+      "category": "restaurant",
+      "summary": "Caesars Palace's big buffet, with hundreds of dishes from crab legs to dim sum; lunch is cheaper than dinner.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bacchanal Buffet, Las Vegas",
+      "lat": 36.11956,
+      "lon": -115.17336,
+      "verified": {
+        "source": "overture",
+        "id": "37677da6-887d-48d4-aebe-a358b95de94f",
+        "name": "Bacchanal Buffet",
+        "distanceM": 461,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.116,
+        "authorLon": -115.176
+      }
+    },
+    {
+      "id": "pick-las-golden-steer",
+      "title": "Golden Steer Steakhouse",
+      "category": "restaurant",
+      "summary": "Old-school 1958 steakhouse with red booths where the Rat Pack ate; Caesar salad is still tossed tableside.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Golden Steer Steakhouse, Las Vegas",
+      "lat": 36.14416,
+      "lon": -115.16126,
+      "verified": {
+        "source": "overture",
+        "id": "4b6486b8-027e-4192-919f-50d97962790f",
+        "name": "Golden Steer Steakhouse Las Vegas",
+        "distanceM": 394,
+        "score": 0.84,
+        "release": "2026-12-16.0",
+        "authorLat": 36.145,
+        "authorLon": -115.157
+      }
+    },
+    {
+      "id": "pick-las-peppermill",
+      "title": "Peppermill Restaurant & Fireside Lounge",
+      "category": "bar",
+      "summary": "1970s coffee shop and neon-lit lounge on the north Strip, with a fire pit in a pool of water and giant cocktails.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Peppermill Restaurant & Fireside Lounge, Las Vegas",
+      "lat": 36.13375,
+      "lon": -115.16319,
+      "verified": {
+        "source": "overture",
+        "id": "3d1f67a9-2c9a-4f11-88d8-b385993f84dd",
+        "name": "Peppermill Restaurant and Fireside Lounge",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.134,
+        "authorLon": -115.163
+      }
+    },
+    {
+      "id": "pick-las-chinatown-spring-mountain",
+      "title": "Chinatown Las Vegas",
+      "category": "street_food",
+      "summary": "Miles of pan-Asian restaurants along Spring Mountain Road, from ramen and pho to late-night hot pot.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Chinatown Plaza, Spring Mountain Road, Las Vegas",
+      "lat": 36.1257,
+      "lon": -115.19606,
+      "verified": {
+        "source": "overture",
+        "id": "445833a9-f844-45f3-911c-5ed5f13076b5",
+        "name": "Chinatown Plaza",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.126,
+        "authorLon": -115.196
+      }
+    },
+    {
+      "id": "pick-las-t-mobile-arena",
+      "title": "T-Mobile Arena",
+      "category": "sports_venue",
+      "summary": "Home of the Vegas Golden Knights, whose pre-game medieval show is half the fun of a hockey night.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "T-Mobile Arena, Las Vegas",
+      "lat": 36.10286,
+      "lon": -115.17823,
+      "verified": {
+        "source": "overture",
+        "id": "4b30e2c3-23e1-4367-9456-5e5bd3c38b4d",
+        "name": "T-Mobile Arena",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.103,
+        "authorLon": -115.178
+      }
+    },
+    {
+      "id": "pick-las-red-rock-canyon",
+      "title": "Red Rock Canyon National Conservation Area",
+      "category": "hike",
+      "summary": "Red sandstone cliffs and a 13-mile scenic drive half an hour west of the Strip; Calico Tanks is a good short hike.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Red Rock Canyon Visitor Center, Las Vegas",
+      "dayTrip": true,
+      "lat": 36.13557,
+      "lon": -115.42793,
+      "verified": {
+        "source": "overture",
+        "id": "c88ea5b7-841a-48e3-811c-f37935c827b5",
+        "name": "Red Rock Canyon Visitor Center",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.136,
+        "authorLon": -115.428
+      }
+    },
+    {
+      "id": "pick-las-hoover-dam",
+      "title": "Hoover Dam",
+      "category": "historic_site",
+      "summary": "The 1936 concrete dam on the Colorado River at the Arizona line; walk the top and the bypass bridge for the full view.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Hoover Dam, Las Vegas",
+      "dayTrip": true,
+      "lat": 36.01615,
+      "lon": -114.73732,
+      "verified": {
+        "source": "overture",
+        "id": "daece884-103d-49a3-94d2-51a7f1ff3302",
+        "name": "The Hoover Dam",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.016,
+        "authorLon": -114.737
+      }
+    },
+    {
+      "id": "pick-las-valley-of-fire",
+      "title": "Valley of Fire State Park",
+      "category": "nature_spot",
+      "summary": "Nevada's oldest state park, with red Aztec sandstone, petroglyphs and the Fire Wave trail an hour northeast.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Valley of Fire State Park, Las Vegas",
+      "dayTrip": true,
+      "lat": 36.42588,
+      "lon": -114.52168,
+      "verified": {
+        "source": "overture",
+        "id": "e552c15a-e8c5-41a3-b67a-5d59c3322320",
+        "name": "Valley of Fire State Park",
+        "distanceM": 902,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.43,
+        "authorLon": -114.513
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-las-center-strip",
+      "name": "Center Strip",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 36.116,
+      "lon": -115.172
+    },
+    {
+      "id": "area-las-south-strip",
+      "name": "South Strip",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 36.102,
+      "lon": -115.174
+    },
+    {
+      "id": "area-las-downtown",
+      "name": "Downtown and Fremont Street",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 36.17,
+      "lon": -115.143
+    },
+    {
+      "id": "area-las-summerlin",
+      "name": "Summerlin",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 36.165,
+      "lon": -115.32
+    }
+  ]
+}

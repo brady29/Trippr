@@ -1,0 +1,451 @@
+{
+  "city": "SGN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sgn-war-remnants-museum",
+      "title": "War Remnants Museum",
+      "nameLocal": "Bảo tàng Chứng tích Chiến tranh",
+      "category": "museum",
+      "summary": "A hard-hitting museum of the Vietnam War told from the Vietnamese side, with aircraft outside and war photography within.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bảo tàng Chứng tích Chiến tranh, Ho Chi Minh City",
+      "lat": 10.779,
+      "lon": 106.692
+    },
+    {
+      "id": "pick-sgn-independence-palace",
+      "title": "Independence Palace",
+      "nameLocal": "Dinh Độc Lập",
+      "category": "castle_palace",
+      "summary": "The 1960s presidential palace where tanks crashed the gates in 1975, kept as it was down to the basement war rooms.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Dinh Độc Lập, Ho Chi Minh City",
+      "lat": 10.777,
+      "lon": 106.695
+    },
+    {
+      "id": "pick-sgn-central-post-office",
+      "title": "Saigon Central Post Office",
+      "nameLocal": "Bưu điện Trung tâm Sài Gòn",
+      "category": "landmark",
+      "summary": "A working French-era post office with a vaulted iron hall, painted maps and old phone booths, still selling stamps.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bưu điện Trung tâm Sài Gòn, Ho Chi Minh City",
+      "lat": 10.78,
+      "lon": 106.7
+    },
+    {
+      "id": "pick-sgn-city-museum",
+      "title": "Ho Chi Minh City Museum",
+      "nameLocal": "Bảo tàng Thành phố Hồ Chí Minh",
+      "category": "museum",
+      "summary": "Gia Long Palace, a grand 1890 mansion, tells the city's history; its steps and garden are a favourite wedding photo spot.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Bảo tàng Thành phố Hồ Chí Minh, Ho Chi Minh City",
+      "lat": 10.776,
+      "lon": 106.7
+    },
+    {
+      "id": "pick-sgn-fine-arts-museum",
+      "title": "Ho Chi Minh City Museum of Fine Arts",
+      "nameLocal": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh",
+      "category": "museum",
+      "summary": "A colonial mansion with stained glass and tiled floors, showing Cham sculpture, lacquerware and modern Vietnamese art.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh, Ho Chi Minh City",
+      "lat": 10.77,
+      "lon": 106.699
+    },
+    {
+      "id": "pick-sgn-jade-emperor-pagoda",
+      "title": "Jade Emperor Pagoda",
+      "nameLocal": "Chùa Ngọc Hoàng",
+      "category": "temple_shrine",
+      "summary": "A smoky Taoist temple from 1909 packed with carved figures; people come to pray for children and release turtles.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Ngọc Hoàng, Ho Chi Minh City",
+      "lat": 10.792,
+      "lon": 106.698
+    },
+    {
+      "id": "pick-sgn-thien-hau-temple",
+      "title": "Thien Hau Temple",
+      "nameLocal": "Chùa Bà Thiên Hậu",
+      "category": "temple_shrine",
+      "summary": "A Cholon temple to the sea goddess with porcelain roof figures and giant incense coils hanging from the ceiling.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Bà Thiên Hậu, Ho Chi Minh City",
+      "lat": 10.753,
+      "lon": 106.661
+    },
+    {
+      "id": "pick-sgn-vinh-nghiem-pagoda",
+      "title": "Vinh Nghiem Pagoda",
+      "nameLocal": "Chùa Vĩnh Nghiêm",
+      "category": "temple_shrine",
+      "summary": "One of the city's largest pagodas, built in the 1960s with a seven-storey tower and a huge bronze bell.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Vĩnh Nghiêm, Ho Chi Minh City",
+      "lat": 10.791,
+      "lon": 106.684
+    },
+    {
+      "id": "pick-sgn-cu-chi-tunnels",
+      "title": "Cu Chi Tunnels",
+      "nameLocal": "Địa đạo Củ Chi",
+      "category": "historic_site",
+      "summary": "A preserved section of the Viet Cong tunnel network at Ben Dinh, where you can crawl a widened stretch and see the traps.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 7,
+      "mapsQuery": "Địa đạo Củ Chi Bến Dình",
+      "lat": 11.062,
+      "lon": 106.499,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-sgn-can-gio-mangroves",
+      "title": "Can Gio Mangrove Forest",
+      "nameLocal": "Rừng Sác Cần Giờ",
+      "category": "nature_spot",
+      "summary": "A UNESCO mangrove reserve at the river mouth with boat trips through the channels and a monkey island.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Khu du lịch Rừng Sác Cần Giờ",
+      "lat": 10.45,
+      "lon": 106.885,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-sgn-saigon-skydeck",
+      "title": "Saigon Skydeck",
+      "nameLocal": "Bitexco Financial Tower",
+      "category": "viewpoint",
+      "summary": "The 49th-floor deck of the lotus-bud Bitexco tower looks down on the bend of the Saigon River and the old centre.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Bitexco Financial Tower, Ho Chi Minh City",
+      "lat": 10.772,
+      "lon": 106.704
+    },
+    {
+      "id": "pick-sgn-tao-dan-park",
+      "title": "Tao Dan Park",
+      "nameLocal": "Công viên Tao Đàn",
+      "category": "park_garden",
+      "summary": "A shady park of old trees where locals bring songbirds in cages for a morning coffee and tai chi groups gather.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Công viên Tao Đàn, Ho Chi Minh City",
+      "lat": 10.775,
+      "lon": 106.692
+    },
+    {
+      "id": "pick-sgn-saigon-zoo",
+      "title": "Saigon Zoo and Botanical Gardens",
+      "nameLocal": "Thảo Cầm Viên Sài Gòn",
+      "category": "aquarium_zoo",
+      "summary": "One of the oldest zoos in the world, opened in 1864, with huge old trees, orchids and a small history museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Thảo Cầm Viên Sài Gòn, Ho Chi Minh City",
+      "lat": 10.788,
+      "lon": 106.705
+    },
+    {
+      "id": "pick-sgn-waterbus",
+      "title": "Saigon Waterbus",
+      "nameLocal": "Buýt đường sông Sài Gòn",
+      "category": "tour",
+      "summary": "A cheap riverboat from Bach Dang pier up the Saigon River to Thao Dien, a cool way to see the skyline from the water.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Ga tàu buýt Bạch Đằng",
+      "lat": 10.775,
+      "lon": 106.707
+    },
+    {
+      "id": "pick-sgn-nguyen-hue-walking-street",
+      "title": "Nguyen Hue Walking Street",
+      "nameLocal": "Phố đi bộ Nguyễn Huệ",
+      "category": "landmark",
+      "summary": "A wide pedestrian boulevard from City Hall to the river, full of families, buskers and dancing fountains after dark.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Phố đi bộ Nguyễn Huệ, Ho Chi Minh City",
+      "lat": 10.774,
+      "lon": 106.704
+    },
+    {
+      "id": "pick-sgn-cafe-apartments",
+      "title": "The Cafe Apartments",
+      "nameLocal": "Chung cư 42 Nguyễn Huệ",
+      "category": "cafe",
+      "summary": "An old apartment block on Nguyen Hue converted floor by floor into small cafés and boutiques; take the lift up.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "42 Nguyễn Huệ, Quận 1",
+      "lat": 10.774,
+      "lon": 106.704
+    },
+    {
+      "id": "pick-sgn-saigon-opera-house",
+      "title": "Saigon Opera House",
+      "nameLocal": "Nhà hát Thành phố Hồ Chí Minh",
+      "category": "performance",
+      "summary": "A 1900 colonial theatre on Dong Khoi that stages ballet, concerts and Vietnamese cultural shows in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nhà hát Thành phố Hồ Chí Minh, Ho Chi Minh City",
+      "lat": 10.777,
+      "lon": 106.703
+    },
+    {
+      "id": "pick-sgn-ben-thanh-market",
+      "title": "Ben Thanh Market",
+      "nameLocal": "Chợ Bến Thành",
+      "category": "market",
+      "summary": "The clock-towered central market with clothing, coffee and lacquerware stalls, and a food court of noodle counters.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Bến Thành, Ho Chi Minh City",
+      "lat": 10.772,
+      "lon": 106.698
+    },
+    {
+      "id": "pick-sgn-binh-tay-market",
+      "title": "Binh Tay Market",
+      "nameLocal": "Chợ Bình Tây",
+      "category": "market",
+      "summary": "Cholon's wholesale market around a courtyard with a clock tower, selling dried goods and spices to traders.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Bình Tây, Ho Chi Minh City",
+      "lat": 10.75,
+      "lon": 106.651
+    },
+    {
+      "id": "pick-sgn-ho-thi-ky",
+      "title": "Ho Thi Ky Market",
+      "nameLocal": "Chợ hoa Hồ Thị Kỷ",
+      "category": "street_food",
+      "summary": "A flower market by day and a crowded food alley at night, known for Cambodian-Vietnamese snacks and grilled skewers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chợ hoa Hồ Thị Kỷ, Ho Chi Minh City",
+      "lat": 10.765,
+      "lon": 106.68
+    },
+    {
+      "id": "pick-sgn-turtle-lake",
+      "title": "Turtle Lake",
+      "nameLocal": "Hồ Con Rùa",
+      "category": "street_food",
+      "summary": "A roundabout pond where students gather on plastic stools in the evening to eat rice paper salad and drink iced tea.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hồ Con Rùa, Ho Chi Minh City",
+      "lat": 10.783,
+      "lon": 106.696
+    },
+    {
+      "id": "pick-sgn-pho-hoa-pasteur",
+      "title": "Pho Hoa Pasteur",
+      "nameLocal": "Phở Hòa Pasteur",
+      "category": "restaurant",
+      "summary": "A pho institution on Pasteur Street since the 1960s, serving big southern-style bowls with a plate of herbs and sauces.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Phở Hòa Pasteur, Ho Chi Minh City",
+      "lat": 10.789,
+      "lon": 106.689
+    },
+    {
+      "id": "pick-sgn-banh-mi-huynh-hoa",
+      "title": "Banh Mi Huynh Hoa",
+      "nameLocal": "Bánh mì Huỳnh Hoa",
+      "category": "street_food",
+      "summary": "A takeaway counter famous for overstuffed banh mi heavy with pâté and cold cuts; the queue moves fast.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bánh mì Huỳnh Hoa, Ho Chi Minh City",
+      "lat": 10.771,
+      "lon": 106.693
+    },
+    {
+      "id": "pick-sgn-bui-vien",
+      "title": "Bui Vien Walking Street",
+      "nameLocal": "Phố đi bộ Bùi Viện",
+      "category": "nightlife",
+      "summary": "The backpacker strip that closes to traffic at night, with bars blasting music and cheap beer on street stools.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Phố đi bộ Bùi Viện, Ho Chi Minh City",
+      "lat": 10.767,
+      "lon": 106.693
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sgn-thao-dien",
+      "name": "Thao Dien",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 10.804,
+      "lon": 106.737
+    },
+    {
+      "id": "area-sgn-pham-ngu-lao",
+      "name": "Pham Ngu Lao",
+      "vibes": [
+        "budget",
+        "nightlife"
+      ],
+      "lat": 10.767,
+      "lon": 106.692
+    },
+    {
+      "id": "area-sgn-cholon",
+      "name": "Cholon (District 5)",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 10.754,
+      "lon": 106.663
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "city": "KRA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kra-main-market-square",
+      "title": "Main Market Square",
+      "nameLocal": "Rynek Główny",
+      "category": "historic_site",
+      "summary": "One of Europe's largest medieval squares, with the Cloth Hall in the middle and café terraces on every side.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Main Market Square, Kraków",
+      "lat": 50.062,
+      "lon": 19.937
+    },
+    {
+      "id": "pick-kra-st-marys-basilica",
+      "title": "St. Mary's Basilica",
+      "nameLocal": "Bazylika Mariacka",
+      "category": "place_of_worship",
+      "summary": "A brick Gothic church with Veit Stoss's carved wooden altarpiece; a trumpeter plays the hejnał from the tower each hour.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "St. Mary's Basilica, Kraków",
+      "lat": 50.062,
+      "lon": 19.939
+    },
+    {
+      "id": "pick-kra-rynek-underground",
+      "title": "Rynek Underground",
+      "nameLocal": "Podziemia Rynku",
+      "category": "museum",
+      "summary": "A museum beneath the square showing excavated medieval streets and trade, with holograms and touchscreens.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Rynek Underground, Kraków",
+      "lat": 50.062,
+      "lon": 19.937
+    },
+    {
+      "id": "pick-kra-wawel-castle",
+      "title": "Wawel Royal Castle",
+      "nameLocal": "Zamek Królewski na Wawelu",
+      "category": "castle_palace",
+      "summary": "The hilltop residence of Polish kings, with Renaissance state rooms, Flemish tapestries and a treasury.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Wawel Royal Castle, Kraków",
+      "lat": 50.054,
+      "lon": 19.935
+    },
+    {
+      "id": "pick-kra-wawel-cathedral",
+      "title": "Wawel Cathedral",
+      "nameLocal": "Katedra Wawelska",
+      "category": "place_of_worship",
+      "summary": "Coronation church of Polish kings with their tombs in the crypt; climb up to the huge Sigismund Bell.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Wawel Cathedral, Kraków",
+      "lat": 50.055,
+      "lon": 19.935
+    },
+    {
+      "id": "pick-kra-czartoryski-museum",
+      "title": "Czartoryski Museum",
+      "nameLocal": "Muzeum Książąt Czartoryskich",
+      "category": "museum",
+      "summary": "A palace museum whose star is Leonardo da Vinci's Lady with an Ermine, back on show after a long renovation.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Czartoryski Museum, Kraków",
+      "lat": 50.064,
+      "lon": 19.942
+    },
+    {
+      "id": "pick-kra-schindler-factory",
+      "title": "Oskar Schindler's Enamel Factory",
+      "nameLocal": "Fabryka Emalia Oskara Schindlera",
+      "category": "museum",
+      "summary": "An absorbing museum of Kraków under Nazi occupation in Schindler's former factory; timed tickets sell out.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Oskar Schindler's Enamel Factory, Kraków",
+      "lat": 50.048,
+      "lon": 19.962
+    },
+    {
+      "id": "pick-kra-old-synagogue",
+      "title": "Old Synagogue",
+      "nameLocal": "Stara Synagoga",
+      "category": "museum",
+      "summary": "Poland's oldest surviving synagogue building, now a museum of Kraków's Jewish history at the end of Szeroka street.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Old Synagogue, Kraków",
+      "lat": 50.052,
+      "lon": 19.949
+    },
+    {
+      "id": "pick-kra-mocak",
+      "title": "MOCAK",
+      "nameLocal": "Muzeum Sztuki Współczesnej w Krakowie",
+      "category": "gallery",
+      "summary": "A contemporary art museum in former factory halls beside the Schindler Factory in Zabłocie.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "MOCAK, Kraków",
+      "lat": 50.047,
+      "lon": 19.961
+    },
+    {
+      "id": "pick-kra-kosciuszko-mound",
+      "title": "Kościuszko Mound",
+      "nameLocal": "Kopiec Kościuszki",
+      "category": "viewpoint",
+      "summary": "A 34 m earth mound inside a fort on the city's edge, with views over Kraków and, on clear days, the Tatras.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Kościuszko Mound, Kraków",
+      "lat": 50.055,
+      "lon": 19.893
+    },
+    {
+      "id": "pick-kra-planty",
+      "title": "Planty Park",
+      "nameLocal": "Planty",
+      "category": "park_garden",
+      "summary": "A ring of trees and benches where the medieval walls stood, circling the Old Town for four kilometres.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Planty Park, Kraków",
+      "lat": 50.063,
+      "lon": 19.938
+    },
+    {
+      "id": "pick-kra-zakrzowek",
+      "title": "Zakrzówek",
+      "nameLocal": "Zakrzówek",
+      "category": "nature_spot",
+      "summary": "A flooded limestone quarry with turquoise water and cliffs, now a public swimming park with floating pools.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zakrzówek, Kraków",
+      "lat": 50.038,
+      "lon": 19.91
+    },
+    {
+      "id": "pick-kra-tyniec-abbey",
+      "title": "Tyniec Abbey",
+      "nameLocal": "Opactwo Benedyktynów w Tyńcu",
+      "category": "place_of_worship",
+      "summary": "A Benedictine abbey on a cliff above the Vistula, reached along the riverside cycle path or by boat in summer.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tyniec Abbey, Kraków",
+      "lat": 50.02,
+      "lon": 19.82
+    },
+    {
+      "id": "pick-kra-plac-nowy",
+      "title": "Plac Nowy",
+      "nameLocal": "Plac Nowy",
+      "category": "street_food",
+      "summary": "Kazimierz's square around a round market hall whose windows sell zapiekanki, long open-faced baguettes, late into the night.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plac Nowy, Kraków",
+      "lat": 50.052,
+      "lon": 19.945
+    },
+    {
+      "id": "pick-kra-stary-kleparz",
+      "title": "Stary Kleparz",
+      "nameLocal": "Stary Kleparz",
+      "category": "market",
+      "summary": "The city's oldest market, just north of the Old Town, with farmers' cheese, cured meats and pickles.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Stary Kleparz, Kraków",
+      "lat": 50.068,
+      "lon": 19.939
+    },
+    {
+      "id": "pick-kra-pod-temida",
+      "title": "Milk Bar Pod Temidą",
+      "nameLocal": "Bar Mleczny Pod Temidą",
+      "category": "restaurant",
+      "summary": "A canteen-style milk bar on Grodzka serving pierogi, soups and cutlets at the low prices of communist-era cafeterias.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Milk Bar Pod Temidą, Kraków",
+      "lat": 50.058,
+      "lon": 19.938
+    },
+    {
+      "id": "pick-kra-alchemia",
+      "title": "Alchemia",
+      "nameLocal": "Alchemia",
+      "category": "bar",
+      "summary": "A candle-lit Kazimierz bar of mismatched furniture on Plac Nowy, with a cellar for jazz and concerts.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Alchemia, Kraków",
+      "lat": 50.052,
+      "lon": 19.945
+    },
+    {
+      "id": "pick-kra-florianska",
+      "title": "Floriańska Street",
+      "nameLocal": "Ulica Floriańska",
+      "category": "shopping",
+      "summary": "The royal route from St Florian's Gate to the Main Square, lined with shops, cafés and the Jama Michalika café.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Floriańska Street, Kraków",
+      "lat": 50.064,
+      "lon": 19.94
+    },
+    {
+      "id": "pick-kra-wieliczka",
+      "title": "Wieliczka Salt Mine",
+      "nameLocal": "Kopalnia Soli Wieliczka",
+      "category": "historic_site",
+      "summary": "A medieval salt mine with chapels and chandeliers carved from salt, 135 m below ground; guided tours only.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Wieliczka Salt Mine, Wieliczka",
+      "dayTrip": true,
+      "lat": 49.983,
+      "lon": 20.055
+    },
+    {
+      "id": "pick-kra-auschwitz",
+      "title": "Auschwitz-Birkenau Memorial",
+      "nameLocal": "Państwowe Muzeum Auschwitz-Birkenau",
+      "category": "monument",
+      "summary": "The former Nazi death camp in Oświęcim, now a memorial and museum; book a guided entry well ahead.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Auschwitz-Birkenau Memorial, Oświęcim",
+      "dayTrip": true,
+      "lat": 50.027,
+      "lon": 19.204
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kra-stare-miasto",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 50.062,
+      "lon": 19.937
+    },
+    {
+      "id": "area-kra-kazimierz",
+      "name": "Kazimierz",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 50.051,
+      "lon": 19.945
+    },
+    {
+      "id": "area-kra-podgorze",
+      "name": "Podgórze",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 50.045,
+      "lon": 19.955
+    },
+    {
+      "id": "area-kra-kleparz",
+      "name": "Kleparz",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 50.068,
+      "lon": 19.942
+    }
+  ]
+}

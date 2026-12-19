@@ -1,0 +1,488 @@
+{
+  "city": "BUD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bud-parliament",
+      "title": "Hungarian Parliament Building",
+      "nameLocal": "Országház",
+      "category": "landmark",
+      "summary": "The neo-Gothic parliament on the Danube; guided tours show the Holy Crown and the gilded dome hall.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Hungarian Parliament Building, Budapest",
+      "lat": 47.507,
+      "lon": 19.046
+    },
+    {
+      "id": "pick-bud-buda-castle",
+      "title": "Buda Castle",
+      "nameLocal": "Budavári Palota",
+      "category": "castle_palace",
+      "summary": "The royal palace on Castle Hill, home to the National Gallery and the Budapest History Museum; the funicular climbs from the river.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Buda Castle, Budapest",
+      "lat": 47.496,
+      "lon": 19.04
+    },
+    {
+      "id": "pick-bud-fishermans-bastion",
+      "title": "Fisherman's Bastion",
+      "nameLocal": "Halászbástya",
+      "category": "viewpoint",
+      "summary": "A white neo-Romanesque terrace of turrets over the Danube, facing Parliament; the lower levels are free.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Fisherman's Bastion, Budapest",
+      "lat": 47.502,
+      "lon": 19.035
+    },
+    {
+      "id": "pick-bud-matthias-church",
+      "title": "Matthias Church",
+      "nameLocal": "Mátyás-templom",
+      "category": "place_of_worship",
+      "summary": "A Gothic church with a diamond-patterned Zsolnay tile roof and painted interior, where Hungary's kings were crowned.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Matthias Church, Budapest",
+      "lat": 47.502,
+      "lon": 19.034
+    },
+    {
+      "id": "pick-bud-st-stephens-basilica",
+      "title": "St. Stephen's Basilica",
+      "nameLocal": "Szent István-bazilika",
+      "category": "place_of_worship",
+      "summary": "The city's largest church, keeping the mummified right hand of Hungary's first king; the dome terrace gives a panorama.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "St. Stephen's Basilica, Budapest",
+      "lat": 47.501,
+      "lon": 19.054
+    },
+    {
+      "id": "pick-bud-opera",
+      "title": "Hungarian State Opera",
+      "nameLocal": "Magyar Állami Operaház",
+      "category": "performance",
+      "summary": "A gilded neo-Renaissance opera house on Andrássy Avenue, restored in 2022; daytime tours run when there is no show.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hungarian State Opera, Budapest",
+      "lat": 47.503,
+      "lon": 19.058
+    },
+    {
+      "id": "pick-bud-dohany-synagogue",
+      "title": "Dohány Street Synagogue",
+      "nameLocal": "Dohány utcai zsinagóga",
+      "category": "place_of_worship",
+      "summary": "Europe's largest synagogue, with a Moorish facade, a Jewish museum and a weeping-willow Holocaust memorial in the garden.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dohány Street Synagogue, Budapest",
+      "lat": 47.496,
+      "lon": 19.061
+    },
+    {
+      "id": "pick-bud-shoes-danube",
+      "title": "Shoes on the Danube Bank",
+      "nameLocal": "Cipők a Duna-parton",
+      "category": "monument",
+      "summary": "Sixty pairs of iron shoes on the embankment remember Jews shot into the river in 1944 and 1945.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shoes on the Danube Bank, Budapest",
+      "lat": 47.505,
+      "lon": 19.045
+    },
+    {
+      "id": "pick-bud-house-of-terror",
+      "title": "House of Terror",
+      "nameLocal": "Terror Háza",
+      "category": "museum",
+      "summary": "A museum on fascist and communist dictatorships in the building used by both secret police forces, with cellar cells.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "House of Terror, Budapest",
+      "lat": 47.507,
+      "lon": 19.065
+    },
+    {
+      "id": "pick-bud-museum-fine-arts",
+      "title": "Museum of Fine Arts",
+      "nameLocal": "Szépművészeti Múzeum",
+      "category": "museum",
+      "summary": "European art from Egyptian antiquities to Spanish masters, with a restored Romanesque Hall, on Heroes' Square.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Museum of Fine Arts, Budapest",
+      "lat": 47.516,
+      "lon": 19.076
+    },
+    {
+      "id": "pick-bud-hospital-in-the-rock",
+      "title": "Hospital in the Rock",
+      "nameLocal": "Sziklakórház",
+      "category": "museum",
+      "summary": "A wartime hospital and Cold War nuclear bunker in the caves under Castle Hill, seen on guided tours.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hospital in the Rock, Budapest",
+      "lat": 47.501,
+      "lon": 19.033
+    },
+    {
+      "id": "pick-bud-heroes-square",
+      "title": "Heroes' Square",
+      "nameLocal": "Hősök tere",
+      "category": "monument",
+      "summary": "A vast square with the Millennium Monument's statues of Magyar chieftains, at the end of Andrássy Avenue.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Heroes' Square, Budapest",
+      "lat": 47.515,
+      "lon": 19.078
+    },
+    {
+      "id": "pick-bud-chain-bridge",
+      "title": "Széchenyi Chain Bridge",
+      "nameLocal": "Széchenyi lánchíd",
+      "category": "landmark",
+      "summary": "The first permanent bridge across the Danube, guarded by stone lions and lit at night; restored and reopened in 2023.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Széchenyi Chain Bridge, Budapest",
+      "lat": 47.499,
+      "lon": 19.044
+    },
+    {
+      "id": "pick-bud-gellert-hill",
+      "title": "Gellért Hill",
+      "nameLocal": "Gellért-hegy",
+      "category": "viewpoint",
+      "summary": "A cliff-faced hill above the Danube with winding paths up from the Elisabeth Bridge and the best view of the bridges at dusk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gellért Hill, Budapest",
+      "lat": 47.487,
+      "lon": 19.045
+    },
+    {
+      "id": "pick-bud-margaret-island",
+      "title": "Margaret Island",
+      "nameLocal": "Margit-sziget",
+      "category": "park_garden",
+      "summary": "A car-free island park in the Danube with a running track, a musical fountain, ruins of a medieval convent and a lido.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Margaret Island, Budapest",
+      "lat": 47.527,
+      "lon": 19.048
+    },
+    {
+      "id": "pick-bud-normafa",
+      "title": "Normafa",
+      "nameLocal": "Normafa",
+      "category": "hike",
+      "summary": "A forested Buda Hills meadow with trails, strudel at the kiosk, and the Children's Railway run by kids nearby.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Normafa, Budapest",
+      "lat": 47.507,
+      "lon": 18.962
+    },
+    {
+      "id": "pick-bud-szechenyi-bath",
+      "title": "Széchenyi Thermal Bath",
+      "nameLocal": "Széchenyi gyógyfürdő",
+      "category": "onsen_spa",
+      "summary": "A huge neo-baroque spa in City Park whose steaming outdoor pools are open all year; bring flip-flops and a towel.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Széchenyi Thermal Bath, Budapest",
+      "lat": 47.519,
+      "lon": 19.082
+    },
+    {
+      "id": "pick-bud-rudas-bath",
+      "title": "Rudas Baths",
+      "nameLocal": "Rudas gyógyfürdő",
+      "category": "onsen_spa",
+      "summary": "A 16th-century Turkish bath under an octagonal dome, with a rooftop pool overlooking the Danube.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Rudas Baths, Budapest",
+      "lat": 47.489,
+      "lon": 19.047
+    },
+    {
+      "id": "pick-bud-szimpla-kert",
+      "title": "Szimpla Kert",
+      "nameLocal": "Szimpla Kert",
+      "category": "nightlife",
+      "summary": "The original ruin bar, a warren of rooms filled with junk furniture, and a farmers' market on Sunday mornings.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Szimpla Kert, Budapest",
+      "lat": 47.497,
+      "lon": 19.063
+    },
+    {
+      "id": "pick-bud-gozsdu-udvar",
+      "title": "Gozsdu Udvar",
+      "nameLocal": "Gozsdu udvar",
+      "category": "bar",
+      "summary": "A chain of courtyards between Király and Dob utca lined with bars and restaurants, busy late into the night.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Gozsdu Udvar, Budapest",
+      "lat": 47.498,
+      "lon": 19.06
+    },
+    {
+      "id": "pick-bud-great-market-hall",
+      "title": "Great Market Hall",
+      "nameLocal": "Nagy Vásárcsarnok",
+      "category": "market",
+      "summary": "A vast 1897 market hall with paprika, salami and pickles downstairs and lángos stands on the upper gallery.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Great Market Hall, Budapest",
+      "lat": 47.487,
+      "lon": 19.058
+    },
+    {
+      "id": "pick-bud-new-york-cafe",
+      "title": "New York Café",
+      "nameLocal": "New York Kávéház",
+      "category": "cafe",
+      "summary": "A gilded belle époque coffee house in the New York Palace, often called the most beautiful café in the world.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "New York Café, Budapest",
+      "lat": 47.499,
+      "lon": 19.071
+    },
+    {
+      "id": "pick-bud-gerbeaud",
+      "title": "Gerbeaud",
+      "nameLocal": "Gerbeaud Cukrászda",
+      "category": "dessert_bakery",
+      "summary": "A confectioner on Vörösmarty Square since 1858; try the layered Gerbeaud slice of walnut, apricot and chocolate.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Gerbeaud, Budapest",
+      "lat": 47.497,
+      "lon": 19.051
+    },
+    {
+      "id": "pick-bud-szentendre",
+      "title": "Szentendre",
+      "nameLocal": "Szentendre",
+      "category": "historic_site",
+      "summary": "A riverside artists' town of Serbian churches and cobbled lanes, 40 minutes on the HÉV suburban train.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Szentendre, Szentendre",
+      "dayTrip": true,
+      "lat": 47.669,
+      "lon": 19.076
+    },
+    {
+      "id": "pick-bud-esztergom",
+      "title": "Esztergom Basilica",
+      "nameLocal": "Esztergomi bazilika",
+      "category": "place_of_worship",
+      "summary": "Hungary's largest church on a hill above the Danube, facing Slovakia; the dome climb is the reward.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Esztergom Basilica, Esztergom",
+      "dayTrip": true,
+      "lat": 47.798,
+      "lon": 18.735
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bud-belvaros-lipotvaros",
+      "name": "Belváros and Lipótváros",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 47.5,
+      "lon": 19.05
+    },
+    {
+      "id": "area-bud-erzsebetvaros",
+      "name": "Erzsébetváros",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 47.498,
+      "lon": 19.065
+    },
+    {
+      "id": "area-bud-castle-district",
+      "name": "Castle District",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 47.5,
+      "lon": 19.034
+    },
+    {
+      "id": "area-bud-terezvaros",
+      "name": "Terézváros",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 47.505,
+      "lon": 19.063
+    }
+  ]
+}

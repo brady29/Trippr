@@ -1,0 +1,441 @@
+{
+  "city": "FRA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-fra-roemerberg",
+      "title": "Römerberg",
+      "nameLocal": "Römerberg",
+      "category": "historic_site",
+      "summary": "The old-town square under the stepped gables of the Römer, Frankfurt's city hall since 1405, with the Justice fountain.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Römerberg, Frankfurt",
+      "lat": 50.111,
+      "lon": 8.682
+    },
+    {
+      "id": "pick-fra-new-old-town",
+      "title": "New Old Town",
+      "nameLocal": "Neue Altstadt",
+      "category": "historic_site",
+      "summary": "Lanes of half-timbered houses rebuilt in 2018 on their medieval plots between the Römer and the cathedral.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "New Old Town, Frankfurt",
+      "lat": 50.111,
+      "lon": 8.684
+    },
+    {
+      "id": "pick-fra-kaiserdom",
+      "title": "Frankfurt Cathedral",
+      "nameLocal": "Kaiserdom St. Bartholomäus",
+      "category": "place_of_worship",
+      "summary": "The red sandstone church where emperors were elected and crowned; the tower climb gives the best view of old town and skyline.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Frankfurt Cathedral, Frankfurt",
+      "lat": 50.111,
+      "lon": 8.685
+    },
+    {
+      "id": "pick-fra-staedel",
+      "title": "Städel Museum",
+      "nameLocal": "Städel Museum",
+      "category": "museum",
+      "summary": "Seven centuries of European art on the Museumsufer, from Botticelli and Vermeer to Monet and an underground modern wing.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Städel Museum, Frankfurt",
+      "lat": 50.103,
+      "lon": 8.674
+    },
+    {
+      "id": "pick-fra-senckenberg",
+      "title": "Senckenberg Natural History Museum",
+      "nameLocal": "Senckenberg Naturmuseum",
+      "category": "museum",
+      "summary": "One of Germany's largest natural history museums, packed with dinosaur skeletons and a real Edmontosaurus mummy.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Senckenberg Natural History Museum, Frankfurt",
+      "lat": 50.118,
+      "lon": 8.652
+    },
+    {
+      "id": "pick-fra-goethe-house",
+      "title": "Goethe House",
+      "nameLocal": "Goethe-Haus",
+      "category": "museum",
+      "summary": "The rebuilt family home where Johann Wolfgang von Goethe was born and wrote early works, furnished as in the 1750s.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Goethe House, Frankfurt",
+      "lat": 50.111,
+      "lon": 8.678
+    },
+    {
+      "id": "pick-fra-mmk",
+      "title": "Museum of Modern Art",
+      "nameLocal": "MMK Museum für Moderne Kunst",
+      "category": "gallery",
+      "summary": "Hans Hollein's wedge-shaped building, nicknamed the slice of cake, shows contemporary art from the 1960s onward.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Museum of Modern Art, Frankfurt",
+      "lat": 50.112,
+      "lon": 8.685
+    },
+    {
+      "id": "pick-fra-alte-oper",
+      "title": "Alte Oper",
+      "nameLocal": "Alte Oper",
+      "category": "performance",
+      "summary": "A 19th-century opera house left a ruin after the war and rebuilt as a concert hall; the square outside is lively in summer.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Alte Oper, Frankfurt",
+      "lat": 50.116,
+      "lon": 8.672
+    },
+    {
+      "id": "pick-fra-main-tower",
+      "title": "Main Tower",
+      "nameLocal": "Main Tower",
+      "category": "viewpoint",
+      "summary": "The only skyscraper in the city with a public roof terrace, 200 m above the banks' towers and the river Main.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Main Tower, Frankfurt",
+      "lat": 50.113,
+      "lon": 8.672
+    },
+    {
+      "id": "pick-fra-eiserner-steg",
+      "title": "Iron Footbridge",
+      "nameLocal": "Eiserner Steg",
+      "category": "landmark",
+      "summary": "An 1869 iron footbridge covered in love locks, linking the old town to Sachsenhausen with the skyline view upstream.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Iron Footbridge, Frankfurt",
+      "lat": 50.108,
+      "lon": 8.687
+    },
+    {
+      "id": "pick-fra-palmengarten",
+      "title": "Palmengarten",
+      "nameLocal": "Palmengarten",
+      "category": "park_garden",
+      "summary": "A botanic garden from 1871 with tropical glasshouses, rose gardens and rowing boats on a small lake in the Westend.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Palmengarten, Frankfurt",
+      "lat": 50.124,
+      "lon": 8.657
+    },
+    {
+      "id": "pick-fra-nizza-park",
+      "title": "Nizza Garden",
+      "nameLocal": "Nizza",
+      "category": "park_garden",
+      "summary": "A Mediterranean garden of palms and figs on the north bank of the Main, start of a riverside walk past the skyline.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nizza Garden, Frankfurt",
+      "lat": 50.106,
+      "lon": 8.672
+    },
+    {
+      "id": "pick-fra-frankfurt-zoo",
+      "title": "Frankfurt Zoo",
+      "nameLocal": "Zoo Frankfurt",
+      "category": "aquarium_zoo",
+      "summary": "An inner-city zoo from 1858 with a well-regarded nocturnal house and great-ape enclosure, a short tram ride from the centre.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Frankfurt Zoo, Frankfurt",
+      "lat": 50.117,
+      "lon": 8.7
+    },
+    {
+      "id": "pick-fra-grosser-feldberg",
+      "title": "Großer Feldberg",
+      "nameLocal": "Großer Feldberg",
+      "category": "hike",
+      "summary": "The Taunus's highest summit, with forest trails, a lookout tower and wide views over the Rhine-Main plain.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Großer Feldberg, Frankfurt",
+      "lat": 50.232,
+      "lon": 8.457
+    },
+    {
+      "id": "pick-fra-kleinmarkthalle",
+      "title": "Kleinmarkthalle",
+      "nameLocal": "Kleinmarkthalle",
+      "category": "market",
+      "summary": "The city's covered market for fresh produce, Hessian sausages and green sauce herbs, with a wine terrace upstairs.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kleinmarkthalle, Frankfurt",
+      "lat": 50.113,
+      "lon": 8.684
+    },
+    {
+      "id": "pick-fra-adolf-wagner",
+      "title": "Apfelwein Wagner",
+      "nameLocal": "Apfelwein Wagner",
+      "category": "restaurant",
+      "summary": "A traditional Sachsenhausen apple-wine tavern on Schweizer Straße, serving Ebbelwoi in a Bembel jug with Frankfurt green sauce.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Apfelwein Wagner, Frankfurt",
+      "lat": 50.101,
+      "lon": 8.682
+    },
+    {
+      "id": "pick-fra-fressgass",
+      "title": "Fressgass",
+      "nameLocal": "Große Bockenheimer Straße",
+      "category": "street_food",
+      "summary": "The pedestrian 'gluttony lane' between Opernplatz and Börse, lined with delis, wine bars and terraces.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Fressgass, Frankfurt",
+      "lat": 50.115,
+      "lon": 8.675
+    },
+    {
+      "id": "pick-fra-berger-strasse",
+      "title": "Berger Straße",
+      "nameLocal": "Berger Straße",
+      "category": "shopping",
+      "summary": "A long Nordend and Bornheim street of independent shops, cafés and old apple-wine pubs, livelier than the Zeil.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Berger Straße, Frankfurt",
+      "lat": 50.124,
+      "lon": 8.7
+    },
+    {
+      "id": "pick-fra-zeil",
+      "title": "Zeil",
+      "nameLocal": "Zeil",
+      "category": "shopping",
+      "summary": "Frankfurt's main pedestrian shopping street; the MyZeil mall's glass vortex facade is worth a look from inside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Zeil, Frankfurt",
+      "lat": 50.114,
+      "lon": 8.687
+    },
+    {
+      "id": "pick-fra-deutsche-bank-park",
+      "title": "Deutsche Bank Park",
+      "nameLocal": "Deutsche Bank Park",
+      "category": "sports_venue",
+      "summary": "Eintracht Frankfurt's stadium in the city forest, known for loud match days; tours include the club museum.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Deutsche Bank Park, Frankfurt",
+      "lat": 50.069,
+      "lon": 8.645
+    },
+    {
+      "id": "pick-fra-heidelberg-castle",
+      "title": "Heidelberg Castle",
+      "nameLocal": "Heidelberger Schloss",
+      "category": "castle_palace",
+      "summary": "The red sandstone ruin above Heidelberg's old town and the Neckar, under an hour by train; the funicular climbs from Kornmarkt.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Heidelberg Castle, Heidelberg",
+      "dayTrip": true,
+      "lat": 49.41,
+      "lon": 8.715
+    },
+    {
+      "id": "pick-fra-niederwald-monument",
+      "title": "Niederwald Monument",
+      "nameLocal": "Niederwalddenkmal",
+      "category": "monument",
+      "summary": "A giant Germania statue above Rüdesheim's vineyards, reached by cable car over the vines with a long view down the Rhine.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Niederwald Monument, Rüdesheim am Rhein",
+      "dayTrip": true,
+      "lat": 49.981,
+      "lon": 7.903
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-fra-altstadt",
+      "name": "Altstadt and Innenstadt",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 50.112,
+      "lon": 8.682
+    },
+    {
+      "id": "area-fra-sachsenhausen",
+      "name": "Sachsenhausen",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 50.103,
+      "lon": 8.684
+    },
+    {
+      "id": "area-fra-nordend",
+      "name": "Nordend",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 50.125,
+      "lon": 8.69
+    },
+    {
+      "id": "area-fra-westend",
+      "name": "Westend",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 50.119,
+      "lon": 8.663
+    },
+    {
+      "id": "area-fra-bahnhofsviertel",
+      "name": "Bahnhofsviertel",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 50.107,
+      "lon": 8.668
+    }
+  ]
+}

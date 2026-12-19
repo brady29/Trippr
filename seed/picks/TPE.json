@@ -1,0 +1,487 @@
+{
+  "city": "TPE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tpe-taipei-101",
+      "title": "Taipei 101 Observatory",
+      "nameLocal": "台北101觀景台",
+      "category": "viewpoint",
+      "summary": "Indoor deck on the 89th floor of Taipei 101, where you can also see the giant tuned mass damper that steadies the tower.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 28,
+      "mapsQuery": "Taipei 101 Observatory, Taipei",
+      "lat": 25.034,
+      "lon": 121.565
+    },
+    {
+      "id": "pick-tpe-national-palace-museum",
+      "title": "National Palace Museum",
+      "nameLocal": "國立故宮博物院",
+      "category": "museum",
+      "summary": "One of the world's great collections of Chinese imperial art, from bronzes to the jadeite cabbage; arrive at opening.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 17,
+      "mapsQuery": "National Palace Museum, Taipei",
+      "lat": 25.102,
+      "lon": 121.549
+    },
+    {
+      "id": "pick-tpe-cks-memorial-hall",
+      "title": "Chiang Kai-shek Memorial Hall",
+      "nameLocal": "中正紀念堂",
+      "category": "monument",
+      "summary": "Blue-and-white memorial on a vast plaza between the National Theater and Concert Hall; guards change on the hour.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chiang Kai-shek Memorial Hall, Taipei",
+      "lat": 25.035,
+      "lon": 121.522
+    },
+    {
+      "id": "pick-tpe-longshan-temple",
+      "title": "Longshan Temple",
+      "nameLocal": "艋舺龍山寺",
+      "category": "temple_shrine",
+      "summary": "Busy 18th-century temple in Wanhua with ornate dragon roofs, where worshippers burn incense and cast moon blocks.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Longshan Temple, Taipei",
+      "lat": 25.037,
+      "lon": 121.5
+    },
+    {
+      "id": "pick-tpe-baoan-temple",
+      "title": "Dalongdong Baoan Temple",
+      "nameLocal": "大龍峒保安宮",
+      "category": "temple_shrine",
+      "summary": "Award-winning restored Qing-era temple with fine carvings and murals, quieter than Longshan and next to the Confucius Temple.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dalongdong Baoan Temple, Taipei",
+      "lat": 25.073,
+      "lon": 121.515
+    },
+    {
+      "id": "pick-tpe-dihua-street",
+      "title": "Dihua Street",
+      "nameLocal": "迪化街",
+      "category": "shopping",
+      "summary": "Old merchant street of baroque shophouses selling dried goods, tea and fabric, with design shops in the restored buildings.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dihua Street, Taipei",
+      "lat": 25.057,
+      "lon": 121.51
+    },
+    {
+      "id": "pick-tpe-huashan-1914",
+      "title": "Huashan 1914 Creative Park",
+      "nameLocal": "華山1914文化創意產業園區",
+      "category": "cultural_centre",
+      "summary": "Former winery turned into exhibition halls, design shops and cafés, usually hosting several shows at once.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Huashan 1914 Creative Park, Taipei",
+      "lat": 25.044,
+      "lon": 121.529
+    },
+    {
+      "id": "pick-tpe-songshan-cultural-park",
+      "title": "Songshan Cultural and Creative Park",
+      "nameLocal": "松山文創園區",
+      "category": "cultural_centre",
+      "summary": "1930s tobacco factory with a pond and design exhibitions, beside the Eslite bookstore and hotel complex.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Songshan Cultural and Creative Park, Taipei",
+      "lat": 25.044,
+      "lon": 121.561
+    },
+    {
+      "id": "pick-tpe-treasure-hill",
+      "title": "Treasure Hill Artist Village",
+      "nameLocal": "寶藏巖國際藝術村",
+      "category": "gallery",
+      "summary": "Former squatter village of stacked houses on a riverside slope, now artist studios and small galleries.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Treasure Hill Artist Village, Taipei",
+      "lat": 25.011,
+      "lon": 121.532
+    },
+    {
+      "id": "pick-tpe-elephant-mountain",
+      "title": "Elephant Mountain",
+      "nameLocal": "象山",
+      "category": "hike",
+      "summary": "Steep 20-minute stair climb to rocks that frame Taipei 101 head-on; go for sunset and stay for the lights.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elephant Mountain, Taipei",
+      "lat": 25.027,
+      "lon": 121.576
+    },
+    {
+      "id": "pick-tpe-yangmingshan",
+      "title": "Yangmingshan National Park",
+      "nameLocal": "陽明山國家公園",
+      "category": "hike",
+      "summary": "Volcanic park north of the city with steaming fumaroles at Xiaoyoukeng and a trail up Qixingshan, Taipei's highest peak.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yangmingshan National Park, Taipei",
+      "lat": 25.167,
+      "lon": 121.547
+    },
+    {
+      "id": "pick-tpe-beitou-thermal-valley",
+      "title": "Beitou Thermal Valley",
+      "nameLocal": "北投地熱谷",
+      "category": "nature_spot",
+      "summary": "Steaming sulphur lake in the hot-spring suburb of Beitou, near the free Hot Spring Museum and many bathhouses.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Beitou Thermal Valley, Taipei",
+      "lat": 25.137,
+      "lon": 121.509
+    },
+    {
+      "id": "pick-tpe-maokong-gondola",
+      "title": "Maokong Gondola",
+      "nameLocal": "貓空纜車",
+      "category": "viewpoint",
+      "summary": "Cable car from Taipei Zoo up to the tea hills of Maokong, where teahouses serve local oolong with valley views.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Maokong Gondola, Taipei",
+      "lat": 24.996,
+      "lon": 121.576
+    },
+    {
+      "id": "pick-tpe-daan-park",
+      "title": "Daan Forest Park",
+      "nameLocal": "大安森林公園",
+      "category": "park_garden",
+      "summary": "Taipei's central green, with a pond of herons and turtles, shaded paths and a free outdoor amphitheatre.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Daan Forest Park, Taipei",
+      "lat": 25.03,
+      "lon": 121.536
+    },
+    {
+      "id": "pick-tpe-tamsui",
+      "title": "Tamsui Old Street",
+      "nameLocal": "淡水老街",
+      "category": "historic_site",
+      "summary": "Riverside town at the end of the red MRT line with snack stalls, Fort San Domingo and sunsets over the river mouth.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tamsui Old Street, Taipei",
+      "lat": 25.17,
+      "lon": 121.44
+    },
+    {
+      "id": "pick-tpe-raohe-night-market",
+      "title": "Raohe Street Night Market",
+      "nameLocal": "饒河街觀光夜市",
+      "category": "street_food",
+      "summary": "Single-lane night market by Ciyou Temple; the black-pepper buns from the oven at the entrance draw a queue.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Raohe Street Night Market, Taipei",
+      "lat": 25.051,
+      "lon": 121.577
+    },
+    {
+      "id": "pick-tpe-shilin-night-market",
+      "title": "Shilin Night Market",
+      "nameLocal": "士林夜市",
+      "category": "street_food",
+      "summary": "Taipei's biggest night market, with an underground food court and streets of games, clothes and snack stands.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Shilin Night Market, Taipei",
+      "lat": 25.088,
+      "lon": 121.524
+    },
+    {
+      "id": "pick-tpe-ningxia-night-market",
+      "title": "Ningxia Night Market",
+      "nameLocal": "寧夏夜市",
+      "category": "street_food",
+      "summary": "Compact night market focused on food, with oyster omelettes, taro balls and braised pork rice.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ningxia Night Market, Taipei",
+      "lat": 25.056,
+      "lon": 121.515
+    },
+    {
+      "id": "pick-tpe-yongkang-street",
+      "title": "Yongkang Street",
+      "nameLocal": "永康街",
+      "category": "street_food",
+      "summary": "Food lane near Dongmen known for beef noodle soup, scallion pancakes and mango shaved ice, with tea shops nearby.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Yongkang Street, Taipei",
+      "lat": 25.032,
+      "lon": 121.53
+    },
+    {
+      "id": "pick-tpe-din-tai-fung-xinyi",
+      "title": "Din Tai Fung Xinyi Road",
+      "nameLocal": "鼎泰豐 信義店",
+      "category": "restaurant",
+      "summary": "The original Din Tai Fung on Xinyi Road, famous for 18-fold xiaolongbao; take a queue number and explore nearby.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Din Tai Fung Xinyi Road, Taipei",
+      "lat": 25.033,
+      "lon": 121.53
+    },
+    {
+      "id": "pick-tpe-fu-hang-soy-milk",
+      "title": "Fu Hang Soy Milk",
+      "nameLocal": "阜杭豆漿",
+      "category": "restaurant",
+      "summary": "Breakfast counter upstairs in Hua Shan Market serving hot soy milk and thick flatbread rolls; the queue moves steadily.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fu Hang Soy Milk, Taipei",
+      "lat": 25.044,
+      "lon": 121.525
+    },
+    {
+      "id": "pick-tpe-ximending",
+      "title": "Ximending",
+      "nameLocal": "西門町",
+      "category": "shopping",
+      "summary": "Pedestrian district of youth fashion, sneakers, street performers and snack shops, beside the 1908 Red House.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ximending, Taipei",
+      "lat": 25.042,
+      "lon": 121.507
+    },
+    {
+      "id": "pick-tpe-guanghua-digital-plaza",
+      "title": "Guanghua Digital Plaza",
+      "nameLocal": "光華數位新天地",
+      "category": "electronics",
+      "summary": "Six floors of computer parts, gadgets and repair stalls, with second-hand games shops in the streets around it.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Guanghua Digital Plaza, Taipei",
+      "lat": 25.045,
+      "lon": 121.532
+    },
+    {
+      "id": "pick-tpe-jiufen",
+      "title": "Jiufen Old Street",
+      "nameLocal": "九份老街",
+      "category": "historic_site",
+      "summary": "Hillside gold-mining town of lantern-hung lanes and teahouses over the sea; weekday mornings are calmer.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jiufen Old Street, Taipei",
+      "lat": 25.11,
+      "lon": 121.845,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-tpe-shifen",
+      "title": "Shifen Old Street and Waterfall",
+      "nameLocal": "十分老街",
+      "category": "historic_site",
+      "summary": "Village on the Pingxi rail line where sky lanterns are released over the tracks, a short walk from Shifen Waterfall.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Shifen Old Street and Waterfall, Taipei",
+      "lat": 25.042,
+      "lon": 121.775,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tpe-ximending",
+      "name": "Ximending",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 25.043,
+      "lon": 121.507
+    },
+    {
+      "id": "area-tpe-zhongshan",
+      "name": "Zhongshan",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 25.053,
+      "lon": 121.52
+    },
+    {
+      "id": "area-tpe-xinyi",
+      "name": "Xinyi",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": 25.035,
+      "lon": 121.565
+    },
+    {
+      "id": "area-tpe-daan",
+      "name": "Da'an",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 25.033,
+      "lon": 121.534
+    }
+  ]
+}

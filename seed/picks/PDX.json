@@ -1,0 +1,445 @@
+{
+  "city": "PDX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pdx-powells-city-of-books",
+      "title": "Powell's City of Books",
+      "category": "shopping",
+      "summary": "City-block bookstore of new and used books in colour-coded rooms; pick up a map at the door and find the rare book room.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Powell's City of Books, Portland",
+      "lat": 45.523,
+      "lon": -122.681
+    },
+    {
+      "id": "pick-pdx-rose-test-garden",
+      "title": "International Rose Test Garden",
+      "category": "park_garden",
+      "summary": "Terraced garden of thousands of rose bushes in Washington Park; peak bloom is June, with Mount Hood visible on clear days.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "International Rose Test Garden, Portland",
+      "lat": 45.519,
+      "lon": -122.705
+    },
+    {
+      "id": "pick-pdx-japanese-garden",
+      "title": "Portland Japanese Garden",
+      "category": "park_garden",
+      "summary": "Eight garden styles on a forested hill, with a moss garden, koi ponds and a tea garden; quietest at opening.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Portland Japanese Garden, Portland",
+      "lat": 45.519,
+      "lon": -122.708
+    },
+    {
+      "id": "pick-pdx-lan-su-chinese-garden",
+      "title": "Lan Su Chinese Garden",
+      "nameLocal": "蘭蘇園",
+      "category": "park_garden",
+      "summary": "Walled Suzhou-style garden in Old Town with a lake, rockeries and a teahouse serving tea and snacks.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Lan Su Chinese Garden, Portland",
+      "lat": 45.525,
+      "lon": -122.673
+    },
+    {
+      "id": "pick-pdx-pittock-mansion",
+      "title": "Pittock Mansion",
+      "category": "historic_site",
+      "summary": "French Renaissance-style 1914 house on a ridge, with period rooms and a lawn looking over the city to the Cascade volcanoes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Pittock Mansion, Portland",
+      "lat": 45.525,
+      "lon": -122.716
+    },
+    {
+      "id": "pick-pdx-forest-park-wildwood",
+      "title": "Lower Macleay Trail",
+      "category": "hike",
+      "summary": "Creekside trail into Forest Park's mossy woods, climbing to the ruined stone Witch's Castle and on to Pittock Mansion.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lower Macleay Trail, Portland",
+      "lat": 45.535,
+      "lon": -122.712
+    },
+    {
+      "id": "pick-pdx-mount-tabor",
+      "title": "Mount Tabor Park",
+      "category": "viewpoint",
+      "summary": "Park built on an extinct volcanic cinder cone, with old reservoirs and a summit lawn for sunsets over downtown.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Tabor Park, Portland",
+      "lat": 45.512,
+      "lon": -122.594
+    },
+    {
+      "id": "pick-pdx-waterfront-park",
+      "title": "Tom McCall Waterfront Park",
+      "category": "park_garden",
+      "summary": "Riverside promenade along the Willamette with views of the bridges; the Japanese American Historical Plaza is at the north end.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tom McCall Waterfront Park, Portland",
+      "lat": 45.517,
+      "lon": -122.673
+    },
+    {
+      "id": "pick-pdx-portland-art-museum",
+      "title": "Portland Art Museum",
+      "category": "museum",
+      "summary": "The Northwest's oldest art museum, with Native American, Asian and modern collections on the South Park Blocks.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Portland Art Museum, Portland",
+      "lat": 45.516,
+      "lon": -122.683
+    },
+    {
+      "id": "pick-pdx-omsi",
+      "title": "Oregon Museum of Science and Industry",
+      "category": "science_tech",
+      "summary": "Hands-on science museum on the river with a planetarium and a real Navy submarine moored outside to tour.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Oregon Museum of Science and Industry, Portland",
+      "lat": 45.508,
+      "lon": -122.666
+    },
+    {
+      "id": "pick-pdx-saturday-market",
+      "title": "Portland Saturday Market",
+      "category": "market",
+      "summary": "Weekend crafts market under the Burnside Bridge with handmade goods, buskers and international food stalls.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Portland Saturday Market, Portland",
+      "lat": 45.522,
+      "lon": -122.67
+    },
+    {
+      "id": "pick-pdx-psu-farmers-market",
+      "title": "Portland Farmers Market at PSU",
+      "category": "market",
+      "summary": "Saturday market on the Portland State campus with Oregon berries, mushrooms, hazelnuts and hot breakfast stalls.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Portland Farmers Market at PSU, Portland",
+      "lat": 45.511,
+      "lon": -122.684
+    },
+    {
+      "id": "pick-pdx-voodoo-doughnut",
+      "title": "Voodoo Doughnut",
+      "category": "dessert_bakery",
+      "summary": "Pink-box doughnut shop in Old Town, famous for odd toppings like bacon and breakfast cereal; the queue moves fast.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Voodoo Doughnut, Portland",
+      "lat": 45.523,
+      "lon": -122.673
+    },
+    {
+      "id": "pick-pdx-salt-and-straw",
+      "title": "Salt & Straw",
+      "category": "dessert_bakery",
+      "summary": "Portland-born ice cream shop whose Alberta Street original scoops flavours like pear with blue cheese.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Salt & Straw, Portland",
+      "lat": 45.559,
+      "lon": -122.643
+    },
+    {
+      "id": "pick-pdx-deschutes-pearl",
+      "title": "Deschutes Brewery Portland Public House",
+      "category": "bar",
+      "summary": "Pearl District brewpub of the Bend brewery with a long tap list and Northwest pub food in a former auto body shop.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Deschutes Brewery Portland Public House, Portland",
+      "lat": 45.525,
+      "lon": -122.682
+    },
+    {
+      "id": "pick-pdx-ground-kontrol",
+      "title": "Ground Kontrol Classic Arcade",
+      "category": "arcade_gaming",
+      "summary": "Two-level Old Town bar-arcade full of vintage cabinets and pinball machines; all-ages in the daytime.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Ground Kontrol Classic Arcade, Portland",
+      "lat": 45.524,
+      "lon": -122.676
+    },
+    {
+      "id": "pick-pdx-crystal-ballroom",
+      "title": "Crystal Ballroom",
+      "category": "performance",
+      "summary": "1914 ballroom with a floating sprung dance floor, now hosting touring bands, run by McMenamins.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Crystal Ballroom, Portland",
+      "lat": 45.523,
+      "lon": -122.684
+    },
+    {
+      "id": "pick-pdx-providence-park",
+      "title": "Providence Park",
+      "category": "sports_venue",
+      "summary": "Downtown stadium of the Timbers and Thorns football clubs, famous for the chanting, smoke and flags of the north end.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Providence Park, Portland",
+      "lat": 45.521,
+      "lon": -122.692
+    },
+    {
+      "id": "pick-pdx-alberta-arts-district",
+      "title": "Alberta Arts District",
+      "category": "shopping",
+      "summary": "Northeast street of galleries, murals, vintage shops and food carts; the Last Thursday street fair runs in summer.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Alberta Arts District, Portland",
+      "lat": 45.559,
+      "lon": -122.645
+    },
+    {
+      "id": "pick-pdx-hawthorne-boulevard",
+      "title": "Hawthorne Boulevard",
+      "category": "shopping",
+      "summary": "Southeast strip of thrift and vintage stores, record shops, bars and the Bagdad Theater, an old McMenamins cinema.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hawthorne Boulevard, Portland",
+      "lat": 45.512,
+      "lon": -122.63
+    },
+    {
+      "id": "pick-pdx-multnomah-falls",
+      "title": "Multnomah Falls",
+      "category": "nature_spot",
+      "summary": "Two-tier waterfall in the Columbia River Gorge with a footbridge across; a timed permit may be needed in summer.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Multnomah Falls, Portland",
+      "lat": 45.576,
+      "lon": -122.115,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pdx-timberline-lodge",
+      "title": "Timberline Lodge",
+      "category": "historic_site",
+      "summary": "Handcrafted 1930s ski lodge high on Mount Hood, with year-round snow above and hiking trails on the mountain.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Timberline Lodge, Portland",
+      "lat": 45.331,
+      "lon": -121.711,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-pdx-cannon-beach",
+      "title": "Cannon Beach",
+      "category": "beach",
+      "summary": "Oregon coast town beside Haystack Rock, a sea stack with tide pools and puffins on it in spring and summer.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cannon Beach, Portland",
+      "lat": 45.884,
+      "lon": -123.969,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pdx-pearl-district",
+      "name": "Pearl District",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 45.527,
+      "lon": -122.682
+    },
+    {
+      "id": "area-pdx-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 45.519,
+      "lon": -122.679
+    },
+    {
+      "id": "area-pdx-hawthorne",
+      "name": "Hawthorne and Belmont",
+      "vibes": [
+        "food",
+        "budget",
+        "nightlife"
+      ],
+      "lat": 45.512,
+      "lon": -122.63
+    },
+    {
+      "id": "area-pdx-alberta",
+      "name": "Alberta Arts District",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 45.559,
+      "lon": -122.645
+    },
+    {
+      "id": "area-pdx-northwest",
+      "name": "Nob Hill",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 45.53,
+      "lon": -122.698
+    }
+  ]
+}

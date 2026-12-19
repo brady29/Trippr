@@ -95,3 +95,13 @@ def test_verify_file_writes_back_and_remembers_the_authors_pin(tmp_path: Path):
     verify_file(path, read, "rel")
     assert json.loads(path.read_text()) == doc
     assert len(boxes_seen) == 2
+
+
+def test_suggests_the_closest_names_further_out_for_a_pick_not_found():
+    from gadaboo_data.picks_verify import suggestions
+
+    far = cand("ov-tower", "Torre de Belém", 38.692 + 0.05, -9.214)  # about 5.6 km away
+    noise = cand("ov-x", "Pastelaria", 38.70, -9.20)
+    out = suggestions(BELEM, [noise, far])
+    assert [s["id"] for s in out] == ["ov-tower"]
+    assert 5000 < out[0]["distanceM"] < 6000

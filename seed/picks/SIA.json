@@ -1,0 +1,471 @@
+{
+  "city": "SIA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sia-terracotta-army",
+      "title": "Terracotta Army",
+      "nameLocal": "秦始皇帝陵博物院",
+      "category": "museum",
+      "summary": "Thousands of life-size clay warriors guarding the First Emperor's tomb; start at Pit 1, the largest, and book tickets ahead.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 24,
+      "dayTrip": true,
+      "mapsQuery": "Terracotta Army, Xi'an",
+      "lat": 34.385,
+      "lon": 109.279
+    },
+    {
+      "id": "pick-sia-city-wall",
+      "title": "Xi'an City Wall",
+      "nameLocal": "西安城墙",
+      "category": "historic_site",
+      "summary": "Complete 14-kilometre Ming rampart; rent a bike on top at the South Gate and ride the full loop in about two hours.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Xi'an City Wall, Xi'an",
+      "lat": 34.252,
+      "lon": 108.947
+    },
+    {
+      "id": "pick-sia-bell-tower",
+      "title": "Bell Tower",
+      "nameLocal": "西安钟楼",
+      "category": "landmark",
+      "summary": "Ming tower at the crossing of the four main streets, with bell-ringing displays inside and a glowing roundabout view at night.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Bell Tower, Xi'an",
+      "lat": 34.261,
+      "lon": 108.943
+    },
+    {
+      "id": "pick-sia-drum-tower",
+      "title": "Drum Tower",
+      "nameLocal": "西安鼓楼",
+      "category": "historic_site",
+      "summary": "Twin of the Bell Tower facing it across a plaza, with drum performances and a collection of giant drums upstairs.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Drum Tower, Xi'an",
+      "lat": 34.262,
+      "lon": 108.94
+    },
+    {
+      "id": "pick-sia-muslim-quarter",
+      "title": "Muslim Quarter",
+      "nameLocal": "回民街",
+      "category": "street_food",
+      "summary": "Hui food lanes behind the Drum Tower for roujiamo, cumin lamb skewers, persimmon cakes and liangpi; Dapiyuan is the most local street.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Muslim Quarter, Xi'an",
+      "lat": 34.264,
+      "lon": 108.94
+    },
+    {
+      "id": "pick-sia-great-mosque",
+      "title": "Great Mosque of Xi'an",
+      "nameLocal": "化觉巷清真大寺",
+      "category": "place_of_worship",
+      "summary": "Mosque founded in the Tang dynasty and built like a Chinese temple, with garden courtyards and a pagoda-shaped minaret.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Great Mosque of Xi'an, Xi'an",
+      "lat": 34.264,
+      "lon": 108.938
+    },
+    {
+      "id": "pick-sia-shaanxi-history-museum",
+      "title": "Shaanxi History Museum",
+      "nameLocal": "陕西历史博物馆",
+      "category": "museum",
+      "summary": "Tang murals, bronzes and gold treasures in one of China's best history museums; free tickets go fast, so reserve days ahead.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shaanxi History Museum, Xi'an",
+      "lat": 34.224,
+      "lon": 108.954
+    },
+    {
+      "id": "pick-sia-big-wild-goose-pagoda",
+      "title": "Big Wild Goose Pagoda",
+      "nameLocal": "大雁塔",
+      "category": "temple_shrine",
+      "summary": "Seventh-century brick pagoda built to hold the sutras Xuanzang carried back from India, inside Da Ci'en Temple.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Big Wild Goose Pagoda, Xi'an",
+      "lat": 34.219,
+      "lon": 108.964
+    },
+    {
+      "id": "pick-sia-small-wild-goose-pagoda",
+      "title": "Small Wild Goose Pagoda and Xi'an Museum",
+      "nameLocal": "小雁塔",
+      "category": "temple_shrine",
+      "summary": "Slender Tang pagoda in quiet gardens beside the free Xi'an Museum, an easy break from the crowds of the bigger sights.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Small Wild Goose Pagoda and Xi'an Museum, Xi'an",
+      "lat": 34.24,
+      "lon": 108.942
+    },
+    {
+      "id": "pick-sia-stele-forest",
+      "title": "Forest of Stone Steles Museum",
+      "nameLocal": "西安碑林博物馆",
+      "category": "museum",
+      "summary": "Over a thousand carved stone tablets of classic texts and calligraphy, beside the antique shops of Shuyuanmen.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Forest of Stone Steles Museum, Xi'an",
+      "lat": 34.256,
+      "lon": 108.954
+    },
+    {
+      "id": "pick-sia-datang-everbright-city",
+      "title": "Datang Everbright City",
+      "nameLocal": "大唐不夜城",
+      "category": "landmark",
+      "summary": "Pedestrian boulevard south of the Big Wild Goose Pagoda lit up with Tang-style buildings, street performers and costumed crowds.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife",
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Datang Everbright City, Xi'an",
+      "lat": 34.211,
+      "lon": 108.965
+    },
+    {
+      "id": "pick-sia-tang-paradise",
+      "title": "Tang Paradise",
+      "nameLocal": "大唐芙蓉园",
+      "category": "park_garden",
+      "summary": "Recreated Tang imperial garden around a lake with pavilions, evening light shows and a water-screen film.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Tang Paradise, Xi'an",
+      "lat": 34.213,
+      "lon": 108.975
+    },
+    {
+      "id": "pick-sia-qujiang-pool",
+      "title": "Qujiang Pool Heritage Park",
+      "nameLocal": "曲江池遗址公园",
+      "category": "park_garden",
+      "summary": "Free lakeside park on the site of a Tang royal pleasure garden, good for a stroll between the pagoda and Tang Paradise.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Qujiang Pool Heritage Park, Xi'an",
+      "lat": 34.205,
+      "lon": 108.984
+    },
+    {
+      "id": "pick-sia-daming-palace",
+      "title": "Daming Palace National Heritage Park",
+      "nameLocal": "大明宫国家遗址公园",
+      "category": "historic_site",
+      "summary": "Vast parkland over the foundations of the Tang emperors' main palace, with scale models and a site museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Daming Palace National Heritage Park, Xi'an",
+      "lat": 34.284,
+      "lon": 108.96
+    },
+    {
+      "id": "pick-sia-hanyangling",
+      "title": "Hanyangling Museum",
+      "nameLocal": "汉阳陵博物馆",
+      "category": "museum",
+      "summary": "Han-dynasty tomb pits seen through a glass walkway, full of small painted figures and animals, with far fewer visitors than the warriors.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Hanyangling Museum, Xi'an",
+      "lat": 34.443,
+      "lon": 108.94
+    },
+    {
+      "id": "pick-sia-banpo",
+      "title": "Banpo Museum",
+      "nameLocal": "西安半坡博物馆",
+      "category": "museum",
+      "summary": "A 6,000-year-old Neolithic village excavated and roofed over in the eastern suburbs, with pottery and house foundations.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Banpo Museum, Xi'an",
+      "lat": 34.273,
+      "lon": 109.051
+    },
+    {
+      "id": "pick-sia-huaqing-palace",
+      "title": "Huaqing Palace",
+      "nameLocal": "华清宫",
+      "category": "historic_site",
+      "summary": "Hot-spring palace below Mount Li tied to Emperor Xuanzong and Yang Guifei; pair it with the Terracotta Army on the same day.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 24,
+      "dayTrip": true,
+      "mapsQuery": "Huaqing Palace, Xi'an",
+      "lat": 34.364,
+      "lon": 109.212
+    },
+    {
+      "id": "pick-sia-mount-hua",
+      "title": "Mount Hua",
+      "nameLocal": "华山",
+      "category": "hike",
+      "summary": "Granite peaks with plank walks and steep stone stairs; take the West Peak or North Peak cable car up and hike between summits.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Mount Hua, Xi'an",
+      "lat": 34.484,
+      "lon": 110.087
+    },
+    {
+      "id": "pick-sia-sajinqiao",
+      "title": "Sajinqiao",
+      "nameLocal": "洒金桥",
+      "category": "street_food",
+      "summary": "Local Hui food street north-west of the Drum Tower with mutton paomo, guantang dumplings and sweet rice cakes.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sajinqiao, Xi'an",
+      "lat": 34.268,
+      "lon": 108.93
+    },
+    {
+      "id": "pick-sia-yongxingfang",
+      "title": "Yongxingfang",
+      "nameLocal": "永兴坊",
+      "category": "street_food",
+      "summary": "Food court of Shaanxi county snacks in rebuilt courtyards by the east wall, known for its smash-the-bowl rice wine.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Yongxingfang, Xi'an",
+      "lat": 34.268,
+      "lon": 108.962
+    },
+    {
+      "id": "pick-sia-defachang",
+      "title": "Defachang Dumpling Restaurant",
+      "nameLocal": "德发长",
+      "category": "restaurant",
+      "summary": "Dumpling house on the Bell Tower plaza serving banquets of dozens of shaped jiaozi, each filled differently.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Defachang Dumpling Restaurant, Xi'an",
+      "lat": 34.261,
+      "lon": 108.944
+    },
+    {
+      "id": "pick-sia-lao-sun-jia",
+      "title": "Lao Sun Jia",
+      "nameLocal": "老孙家饭庄",
+      "category": "restaurant",
+      "summary": "Restaurant founded in 1898 for yangrou paomo; tear the flatbread into the bowl yourself before the mutton broth goes in.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Lao Sun Jia, Xi'an",
+      "lat": 34.26,
+      "lon": 108.953
+    },
+    {
+      "id": "pick-sia-shuyuanmen",
+      "title": "Shuyuanmen",
+      "nameLocal": "书院门",
+      "category": "shopping",
+      "summary": "Ming-style street inside the South Gate lined with shops selling brushes, ink stones, calligraphy and rubbings.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shuyuanmen, Xi'an",
+      "lat": 34.253,
+      "lon": 108.95
+    },
+    {
+      "id": "pick-sia-defu-lane",
+      "title": "Defu Lane",
+      "nameLocal": "德福巷",
+      "category": "bar",
+      "summary": "Short lane near the South Gate lined with bars and live-music pubs, the walled city's main place for a night out.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Defu Lane, Xi'an",
+      "lat": 34.254,
+      "lon": 108.943
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sia-qujiang",
+      "name": "Qujiang and Big Wild Goose Pagoda",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 34.215,
+      "lon": 108.965
+    },
+    {
+      "id": "area-sia-south-gate",
+      "name": "South Gate",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 34.252,
+      "lon": 108.947
+    },
+    {
+      "id": "area-sia-xiaozhai",
+      "name": "Xiaozhai",
+      "vibes": [
+        "transit",
+        "food",
+        "budget"
+      ],
+      "lat": 34.223,
+      "lon": 108.947
+    }
+  ]
+}

@@ -101,6 +101,36 @@ def best_match(pick: dict[str, Any], candidates: Iterable[Candidate]) -> Match |
     return best[1] if best else None
 
 
+SUGGEST_RADIUS_M = 12_000.0
+
+
+def suggestions(
+    pick: dict[str, Any], candidates: Iterable[Candidate], limit: int = 3
+) -> list[dict[str, Any]]:
+    """For a pick not found: the Overture places further out whose names come closest, for a person to judge."""
+    names = pick_names(pick)
+    scored = []
+    for c in candidates:
+        d = metres(pick["lat"], pick["lon"], c.lat, c.lon)
+        if d > SUGGEST_RADIUS_M:
+            continue
+        sim = max((name_similarity(a, b) for a in names for b in c.names), default=0.0)
+        if sim >= 0.6:
+            scored.append((sim, -d, c))
+    scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    return [
+        {
+            "id": c.id,
+            "name": c.names[0],
+            "score": round(sim, 3),
+            "distanceM": round(-negd),
+            "lat": c.lat,
+            "lon": c.lon,
+        }
+        for sim, negd, c in scored[:limit]
+    ]
+
+
 def apply_match(pick: dict[str, Any], match: Match | None, release: str) -> dict[str, Any]:
     """The pick with Overture's pin and a `verified` record, or `verified: null` when it was not found."""
     out = dict(pick)
@@ -212,7 +242,9 @@ def picks_files(seed_dir: Path, cities: str) -> list[Path]:
     return [f for f in files if f.stem in wanted]
 
 
-def verify_file(path: Path, read: Reader, release: str, *, only_unverified: bool = False) -> dict[str, Any]:
+def verify_file(
+    path: Path, read: Reader, release: str, *, only_unverified: bool = False, suggest: bool = False
+) -> dict[str, Any]:
     """Check one city's picks and write the file back. Returns the city's counts and its unmatched picks."""
     doc = json.loads(path.read_text(encoding="utf-8"))
     picks = doc.get("picks", [])
@@ -237,6 +269,12 @@ def verify_file(path: Path, read: Reader, release: str, *, only_unverified: bool
         else:
             missed.append({"id": p["id"], "title": p["title"], "category": p["category"]})
         out.append(checked)
+    if suggest and missed:
+        by_id = {p["id"]: p for p in picks}
+        wide = read([bbox(*author_pin(by_id[m["id"]]), SUGGEST_RADIUS_M) for m in missed])
+        for m in missed:
+            lat, lon = author_pin(by_id[m["id"]])
+            m["suggestions"] = suggestions({**by_id[m["id"]], "lat": lat, "lon": lon}, wide)
     doc["picks"] = out
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {
@@ -254,12 +292,14 @@ def run(
     reader: str = "duckdb",
     release: str | None = None,
     only_unverified: bool = False,
+    suggest: bool = False,
     report: Path | None = None,
 ) -> dict[str, Any]:
     release = release or latest_release()
     read = pyarrow_reader(release) if reader == "pyarrow" else duckdb_reader(release)
     results = [
-        verify_file(f, read, release, only_unverified=only_unverified) for f in picks_files(seed_dir, cities)
+        verify_file(f, read, release, only_unverified=only_unverified, suggest=suggest)
+        for f in picks_files(seed_dir, cities)
     ]
     total = sum(r["picks"] for r in results)
     verified = sum(r["verified"] for r in results)

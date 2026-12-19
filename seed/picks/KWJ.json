@@ -1,0 +1,307 @@
+{
+  "city": "KWJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kwj-518-cemetery",
+      "title": "May 18th National Cemetery",
+      "nameLocal": "국립5·18민주묘지",
+      "category": "monument",
+      "summary": "Resting place of those killed in the 1980 Gwangju Uprising, with a memorial tower and an exhibition hall on the events.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "May 18th National Cemetery, Gwangju",
+      "lat": 35.239,
+      "lon": 126.94
+    },
+    {
+      "id": "pick-kwj-democracy-square",
+      "title": "5·18 Democracy Square",
+      "nameLocal": "5·18민주광장",
+      "category": "historic_site",
+      "summary": "Square and fountain in front of the former South Jeolla Provincial Office, the centre of the 1980 uprising.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "5·18 Democracy Square, Gwangju",
+      "lat": 35.147,
+      "lon": 126.919
+    },
+    {
+      "id": "pick-kwj-acc",
+      "title": "Asia Culture Center",
+      "nameLocal": "국립아시아문화전당",
+      "category": "cultural_centre",
+      "summary": "Large arts complex sunk below a rooftop park beside Democracy Square, with free exhibitions and performances.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Asia Culture Center, Gwangju",
+      "lat": 35.146,
+      "lon": 126.92
+    },
+    {
+      "id": "pick-kwj-yangnim-dong",
+      "title": "Yangnim-dong and Penguin Village",
+      "nameLocal": "양림동 펭귄마을",
+      "category": "historic_site",
+      "summary": "Hillside quarter of early missionary houses and a junk-art alley called Penguin Village, with small galleries and cafés.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Yangnim-dong and Penguin Village, Gwangju",
+      "lat": 35.139,
+      "lon": 126.914
+    },
+    {
+      "id": "pick-kwj-national-museum",
+      "title": "Gwangju National Museum",
+      "nameLocal": "국립광주박물관",
+      "category": "museum",
+      "summary": "Regional museum known for the cargo of a 14th-century Chinese trading ship found off Sinan, with Jeolla ceramics.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gwangju National Museum, Gwangju",
+      "lat": 35.189,
+      "lon": 126.884
+    },
+    {
+      "id": "pick-kwj-museum-of-art",
+      "title": "Gwangju Museum of Art",
+      "nameLocal": "광주시립미술관",
+      "category": "gallery",
+      "summary": "City art museum in Jungoe Park next to the Biennale halls, focused on Korean and Gwangju artists.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gwangju Museum of Art, Gwangju",
+      "lat": 35.183,
+      "lon": 126.888
+    },
+    {
+      "id": "pick-kwj-mudeungsan",
+      "title": "Mudeungsan National Park",
+      "nameLocal": "무등산국립공원",
+      "category": "hike",
+      "summary": "Mountain on the city's edge with columnar rock formations near the top; trails start at Jeungsimsa temple.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mudeungsan National Park, Gwangju",
+      "lat": 35.128,
+      "lon": 126.968
+    },
+    {
+      "id": "pick-kwj-soswaewon",
+      "title": "Soswaewon Garden",
+      "nameLocal": "소쇄원",
+      "category": "park_garden",
+      "summary": "16th-century scholar's garden of pavilions, bamboo and a stream, a classic of Korean garden design.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Soswaewon Garden, Gwangju",
+      "lat": 35.183,
+      "lon": 127.015
+    },
+    {
+      "id": "pick-kwj-juknokwon",
+      "title": "Juknokwon Bamboo Forest",
+      "nameLocal": "죽녹원",
+      "category": "nature_spot",
+      "summary": "Bamboo forest on a hill in Damyang with shaded walking paths and pavilions, about 40 minutes north of the city.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Juknokwon Bamboo Forest, Gwangju",
+      "lat": 35.326,
+      "lon": 126.986
+    },
+    {
+      "id": "pick-kwj-metasequoia-road",
+      "title": "Damyang Metasequoia Road",
+      "nameLocal": "담양 메타세쿼이아길",
+      "category": "park_garden",
+      "summary": "Long avenue of tall metasequoia trees closed to traffic, especially striking in autumn.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Damyang Metasequoia Road, Gwangju",
+      "lat": 35.329,
+      "lon": 127.003
+    },
+    {
+      "id": "pick-kwj-daein-market",
+      "title": "Daein Market",
+      "nameLocal": "대인시장",
+      "category": "market",
+      "summary": "Traditional market whose weekend night market adds food stalls and art projects among the shuttered shops.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Daein Market, Gwangju",
+      "lat": 35.153,
+      "lon": 126.919
+    },
+    {
+      "id": "pick-kwj-songjeong-market",
+      "title": "Songjeong Station Market",
+      "nameLocal": "1913송정역시장",
+      "category": "market",
+      "summary": "Century-old market opposite Gwangju Songjeong station, refreshed with snack stands and small eateries.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Songjeong Station Market, Gwangju",
+      "lat": 35.138,
+      "lon": 126.792
+    },
+    {
+      "id": "pick-kwj-tteokgalbi-street",
+      "title": "Songjeong Tteokgalbi Street",
+      "nameLocal": "송정떡갈비거리",
+      "category": "restaurant",
+      "summary": "Row of restaurants near Songjeong station serving grilled minced short-rib patties with free bone soup.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Songjeong Tteokgalbi Street, Gwangju",
+      "lat": 35.14,
+      "lon": 126.795
+    },
+    {
+      "id": "pick-kwj-chungjang-ro",
+      "title": "Chungjang-ro",
+      "nameLocal": "충장로",
+      "category": "shopping",
+      "summary": "Gwangju's old downtown shopping street of fashion shops and arcades, running off Democracy Square.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chungjang-ro, Gwangju",
+      "lat": 35.149,
+      "lon": 126.914
+    },
+    {
+      "id": "pick-kwj-dongmyeong-dong",
+      "title": "Dongmyeong-dong",
+      "nameLocal": "동명동",
+      "category": "cafe",
+      "summary": "Quiet residential district of converted houses near the ACC, now full of independent cafés and small restaurants.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dongmyeong-dong, Gwangju",
+      "lat": 35.147,
+      "lon": 126.927
+    },
+    {
+      "id": "pick-kwj-champions-field",
+      "title": "Gwangju-Kia Champions Field",
+      "nameLocal": "광주기아챔피언스필드",
+      "category": "sports_venue",
+      "summary": "Home ballpark of the Kia Tigers, one of the most successful KBO teams, with loud fans and stadium food.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Gwangju-Kia Champions Field, Gwangju",
+      "lat": 35.168,
+      "lon": 126.889
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kwj-downtown",
+      "name": "Chungjang-ro and Geumnam-ro",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 35.149,
+      "lon": 126.915
+    },
+    {
+      "id": "area-kwj-sangmu",
+      "name": "Sangmu District",
+      "vibes": [
+        "transit",
+        "nightlife"
+      ],
+      "lat": 35.152,
+      "lon": 126.851
+    },
+    {
+      "id": "area-kwj-songjeong",
+      "name": "Gwangju Songjeong Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 35.138,
+      "lon": 126.791
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "city": "SEV",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sev-real-alcazar",
+      "title": "Real Alcázar",
+      "nameLocal": "Real Alcázar de Sevilla",
+      "category": "castle_palace",
+      "summary": "A royal palace of Mudéjar courtyards, carved stucco and tiled halls set in terraced gardens; book the first entry slot.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 25,
+      "mapsQuery": "Real Alcázar de Sevilla, Seville",
+      "lat": 37.383,
+      "lon": -5.991
+    },
+    {
+      "id": "pick-sev-cathedral",
+      "title": "Cathedral and Giralda",
+      "nameLocal": "Catedral de Sevilla",
+      "category": "place_of_worship",
+      "summary": "The world's largest Gothic cathedral holds Columbus's tomb; walk up the ramps of the Giralda bell tower for the rooftops.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Catedral de Sevilla, Seville",
+      "lat": 37.386,
+      "lon": -5.993
+    },
+    {
+      "id": "pick-sev-plaza-de-espana",
+      "title": "Plaza de España",
+      "category": "landmark",
+      "summary": "A huge semicircle of brick and tile built for the 1929 expo, with an alcove for every Spanish province and boats on the moat.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de España, Seville",
+      "lat": 37.377,
+      "lon": -5.987
+    },
+    {
+      "id": "pick-sev-maria-luisa-park",
+      "title": "María Luisa Park",
+      "nameLocal": "Parque de María Luisa",
+      "category": "park_garden",
+      "summary": "Shady avenues, ponds and tiled fountains next to Plaza de España, a cool escape from the heat at midday.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque de María Luisa, Seville",
+      "lat": 37.375,
+      "lon": -5.989
+    },
+    {
+      "id": "pick-sev-setas",
+      "title": "Setas de Sevilla",
+      "nameLocal": "Metropol Parasol",
+      "category": "viewpoint",
+      "summary": "A vast honeycomb timber canopy over Plaza de la Encarnación with a walkway on top; Roman ruins lie in the basement.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Metropol Parasol, Seville",
+      "lat": 37.393,
+      "lon": -5.992
+    },
+    {
+      "id": "pick-sev-santa-cruz",
+      "title": "Barrio de Santa Cruz",
+      "category": "historic_site",
+      "summary": "The old Jewish quarter of whitewashed lanes, orange-tree squares and tiled patios, folded around the walls of the Alcázar.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barrio de Santa Cruz, Seville",
+      "lat": 37.386,
+      "lon": -5.989
+    },
+    {
+      "id": "pick-sev-casa-de-pilatos",
+      "title": "Casa de Pilatos",
+      "category": "castle_palace",
+      "summary": "A ducal palace mixing Mudéjar, Gothic and Renaissance styles, with some of the city's finest tiles in a lived-in setting.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Casa de Pilatos, Seville",
+      "lat": 37.39,
+      "lon": -5.987
+    },
+    {
+      "id": "pick-sev-palacio-de-las-duenas",
+      "title": "Palacio de las Dueñas",
+      "category": "castle_palace",
+      "summary": "The Alba family's palace, with a lemon-tree courtyard, poet Antonio Machado's birthplace and a private art collection.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 18,
+      "mapsQuery": "Palacio de las Dueñas, Seville",
+      "lat": 37.395,
+      "lon": -5.99
+    },
+    {
+      "id": "pick-sev-archivo-de-indias",
+      "title": "General Archive of the Indies",
+      "nameLocal": "Archivo General de Indias",
+      "category": "historic_site",
+      "summary": "A Renaissance merchants' exchange holding the records of Spain's American empire; some maps and letters are on show.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Archivo General de Indias, Seville",
+      "lat": 37.384,
+      "lon": -5.993
+    },
+    {
+      "id": "pick-sev-torre-del-oro",
+      "title": "Torre del Oro",
+      "category": "monument",
+      "summary": "A 13th-century Almohad watchtower on the Guadalquivir, now a small naval museum with a riverside view from the top.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Torre del Oro, Seville",
+      "lat": 37.3824,
+      "lon": -5.9964
+    },
+    {
+      "id": "pick-sev-maestranza",
+      "title": "Plaza de Toros de la Maestranza",
+      "category": "historic_site",
+      "summary": "An 18th-century baroque bullring; the guided tour covers the ring, the chapel and the bullfighting museum.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 17,
+      "mapsQuery": "Plaza de Toros de la Maestranza, Seville",
+      "lat": 37.386,
+      "lon": -5.999
+    },
+    {
+      "id": "pick-sev-bellas-artes",
+      "title": "Museum of Fine Arts",
+      "nameLocal": "Museo de Bellas Artes de Sevilla",
+      "category": "museum",
+      "summary": "A former convent filled with Murillo and Zurbarán; the Sunday art market sets up in the square outside.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo de Bellas Artes de Sevilla, Seville",
+      "lat": 37.393,
+      "lon": -5.999
+    },
+    {
+      "id": "pick-sev-flamenco-museum",
+      "title": "Flamenco Dance Museum",
+      "nameLocal": "Museo del Baile Flamenco",
+      "category": "performance",
+      "summary": "A museum of flamenco history in the old town that also stages nightly shows in a vaulted courtyard.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Museo del Baile Flamenco, Seville",
+      "lat": 37.3877,
+      "lon": -5.9918
+    },
+    {
+      "id": "pick-sev-italica",
+      "title": "Itálica",
+      "nameLocal": "Conjunto Arqueológico de Itálica",
+      "category": "historic_site",
+      "summary": "The ruins of a Roman city, birthplace of Trajan, with mosaics and one of the empire's largest amphitheatres.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 3,
+      "mapsQuery": "Conjunto Arqueológico de Itálica, Seville",
+      "lat": 37.443,
+      "lon": -6.046
+    },
+    {
+      "id": "pick-sev-mercado-de-triana",
+      "title": "Mercado de Triana",
+      "category": "market",
+      "summary": "A market built over the ruins of the Castillo de San Jorge, with fish stalls, tile shops and tapas counters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Triana, Seville",
+      "lat": 37.386,
+      "lon": -6.003
+    },
+    {
+      "id": "pick-sev-mercado-de-feria",
+      "title": "Mercado de Feria",
+      "category": "market",
+      "summary": "The city's oldest market, near the Alameda, with fish and produce stalls and small bars cooking what is sold that day.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de Feria, Seville",
+      "lat": 37.398,
+      "lon": -5.991
+    },
+    {
+      "id": "pick-sev-el-rinconcillo",
+      "title": "El Rinconcillo",
+      "category": "bar",
+      "summary": "A tavern serving since 1670, where the tab is chalked on the wooden bar; try the spinach with chickpeas.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Rinconcillo, Seville",
+      "lat": 37.3949,
+      "lon": -5.9878
+    },
+    {
+      "id": "pick-sev-la-campana",
+      "title": "Confitería La Campana",
+      "category": "dessert_bakery",
+      "summary": "A pastry shop on Calle Sierpes since 1885, known for yemas, palmeras and convent-style sweets.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Confitería La Campana, Seville",
+      "lat": 37.394,
+      "lon": -5.995
+    },
+    {
+      "id": "pick-sev-calle-betis",
+      "title": "Calle Betis",
+      "category": "nightlife",
+      "summary": "Triana's riverfront street of bars and terraces facing the old town across the Guadalquivir, busy late on warm nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Calle Betis, Seville",
+      "lat": 37.384,
+      "lon": -6.0
+    },
+    {
+      "id": "pick-sev-alameda-de-hercules",
+      "title": "Alameda de Hércules",
+      "category": "nightlife",
+      "summary": "A long tree-lined square framed by Roman columns, with bars and terraces that fill with locals well after midnight.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Alameda de Hércules, Seville",
+      "lat": 37.4,
+      "lon": -5.994
+    },
+    {
+      "id": "pick-sev-calle-sierpes",
+      "title": "Calle Sierpes",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street, shaded by awnings in summer, with fan, shawl and hat shops between chains.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Calle Sierpes, Seville",
+      "lat": 37.393,
+      "lon": -5.995
+    },
+    {
+      "id": "pick-sev-cordoba-mezquita",
+      "title": "Mosque-Cathedral of Córdoba",
+      "nameLocal": "Mezquita-Catedral de Córdoba",
+      "category": "place_of_worship",
+      "summary": "A forest of red-and-white arches in an 8th-century mosque with a cathedral built inside; under an hour away by high-speed train.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Mezquita-Catedral de Córdoba",
+      "dayTrip": true,
+      "lat": 37.879,
+      "lon": -4.779
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sev-santa-cruz",
+      "name": "Santa Cruz",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 37.386,
+      "lon": -5.989
+    },
+    {
+      "id": "area-sev-triana",
+      "name": "Triana",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 37.384,
+      "lon": -6.003
+    },
+    {
+      "id": "area-sev-alameda",
+      "name": "Alameda",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 37.4,
+      "lon": -5.993
+    },
+    {
+      "id": "area-sev-arenal",
+      "name": "El Arenal",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": 37.387,
+      "lon": -5.997
+    }
+  ]
+}

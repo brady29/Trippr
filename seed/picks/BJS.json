@@ -1,0 +1,474 @@
+{
+  "city": "BJS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bjs-forbidden-city",
+      "title": "Forbidden City",
+      "nameLocal": "故宫博物院",
+      "category": "castle_palace",
+      "summary": "The Ming and Qing imperial palace of nearly a thousand buildings; book online with your passport and enter by the Meridian Gate.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Forbidden City, Beijing",
+      "lat": 39.916,
+      "lon": 116.397
+    },
+    {
+      "id": "pick-bjs-temple-of-heaven",
+      "title": "Temple of Heaven",
+      "nameLocal": "天坛公园",
+      "category": "temple_shrine",
+      "summary": "Round blue-roofed Hall of Prayer for Good Harvests set in a huge park where locals dance, sing and play cards in the mornings.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Temple of Heaven, Beijing",
+      "lat": 39.882,
+      "lon": 116.407
+    },
+    {
+      "id": "pick-bjs-summer-palace",
+      "title": "Summer Palace",
+      "nameLocal": "颐和园",
+      "category": "castle_palace",
+      "summary": "Imperial lakeside retreat with the painted Long Corridor, Longevity Hill and boats on Kunming Lake; allow most of a day.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Summer Palace, Beijing",
+      "lat": 39.999,
+      "lon": 116.275
+    },
+    {
+      "id": "pick-bjs-lama-temple",
+      "title": "Lama Temple",
+      "nameLocal": "雍和宫",
+      "category": "temple_shrine",
+      "summary": "Working Tibetan Buddhist monastery in a former prince's palace, ending at an 18-metre Maitreya carved from one sandalwood tree.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Lama Temple, Beijing",
+      "lat": 39.947,
+      "lon": 116.417
+    },
+    {
+      "id": "pick-bjs-tiananmen-square",
+      "title": "Tiananmen Square",
+      "nameLocal": "天安门广场",
+      "category": "landmark",
+      "summary": "Vast ceremonial square facing the Gate of Heavenly Peace; entry needs an online booking and passport, and the flag-raising is at dawn.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tiananmen Square, Beijing",
+      "lat": 39.903,
+      "lon": 116.398
+    },
+    {
+      "id": "pick-bjs-national-museum",
+      "title": "National Museum of China",
+      "nameLocal": "中国国家博物馆",
+      "category": "museum",
+      "summary": "Enormous museum on Tiananmen Square tracing Chinese history from Neolithic jades to imperial porcelain; reserve a free slot ahead.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of China, Beijing",
+      "lat": 39.905,
+      "lon": 116.401
+    },
+    {
+      "id": "pick-bjs-jingshan-park",
+      "title": "Jingshan Park",
+      "nameLocal": "景山公园",
+      "category": "viewpoint",
+      "summary": "Climb the artificial hill behind the Forbidden City for the classic view over its golden roofs, best right after your palace visit.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Jingshan Park, Beijing",
+      "lat": 39.925,
+      "lon": 116.397
+    },
+    {
+      "id": "pick-bjs-beihai-park",
+      "title": "Beihai Park",
+      "nameLocal": "北海公园",
+      "category": "park_garden",
+      "summary": "Imperial lake garden crowned by the White Dagoba; rent a paddle boat in summer or watch skaters on the ice in winter.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Beihai Park, Beijing",
+      "lat": 39.925,
+      "lon": 116.389
+    },
+    {
+      "id": "pick-bjs-confucius-temple",
+      "title": "Confucius Temple and Imperial Academy",
+      "nameLocal": "孔庙和国子监",
+      "category": "historic_site",
+      "summary": "Quiet cypress courtyards lined with stone tablets naming imperial exam graduates, a short walk from the Lama Temple.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Confucius Temple and Imperial Academy, Beijing",
+      "lat": 39.946,
+      "lon": 116.413
+    },
+    {
+      "id": "pick-bjs-drum-and-bell-towers",
+      "title": "Drum and Bell Towers",
+      "nameLocal": "钟鼓楼",
+      "category": "historic_site",
+      "summary": "Paired towers that once kept the city's time; climb the steep Drum Tower stairs for drumming displays and hutong rooftop views.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Drum and Bell Towers, Beijing",
+      "lat": 39.941,
+      "lon": 116.394
+    },
+    {
+      "id": "pick-bjs-old-summer-palace",
+      "title": "Old Summer Palace",
+      "nameLocal": "圆明园",
+      "category": "historic_site",
+      "summary": "Ruins of the European-style palaces burned in 1860, scattered through lotus lakes and parkland north-west of the centre.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Old Summer Palace, Beijing",
+      "lat": 40.008,
+      "lon": 116.298
+    },
+    {
+      "id": "pick-bjs-798-art-district",
+      "title": "798 Art District",
+      "nameLocal": "798艺术区",
+      "category": "gallery",
+      "summary": "Bauhaus-era factory complex turned into galleries, studios and cafes; UCCA Center for Contemporary Art is the anchor.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "798 Art District, Beijing",
+      "lat": 39.984,
+      "lon": 116.495
+    },
+    {
+      "id": "pick-bjs-ncpa",
+      "title": "National Centre for the Performing Arts",
+      "nameLocal": "国家大剧院",
+      "category": "performance",
+      "summary": "Titanium-and-glass egg rising from a reflecting pool west of Tiananmen, staging opera, ballet and concerts most nights.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Centre for the Performing Arts, Beijing",
+      "lat": 39.903,
+      "lon": 116.389
+    },
+    {
+      "id": "pick-bjs-olympic-park",
+      "title": "Olympic Green and Bird's Nest",
+      "nameLocal": "国家体育场",
+      "category": "sports_venue",
+      "summary": "Walk the 2008 Olympic Green between the Bird's Nest stadium and the Water Cube; most striking when lit up after dark.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Olympic Green and Bird's Nest, Beijing",
+      "lat": 39.992,
+      "lon": 116.391
+    },
+    {
+      "id": "pick-bjs-fragrant-hills",
+      "title": "Fragrant Hills",
+      "nameLocal": "香山公园",
+      "category": "hike",
+      "summary": "Wooded hills in the western suburbs with trails up to Incense Burner Peak; famous for red smoke-tree leaves in late October.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Fragrant Hills, Beijing",
+      "lat": 39.993,
+      "lon": 116.188
+    },
+    {
+      "id": "pick-bjs-mutianyu",
+      "title": "Mutianyu Great Wall",
+      "nameLocal": "慕田峪长城",
+      "category": "historic_site",
+      "summary": "Restored, well-watchtowered stretch of the Great Wall in forested hills, with a cable car up and a toboggan down.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "dayTrip": true,
+      "mapsQuery": "Mutianyu Great Wall, Beijing",
+      "lat": 40.432,
+      "lon": 116.567
+    },
+    {
+      "id": "pick-bjs-jinshanling",
+      "title": "Jinshanling Great Wall",
+      "nameLocal": "金山岭长城",
+      "category": "hike",
+      "summary": "Partly unrestored wall ridge walk with dozens of watchtowers, far quieter than the sections nearer the city.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "dayTrip": true,
+      "mapsQuery": "Jinshanling Great Wall, Beijing",
+      "lat": 40.676,
+      "lon": 117.245
+    },
+    {
+      "id": "pick-bjs-quanjude-qianmen",
+      "title": "Quanjude Qianmen",
+      "nameLocal": "全聚德前门店",
+      "category": "restaurant",
+      "summary": "Flagship of the roast duck house founded here in 1864; ducks are carved at the table and wrapped in pancakes with leek.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Quanjude Qianmen, Beijing",
+      "lat": 39.897,
+      "lon": 116.397
+    },
+    {
+      "id": "pick-bjs-guijie",
+      "title": "Guijie (Ghost Street)",
+      "nameLocal": "簋街",
+      "category": "street_food",
+      "summary": "Lantern-lined stretch of Dongzhimen Inner Street packed with late-night restaurants serving spicy crayfish and hotpot.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Guijie (Ghost Street), Beijing",
+      "lat": 39.941,
+      "lon": 116.425
+    },
+    {
+      "id": "pick-bjs-huguosi-snacks",
+      "title": "Huguosi Snack Street",
+      "nameLocal": "护国寺小吃",
+      "category": "street_food",
+      "summary": "Old Beijing snacks like douzhi, wandouhuang and fried rings at the time-honoured Huguosi shop near the hutongs west of Houhai.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Huguosi Snack Street, Beijing",
+      "lat": 39.937,
+      "lon": 116.373
+    },
+    {
+      "id": "pick-bjs-sanyuanli-market",
+      "title": "Sanyuanli Market",
+      "nameLocal": "三源里菜市场",
+      "category": "market",
+      "summary": "Neatly kept wet market near Sanlitun where local chefs buy imported cheeses, spices, seafood and Beijing produce.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sanyuanli Market, Beijing",
+      "lat": 39.958,
+      "lon": 116.456
+    },
+    {
+      "id": "pick-bjs-panjiayuan",
+      "title": "Panjiayuan Antique Market",
+      "nameLocal": "潘家园旧货市场",
+      "category": "market",
+      "summary": "Sprawling flea market of Mao-era memorabilia, jade, calligraphy and curios; busiest and best on weekend mornings.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Panjiayuan Antique Market, Beijing",
+      "lat": 39.873,
+      "lon": 116.458
+    },
+    {
+      "id": "pick-bjs-houhai",
+      "title": "Houhai Lake",
+      "nameLocal": "后海",
+      "category": "nightlife",
+      "summary": "Lakeside lane of bars and live-music venues in the Shichahai area; skate on the frozen lake in winter or rent a boat in summer.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Houhai Lake, Beijing",
+      "lat": 39.941,
+      "lon": 116.386
+    },
+    {
+      "id": "pick-bjs-nanluoguxiang",
+      "title": "Nanluoguxiang",
+      "nameLocal": "南锣鼓巷",
+      "category": "shopping",
+      "summary": "Restored Yuan-era hutong lane of snack stalls and shops; duck into the side alleys for quieter courtyard homes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nanluoguxiang, Beijing",
+      "lat": 39.937,
+      "lon": 116.403
+    },
+    {
+      "id": "pick-bjs-sanlitun-taikoo-li",
+      "title": "Sanlitun Taikoo Li",
+      "nameLocal": "三里屯太古里",
+      "category": "shopping",
+      "summary": "Open-air shopping complex with flagship stores and rooftop bars at the heart of Beijing's busiest nightlife district.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sanlitun Taikoo Li, Beijing",
+      "lat": 39.934,
+      "lon": 116.454
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bjs-qianmen",
+      "name": "Qianmen and Dashilan",
+      "vibes": [
+        "central",
+        "culture",
+        "budget"
+      ],
+      "lat": 39.895,
+      "lon": 116.397
+    },
+    {
+      "id": "area-bjs-wangfujing",
+      "name": "Wangfujing",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 39.914,
+      "lon": 116.411
+    }
+  ]
+}

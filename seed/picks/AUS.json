@@ -1,0 +1,686 @@
+{
+  "city": "AUS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-aus-texas-state-capitol",
+      "title": "Texas State Capitol",
+      "category": "landmark",
+      "summary": "Pink granite capitol taller than the one in Washington, with a free tour of the rotunda and legislative chambers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Texas State Capitol, Austin",
+      "lat": 30.27473,
+      "lon": -97.74036,
+      "verified": {
+        "source": "overture",
+        "id": "f8aac854-6002-4f4c-921b-57b346930fb9",
+        "name": "Texas State Capitol",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.275,
+        "authorLon": -97.74
+      }
+    },
+    {
+      "id": "pick-aus-bullock-museum",
+      "title": "Bullock Texas State History Museum",
+      "category": "museum",
+      "summary": "Three floors on Texas history from early peoples to oil, including the recovered hull of La Salle's ship La Belle.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Bullock Texas State History Museum, Austin",
+      "lat": 30.27977,
+      "lon": -97.7386,
+      "verified": {
+        "source": "overture",
+        "id": "2575f465-0435-4893-b404-edf99ef187bf",
+        "name": "Bullock Texas State History Museum",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.28,
+        "authorLon": -97.739
+      }
+    },
+    {
+      "id": "pick-aus-blanton-museum",
+      "title": "Blanton Museum of Art",
+      "category": "museum",
+      "summary": "University of Texas art museum, whose highlight is Ellsworth Kelly's Austin, a chapel-like building of coloured glass.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Blanton Museum of Art, Austin",
+      "lat": 30.28085,
+      "lon": -97.73768,
+      "verified": {
+        "source": "overture",
+        "id": "487849dd-215c-4ad3-b03e-edd49402dfeb",
+        "name": "The Blanton Museum of Art",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.281,
+        "authorLon": -97.737
+      }
+    },
+    {
+      "id": "pick-aus-lbj-library",
+      "title": "LBJ Presidential Library",
+      "category": "museum",
+      "summary": "Archive and museum of the Johnson presidency on the UT campus, with civil rights exhibits and an Oval Office replica.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "LBJ Presidential Library, Austin",
+      "lat": 30.286,
+      "lon": -97.729,
+      "verified": null
+    },
+    {
+      "id": "pick-aus-barton-springs-pool",
+      "title": "Barton Springs Pool",
+      "category": "nature_spot",
+      "summary": "Spring-fed pool about 300 metres long in Zilker Park, a steady 20°C all year; home of the Barton Springs salamander.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Barton Springs Pool, Austin",
+      "lat": 30.26416,
+      "lon": -97.77021,
+      "verified": {
+        "source": "overture",
+        "id": "5930b639-e539-4871-837e-b168d53dc8ce",
+        "name": "Barton springs",
+        "distanceM": 78,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 30.264,
+        "authorLon": -97.771
+      }
+    },
+    {
+      "id": "pick-aus-zilker-park",
+      "title": "Zilker Park",
+      "category": "park_garden",
+      "summary": "The city's big green lawn by the river, with kayak rentals, a botanical garden and the Zilker Hillside Theater.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zilker Park, Austin",
+      "lat": 30.26938,
+      "lon": -97.77351,
+      "verified": {
+        "source": "overture",
+        "id": "e076ca34-de4f-448a-a2f1-9fefa1e323d4",
+        "name": "Zilker Park",
+        "distanceM": 269,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.267,
+        "authorLon": -97.773
+      }
+    },
+    {
+      "id": "pick-aus-umlauf-sculpture-garden",
+      "title": "Umlauf Sculpture Garden",
+      "category": "gallery",
+      "summary": "Shaded garden of bronzes by Charles Umlauf beside Zilker Park, with ponds and the sculptor's former home.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Umlauf Sculpture Garden, Austin",
+      "lat": 30.26327,
+      "lon": -97.76616,
+      "verified": {
+        "source": "overture",
+        "id": "7ac2e412-e9e9-4178-b55b-3a4f6a609cd7",
+        "name": "Umlauf Sculpture Garden + Museum",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.264,
+        "authorLon": -97.767
+      }
+    },
+    {
+      "id": "pick-aus-lady-bird-lake-trail",
+      "title": "Ann and Roy Butler Hike-and-Bike Trail",
+      "category": "hike",
+      "summary": "Ten-mile loop around Lady Bird Lake with skyline views and a boardwalk over the water; start at Auditorium Shores.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ann and Roy Butler Hike-and-Bike Trail, Austin",
+      "lat": 30.26436,
+      "lon": -97.756,
+      "verified": {
+        "source": "overture",
+        "id": "daff44a2-b619-4bf4-b91e-0d8c23e72b52",
+        "name": "Roy and Ann Butler Hike and Bike Trail",
+        "distanceM": 465,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.262,
+        "authorLon": -97.752
+      }
+    },
+    {
+      "id": "pick-aus-congress-bridge-bats",
+      "title": "Congress Avenue Bridge bats",
+      "category": "nature_spot",
+      "summary": "Up to 1.5 million bats stream out from under the bridge at dusk from spring to autumn; watch from the riverbank.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Congress Avenue Bridge bats, Austin",
+      "lat": 30.25932,
+      "lon": -97.74635,
+      "verified": {
+        "source": "overture",
+        "id": "d1a5a9b9-faae-43dc-957e-1e8a2e95374a",
+        "name": "Congress Avenue Bridge Bats",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.261,
+        "authorLon": -97.745
+      }
+    },
+    {
+      "id": "pick-aus-mount-bonnell",
+      "title": "Mount Bonnell",
+      "category": "viewpoint",
+      "summary": "A short stair climb to a limestone bluff over the Colorado River with the city's best sunset view.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Bonnell, Austin",
+      "lat": 30.32161,
+      "lon": -97.77325,
+      "verified": {
+        "source": "overture",
+        "id": "a7a9cfd2-607c-478f-aadc-d6d7a02e8edf",
+        "name": "Covert Park at Mount Bonnell",
+        "distanceM": 72,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 30.321,
+        "authorLon": -97.773
+      }
+    },
+    {
+      "id": "pick-aus-wildflower-center",
+      "title": "Lady Bird Johnson Wildflower Center",
+      "category": "park_garden",
+      "summary": "Native-plant gardens and meadows of Texas wildflowers; spring bluebonnet season is the peak time to visit.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Lady Bird Johnson Wildflower Center, Austin",
+      "lat": 30.18549,
+      "lon": -97.87328,
+      "verified": {
+        "source": "overture",
+        "id": "fbdcffc5-994d-4d41-8f88-92faab230d2c",
+        "name": "Lady Bird Johnson Wildflower Center",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.185,
+        "authorLon": -97.874
+      }
+    },
+    {
+      "id": "pick-aus-mckinney-falls",
+      "title": "McKinney Falls State Park",
+      "category": "nature_spot",
+      "summary": "Limestone ledges and swimming holes where Onion Creek falls over two cascades, within the city limits.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "McKinney Falls State Park, Austin",
+      "lat": 30.18397,
+      "lon": -97.72497,
+      "verified": {
+        "source": "overture",
+        "id": "52975c07-fc05-431a-84ed-7c13cc5651f8",
+        "name": "Mckinney Falls State Park",
+        "distanceM": 305,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.183,
+        "authorLon": -97.722
+      }
+    },
+    {
+      "id": "pick-aus-sixth-street",
+      "title": "Sixth Street",
+      "category": "nightlife",
+      "summary": "Long-running bar strip downtown; the blocks east of Congress close to cars at night and fill with live music.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sixth Street, Austin",
+      "lat": 30.26729,
+      "lon": -97.73964,
+      "verified": {
+        "source": "overture",
+        "id": "73d15aa9-8bd6-4a88-a910-e537fd1562c3",
+        "name": "Sixth Street",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.267,
+        "authorLon": -97.739
+      }
+    },
+    {
+      "id": "pick-aus-rainey-street",
+      "title": "Rainey Street",
+      "category": "bar",
+      "summary": "Old bungalows turned bars with big yards and food trucks, a relaxed alternative to Sixth Street.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rainey Street, Austin",
+      "lat": 30.25865,
+      "lon": -97.73899,
+      "verified": {
+        "source": "overture",
+        "id": "3afad6e9-690f-4e2c-85ec-d3337e033d5f",
+        "name": "Rainey Street Food Court",
+        "distanceM": 72,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 30.258,
+        "authorLon": -97.739
+      }
+    },
+    {
+      "id": "pick-aus-antones",
+      "title": "Antone's Nightclub",
+      "category": "performance",
+      "summary": "Blues club founded in 1975 that launched the Vaughan brothers, now on Fifth Street with blues, soul and rock bills.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Antone's Nightclub, Austin",
+      "lat": 30.26618,
+      "lon": -97.74036,
+      "verified": {
+        "source": "overture",
+        "id": "fcf12926-8cfc-42c5-8583-7ef5e4fb63e6",
+        "name": "Antone's Nightclub",
+        "distanceM": 269,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.267,
+        "authorLon": -97.743
+      }
+    },
+    {
+      "id": "pick-aus-continental-club",
+      "title": "The Continental Club",
+      "category": "performance",
+      "summary": "Small South Congress club since 1955, with rockabilly, honky-tonk and soul bands; early happy-hour sets are often free.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Continental Club, Austin",
+      "lat": 30.2505,
+      "lon": -97.74908,
+      "verified": {
+        "source": "overture",
+        "id": "d4c18e5d-2d72-40f2-8d4c-4679dbcffacc",
+        "name": "The Continental Club",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.25,
+        "authorLon": -97.749
+      }
+    },
+    {
+      "id": "pick-aus-broken-spoke",
+      "title": "The Broken Spoke",
+      "category": "nightlife",
+      "summary": "Old-school Texas dance hall since 1964 with live country bands and two-step lessons early in the evening.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Broken Spoke, Austin",
+      "lat": 30.24089,
+      "lon": -97.78519,
+      "verified": {
+        "source": "overture",
+        "id": "04db0d39-3f3d-4dbc-959a-a12ef8c9d5a4",
+        "name": "Broken Spoke",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.241,
+        "authorLon": -97.784
+      }
+    },
+    {
+      "id": "pick-aus-south-congress",
+      "title": "South Congress Avenue",
+      "category": "shopping",
+      "summary": "Strip of vintage stores, boot shops and cafes with a view back to the Capitol; the I love you so much mural is here.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "South Congress Avenue, Austin",
+      "lat": 30.24072,
+      "lon": -97.75299,
+      "verified": {
+        "source": "overture",
+        "id": "da7ad37f-9b9a-45dc-9746-07f993f3d78e",
+        "name": "South Congress Avenue",
+        "distanceM": 965,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.249,
+        "authorLon": -97.75
+      }
+    },
+    {
+      "id": "pick-aus-franklin-barbecue",
+      "title": "Franklin Barbecue",
+      "category": "restaurant",
+      "summary": "Brisket worth a long morning queue; people line up hours before opening and the meat often sells out by early afternoon.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Franklin Barbecue, Austin",
+      "lat": 30.27012,
+      "lon": -97.73133,
+      "verified": {
+        "source": "overture",
+        "id": "4b47a9cd-50a2-4ec2-bcb2-6afaf8781a55",
+        "name": "Franklin Barbecue",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.27,
+        "authorLon": -97.731
+      }
+    },
+    {
+      "id": "pick-aus-matts-el-rancho",
+      "title": "Matt's El Rancho",
+      "category": "restaurant",
+      "summary": "Tex-Mex institution since 1952 on South Lamar, home of the Bob Armstrong dip of queso, taco meat and guacamole.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Matt's El Rancho, Austin",
+      "lat": 30.24521,
+      "lon": -97.77923,
+      "verified": {
+        "source": "overture",
+        "id": "83cceb8b-fe1a-42db-be70-4a2090438b33",
+        "name": "Matt's El Rancho",
+        "distanceM": 363,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.245,
+        "authorLon": -97.783
+      }
+    },
+    {
+      "id": "pick-aus-sfc-farmers-market",
+      "title": "SFC Farmers' Market Downtown",
+      "category": "market",
+      "summary": "Saturday morning market in Republic Square with Texas produce, breakfast tacos, kolaches and local coffee.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "SFC Farmers' Market Downtown, Austin",
+      "lat": 30.26732,
+      "lon": -97.74757,
+      "verified": {
+        "source": "overture",
+        "id": "402b877b-935d-43d9-b6ac-709f2e33b619",
+        "name": "SFC Farmers' Market",
+        "distanceM": 55,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 30.267,
+        "authorLon": -97.748
+      }
+    },
+    {
+      "id": "pick-aus-salt-lick",
+      "title": "The Salt Lick BBQ",
+      "category": "restaurant",
+      "summary": "Hill Country barbecue in Driftwood, cooking over an open pit since 1967; family-style platters under the oaks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "The Salt Lick BBQ, Austin",
+      "lat": 30.132,
+      "lon": -98.012,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-aus-lockhart-blacks",
+      "title": "Black's Barbecue",
+      "category": "restaurant",
+      "summary": "Family pit in Lockhart, the barbecue capital of Texas, running since 1932; pair it with nearby Kreuz Market.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Black's Barbecue, Austin",
+      "lat": 29.885,
+      "lon": -97.672,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-aus-hamilton-pool",
+      "title": "Hamilton Pool Preserve",
+      "category": "nature_spot",
+      "summary": "Collapsed grotto with a 15-metre waterfall into a jade pool; book a timed reservation ahead, swimming depends on conditions.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 15,
+      "mapsQuery": "Hamilton Pool Preserve, Austin",
+      "lat": 30.34237,
+      "lon": -98.12691,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9c1a8912-8d7c-4dc3-88bf-59e9f8951349",
+        "name": "Hamilton Pool Preserve",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.342,
+        "authorLon": -98.127
+      }
+    },
+    {
+      "id": "pick-aus-dkr-stadium",
+      "title": "Darrell K Royal Texas Memorial Stadium",
+      "category": "sports_venue",
+      "summary": "Longhorns football stadium on campus seating over 100,000; autumn game days take over the whole city.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Darrell K Royal Texas Memorial Stadium, Austin",
+      "lat": 30.28357,
+      "lon": -97.73253,
+      "verified": {
+        "source": "overture",
+        "id": "47476e49-ad56-470a-b2a7-5a6d112e7869",
+        "name": "Darrell K Royal–Texas Memorial Stadium",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.284,
+        "authorLon": -97.733
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-aus-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 30.267,
+      "lon": -97.743
+    },
+    {
+      "id": "area-aus-south-congress",
+      "name": "South Congress",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 30.25,
+      "lon": -97.749
+    },
+    {
+      "id": "area-aus-east-austin",
+      "name": "East Austin",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 30.262,
+      "lon": -97.724
+    },
+    {
+      "id": "area-aus-hyde-park",
+      "name": "Hyde Park",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 30.305,
+      "lon": -97.729
+    },
+    {
+      "id": "area-aus-zilker",
+      "name": "Zilker",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 30.262,
+      "lon": -97.772
+    }
+  ]
+}

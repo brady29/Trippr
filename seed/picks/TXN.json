@@ -1,0 +1,296 @@
+{
+  "city": "TXN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-txn-tunxi-old-street",
+      "title": "Tunxi Old Street",
+      "nameLocal": "屯溪老街",
+      "category": "shopping",
+      "summary": "Song-dynasty street of Huizhou wooden shopfronts selling ink sticks, inkstones and Maofeng green tea.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tunxi Old Street, Huangshan",
+      "lat": 29.712,
+      "lon": 118.311
+    },
+    {
+      "id": "pick-txn-tunxi-old-bridge",
+      "title": "Tunxi Old Bridge",
+      "nameLocal": "屯溪老大桥",
+      "category": "landmark",
+      "summary": "Ming-dynasty stone bridge over the Xin'an River at the end of Old Street, lit up at night.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tunxi Old Bridge, Huangshan",
+      "lat": 29.709,
+      "lon": 118.308
+    },
+    {
+      "id": "pick-txn-laojie-diyilou",
+      "title": "Laojie Diyilou",
+      "nameLocal": "老街第一楼",
+      "category": "restaurant",
+      "summary": "Old Street restaurant for Hui cuisine such as fermented mandarin fish and hairy tofu.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Laojie Diyilou, Huangshan",
+      "lat": 29.712,
+      "lon": 118.313
+    },
+    {
+      "id": "pick-txn-liyang-old-street",
+      "title": "Liyang Old Street",
+      "nameLocal": "黎阳老街",
+      "category": "nightlife",
+      "summary": "Restored quarter across the river from Old Street with bars, cafés and snack stalls that stay busy late.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Liyang Old Street, Huangshan",
+      "lat": 29.705,
+      "lon": 118.303
+    },
+    {
+      "id": "pick-txn-huangshan",
+      "title": "Huangshan Mountain",
+      "nameLocal": "黄山风景区",
+      "category": "hike",
+      "summary": "Granite peaks, twisted pines and seas of cloud; take a cable car up and stay a night on top for sunrise.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Huangshan Mountain, Huangshan",
+      "dayTrip": true,
+      "lat": 30.133,
+      "lon": 118.165
+    },
+    {
+      "id": "pick-txn-west-sea-canyon",
+      "title": "West Sea Grand Canyon",
+      "nameLocal": "西海大峡谷",
+      "category": "hike",
+      "summary": "Steep stairways and cliff paths into a deep canyon on Huangshan's west side, with a monorail back up.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "West Sea Grand Canyon, Huangshan",
+      "dayTrip": true,
+      "lat": 30.13,
+      "lon": 118.15
+    },
+    {
+      "id": "pick-txn-hongcun",
+      "title": "Hongcun",
+      "nameLocal": "宏村",
+      "category": "historic_site",
+      "summary": "Huizhou village built around a half-moon pond and South Lake, its white walls and black roofs mirrored in the water.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Hongcun, Huangshan",
+      "dayTrip": true,
+      "lat": 30.0,
+      "lon": 117.987
+    },
+    {
+      "id": "pick-txn-xidi",
+      "title": "Xidi",
+      "nameLocal": "西递",
+      "category": "historic_site",
+      "summary": "Ming and Qing village of carved merchant houses and a memorial archway, quieter than nearby Hongcun.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "Xidi, Huangshan",
+      "dayTrip": true,
+      "lat": 29.904,
+      "lon": 117.988
+    },
+    {
+      "id": "pick-txn-nanping-village",
+      "title": "Nanping Village",
+      "nameLocal": "南屏村",
+      "category": "historic_site",
+      "summary": "Old village of ancestral halls and lanes used as a film set for Zhang Yimou's Ju Dou.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nanping Village, Huangshan",
+      "dayTrip": true,
+      "lat": 29.92,
+      "lon": 117.96
+    },
+    {
+      "id": "pick-txn-chengkan",
+      "title": "Chengkan Village",
+      "nameLocal": "呈坎",
+      "category": "historic_site",
+      "summary": "Village laid out by feng shui principles with the grand Baolun Ancestral Hall.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Chengkan Village, Huangshan",
+      "dayTrip": true,
+      "lat": 29.98,
+      "lon": 118.3
+    },
+    {
+      "id": "pick-txn-huizhou-ancient-city",
+      "title": "Huizhou Ancient City",
+      "nameLocal": "徽州古城",
+      "category": "historic_site",
+      "summary": "Old prefectural seat of Shexian with the Xuguo stone archway and intact walls and gates.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Huizhou Ancient City, Huangshan",
+      "lat": 29.868,
+      "lon": 118.433
+    },
+    {
+      "id": "pick-txn-yuliang",
+      "title": "Yuliang Village",
+      "nameLocal": "渔梁",
+      "category": "historic_site",
+      "summary": "Riverside village with a Tang-era stone dam on the Lian River, once a key port for Hui merchants.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Yuliang Village, Huangshan",
+      "lat": 29.857,
+      "lon": 118.444
+    },
+    {
+      "id": "pick-txn-tangyue-archways",
+      "title": "Tangyue Memorial Archways",
+      "nameLocal": "棠樾牌坊群",
+      "category": "historic_site",
+      "summary": "Seven stone memorial arches in a row across the fields, erected to honour the virtues of the Bao family.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tangyue Memorial Archways, Huangshan",
+      "lat": 29.85,
+      "lon": 118.38
+    },
+    {
+      "id": "pick-txn-xinan-river-gallery",
+      "title": "Xin'an River Landscape Gallery",
+      "nameLocal": "新安江山水画廊",
+      "category": "nature_spot",
+      "summary": "Boat trip through green river valleys and farming villages, beautiful in spring with the rapeseed in flower.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Xin'an River Landscape Gallery, Huangshan",
+      "dayTrip": true,
+      "lat": 29.8,
+      "lon": 118.57
+    },
+    {
+      "id": "pick-txn-qiyunshan",
+      "title": "Mount Qiyun",
+      "nameLocal": "齐云山",
+      "category": "hike",
+      "summary": "Red sandstone Daoist mountain with cliff temples and carved inscriptions, an easier climb than Huangshan.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mount Qiyun, Huangshan",
+      "dayTrip": true,
+      "lat": 29.81,
+      "lon": 118.03
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-txn-tunxi",
+      "name": "Tunxi Old Street",
+      "vibes": [
+        "central",
+        "food",
+        "culture"
+      ],
+      "lat": 29.711,
+      "lon": 118.312
+    },
+    {
+      "id": "area-txn-binjiang",
+      "name": "Tunxi riverside (Binjiang)",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 29.705,
+      "lon": 118.32
+    },
+    {
+      "id": "area-txn-shexian",
+      "name": "Shexian Huizhou Ancient City",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 29.868,
+      "lon": 118.433
+    }
+  ]
+}

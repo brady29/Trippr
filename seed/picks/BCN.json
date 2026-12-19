@@ -1,0 +1,727 @@
+{
+  "city": "BCN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bcn-sagrada-familia",
+      "title": "Sagrada Família",
+      "nameLocal": "Basílica de la Sagrada Família",
+      "category": "place_of_worship",
+      "summary": "Gaudí's unfinished basilica, where stained glass floods the stone forest of columns with colour; book a timed slot well ahead.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 42,
+      "mapsQuery": "Basílica de la Sagrada Família, Barcelona",
+      "lat": 41.40322,
+      "lon": 2.17487,
+      "verified": {
+        "source": "overture",
+        "id": "a3abf2c0-cbc5-456d-b847-cc68b6d4b172",
+        "name": "Sagrada Familia",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.404,
+        "authorLon": 2.174
+      }
+    },
+    {
+      "id": "pick-bcn-park-guell",
+      "title": "Park Güell",
+      "nameLocal": "Parc Güell",
+      "category": "park_garden",
+      "summary": "Gaudí's hillside garden of mosaic benches, gingerbread lodges and the salamander stair, with the whole city spread below.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Parc Güell, Barcelona",
+      "lat": 41.41449,
+      "lon": 2.15269,
+      "verified": {
+        "source": "overture",
+        "id": "ee40b3f3-5e95-496c-9bfe-3da0bf48568d",
+        "name": "Park Güell",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.414,
+        "authorLon": 2.153
+      }
+    },
+    {
+      "id": "pick-bcn-casa-batllo",
+      "title": "Casa Batlló",
+      "category": "landmark",
+      "summary": "A Gaudí townhouse with a dragon-scale roof and bone-like balconies; the audio-guided route runs from the light well to the rooftop.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Casa Batlló, Barcelona",
+      "lat": 41.39171,
+      "lon": 2.16475,
+      "verified": {
+        "source": "overture",
+        "id": "b604949b-ad92-4a27-8da5-afd9865dd70f",
+        "name": "Casa Batlló",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.392,
+        "authorLon": 2.165
+      }
+    },
+    {
+      "id": "pick-bcn-la-pedrera",
+      "title": "La Pedrera",
+      "nameLocal": "Casa Milà",
+      "category": "landmark",
+      "summary": "Gaudí's rippling stone apartment block, best for its rooftop of warrior-like chimneys and the attic of brick arches.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Casa Milà, Barcelona",
+      "lat": 41.39518,
+      "lon": 2.16174,
+      "verified": {
+        "source": "overture",
+        "id": "bdea823e-21fd-4267-a372-06afe104c99f",
+        "name": "El Cafè de la Pedrera",
+        "distanceM": 30,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 41.395,
+        "authorLon": 2.162
+      }
+    },
+    {
+      "id": "pick-bcn-gothic-quarter",
+      "title": "Gothic Quarter",
+      "nameLocal": "Barri Gòtic",
+      "category": "historic_site",
+      "summary": "Medieval lanes around Plaça del Rei and Plaça Sant Felip Neri, with Roman wall fragments tucked between shops and churches.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barri Gòtic, Barcelona",
+      "lat": 41.38351,
+      "lon": 2.17831,
+      "verified": {
+        "source": "overture",
+        "id": "afbaf397-eaa1-4a15-b522-3a83c2143c8e",
+        "name": "Gothic Quarter",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.383,
+        "authorLon": 2.177
+      }
+    },
+    {
+      "id": "pick-bcn-cathedral",
+      "title": "Cathedral of the Holy Cross and Saint Eulalia",
+      "nameLocal": "Catedral de la Santa Creu i Santa Eulàlia",
+      "category": "place_of_worship",
+      "summary": "A Gothic cathedral with a cloister where thirteen geese live; take the lift up to walk the roof among the pinnacles.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Catedral de la Santa Creu i Santa Eulàlia, Barcelona",
+      "lat": 41.39354,
+      "lon": 2.17775,
+      "verified": {
+        "source": "overture",
+        "id": "cc542f88-ca36-4abc-9513-3e21d2aca3eb",
+        "name": "Catedral de la Santa Creu I Santa Eulàlia",
+        "distanceM": 1071,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.384,
+        "authorLon": 2.176
+      }
+    },
+    {
+      "id": "pick-bcn-santa-maria-del-mar",
+      "title": "Basilica of Santa Maria del Mar",
+      "nameLocal": "Basílica de Santa Maria del Mar",
+      "category": "place_of_worship",
+      "summary": "A soaring Catalan Gothic church built by the port's dockworkers, with slender octagonal pillars and a rooftop tour.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basílica de Santa Maria del Mar, Barcelona",
+      "lat": 41.38381,
+      "lon": 2.18202,
+      "verified": {
+        "source": "overture",
+        "id": "505b6d3a-40e7-449e-94ae-117ea19db616",
+        "name": "Basilica of Santa Maria del Mar",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.384,
+        "authorLon": 2.182
+      }
+    },
+    {
+      "id": "pick-bcn-picasso-museum",
+      "title": "Picasso Museum",
+      "nameLocal": "Museu Picasso",
+      "category": "museum",
+      "summary": "Five linked medieval palaces holding Picasso's early work, from teenage academic studies to the Las Meninas series.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Museu Picasso, Barcelona",
+      "lat": 41.38268,
+      "lon": 2.18197,
+      "verified": {
+        "source": "overture",
+        "id": "55a5ca7a-0559-4a9e-a55a-29ff862be020",
+        "name": "Picasso",
+        "distanceM": 271,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.385,
+        "authorLon": 2.181
+      }
+    },
+    {
+      "id": "pick-bcn-palau-musica",
+      "title": "Palau de la Música Catalana",
+      "category": "performance",
+      "summary": "A modernista concert hall with a stained-glass skylight dome; a concert here beats the guided tour if you can get a seat.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Palau de la Música Catalana, Barcelona",
+      "lat": 41.388,
+      "lon": 2.175,
+      "verified": null
+    },
+    {
+      "id": "pick-bcn-mnac",
+      "title": "National Art Museum of Catalonia",
+      "nameLocal": "Museu Nacional d'Art de Catalunya",
+      "category": "museum",
+      "summary": "Romanesque church frescoes rescued from Pyrenean villages fill this Montjuïc palace; its front terrace looks down Avinguda Maria Cristina.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 19,
+      "mapsQuery": "Museu Nacional d'Art de Catalunya, Barcelona",
+      "lat": 41.36841,
+      "lon": 2.15359,
+      "verified": {
+        "source": "overture",
+        "id": "7f64347f-ec99-410c-8c16-655c8e36e022",
+        "name": "Museu Nacional d'Art de Catalunya",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.368,
+        "authorLon": 2.153
+      }
+    },
+    {
+      "id": "pick-bcn-fundacio-miro",
+      "title": "Joan Miró Foundation",
+      "nameLocal": "Fundació Joan Miró",
+      "category": "gallery",
+      "summary": "Miró's own foundation in a white modernist building on Montjuïc, with sculptures on the roof terraces and park views.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Fundació Joan Miró, Barcelona",
+      "lat": 41.36855,
+      "lon": 2.1599,
+      "verified": {
+        "source": "overture",
+        "id": "cd4d3d8f-6cc2-4709-b426-06522823d258",
+        "name": "Fundació Joan Miró",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.369,
+        "authorLon": 2.16
+      }
+    },
+    {
+      "id": "pick-bcn-montjuic-castle",
+      "title": "Montjuïc Castle",
+      "nameLocal": "Castell de Montjuïc",
+      "category": "castle_palace",
+      "summary": "A star-shaped hilltop fortress over the port; ride the cable car up from Parc de Montjuïc and walk down through the gardens.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Castell de Montjuïc, Barcelona",
+      "lat": 41.36354,
+      "lon": 2.16703,
+      "verified": {
+        "source": "overture",
+        "id": "5d10e383-5726-41c1-8cd5-a379eb7989ae",
+        "name": "Castell de Montjuïc",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.363,
+        "authorLon": 2.166
+      }
+    },
+    {
+      "id": "pick-bcn-bunkers-del-carmel",
+      "title": "Bunkers del Carmel",
+      "nameLocal": "Turó de la Rovira",
+      "category": "viewpoint",
+      "summary": "Civil War anti-aircraft batteries on a bare summit with a 360-degree view of the city and the sea; crowded at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Turó de la Rovira, Barcelona",
+      "lat": 41.41923,
+      "lon": 2.16178,
+      "verified": {
+        "source": "overture",
+        "id": "a1f8afb0-54dd-4f87-a9f8-a66ce4aaa94b",
+        "name": "Bunkers del Carmel",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.419,
+        "authorLon": 2.162
+      }
+    },
+    {
+      "id": "pick-bcn-hospital-sant-pau",
+      "title": "Sant Pau Art Nouveau Site",
+      "nameLocal": "Recinte Modernista de Sant Pau",
+      "category": "historic_site",
+      "summary": "Domènech i Montaner's hospital campus of tiled pavilions and gardens, linked by underground tunnels and now restored for visits.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 25,
+      "mapsQuery": "Recinte Modernista de Sant Pau, Barcelona",
+      "lat": 41.41173,
+      "lon": 2.17434,
+      "verified": {
+        "source": "overture",
+        "id": "aec86e7f-18c2-4218-b19d-705bfc2977ae",
+        "name": "Sant Pau Recinte Modernista",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.412,
+        "authorLon": 2.175
+      }
+    },
+    {
+      "id": "pick-bcn-ciutadella-park",
+      "title": "Parc de la Ciutadella",
+      "category": "park_garden",
+      "summary": "The old-town park with a gilded cascade fountain, a boating lake and Sunday drum circles; the zoo and Parliament sit inside.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc de la Ciutadella, Barcelona",
+      "lat": 41.38487,
+      "lon": 2.18762,
+      "verified": {
+        "source": "overture",
+        "id": "40cc30aa-6927-49d8-9f5a-af27af08d710",
+        "name": "Escola Parc de la Ciutadella",
+        "distanceM": 352,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 41.388,
+        "authorLon": 2.187
+      }
+    },
+    {
+      "id": "pick-bcn-barceloneta-beach",
+      "title": "Barceloneta Beach",
+      "nameLocal": "Platja de la Barceloneta",
+      "category": "beach",
+      "summary": "The city beach next to the old fishermen's quarter, with chiringuitos along the boardwalk and seafood rice in the streets behind.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Platja de la Barceloneta, Barcelona",
+      "lat": 41.3736,
+      "lon": 2.18914,
+      "verified": {
+        "source": "overture",
+        "id": "a4ec74b5-bdf0-41d2-8247-b98c4cd82e53",
+        "name": "Beach Garden Barceloneta",
+        "distanceM": 544,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.378,
+        "authorLon": 2.192
+      }
+    },
+    {
+      "id": "pick-bcn-la-boqueria",
+      "title": "La Boqueria",
+      "nameLocal": "Mercat de Sant Josep de la Boqueria",
+      "category": "market",
+      "summary": "The Rambla's covered food market; skip the juice stalls at the front and eat at the counter bars deeper inside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat de Sant Josep de la Boqueria, Barcelona",
+      "lat": 41.38183,
+      "lon": 2.17135,
+      "verified": {
+        "source": "overture",
+        "id": "541775e6-edc9-42c6-aa32-02bca6e8e24e",
+        "name": "Bar Boqueria",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.382,
+        "authorLon": 2.172
+      }
+    },
+    {
+      "id": "pick-bcn-santa-caterina-market",
+      "title": "Santa Caterina Market",
+      "nameLocal": "Mercat de Santa Caterina",
+      "category": "market",
+      "summary": "A neighbourhood market under a wavy multicoloured tiled roof in El Born, less crowded than the Boqueria and good for lunch.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat de Santa Caterina, Barcelona",
+      "lat": 41.38639,
+      "lon": 2.17813,
+      "verified": {
+        "source": "overture",
+        "id": "eedc5ab7-257c-4b52-aa4b-260495805d7f",
+        "name": "Mercat de Santa Caterina",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.386,
+        "authorLon": 2.178
+      }
+    },
+    {
+      "id": "pick-bcn-sant-antoni-market",
+      "title": "Sant Antoni Market",
+      "nameLocal": "Mercat de Sant Antoni",
+      "category": "market",
+      "summary": "A restored iron cross-shaped market hall; on Sunday mornings the surrounding pavements fill with a secondhand book and comics fair.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercat de Sant Antoni, Barcelona",
+      "lat": 41.37859,
+      "lon": 2.16215,
+      "verified": {
+        "source": "overture",
+        "id": "b8e5f69a-0394-452c-95e1-d212c12dd7b3",
+        "name": "Mercat de Sant Antoni",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.379,
+        "authorLon": 2.162
+      }
+    },
+    {
+      "id": "pick-bcn-carrer-blai",
+      "title": "Carrer de Blai",
+      "category": "street_food",
+      "summary": "A pedestrian street in Poble-sec lined with pintxo bars where you pick small bites off the counter and pay by the toothpick.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Carrer de Blai, Barcelona",
+      "lat": 41.37452,
+      "lon": 2.16242,
+      "verified": {
+        "source": "overture",
+        "id": "c988f54d-9f4c-4398-9605-9329f427b35d",
+        "name": "Carrer de Blai",
+        "distanceM": 175,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.373,
+        "authorLon": 2.163
+      }
+    },
+    {
+      "id": "pick-bcn-el-xampanyet",
+      "title": "El Xampanyet",
+      "category": "bar",
+      "summary": "A tiled cava bar on Carrer de Montcada running since 1929, serving house fizz with anchovies and tinned seafood standing up.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Xampanyet, Barcelona",
+      "lat": 41.38455,
+      "lon": 2.18169,
+      "verified": {
+        "source": "overture",
+        "id": "72376301-0d9e-4678-b8f3-5cb9c9253ed7",
+        "name": "El Xampanyet",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.384,
+        "authorLon": 2.181
+      }
+    },
+    {
+      "id": "pick-bcn-passeig-de-gracia",
+      "title": "Passeig de Gràcia",
+      "category": "shopping",
+      "summary": "The grand Eixample avenue of flagship stores, lined with modernista facades and Gaudí's wrought-iron street lamps.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Passeig de Gràcia, Barcelona",
+      "lat": 41.38804,
+      "lon": 2.17029,
+      "verified": {
+        "source": "overture",
+        "id": "45f75de7-0473-4b2e-99ee-d4160724e57c",
+        "name": "passeig de gracia",
+        "distanceM": 623,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.392,
+        "authorLon": 2.165
+      }
+    },
+    {
+      "id": "pick-bcn-razzmatazz",
+      "title": "Razzmatazz",
+      "category": "nightlife",
+      "summary": "A five-room warehouse club and gig venue in Poblenou, with indie, techno and pop rooms running until dawn at weekends.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Razzmatazz, Barcelona",
+      "lat": 41.39779,
+      "lon": 2.19111,
+      "verified": {
+        "source": "overture",
+        "id": "ca5d9729-e956-4a76-ac55-abbcc563d713",
+        "name": "Razzmatazz",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.398,
+        "authorLon": 2.191
+      }
+    },
+    {
+      "id": "pick-bcn-montserrat",
+      "title": "Montserrat Monastery",
+      "nameLocal": "Monestir de Montserrat",
+      "category": "place_of_worship",
+      "summary": "A Benedictine monastery wedged into jagged rock pinnacles, reached by rack railway; the boys' choir sings at midday.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Monestir de Montserrat",
+      "dayTrip": true,
+      "lat": 41.59279,
+      "lon": 1.83639,
+      "verified": {
+        "source": "overture",
+        "id": "a7664a96-ddef-4f8a-9007-8dc8994703e2",
+        "name": "Monestir de Montserrat",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.593,
+        "authorLon": 1.837
+      }
+    },
+    {
+      "id": "pick-bcn-sitges",
+      "title": "Sitges",
+      "category": "beach",
+      "summary": "A whitewashed seaside town with a string of beaches, a church on the promontory and a lively bar scene, by train down the coast.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sitges",
+      "dayTrip": true,
+      "lat": 41.23889,
+      "lon": 1.80917,
+      "verified": {
+        "source": "overture",
+        "id": "d8c8dafd-6ea7-40e9-94dd-d243298305be",
+        "name": "Sitges",
+        "distanceM": 339,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.237,
+        "authorLon": 1.806
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bcn-gothic-born",
+      "name": "Gothic Quarter and El Born",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 41.384,
+      "lon": 2.179
+    },
+    {
+      "id": "area-bcn-eixample",
+      "name": "Eixample",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 41.392,
+      "lon": 2.163
+    },
+    {
+      "id": "area-bcn-gracia",
+      "name": "Gràcia",
+      "vibes": [
+        "food",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 41.403,
+      "lon": 2.157
+    },
+    {
+      "id": "area-bcn-poble-sec",
+      "name": "Poble-sec",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 41.373,
+      "lon": 2.163
+    }
+  ]
+}

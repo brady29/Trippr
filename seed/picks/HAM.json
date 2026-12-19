@@ -1,0 +1,442 @@
+{
+  "city": "HAM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ham-elbphilharmonie-plaza",
+      "title": "Elbphilharmonie Plaza",
+      "nameLocal": "Elbphilharmonie",
+      "category": "viewpoint",
+      "summary": "A public deck 37 m up the wave-roofed concert hall, reached by a long curved escalator, with views over the harbour.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elbphilharmonie Plaza, Hamburg",
+      "lat": 53.541,
+      "lon": 9.984
+    },
+    {
+      "id": "pick-ham-speicherstadt",
+      "title": "Speicherstadt",
+      "nameLocal": "Speicherstadt",
+      "category": "historic_site",
+      "summary": "The world's largest warehouse district, red-brick Gothic stores on oak piles over canals; the Wasserschloss view is best lit.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Speicherstadt, Hamburg",
+      "lat": 53.544,
+      "lon": 9.991
+    },
+    {
+      "id": "pick-ham-miniatur-wunderland",
+      "title": "Miniatur Wunderland",
+      "nameLocal": "Miniatur Wunderland",
+      "category": "museum",
+      "summary": "The world's largest model railway, with miniature airports, Alps and Venice in a Speicherstadt warehouse; book a time slot.",
+      "durationMin": 180,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Miniatur Wunderland, Hamburg",
+      "lat": 53.544,
+      "lon": 9.989
+    },
+    {
+      "id": "pick-ham-maritime-museum",
+      "title": "International Maritime Museum",
+      "nameLocal": "Internationales Maritimes Museum",
+      "category": "museum",
+      "summary": "Nine decks of ship models, navigation and naval history in a 1878 warehouse in HafenCity.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "International Maritime Museum, Hamburg",
+      "lat": 53.543,
+      "lon": 10.0
+    },
+    {
+      "id": "pick-ham-kunsthalle",
+      "title": "Hamburger Kunsthalle",
+      "nameLocal": "Hamburger Kunsthalle",
+      "category": "museum",
+      "summary": "A big art museum by the main station, strongest on Caspar David Friedrich, the Old Masters and German modernism.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Hamburger Kunsthalle, Hamburg",
+      "lat": 53.556,
+      "lon": 10.002
+    },
+    {
+      "id": "pick-ham-rathaus",
+      "title": "Hamburg City Hall",
+      "nameLocal": "Hamburger Rathaus",
+      "category": "landmark",
+      "summary": "An ornate neo-Renaissance city hall with 647 rooms; guided tours show the state banqueting halls most days.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Hamburg City Hall, Hamburg",
+      "lat": 53.55,
+      "lon": 9.992
+    },
+    {
+      "id": "pick-ham-st-michaelis",
+      "title": "St. Michael's Church",
+      "nameLocal": "Hauptkirche St. Michaelis",
+      "category": "place_of_worship",
+      "summary": "The baroque 'Michel' is Hamburg's emblem; its tower platform at 106 m looks over the port and the Elbe.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "St. Michael's Church, Hamburg",
+      "lat": 53.548,
+      "lon": 9.979
+    },
+    {
+      "id": "pick-ham-old-elbe-tunnel",
+      "title": "Old Elbe Tunnel",
+      "nameLocal": "St. Pauli-Elbtunnel",
+      "category": "historic_site",
+      "summary": "A tiled 1911 tunnel under the Elbe reached by lift cages; walk across for the skyline view from Steinwerder.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Old Elbe Tunnel, Hamburg",
+      "lat": 53.546,
+      "lon": 9.966
+    },
+    {
+      "id": "pick-ham-ferry-62",
+      "title": "HADAG Ferry Line 62",
+      "nameLocal": "HADAG Hafenfähre 62",
+      "category": "tour",
+      "summary": "A public harbour ferry from Landungsbrücken to Finkenwerder, a cheap way to see container ships, cranes and the Elbe beaches.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "HADAG Ferry Line 62, Hamburg",
+      "lat": 53.546,
+      "lon": 9.97
+    },
+    {
+      "id": "pick-ham-planten-un-blomen",
+      "title": "Planten un Blomen",
+      "nameLocal": "Planten un Blomen",
+      "category": "park_garden",
+      "summary": "A central park with a Japanese garden, rose garden and evening water-light concerts on summer nights.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Planten un Blomen, Hamburg",
+      "lat": 53.56,
+      "lon": 9.983
+    },
+    {
+      "id": "pick-ham-aussenalster",
+      "title": "Outer Alster Lake",
+      "nameLocal": "Außenalster",
+      "category": "nature_spot",
+      "summary": "A city lake with a 7 km footpath around its shores; rent a sailboat or stand-up paddle board on summer afternoons.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Outer Alster Lake, Hamburg",
+      "lat": 53.565,
+      "lon": 10.005
+    },
+    {
+      "id": "pick-ham-oevelgoenne",
+      "title": "Övelgönne Beach",
+      "nameLocal": "Elbstrand Övelgönne",
+      "category": "beach",
+      "summary": "A sandy Elbe beach where container ships glide past; the Strandperle kiosk is the place for a sunset drink.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Övelgönne Beach, Hamburg",
+      "lat": 53.545,
+      "lon": 9.915
+    },
+    {
+      "id": "pick-ham-blankenese",
+      "title": "Blankenese Stair Quarter",
+      "nameLocal": "Treppenviertel Blankenese",
+      "category": "viewpoint",
+      "summary": "A former fishing village of captain's houses joined by 5,000 steps on a steep hillside above the Elbe.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Blankenese Stair Quarter, Hamburg",
+      "lat": 53.558,
+      "lon": 9.805
+    },
+    {
+      "id": "pick-ham-tierpark-hagenbeck",
+      "title": "Hagenbeck Zoo",
+      "nameLocal": "Tierpark Hagenbeck",
+      "category": "aquarium_zoo",
+      "summary": "The family zoo that pioneered open, moat-separated enclosures in 1907, with a large tropical aquarium.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Hagenbeck Zoo, Hamburg",
+      "lat": 53.596,
+      "lon": 9.94
+    },
+    {
+      "id": "pick-ham-fischmarkt",
+      "title": "Fish Market",
+      "nameLocal": "Fischmarkt",
+      "category": "market",
+      "summary": "Sunday from dawn, stallholders shout out deals on fish, fruit and plants, while bands play in the old auction hall.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fish Market, Hamburg",
+      "lat": 53.545,
+      "lon": 9.95
+    },
+    {
+      "id": "pick-ham-bruecke-10",
+      "title": "Brücke 10",
+      "nameLocal": "Brücke 10",
+      "category": "street_food",
+      "summary": "A fish-sandwich counter on the Landungsbrücken pontoons; order a Fischbrötchen with Bismarck herring or shrimp.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Brücke 10, Hamburg",
+      "lat": 53.546,
+      "lon": 9.969
+    },
+    {
+      "id": "pick-ham-isemarkt",
+      "title": "Isemarkt",
+      "nameLocal": "Isemarkt",
+      "category": "market",
+      "summary": "Tuesday and Friday market under the elevated U3 tracks in Eppendorf, stretching almost a kilometre.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Isemarkt, Hamburg",
+      "lat": 53.577,
+      "lon": 9.98
+    },
+    {
+      "id": "pick-ham-reeperbahn",
+      "title": "Reeperbahn",
+      "nameLocal": "Reeperbahn",
+      "category": "nightlife",
+      "summary": "St. Pauli's nightlife mile of bars, clubs, theatres and the Beatles-Platz, busiest on weekend nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Reeperbahn, Hamburg",
+      "lat": 53.55,
+      "lon": 9.96
+    },
+    {
+      "id": "pick-ham-schulterblatt",
+      "title": "Schulterblatt",
+      "nameLocal": "Schulterblatt",
+      "category": "bar",
+      "summary": "The Sternschanze's main street of bars and cafés around the squatted Rote Flora theatre, with crowded pavements at night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Schulterblatt, Hamburg",
+      "lat": 53.562,
+      "lon": 9.962
+    },
+    {
+      "id": "pick-ham-moenckebergstrasse",
+      "title": "Mönckebergstraße",
+      "nameLocal": "Mönckebergstraße",
+      "category": "shopping",
+      "summary": "The main shopping street from the station to City Hall, with department stores and arcades leading off it.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Mönckebergstraße, Hamburg",
+      "lat": 53.551,
+      "lon": 10.0
+    },
+    {
+      "id": "pick-ham-millerntor",
+      "title": "Millerntor Stadium",
+      "nameLocal": "Millerntor-Stadion",
+      "category": "sports_venue",
+      "summary": "Home of cult club FC St. Pauli, with skull-and-crossbones flags and a famously loud, left-leaning terrace.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Millerntor Stadium, Hamburg",
+      "lat": 53.555,
+      "lon": 9.968
+    },
+    {
+      "id": "pick-ham-luebeck",
+      "title": "Lübeck Old Town",
+      "nameLocal": "Lübecker Altstadt",
+      "category": "historic_site",
+      "summary": "The Hanseatic island town of brick churches and the Holstentor gate, 45 minutes by train; try marzipan at Niederegger.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Lübeck Old Town, Lübeck",
+      "dayTrip": true,
+      "lat": 53.866,
+      "lon": 10.686
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ham-altstadt",
+      "name": "Altstadt and Neustadt",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 53.551,
+      "lon": 9.993
+    },
+    {
+      "id": "area-ham-st-pauli",
+      "name": "St. Pauli",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": 53.552,
+      "lon": 9.963
+    },
+    {
+      "id": "area-ham-sternschanze",
+      "name": "Sternschanze",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 53.562,
+      "lon": 9.965
+    },
+    {
+      "id": "area-ham-hafencity",
+      "name": "HafenCity",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 53.541,
+      "lon": 9.998
+    },
+    {
+      "id": "area-ham-st-georg",
+      "name": "St. Georg",
+      "vibes": [
+        "transit",
+        "food"
+      ],
+      "lat": 53.555,
+      "lon": 10.012
+    }
+  ]
+}

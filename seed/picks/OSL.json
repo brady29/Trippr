@@ -1,0 +1,414 @@
+{
+  "city": "OSL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-osl-vigeland-park",
+      "title": "Vigeland Sculpture Park",
+      "nameLocal": "Vigelandsparken",
+      "category": "park_garden",
+      "summary": "Over 200 granite and bronze figures by Gustav Vigeland in Frogner Park, leading up to a monolith of entwined bodies.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vigelandsparken, Oslo",
+      "lat": 59.927,
+      "lon": 10.7
+    },
+    {
+      "id": "pick-osl-opera-house",
+      "title": "Oslo Opera House",
+      "nameLocal": "Operahuset",
+      "category": "landmark",
+      "summary": "A white marble opera house sloping into the fjord; walk up its roof for the harbour view, then catch a ballet inside.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Operahuset, Oslo",
+      "lat": 59.907,
+      "lon": 10.753
+    },
+    {
+      "id": "pick-osl-munch",
+      "title": "MUNCH",
+      "category": "museum",
+      "summary": "A tall waterfront museum holding the largest Edvard Munch collection, with versions of The Scream shown in turns.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "MUNCH, Oslo",
+      "lat": 59.906,
+      "lon": 10.755
+    },
+    {
+      "id": "pick-osl-nasjonalmuseet",
+      "title": "National Museum",
+      "nameLocal": "Nasjonalmuseet",
+      "category": "museum",
+      "summary": "The Nordic countries' largest art museum, with Munch's Scream, Norwegian romantic painting and a design wing.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Nasjonalmuseet, Oslo",
+      "lat": 59.911,
+      "lon": 10.73
+    },
+    {
+      "id": "pick-osl-akershus",
+      "title": "Akershus Fortress",
+      "nameLocal": "Akershus festning",
+      "category": "castle_palace",
+      "summary": "A medieval castle and fortress over the harbour with free grounds to roam and the Norwegian Resistance Museum inside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Akershus festning, Oslo",
+      "lat": 59.907,
+      "lon": 10.737
+    },
+    {
+      "id": "pick-osl-fram-museum",
+      "title": "Fram Museum",
+      "nameLocal": "Frammuseet",
+      "category": "museum",
+      "summary": "The polar ship Fram, which carried Nansen and Amundsen, preserved whole in a hall on Bygdøy that you can board.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Frammuseet, Oslo",
+      "lat": 59.903,
+      "lon": 10.699
+    },
+    {
+      "id": "pick-osl-folkemuseum",
+      "title": "Norwegian Museum of Cultural History",
+      "nameLocal": "Norsk Folkemuseum",
+      "category": "museum",
+      "summary": "An open-air museum of rural farmsteads, town houses and a 13th-century stave church on the Bygdøy peninsula.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Norsk Folkemuseum, Oslo",
+      "lat": 59.907,
+      "lon": 10.686
+    },
+    {
+      "id": "pick-osl-kon-tiki",
+      "title": "Kon-Tiki Museum",
+      "nameLocal": "Kon-Tiki Museet",
+      "category": "museum",
+      "summary": "Thor Heyerdahl's balsa raft and the reed boat Ra II, in a small museum next to the Fram on Bygdøy.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Kon-Tiki Museet, Oslo",
+      "lat": 59.904,
+      "lon": 10.698
+    },
+    {
+      "id": "pick-osl-holmenkollen",
+      "title": "Holmenkollen Ski Jump",
+      "nameLocal": "Holmenkollbakken",
+      "category": "sports_venue",
+      "summary": "The ski jump on the city's forest edge with a ski museum and a platform on top looking down over Oslo and the fjord.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Holmenkollbakken, Oslo",
+      "lat": 59.964,
+      "lon": 10.668
+    },
+    {
+      "id": "pick-osl-city-hall",
+      "title": "Oslo City Hall",
+      "nameLocal": "Oslo rådhus",
+      "category": "landmark",
+      "summary": "The brick hall where the Nobel Peace Prize is awarded, lined with huge murals of Norwegian life; free to enter.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oslo rådhus, Oslo",
+      "lat": 59.912,
+      "lon": 10.734
+    },
+    {
+      "id": "pick-osl-royal-palace",
+      "title": "Royal Palace",
+      "nameLocal": "Det kongelige slott",
+      "category": "castle_palace",
+      "summary": "The king's residence at the top of Karl Johans gate, set in the Palace Park, with a daily changing of the guard.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Det kongelige slott, Oslo",
+      "lat": 59.917,
+      "lon": 10.727
+    },
+    {
+      "id": "pick-osl-ekebergparken",
+      "title": "Ekeberg Sculpture Park",
+      "nameLocal": "Ekebergparken",
+      "category": "park_garden",
+      "summary": "A forested hillside of modern sculpture above Bjørvika, with the view said to have inspired Munch's Scream.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ekebergparken, Oslo",
+      "lat": 59.899,
+      "lon": 10.762
+    },
+    {
+      "id": "pick-osl-hovedoya",
+      "title": "Hovedøya",
+      "category": "nature_spot",
+      "summary": "A green island minutes by public ferry from Aker Brygge, with monastery ruins, meadows and small swimming beaches.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hovedøya, Oslo",
+      "lat": 59.895,
+      "lon": 10.729
+    },
+    {
+      "id": "pick-osl-sognsvann",
+      "title": "Sognsvann",
+      "category": "hike",
+      "summary": "A forest lake at the end of the metro line with a flat 3.3 km loop around the shore and swimming in summer.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sognsvann, Oslo",
+      "lat": 59.973,
+      "lon": 10.731
+    },
+    {
+      "id": "pick-osl-sorenga-sjobad",
+      "title": "Sørenga Seawater Pool",
+      "nameLocal": "Sørenga sjøbad",
+      "category": "beach",
+      "summary": "A free harbour bath on a pier in Bjørvika with a pool, diving board and wooden sunbathing decks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sørenga sjøbad, Oslo",
+      "lat": 59.902,
+      "lon": 10.755
+    },
+    {
+      "id": "pick-osl-fredrikstad",
+      "title": "Fredrikstad Old Town",
+      "nameLocal": "Gamlebyen Fredrikstad",
+      "category": "historic_site",
+      "summary": "Scandinavia's best-preserved fortified town, with star-shaped ramparts and moats, a train ride south of Oslo.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gamlebyen Fredrikstad, Oslo",
+      "lat": 59.205,
+      "lon": 10.957,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-osl-mathallen",
+      "title": "Mathallen Oslo",
+      "category": "street_food",
+      "summary": "A food hall in an old Vulkan factory by the Akerselva river, with Norwegian cheese, fish and small restaurants.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mathallen Oslo, Oslo",
+      "lat": 59.922,
+      "lon": 10.752
+    },
+    {
+      "id": "pick-osl-tim-wendelboe",
+      "title": "Tim Wendelboe",
+      "category": "cafe",
+      "summary": "A small roastery café on Grünerløkka run by a world barista champion, known for light Nordic-roast filter coffee.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tim Wendelboe, Oslo",
+      "lat": 59.923,
+      "lon": 10.755
+    },
+    {
+      "id": "pick-osl-olympen",
+      "title": "Olympen",
+      "category": "bar",
+      "summary": "A big Grønland beer hall and brasserie dating to 1892, with murals of old Oslo and a long list of Norwegian beers.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Olympen, Oslo",
+      "lat": 59.912,
+      "lon": 10.761
+    },
+    {
+      "id": "pick-osl-grunerlokka",
+      "title": "Grünerløkka",
+      "category": "nightlife",
+      "summary": "A former working-class quarter of bars, cafés and vintage shops along Thorvald Meyers gate, busiest on weekend nights.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Grünerløkka, Oslo",
+      "lat": 59.923,
+      "lon": 10.759
+    },
+    {
+      "id": "pick-osl-aker-brygge",
+      "title": "Aker Brygge",
+      "category": "shopping",
+      "summary": "A converted shipyard waterfront of shops and restaurants that runs on to the Tjuvholmen boardwalk and Astrup Fearnley.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Aker Brygge, Oslo",
+      "lat": 59.91,
+      "lon": 10.727
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-osl-sentrum",
+      "name": "Sentrum",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 59.913,
+      "lon": 10.745
+    },
+    {
+      "id": "area-osl-grunerlokka",
+      "name": "Grünerløkka",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 59.923,
+      "lon": 10.759
+    },
+    {
+      "id": "area-osl-frogner",
+      "name": "Frogner",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 59.92,
+      "lon": 10.71
+    },
+    {
+      "id": "area-osl-bjorvika",
+      "name": "Bjørvika",
+      "vibes": [
+        "culture",
+        "transit"
+      ],
+      "lat": 59.906,
+      "lon": 10.755
+    }
+  ]
+}

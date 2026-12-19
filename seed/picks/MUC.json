@@ -1,0 +1,486 @@
+{
+  "city": "MUC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-muc-marienplatz",
+      "title": "Marienplatz and New Town Hall",
+      "nameLocal": "Neues Rathaus",
+      "category": "landmark",
+      "summary": "The old-town square under the neo-Gothic New Town Hall, whose Glockenspiel figures dance in the tower late each morning.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marienplatz and New Town Hall, Munich",
+      "lat": 48.137,
+      "lon": 11.576
+    },
+    {
+      "id": "pick-muc-frauenkirche",
+      "title": "Frauenkirche",
+      "nameLocal": "Frauenkirche",
+      "category": "place_of_worship",
+      "summary": "The twin onion-domed brick cathedral that defines the skyline; look for the devil's footprint stamped by the entrance.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Frauenkirche, Munich",
+      "lat": 48.139,
+      "lon": 11.574
+    },
+    {
+      "id": "pick-muc-residenz",
+      "title": "Munich Residence",
+      "nameLocal": "Residenz München",
+      "category": "castle_palace",
+      "summary": "Seat of the Wittelsbach rulers for four centuries, with the vast Renaissance Antiquarium and the treasury's crowns and jewels.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Munich Residence, Munich",
+      "lat": 48.141,
+      "lon": 11.579
+    },
+    {
+      "id": "pick-muc-alte-pinakothek",
+      "title": "Alte Pinakothek",
+      "nameLocal": "Alte Pinakothek",
+      "category": "museum",
+      "summary": "One of the world's great Old Master galleries, strong on Dürer, Rubens and Rembrandt; Sunday entry costs one euro.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Alte Pinakothek, Munich",
+      "lat": 48.148,
+      "lon": 11.57
+    },
+    {
+      "id": "pick-muc-pinakothek-der-moderne",
+      "title": "Pinakothek der Moderne",
+      "nameLocal": "Pinakothek der Moderne",
+      "category": "museum",
+      "summary": "Four museums under one rotunda: 20th-century art, architecture, design and works on paper, across from the Alte Pinakothek.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Pinakothek der Moderne, Munich",
+      "lat": 48.147,
+      "lon": 11.572
+    },
+    {
+      "id": "pick-muc-deutsches-museum",
+      "title": "Deutsches Museum",
+      "nameLocal": "Deutsches Museum",
+      "category": "science_tech",
+      "summary": "A huge science and technology museum on an Isar island, with aircraft, mine tunnels, ships and high-voltage demonstrations.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Deutsches Museum, Munich",
+      "lat": 48.13,
+      "lon": 11.583
+    },
+    {
+      "id": "pick-muc-bmw-welt",
+      "title": "BMW Welt and BMW Museum",
+      "nameLocal": "BMW Welt",
+      "category": "museum",
+      "summary": "BMW's showroom is free to wander, and the bowl-shaped museum next door walks through a century of cars and motorbikes.",
+      "durationMin": 150,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "BMW Welt and BMW Museum, Munich",
+      "lat": 48.177,
+      "lon": 11.556
+    },
+    {
+      "id": "pick-muc-asamkirche",
+      "title": "Asam Church",
+      "nameLocal": "Asamkirche",
+      "category": "place_of_worship",
+      "summary": "A tiny late-baroque church on Sendlinger Straße, built by the Asam brothers and covered floor to ceiling in gilt and stucco.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Asam Church, Munich",
+      "lat": 48.135,
+      "lon": 11.57
+    },
+    {
+      "id": "pick-muc-staatsoper",
+      "title": "Bavarian State Opera",
+      "nameLocal": "Bayerische Staatsoper",
+      "category": "performance",
+      "summary": "The National Theatre on Max-Joseph-Platz hosts one of Europe's leading opera houses; standing tickets go on sale on the day.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bavarian State Opera, Munich",
+      "lat": 48.139,
+      "lon": 11.58
+    },
+    {
+      "id": "pick-muc-dachau-memorial",
+      "title": "Dachau Concentration Camp Memorial Site",
+      "nameLocal": "KZ-Gedenkstätte Dachau",
+      "category": "monument",
+      "summary": "The first Nazi concentration camp, now a memorial with the original gatehouse and museum; S2 to Dachau then bus 726.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dachau Concentration Camp Memorial Site, Munich",
+      "lat": 48.27,
+      "lon": 11.468
+    },
+    {
+      "id": "pick-muc-englischer-garten",
+      "title": "English Garden",
+      "nameLocal": "Englischer Garten",
+      "category": "park_garden",
+      "summary": "A city park bigger than Central Park, with meadows, streams, beer gardens and the view of the towers from the Monopteros temple.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "English Garden, Munich",
+      "lat": 48.152,
+      "lon": 11.592
+    },
+    {
+      "id": "pick-muc-olympiapark",
+      "title": "Olympic Park",
+      "nameLocal": "Olympiapark",
+      "category": "park_garden",
+      "summary": "The 1972 Olympic grounds under Frei Otto's tent roofs; climb the grassy Olympiaberg at sunset for views to the Alps.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Olympic Park, Munich",
+      "lat": 48.173,
+      "lon": 11.55
+    },
+    {
+      "id": "pick-muc-flaucher",
+      "title": "Flaucher",
+      "nameLocal": "Flaucher",
+      "category": "park_garden",
+      "summary": "Gravel banks and islands on the Isar south of the centre where locals barbecue, swim and paddle on summer evenings.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Flaucher, Munich",
+      "lat": 48.108,
+      "lon": 11.556
+    },
+    {
+      "id": "pick-muc-viktualienmarkt",
+      "title": "Viktualienmarkt",
+      "nameLocal": "Viktualienmarkt",
+      "category": "market",
+      "summary": "The open-air food market behind Marienplatz since 1807, with butchers, cheese stalls, juice bars and a maypole beer garden.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Viktualienmarkt, Munich",
+      "lat": 48.135,
+      "lon": 11.576
+    },
+    {
+      "id": "pick-muc-hofbraeuhaus",
+      "title": "Hofbräuhaus",
+      "nameLocal": "Hofbräuhaus München",
+      "category": "bar",
+      "summary": "The royal brewery's vaulted beer hall, founded in 1589: litre steins, an oompah band and long shared tables.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Hofbräuhaus, Munich",
+      "lat": 48.138,
+      "lon": 11.58
+    },
+    {
+      "id": "pick-muc-augustiner-keller",
+      "title": "Augustiner-Keller",
+      "nameLocal": "Augustiner-Keller",
+      "category": "bar",
+      "summary": "A chestnut-shaded beer garden near the main station serving Augustiner from wooden barrels; bring your own food if you like.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Augustiner-Keller, Munich",
+      "lat": 48.144,
+      "lon": 11.55
+    },
+    {
+      "id": "pick-muc-chinesischer-turm",
+      "title": "Chinese Tower Beer Garden",
+      "nameLocal": "Chinesischer Turm",
+      "category": "bar",
+      "summary": "A beer garden for 7,000 around a pagoda in the English Garden, with a brass band on the tower's balconies on weekends.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chinese Tower Beer Garden, Munich",
+      "lat": 48.153,
+      "lon": 11.592
+    },
+    {
+      "id": "pick-muc-weisses-brauhaus",
+      "title": "Schneider Bräuhaus",
+      "nameLocal": "Weisses Bräuhaus",
+      "category": "restaurant",
+      "summary": "The Schneider wheat-beer hall on Tal, a classic place for a late-morning Weißwurst with sweet mustard and a pretzel.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Schneider Bräuhaus, Munich",
+      "lat": 48.137,
+      "lon": 11.579
+    },
+    {
+      "id": "pick-muc-dallmayr",
+      "title": "Dallmayr",
+      "nameLocal": "Dallmayr Delikatessenhaus",
+      "category": "shopping",
+      "summary": "A grand delicatessen near Marienplatz since the 18th century, known for its coffee counter, chocolates and fine-food halls.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Dallmayr, Munich",
+      "lat": 48.139,
+      "lon": 11.578
+    },
+    {
+      "id": "pick-muc-paulaner-nockherberg",
+      "title": "Paulaner am Nockherberg",
+      "nameLocal": "Paulaner am Nockherberg",
+      "category": "bar",
+      "summary": "Paulaner's beer garden and brewpub on the hill above the Au, home to the spring strong-beer festival in March.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Paulaner am Nockherberg, Munich",
+      "lat": 48.124,
+      "lon": 11.581
+    },
+    {
+      "id": "pick-muc-muellersches-volksbad",
+      "title": "Müller'sches Volksbad",
+      "nameLocal": "Müller'sches Volksbad",
+      "category": "onsen_spa",
+      "summary": "An art nouveau bathhouse on the Isar from 1901, with vaulted pools and a Roman-Irish sauna under a domed ceiling.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Müller'sches Volksbad, Munich",
+      "lat": 48.132,
+      "lon": 11.59
+    },
+    {
+      "id": "pick-muc-allianz-arena",
+      "title": "Allianz Arena",
+      "nameLocal": "Allianz Arena",
+      "category": "sports_venue",
+      "summary": "Bayern Munich's inflatable-panel stadium that glows red on match nights; stadium tours and the club museum run most days.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Allianz Arena, Munich",
+      "lat": 48.219,
+      "lon": 11.625
+    },
+    {
+      "id": "pick-muc-lake-starnberg",
+      "title": "Lake Starnberg",
+      "nameLocal": "Starnberger See",
+      "category": "nature_spot",
+      "summary": "A large Alpine-foothill lake half an hour away on the S6; take a paddle steamer or walk the promenade with mountain views.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Starnberg, Starnberg",
+      "dayTrip": true,
+      "lat": 48.0,
+      "lon": 11.341
+    },
+    {
+      "id": "pick-muc-neuschwanstein",
+      "title": "Neuschwanstein Castle",
+      "nameLocal": "Schloss Neuschwanstein",
+      "category": "castle_palace",
+      "summary": "Ludwig II's fairy-tale castle above Hohenschwangau, two hours by train and bus; tours need a timed ticket booked online.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Neuschwanstein Castle, Schwangau",
+      "dayTrip": true,
+      "lat": 47.558,
+      "lon": 10.75
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-muc-altstadt",
+      "name": "Altstadt",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": 48.137,
+      "lon": 11.575
+    },
+    {
+      "id": "area-muc-maxvorstadt",
+      "name": "Maxvorstadt",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 48.15,
+      "lon": 11.57
+    },
+    {
+      "id": "area-muc-glockenbachviertel",
+      "name": "Glockenbachviertel",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 48.13,
+      "lon": 11.57
+    },
+    {
+      "id": "area-muc-schwabing",
+      "name": "Schwabing",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 48.16,
+      "lon": 11.585
+    },
+    {
+      "id": "area-muc-haidhausen",
+      "name": "Haidhausen",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 48.13,
+      "lon": 11.595
+    }
+  ]
+}

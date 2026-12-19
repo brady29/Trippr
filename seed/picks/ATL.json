@@ -1,0 +1,718 @@
+{
+  "city": "ATL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-atl-mlk-historical-park",
+      "title": "Martin Luther King Jr. National Historical Park",
+      "category": "historic_site",
+      "summary": "King's birth home, Ebenezer Baptist Church and his tomb along Auburn Avenue; birth-home tours are booked on the day.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Martin Luther King Jr. National Historical Park, Atlanta",
+      "lat": 33.75658,
+      "lon": -84.37329,
+      "verified": {
+        "source": "overture",
+        "id": "8d6bd89a-962a-4933-8f55-cce45a2b48a6",
+        "name": "Martin Luther King, Jr. National Historical Park",
+        "distanceM": 178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.755,
+        "authorLon": -84.373
+      }
+    },
+    {
+      "id": "pick-atl-civil-and-human-rights",
+      "title": "National Center for Civil and Human Rights",
+      "category": "museum",
+      "summary": "Moving galleries on the US civil rights movement and global human rights, including a lunch-counter sit-in simulation.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "National Center for Civil and Human Rights, Atlanta",
+      "lat": 33.76402,
+      "lon": -84.39308,
+      "verified": {
+        "source": "overture",
+        "id": "391659c8-53aa-44b8-aaf4-c2fe42e90c09",
+        "name": "National Center for Civil and Human Rights",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.764,
+        "authorLon": -84.394
+      }
+    },
+    {
+      "id": "pick-atl-georgia-aquarium",
+      "title": "Georgia Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "One of the largest aquariums anywhere, with whale sharks and manta rays in a huge tank viewed through a long tunnel.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 70,
+      "mapsQuery": "Georgia Aquarium, Atlanta",
+      "lat": 33.76343,
+      "lon": -84.39507,
+      "verified": {
+        "source": "overture",
+        "id": "c90b729f-9bc7-4798-a034-945795e8ba4d",
+        "name": "Georgia Aquarium",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.763,
+        "authorLon": -84.395
+      }
+    },
+    {
+      "id": "pick-atl-world-of-coca-cola",
+      "title": "World of Coca-Cola",
+      "category": "museum",
+      "summary": "Brand museum on Coke's Atlanta history, ending in a tasting room of dozens of soft drinks from around the world.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "World of Coca-Cola, Atlanta",
+      "lat": 33.76253,
+      "lon": -84.39248,
+      "verified": {
+        "source": "overture",
+        "id": "84b4ca55-0a46-4e27-840f-d3f8481de672",
+        "name": "World of Coca-Cola",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.763,
+        "authorLon": -84.393
+      }
+    },
+    {
+      "id": "pick-atl-centennial-olympic-park",
+      "title": "Centennial Olympic Park",
+      "category": "park_garden",
+      "summary": "Park built for the 1996 Olympics, with the Fountain of Rings splash fountain and the main attractions on its edge.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Centennial Olympic Park, Atlanta",
+      "lat": 33.76043,
+      "lon": -84.39316,
+      "verified": {
+        "source": "overture",
+        "id": "06aec036-07b7-4295-8a67-7c72540de781",
+        "name": "Centennial Olympic Park",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.76,
+        "authorLon": -84.393
+      }
+    },
+    {
+      "id": "pick-atl-high-museum-of-art",
+      "title": "High Museum of Art",
+      "category": "museum",
+      "summary": "Bright white Richard Meier building in Midtown with strong folk, self-taught and Southern art collections.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "High Museum of Art, Atlanta",
+      "lat": 33.7901,
+      "lon": -84.3857,
+      "verified": {
+        "source": "overture",
+        "id": "f4e47e31-24ef-46af-a5fd-76673ec5aabb",
+        "name": "High Museum of Art",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.79,
+        "authorLon": -84.385
+      }
+    },
+    {
+      "id": "pick-atl-center-for-puppetry-arts",
+      "title": "Center for Puppetry Arts",
+      "category": "museum",
+      "summary": "Puppetry museum with a Jim Henson collection of Muppets, plus puppet shows for children and adults.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Center for Puppetry Arts, Atlanta",
+      "lat": 33.79287,
+      "lon": -84.38987,
+      "verified": {
+        "source": "overture",
+        "id": "716ae506-22da-4a39-8035-1398cff91fab",
+        "name": "Center for Puppetry Arts",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.793,
+        "authorLon": -84.39
+      }
+    },
+    {
+      "id": "pick-atl-carter-library",
+      "title": "Jimmy Carter Presidential Library and Museum",
+      "category": "museum",
+      "summary": "Museum of the Carter presidency and his later peace work, set in quiet gardens with a skyline view.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Jimmy Carter Presidential Library and Museum, Atlanta",
+      "lat": 33.76634,
+      "lon": -84.35619,
+      "verified": {
+        "source": "overture",
+        "id": "0443783d-6317-4e47-8059-aac1e41d9dc4",
+        "name": "Jimmy Carter Presidential Library",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.767,
+        "authorLon": -84.356
+      }
+    },
+    {
+      "id": "pick-atl-fernbank-museum",
+      "title": "Fernbank Museum",
+      "category": "science_tech",
+      "summary": "Natural history museum with huge dinosaur skeletons in its atrium and treetop walkways in its old-growth forest.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Fernbank Museum, Atlanta",
+      "lat": 33.77394,
+      "lon": -84.32799,
+      "verified": {
+        "source": "overture",
+        "id": "720c9899-93b1-4858-9325-60f870c46a6b",
+        "name": "Fernbank Museum",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.773,
+        "authorLon": -84.328
+      }
+    },
+    {
+      "id": "pick-atl-oakland-cemetery",
+      "title": "Oakland Cemetery",
+      "category": "historic_site",
+      "summary": "Victorian garden cemetery of mausoleums, oaks and the graves of Margaret Mitchell and golfer Bobby Jones.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Oakland Cemetery, Atlanta",
+      "lat": 33.74824,
+      "lon": -84.37196,
+      "verified": {
+        "source": "overture",
+        "id": "e2195e52-cd02-4cfd-bc23-4cc92aa11ade",
+        "name": "Oakland Cemetery",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.749,
+        "authorLon": -84.372
+      }
+    },
+    {
+      "id": "pick-atl-fox-theatre",
+      "title": "Fox Theatre",
+      "category": "performance",
+      "summary": "Ornate 1929 movie palace with Moorish courtyards and a starry ceiling, now staging Broadway tours and concerts.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Fox Theatre, Atlanta",
+      "lat": 33.7726,
+      "lon": -84.38541,
+      "verified": {
+        "source": "overture",
+        "id": "98145bfd-5a64-4657-ab63-83c0fc4517cf",
+        "name": "Fox Theatre",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.773,
+        "authorLon": -84.386
+      }
+    },
+    {
+      "id": "pick-atl-beltline-eastside-trail",
+      "title": "Atlanta BeltLine Eastside Trail",
+      "category": "hike",
+      "summary": "Paved trail on a former rail line, lined with murals and leading past breweries from Piedmont Park to Inman Park.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Atlanta BeltLine Eastside Trail, Atlanta",
+      "lat": 33.78193,
+      "lon": -84.36848,
+      "verified": {
+        "source": "overture",
+        "id": "7c225309-43b3-45a6-913a-89b65715d6d4",
+        "name": "The Atlanta Beltline Eastside Trail",
+        "distanceM": 1420,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.77,
+        "authorLon": -84.363
+      }
+    },
+    {
+      "id": "pick-atl-piedmont-park",
+      "title": "Piedmont Park",
+      "category": "park_garden",
+      "summary": "Midtown's large park with lawns, a lake and the best view of the skyline across Lake Clara Meer.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piedmont Park, Atlanta",
+      "lat": 33.78395,
+      "lon": -84.38039,
+      "verified": {
+        "source": "overture",
+        "id": "9b9f6c7f-54f1-4de0-850c-92d919da38ca",
+        "name": "Piedmont House",
+        "distanceM": 633,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.786,
+        "authorLon": -84.374
+      }
+    },
+    {
+      "id": "pick-atl-atlanta-botanical-garden",
+      "title": "Atlanta Botanical Garden",
+      "category": "park_garden",
+      "summary": "Gardens beside Piedmont Park with a canopy walk through the treetops, an orchid house and big seasonal installations.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 35,
+      "mapsQuery": "Atlanta Botanical Garden, Atlanta",
+      "lat": 33.7899,
+      "lon": -84.37257,
+      "verified": {
+        "source": "overture",
+        "id": "5411c0ac-6663-4bc3-9ddf-d7b3616b0678",
+        "name": "Atlanta Botanical Garden",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.79,
+        "authorLon": -84.373
+      }
+    },
+    {
+      "id": "pick-atl-stone-mountain",
+      "title": "Stone Mountain Park",
+      "category": "nature_spot",
+      "summary": "Huge granite dome east of the city; hike or take the cable car up for the view, past the carved Confederate relief.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Stone Mountain Park, Atlanta",
+      "lat": 33.80521,
+      "lon": -84.14516,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "bddbf85a-02c1-4c3f-8894-46a9a79ba4a4",
+        "name": "Stone Mountain Park",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.806,
+        "authorLon": -84.145
+      }
+    },
+    {
+      "id": "pick-atl-chattahoochee-cochran-shoals",
+      "title": "Cochran Shoals",
+      "category": "hike",
+      "summary": "Flat riverside trail in the Chattahoochee River National Recreation Area, popular for walking, running and tubing.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cochran Shoals, Atlanta",
+      "lat": 33.90297,
+      "lon": -84.44473,
+      "verified": {
+        "source": "overture",
+        "id": "fa2382cf-a64e-4e1e-a9aa-e428e6e24f19",
+        "name": "Cochran Shoals",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.902,
+        "authorLon": -84.444
+      }
+    },
+    {
+      "id": "pick-atl-ponce-city-market",
+      "title": "Ponce City Market",
+      "category": "street_food",
+      "summary": "Former Sears warehouse turned food hall and shops on the BeltLine, with a rooftop of fairground games and views.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "Ponce City Market, Atlanta",
+      "lat": 33.77231,
+      "lon": -84.36581,
+      "verified": {
+        "source": "overture",
+        "id": "f8980354-306e-4501-afdd-b551328d830d",
+        "name": "Ponce City Market",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.772,
+        "authorLon": -84.365
+      }
+    },
+    {
+      "id": "pick-atl-krog-street-market",
+      "title": "Krog Street Market",
+      "category": "street_food",
+      "summary": "Smaller food hall in a 1920s warehouse in Inman Park, a short walk off the BeltLine, with Southern and global stalls.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Krog Street Market, Atlanta",
+      "lat": 33.75692,
+      "lon": -84.36417,
+      "verified": {
+        "source": "overture",
+        "id": "f35ea85c-3a36-402c-b295-9bd9ad650057",
+        "name": "Krog Street Market",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.757,
+        "authorLon": -84.364
+      }
+    },
+    {
+      "id": "pick-atl-sweet-auburn-curb-market",
+      "title": "Sweet Auburn Curb Market",
+      "category": "market",
+      "summary": "Downtown municipal market since 1918 with butchers, produce stalls and small counters selling lunch.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sweet Auburn Curb Market, Atlanta",
+      "lat": 33.75403,
+      "lon": -84.37986,
+      "verified": {
+        "source": "overture",
+        "id": "21822c36-39e9-4ebc-8534-0086b48f1c31",
+        "name": "Sweet Auburn Curb Market",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.754,
+        "authorLon": -84.38
+      }
+    },
+    {
+      "id": "pick-atl-buford-highway-farmers-market",
+      "title": "Buford Highway Farmers Market",
+      "category": "market",
+      "summary": "Huge international grocery on the Buford Highway corridor, a strip famous for Korean, Vietnamese and Mexican food.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Buford Highway Farmers Market, Atlanta",
+      "lat": 33.877,
+      "lon": -84.289,
+      "verified": null
+    },
+    {
+      "id": "pick-atl-the-varsity",
+      "title": "The Varsity",
+      "category": "restaurant",
+      "summary": "Huge drive-in since 1928 by Georgia Tech, where the counter calls out What'll ya have? for chili dogs and frosted oranges.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "The Varsity, Atlanta",
+      "lat": 33.77157,
+      "lon": -84.38932,
+      "verified": {
+        "source": "overture",
+        "id": "9b2cf693-b92e-4f38-8849-7560765369fa",
+        "name": "The Varsity",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.772,
+        "authorLon": -84.389
+      }
+    },
+    {
+      "id": "pick-atl-mary-macs-tea-room",
+      "title": "Mary Mac's Tea Room",
+      "category": "restaurant",
+      "summary": "Southern dining rooms since 1945 serving fried chicken, collards and pot likker with cornbread to first-timers.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mary Mac's Tea Room, Atlanta",
+      "lat": 33.7728,
+      "lon": -84.37985,
+      "verified": {
+        "source": "overture",
+        "id": "6d679316-a2a3-4aee-92bf-5bb9b334adb8",
+        "name": "Mary Mac's Tea Room",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.772,
+        "authorLon": -84.38
+      }
+    },
+    {
+      "id": "pick-atl-mercedes-benz-stadium",
+      "title": "Mercedes-Benz Stadium",
+      "category": "sports_venue",
+      "summary": "Home of the Falcons and Atlanta United, with a camera-shutter roof and famously cheap stadium food.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercedes-Benz Stadium, Atlanta",
+      "lat": 33.75459,
+      "lon": -84.40179,
+      "verified": {
+        "source": "overture",
+        "id": "a1967a93-e26f-4a1e-8fe7-3b2141342803",
+        "name": "Mercedes-benz Stadium",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.755,
+        "authorLon": -84.401
+      }
+    },
+    {
+      "id": "pick-atl-little-five-points",
+      "title": "Little Five Points",
+      "category": "shopping",
+      "summary": "Bohemian crossroads of vintage stores, record shops, bars and the giant skull doorway of the Vortex burger bar.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Little Five Points, Atlanta",
+      "lat": 33.7624,
+      "lon": -84.34882,
+      "verified": {
+        "source": "overture",
+        "id": "28805588-4b85-416f-a131-4d01a1bf6721",
+        "name": "Little Five Points",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.764,
+        "authorLon": -84.349
+      }
+    },
+    {
+      "id": "pick-atl-edgewood-avenue",
+      "title": "Edgewood Avenue",
+      "category": "nightlife",
+      "summary": "Strip of dive bars, cocktail bars and dance spots near Sweet Auburn, busiest late on weekend nights.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Edgewood Avenue, Atlanta",
+      "lat": 33.75443,
+      "lon": -84.37452,
+      "verified": {
+        "source": "overture",
+        "id": "ff2ffc26-47eb-4359-810c-335e1f25eb6d",
+        "name": "Edgewood Avenue Atlanta",
+        "distanceM": 234,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 33.754,
+        "authorLon": -84.377
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-atl-midtown",
+      "name": "Midtown",
+      "vibes": [
+        "central",
+        "culture",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 33.781,
+      "lon": -84.384
+    },
+    {
+      "id": "area-atl-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 33.756,
+      "lon": -84.39
+    },
+    {
+      "id": "area-atl-inman-park",
+      "name": "Old Fourth Ward and Inman Park",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 33.762,
+      "lon": -84.362
+    },
+    {
+      "id": "area-atl-virginia-highland",
+      "name": "Virginia-Highland",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 33.781,
+      "lon": -84.353
+    },
+    {
+      "id": "area-atl-buckhead",
+      "name": "Buckhead",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 33.848,
+      "lon": -84.373
+    }
+  ]
+}

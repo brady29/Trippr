@@ -1,0 +1,456 @@
+{
+  "city": "BFB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bfb-belfry",
+      "title": "Markt and the Belfry",
+      "nameLocal": "Belfort",
+      "category": "landmark",
+      "summary": "A medieval bell tower over the Markt square; climb 366 steps past the carillon for the view over the rooftops.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Belfort, Bruges",
+      "lat": 51.2085,
+      "lon": 3.2248,
+      "verified": null
+    },
+    {
+      "id": "pick-bfb-holy-blood",
+      "title": "Basilica of the Holy Blood",
+      "nameLocal": "Heilig-Bloedbasiliek",
+      "category": "place_of_worship",
+      "summary": "A chapel on the Burg square holding a relic of Christ's blood, with a dark Romanesque lower chapel.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heilig-Bloedbasiliek, Bruges",
+      "lat": 51.20813,
+      "lon": 3.22654,
+      "verified": {
+        "source": "overture",
+        "id": "fefac577-adea-47a8-a282-1407d8bd1fda",
+        "name": "Basilica of the Holy Blood",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.208,
+        "authorLon": 3.2275
+      }
+    },
+    {
+      "id": "pick-bfb-groeninge",
+      "title": "Groeninge Museum",
+      "nameLocal": "Groeningemuseum",
+      "category": "museum",
+      "summary": "Flemish Primitives including Jan van Eyck's Madonna with Canon van der Paele and works by Memling.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Groeningemuseum, Bruges",
+      "lat": 51.20525,
+      "lon": 3.22643,
+      "verified": {
+        "source": "overture",
+        "id": "a514a8b9-9d6c-4b21-a4d9-74c0bc509031",
+        "name": "Groeninge Museum",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2055,
+        "authorLon": 3.227
+      }
+    },
+    {
+      "id": "pick-bfb-church-of-our-lady",
+      "title": "Church of Our Lady",
+      "nameLocal": "Onze-Lieve-Vrouwekerk",
+      "category": "place_of_worship",
+      "summary": "A Gothic church with a 115 m brick tower and Michelangelo's marble Madonna and Child.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Onze-Lieve-Vrouwekerk, Bruges",
+      "lat": 51.20477,
+      "lon": 3.22472,
+      "verified": {
+        "source": "overture",
+        "id": "a08fb661-5668-41a9-89bd-e446c19814dd",
+        "name": "Onze-Lieve-Vrouwekerk Museum",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.205,
+        "authorLon": 3.2245
+      }
+    },
+    {
+      "id": "pick-bfb-st-johns-hospital",
+      "title": "St. John's Hospital",
+      "nameLocal": "Sint-Janshospitaal",
+      "category": "museum",
+      "summary": "One of Europe's oldest hospital buildings, with paintings by Hans Memling and an apothecary.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Sint-Janshospitaal, Bruges",
+      "lat": 51.20387,
+      "lon": 3.22345,
+      "verified": {
+        "source": "overture",
+        "id": "91143b5c-0a34-41af-b40d-f308f2c4ff07",
+        "name": "Sint-Jans Hospitaalmuseum",
+        "distanceM": 70,
+        "score": 0.813,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2045,
+        "authorLon": 3.2235
+      }
+    },
+    {
+      "id": "pick-bfb-st-salvator",
+      "title": "St. Salvator's Cathedral",
+      "nameLocal": "Sint-Salvatorskathedraal",
+      "category": "place_of_worship",
+      "summary": "The city's oldest parish church and now its cathedral, with a treasury and large tapestries.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sint-Salvatorskathedraal, Bruges",
+      "lat": 51.2056,
+      "lon": 3.22158,
+      "verified": {
+        "source": "overture",
+        "id": "249d59c4-286d-458e-a372-d2b94b7ad7e5",
+        "name": "Sint-Salvatorskathedraal",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2052,
+        "authorLon": 3.221
+      }
+    },
+    {
+      "id": "pick-bfb-begijnhof",
+      "title": "Begijnhof",
+      "nameLocal": "Prinselijk Begijnhof Ten Wijngaarde",
+      "category": "historic_site",
+      "summary": "A quiet walled courtyard of whitewashed houses and a church, still home to Benedictine nuns.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Prinselijk Begijnhof Ten Wijngaarde, Bruges",
+      "lat": 51.2,
+      "lon": 3.225,
+      "verified": null
+    },
+    {
+      "id": "pick-bfb-minnewater",
+      "title": "Minnewater",
+      "category": "park_garden",
+      "summary": "A lake bordered by a park and a fortified gate, at the south end of the old town near the Begijnhof.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Minnewater, Bruges",
+      "lat": 51.19952,
+      "lon": 3.2253,
+      "verified": {
+        "source": "overture",
+        "id": "404dc41d-cb00-42fc-baeb-c131fd3926b4",
+        "name": "Minnewater Park",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.1985,
+        "authorLon": 3.2265
+      }
+    },
+    {
+      "id": "pick-bfb-rozenhoedkaai",
+      "title": "Rozenhoedkaai",
+      "category": "viewpoint",
+      "summary": "The canal quay with the classic view of the belfry over old houses; canal boat tours leave from jetties nearby.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Rozenhoedkaai, Bruges",
+      "lat": 51.2065,
+      "lon": 3.2275,
+      "verified": null
+    },
+    {
+      "id": "pick-bfb-windmills",
+      "title": "Sint-Janshuismolen and the Kruisvest Windmills",
+      "nameLocal": "Sint-Janshuismolen",
+      "category": "landmark",
+      "summary": "A line of windmills on the ramparts at the east of the old town; Sint-Janshuismolen still grinds and can be visited.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Sint-Janshuismolen, Bruges",
+      "lat": 51.21539,
+      "lon": 3.23807,
+      "verified": {
+        "source": "overture",
+        "id": "7fe12fb1-0288-472b-aa2a-9069116b8442",
+        "name": "Sint-Janshuismolen",
+        "distanceM": 300,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2135,
+        "authorLon": 3.235
+      }
+    },
+    {
+      "id": "pick-bfb-astridpark",
+      "title": "Koningin Astridpark",
+      "category": "park_garden",
+      "summary": "A small park with a bandstand and pond, popular with locals and quieter than the old town squares.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Koningin Astridpark, Bruges",
+      "lat": 51.20612,
+      "lon": 3.23123,
+      "verified": {
+        "source": "overture",
+        "id": "ca1d72c6-ccce-42e4-9aaa-bcc863ce1099",
+        "name": "Koningin Astridpark",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2045,
+        "authorLon": 3.231
+      }
+    },
+    {
+      "id": "pick-bfb-choco-story",
+      "title": "Choco-Story",
+      "category": "museum",
+      "summary": "A museum of the history of chocolate from Maya cacao to Belgian pralines, with a tasting at the end.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Choco-Story, Bruges",
+      "lat": 51.21078,
+      "lon": 3.22628,
+      "verified": {
+        "source": "overture",
+        "id": "f3514e75-4ed1-4a8c-8002-57c4a3826830",
+        "name": "Choco-Story",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.21,
+        "authorLon": 3.226
+      }
+    },
+    {
+      "id": "pick-bfb-de-halve-maan",
+      "title": "De Halve Maan Brewery",
+      "nameLocal": "Brouwerij De Halve Maan",
+      "category": "bar",
+      "summary": "A family brewery since 1856 with tours up to the rooftop; its beer flows to the bottling plant by an underground pipeline.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Brouwerij De Halve Maan, Bruges",
+      "lat": 51.2025,
+      "lon": 3.2245,
+      "verified": null
+    },
+    {
+      "id": "pick-bfb-de-garre",
+      "title": "De Garre",
+      "category": "bar",
+      "summary": "A tavern down a narrow alley off Breidelstraat serving its own strong house tripel with a cube of cheese.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "De Garre, Bruges",
+      "lat": 51.20835,
+      "lon": 3.22587,
+      "verified": {
+        "source": "overture",
+        "id": "ca9cf1bf-96f3-4638-9ab8-4975d8bbdbdf",
+        "name": "De Garre",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.2078,
+        "authorLon": 3.2263
+      }
+    },
+    {
+      "id": "pick-bfb-vismarkt",
+      "title": "Vismarkt",
+      "category": "market",
+      "summary": "A colonnaded 19th-century fish market where a few stalls still sell seafood in the mornings, near the canal.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Vismarkt, Bruges",
+      "lat": 51.2068,
+      "lon": 3.2283,
+      "verified": null
+    },
+    {
+      "id": "pick-bfb-damme",
+      "title": "Damme",
+      "category": "historic_site",
+      "summary": "A small medieval town 7 km away along a tree-lined canal; cycle out or take the paddle steamer in summer.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Damme",
+      "dayTrip": true,
+      "lat": 51.25191,
+      "lon": 3.28244,
+      "verified": {
+        "source": "overture",
+        "id": "221542eb-400d-4db2-93a7-44747e607c19",
+        "name": "Damme",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.251,
+        "authorLon": 3.281
+      }
+    },
+    {
+      "id": "pick-bfb-ghent",
+      "title": "Ghent",
+      "category": "historic_site",
+      "summary": "A busier medieval canal city with the Ghent Altarpiece and the Gravensteen castle, 25 minutes by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ghent",
+      "dayTrip": true,
+      "lat": 51.05737,
+      "lon": 3.7274,
+      "verified": {
+        "source": "overture",
+        "id": "7e6eb2e1-7074-4481-a72b-2a4ee980d965",
+        "name": "Ghent",
+        "distanceM": 778,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.0543,
+        "authorLon": 3.7174
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bfb-markt",
+      "name": "Markt and Old Centre",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 51.209,
+      "lon": 3.225
+    },
+    {
+      "id": "area-bfb-sint-anna",
+      "name": "Sint-Anna",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 51.212,
+      "lon": 3.233
+    },
+    {
+      "id": "area-bfb-t-zand",
+      "name": "'t Zand",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 51.204,
+      "lon": 3.218
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+{
+  "city": "EDN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-edn-edinburgh-castle",
+      "title": "Edinburgh Castle",
+      "category": "castle_palace",
+      "summary": "Fortress on an extinct volcano holding the Scottish crown jewels and the Stone of Destiny; the One O'Clock Gun fires daily except Sunday.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Edinburgh Castle, Edinburgh",
+      "lat": 55.94846,
+      "lon": -3.19976,
+      "verified": {
+        "source": "overture",
+        "id": "7d3b0ade-2b1b-438b-a322-d39967580268",
+        "name": "Edinburgh Castle",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.949,
+        "authorLon": -3.201
+      }
+    },
+    {
+      "id": "pick-edn-royal-mile",
+      "title": "Royal Mile",
+      "category": "historic_site",
+      "summary": "The Old Town's spine from castle to palace; duck into the narrow closes off it, such as Advocate's Close, for hidden courtyards.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Royal Mile, Edinburgh",
+      "lat": 55.94973,
+      "lon": -3.18963,
+      "verified": {
+        "source": "overture",
+        "id": "8a3579d6-0fad-436d-9b28-2f7dfa9692a3",
+        "name": "@pizza Royal Mile",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.95,
+        "authorLon": -3.188
+      }
+    },
+    {
+      "id": "pick-edn-holyrood-palace",
+      "title": "Palace of Holyroodhouse",
+      "category": "castle_palace",
+      "summary": "The King's official Scottish residence, with Mary Queen of Scots' chambers and the roofless ruins of Holyrood Abbey.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Palace of Holyroodhouse, Edinburgh",
+      "lat": 55.95274,
+      "lon": -3.1723,
+      "verified": {
+        "source": "overture",
+        "id": "7d54afc1-cc55-4ccb-bbc1-82f6df8d71d0",
+        "name": "Palace of Holyroodhouse",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.953,
+        "authorLon": -3.172
+      }
+    },
+    {
+      "id": "pick-edn-st-giles",
+      "title": "St Giles' Cathedral",
+      "category": "place_of_worship",
+      "summary": "The crowned spire of the Royal Mile, with the carved Thistle Chapel inside; look for the angel playing bagpipes.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St Giles' Cathedral, Edinburgh",
+      "lat": 55.94956,
+      "lon": -3.19095,
+      "verified": {
+        "source": "overture",
+        "id": "c6524ae6-8d4d-419f-92a1-b11ecca2b000",
+        "name": "St Giles' Cathedral",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.95,
+        "authorLon": -3.191
+      }
+    },
+    {
+      "id": "pick-edn-national-museum",
+      "title": "National Museum of Scotland",
+      "category": "museum",
+      "summary": "Scotland's story from the Lewis Chessmen to Dolly the sheep, with a free rooftop terrace looking to the castle.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Museum of Scotland, Edinburgh",
+      "lat": 55.94725,
+      "lon": -3.18932,
+      "verified": {
+        "source": "overture",
+        "id": "0a7a01c2-d5c5-458e-b12f-f84f13b90fae",
+        "name": "National Museum of Scotland",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.947,
+        "authorLon": -3.19
+      }
+    },
+    {
+      "id": "pick-edn-scottish-national-gallery",
+      "title": "Scottish National Gallery",
+      "category": "gallery",
+      "summary": "European and Scottish painting in a temple-like building on the Mound, including Raeburn's Skating Minister.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Scottish National Gallery, Edinburgh",
+      "lat": 55.951,
+      "lon": -3.196,
+      "verified": null
+    },
+    {
+      "id": "pick-edn-greyfriars-kirkyard",
+      "title": "Greyfriars Kirkyard",
+      "category": "historic_site",
+      "summary": "A 17th-century graveyard of elaborate tombs near the statue of the loyal terrier Greyfriars Bobby.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Greyfriars Kirkyard, Edinburgh",
+      "lat": 55.947,
+      "lon": -3.192,
+      "verified": null
+    },
+    {
+      "id": "pick-edn-dean-village",
+      "title": "Dean Village",
+      "category": "historic_site",
+      "summary": "A former milling village in a wooded gorge on the Water of Leith; follow the river walkway on to Stockbridge.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dean Village, Edinburgh",
+      "lat": 55.95124,
+      "lon": -3.21923,
+      "verified": {
+        "source": "overture",
+        "id": "7f7c1ac7-d4c3-4032-933f-aa5f5642c363",
+        "name": "Dean Village Coffee House",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.952,
+        "authorLon": -3.218
+      }
+    },
+    {
+      "id": "pick-edn-camera-obscura",
+      "title": "Camera Obscura and World of Illusions",
+      "category": "museum",
+      "summary": "A Victorian rooftop camera that projects live views of the city, above five floors of optical illusions.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Camera Obscura and World of Illusions, Edinburgh",
+      "lat": 55.94894,
+      "lon": -3.19567,
+      "verified": {
+        "source": "overture",
+        "id": "aae2efb8-92b8-49d2-9cc7-b505e90ac931",
+        "name": "Camera Obscura and World of Illusions",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.949,
+        "authorLon": -3.196
+      }
+    },
+    {
+      "id": "pick-edn-dynamic-earth",
+      "title": "Dynamic Earth",
+      "category": "science_tech",
+      "summary": "Hands-on science centre under a white tent roof below Salisbury Crags, telling Earth's story from the Big Bang to the polar ice.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Dynamic Earth, Edinburgh",
+      "lat": 55.9507,
+      "lon": -3.17458,
+      "verified": {
+        "source": "overture",
+        "id": "89cf7051-e879-40f2-b9e6-402043313cca",
+        "name": "Dynamic Earth",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.951,
+        "authorLon": -3.175
+      }
+    },
+    {
+      "id": "pick-edn-royal-yacht-britannia",
+      "title": "Royal Yacht Britannia",
+      "category": "museum",
+      "summary": "The royal family's floating home for 44 years, moored at Leith; walk the decks, state apartments and engine room.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Royal Yacht Britannia, Edinburgh",
+      "lat": 55.98216,
+      "lon": -3.17718,
+      "verified": {
+        "source": "overture",
+        "id": "0f3138f8-abb8-4690-b364-e9e4f8c4919a",
+        "name": "The Royal Yacht Britannia",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.982,
+        "authorLon": -3.177
+      }
+    },
+    {
+      "id": "pick-edn-arthurs-seat",
+      "title": "Arthur's Seat",
+      "category": "hike",
+      "summary": "The 251 m summit of an extinct volcano inside Holyrood Park, reached by a steep path from the palace in under an hour.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arthur's Seat, Edinburgh",
+      "lat": 55.94406,
+      "lon": -3.16186,
+      "verified": {
+        "source": "overture",
+        "id": "78c067d1-ac28-49a4-9503-fe1e1ce22264",
+        "name": "Arthur's Seat",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.944,
+        "authorLon": -3.162
+      }
+    },
+    {
+      "id": "pick-edn-calton-hill",
+      "title": "Calton Hill",
+      "category": "viewpoint",
+      "summary": "A short climb from Princes Street to unfinished Greek-style monuments and a view down Princes Street; popular at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calton Hill, Edinburgh",
+      "lat": 55.955,
+      "lon": -3.183,
+      "verified": null
+    },
+    {
+      "id": "pick-edn-botanic-garden",
+      "title": "Royal Botanic Garden Edinburgh",
+      "category": "park_garden",
+      "summary": "Seventy acres of gardens with a celebrated rock garden, Chinese hillside and a skyline view from the lawn by the café.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Botanic Garden Edinburgh, Edinburgh",
+      "lat": 55.96505,
+      "lon": -3.20921,
+      "verified": {
+        "source": "overture",
+        "id": "be56709a-2298-445c-81e6-39c0c66d4164",
+        "name": "Royal Botanic Garden Edinburgh",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.965,
+        "authorLon": -3.209
+      }
+    },
+    {
+      "id": "pick-edn-portobello-beach",
+      "title": "Portobello Beach",
+      "category": "beach",
+      "summary": "A long sandy beach with a Victorian promenade, a bus ride from the centre; the restored Turkish baths are on the seafront.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Portobello Beach, Edinburgh",
+      "lat": 55.95512,
+      "lon": -3.11068,
+      "verified": {
+        "source": "overture",
+        "id": "b72c69d0-6545-47c5-8ad9-b0b46a4133bb",
+        "name": "Portobello Beach",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.954,
+        "authorLon": -3.11
+      }
+    },
+    {
+      "id": "pick-edn-rosslyn-chapel",
+      "title": "Rosslyn Chapel",
+      "category": "place_of_worship",
+      "summary": "A 15th-century chapel covered in intricate carvings, from green men to the Apprentice Pillar, made famous by The Da Vinci Code.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Rosslyn Chapel, Roslin",
+      "lat": 55.85541,
+      "lon": -3.16025,
+      "verified": {
+        "source": "overture",
+        "id": "e58dd846-aa6c-45ab-b734-87037ae2c05b",
+        "name": "Rosslyn Chapel",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.855,
+        "authorLon": -3.16
+      }
+    },
+    {
+      "id": "pick-edn-stirling-castle",
+      "title": "Stirling Castle",
+      "category": "castle_palace",
+      "summary": "A clifftop royal castle with restored Renaissance palace rooms, looking out to the Wallace Monument; under an hour by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Stirling Castle, Stirling",
+      "dayTrip": true,
+      "lat": 56.12291,
+      "lon": -3.94556,
+      "verified": {
+        "source": "overture",
+        "id": "9b5fee08-d7b3-4aca-ac2a-e67441a8ac38",
+        "name": "Stirling Castle",
+        "distanceM": 182,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 56.122,
+        "authorLon": -3.948
+      }
+    },
+    {
+      "id": "pick-edn-farmers-market",
+      "title": "Edinburgh Farmers' Market",
+      "category": "market",
+      "summary": "Saturday market on Castle Terrace under the castle rock, with Scottish venison burgers, cheeses and smoked salmon.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Edinburgh Farmers' Market, Edinburgh",
+      "lat": 55.94778,
+      "lon": -3.20323,
+      "verified": {
+        "source": "overture",
+        "id": "3b9da005-3c51-4e37-98ec-6c0549914c33",
+        "name": "Edinburgh Farmers' Market",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.947,
+        "authorLon": -3.204
+      }
+    },
+    {
+      "id": "pick-edn-valvona-crolla",
+      "title": "Valvona & Crolla",
+      "category": "cafe",
+      "summary": "Italian delicatessen and café on Elm Row since 1934, stacked with wine, cheese and cured meats; good for a long lunch.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Valvona & Crolla, Edinburgh",
+      "lat": 55.95889,
+      "lon": -3.18327,
+      "verified": {
+        "source": "overture",
+        "id": "77473e5f-69e3-4997-baea-c37f664a0c31",
+        "name": "Valvona and Crolla",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.958,
+        "authorLon": -3.183
+      }
+    },
+    {
+      "id": "pick-edn-the-witchery",
+      "title": "The Witchery by the Castle",
+      "category": "restaurant",
+      "summary": "Candlelit Gothic dining rooms of oak panelling and tapestries just below the castle gates; reserve well ahead.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Witchery by the Castle, Edinburgh",
+      "lat": 55.949,
+      "lon": -3.197,
+      "verified": null
+    },
+    {
+      "id": "pick-edn-the-shore-leith",
+      "title": "The Shore, Leith",
+      "category": "street_food",
+      "summary": "Leith's old waterfront, lined with seafood bistros and pubs along the Water of Leith; walk here from the centre via Leith Walk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "The Shore, Leith, Edinburgh",
+      "lat": 55.97747,
+      "lon": -3.16908,
+      "verified": {
+        "source": "overture",
+        "id": "6520189a-4228-4f05-9191-329ef24911d4",
+        "name": "The Shore Bar and Restaurant",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.976,
+        "authorLon": -3.17
+      }
+    },
+    {
+      "id": "pick-edn-whisky-experience",
+      "title": "Scotch Whisky Experience",
+      "category": "tour",
+      "summary": "Barrel-ride introduction to whisky regions next to the castle, ending in a vault holding thousands of bottles and a tasting.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Scotch Whisky Experience, Edinburgh",
+      "lat": 55.9488,
+      "lon": -3.19592,
+      "verified": {
+        "source": "overture",
+        "id": "2c2a07c9-071b-41bd-ac71-a5441b56e21f",
+        "name": "The Scotch Whisky Experience",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.949,
+        "authorLon": -3.197
+      }
+    },
+    {
+      "id": "pick-edn-sandy-bells",
+      "title": "Sandy Bell's",
+      "category": "bar",
+      "summary": "A small Forrest Road pub with traditional folk music sessions every night; squeeze in with a pint and listen.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Sandy Bell's, Edinburgh",
+      "lat": 55.94606,
+      "lon": -3.19118,
+      "verified": {
+        "source": "overture",
+        "id": "71471be4-791b-4bbb-b6dc-5290a470f8a0",
+        "name": "Sandy Bell's",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 55.946,
+        "authorLon": -3.191
+      }
+    },
+    {
+      "id": "pick-edn-victoria-street",
+      "title": "Victoria Street",
+      "category": "shopping",
+      "summary": "A curving street of colourful shopfronts leading down to the Grassmarket, with joke shops, cheesemongers and whisky sellers.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Victoria Street, Edinburgh",
+      "lat": 55.94859,
+      "lon": -3.19422,
+      "verified": {
+        "source": "overture",
+        "id": "746600ae-5b57-4536-b610-2a6f15958624",
+        "name": "Oink Victoria Street",
+        "distanceM": 66,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 55.948,
+        "authorLon": -3.194
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-edn-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 55.949,
+      "lon": -3.19
+    },
+    {
+      "id": "area-edn-new-town",
+      "name": "New Town",
+      "vibes": [
+        "central",
+        "food",
+        "quiet"
+      ],
+      "lat": 55.955,
+      "lon": -3.198
+    },
+    {
+      "id": "area-edn-leith",
+      "name": "Leith",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 55.974,
+      "lon": -3.171
+    },
+    {
+      "id": "area-edn-stockbridge",
+      "name": "Stockbridge",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 55.958,
+      "lon": -3.209
+    },
+    {
+      "id": "area-edn-haymarket",
+      "name": "Haymarket and West End",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 55.946,
+      "lon": -3.216
+    }
+  ]
+}

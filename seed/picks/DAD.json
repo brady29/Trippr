@@ -1,0 +1,405 @@
+{
+  "city": "DAD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dad-my-khe-beach",
+      "title": "My Khe Beach",
+      "nameLocal": "Bãi biển Mỹ Khê",
+      "category": "beach",
+      "summary": "A long city beach of fine sand with lifeguards and round basket boats; swim early before the sun gets fierce.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Mỹ Khê, Da Nang",
+      "lat": 16.061,
+      "lon": 108.247
+    },
+    {
+      "id": "pick-dad-dragon-bridge",
+      "title": "Dragon Bridge",
+      "nameLocal": "Cầu Rồng",
+      "category": "landmark",
+      "summary": "A steel dragon spanning the Han River that breathes fire and water at 9 pm on weekend nights; watch from the east bank.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Rồng, Da Nang",
+      "lat": 16.061,
+      "lon": 108.227
+    },
+    {
+      "id": "pick-dad-han-river-bridge",
+      "title": "Han River Bridge",
+      "nameLocal": "Cầu Sông Hàn",
+      "category": "landmark",
+      "summary": "The city's swing bridge, lit at night, which turns sideways late on weekend evenings to let ships pass.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Sông Hàn, Da Nang",
+      "lat": 16.072,
+      "lon": 108.227
+    },
+    {
+      "id": "pick-dad-cham-museum",
+      "title": "Museum of Cham Sculpture",
+      "nameLocal": "Bảo tàng Điêu khắc Chăm",
+      "category": "museum",
+      "summary": "The world's largest collection of Cham sandstone carvings, from dancing apsaras to Shiva and Ganesh, in a 1915 building.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bảo tàng Điêu khắc Chăm, Da Nang",
+      "lat": 16.06,
+      "lon": 108.223
+    },
+    {
+      "id": "pick-dad-da-nang-cathedral",
+      "title": "Da Nang Cathedral",
+      "nameLocal": "Nhà thờ Chính tòa Đà Nẵng",
+      "category": "place_of_worship",
+      "summary": "A pink Gothic-style church from 1923 with a rooster weathervane on its spire, set back from busy Tran Phu Street.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nhà thờ Chính tòa Đà Nẵng, Da Nang",
+      "lat": 16.067,
+      "lon": 108.223
+    },
+    {
+      "id": "pick-dad-marble-mountains",
+      "title": "Marble Mountains",
+      "nameLocal": "Ngũ Hành Sơn",
+      "category": "nature_spot",
+      "summary": "Five marble and limestone hills riddled with caves, pagodas and lookouts; Thuy Son has a lift and the best caves.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Ngũ Hành Sơn, Da Nang",
+      "lat": 16.004,
+      "lon": 108.263
+    },
+    {
+      "id": "pick-dad-linh-ung-pagoda",
+      "title": "Linh Ung Pagoda",
+      "nameLocal": "Chùa Linh Ứng Sơn Trà",
+      "category": "temple_shrine",
+      "summary": "A hillside pagoda on Son Tra with a 67 m white Lady Buddha statue looking out over the bay and the city skyline.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chùa Linh Ứng Sơn Trà, Da Nang",
+      "lat": 16.1,
+      "lon": 108.278
+    },
+    {
+      "id": "pick-dad-son-tra-peninsula",
+      "title": "Son Tra Peninsula",
+      "nameLocal": "Bán đảo Sơn Trà",
+      "category": "nature_spot",
+      "summary": "A forested headland with winding roads, quiet coves and red-shanked douc langurs; go by scooter or with a driver.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bán đảo Sơn Trà, Da Nang",
+      "lat": 16.12,
+      "lon": 108.27
+    },
+    {
+      "id": "pick-dad-hai-van-pass",
+      "title": "Hai Van Pass",
+      "nameLocal": "Đèo Hải Vân",
+      "category": "viewpoint",
+      "summary": "The coastal mountain road north of the city, with sea views at every bend and old fortifications at the summit gate.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Đèo Hải Vân",
+      "lat": 16.196,
+      "lon": 108.132
+    },
+    {
+      "id": "pick-dad-non-nuoc-beach",
+      "title": "Non Nuoc Beach",
+      "nameLocal": "Bãi biển Non Nước",
+      "category": "beach",
+      "summary": "A quieter stretch of sand south of My Khe below the Marble Mountains, lined by resorts with calmer water in summer.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Non Nước, Da Nang",
+      "lat": 16.003,
+      "lon": 108.268
+    },
+    {
+      "id": "pick-dad-han-market",
+      "title": "Han Market",
+      "nameLocal": "Chợ Hàn",
+      "category": "market",
+      "summary": "A two-floor central market for dried squid, coffee and tailor fabrics, with snack stalls selling banh xeo and che.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Hàn, Da Nang",
+      "lat": 16.068,
+      "lon": 108.224
+    },
+    {
+      "id": "pick-dad-con-market",
+      "title": "Con Market",
+      "nameLocal": "Chợ Cồn",
+      "category": "market",
+      "summary": "The biggest local market, whose food aisle is the place to try mi Quang, bun mam and grilled rice paper among locals.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Cồn, Da Nang",
+      "lat": 16.068,
+      "lon": 108.214
+    },
+    {
+      "id": "pick-dad-helio-night-market",
+      "title": "Helio Night Market",
+      "nameLocal": "Chợ đêm Helio",
+      "category": "street_food",
+      "summary": "An open-air evening food market in Hai Chau with seafood grills, snacks and live music, mostly visited by locals.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm Helio, Da Nang",
+      "lat": 16.037,
+      "lon": 108.224
+    },
+    {
+      "id": "pick-dad-an-thuong",
+      "title": "An Thuong food street",
+      "nameLocal": "Phố ẩm thực An Thượng",
+      "category": "street_food",
+      "summary": "A grid of lanes near My Khe Beach full of cheap eateries, cafés and bars, popular with visitors and expats in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Phố ẩm thực An Thượng, Da Nang",
+      "lat": 16.048,
+      "lon": 108.246
+    },
+    {
+      "id": "pick-dad-banh-xeo-ba-duong",
+      "title": "Banh Xeo Ba Duong",
+      "nameLocal": "Bánh xèo Bà Dưỡng",
+      "category": "restaurant",
+      "summary": "A long-running alley restaurant serving crisp banh xeo pancakes and nem lui skewers with its own thick peanut sauce.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bánh xèo Bà Dưỡng, Da Nang",
+      "lat": 16.055,
+      "lon": 108.214
+    },
+    {
+      "id": "pick-dad-sky36",
+      "title": "Sky36",
+      "nameLocal": "Sky36 Bar",
+      "category": "nightlife",
+      "summary": "A rooftop bar on the Novotel tower with views over the Han River bridges, busiest late on weekends.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Sky36 Bar, Da Nang",
+      "lat": 16.076,
+      "lon": 108.224
+    },
+    {
+      "id": "pick-dad-ba-na-hills",
+      "title": "Ba Na Hills and Golden Bridge",
+      "nameLocal": "Sun World Bà Nà Hills",
+      "category": "theme_park",
+      "summary": "A mountain-top resort reached by long cable cars, with the Golden Bridge held by giant stone hands and a mock French village.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 50,
+      "mapsQuery": "Sun World Bà Nà Hills",
+      "lat": 15.995,
+      "lon": 107.996,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dad-than-tai-hot-springs",
+      "title": "Than Tai Hot Springs Park",
+      "nameLocal": "Công viên Suối khoáng nóng Núi Thần Tài",
+      "category": "onsen_spa",
+      "summary": "A hot spring park in the hills with mineral pools, mud baths and an onsen area, a relaxing half day after sightseeing.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Công viên Suối khoáng nóng Núi Thần Tài, Da Nang",
+      "lat": 15.97,
+      "lon": 108.057
+    },
+    {
+      "id": "pick-dad-hoi-an-ancient-town",
+      "title": "Hoi An Ancient Town",
+      "nameLocal": "Phố cổ Hội An",
+      "category": "historic_site",
+      "summary": "A riverside trading port of Chinese assembly halls and yellow shophouses, magical when the lanterns are lit after dark.",
+      "durationMin": 540,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Phố cổ Hội An",
+      "lat": 15.877,
+      "lon": 108.328,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dad-my-son",
+      "title": "My Son Sanctuary",
+      "nameLocal": "Thánh địa Mỹ Sơn",
+      "category": "historic_site",
+      "summary": "Brick Cham temple ruins from the 4th to 13th centuries in a jungle valley; arrive at opening before the heat and tour buses.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Thánh địa Mỹ Sơn",
+      "lat": 15.764,
+      "lon": 108.124,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dad-my-khe",
+      "name": "My Khe Beach",
+      "vibes": [
+        "beach",
+        "food",
+        "nightlife"
+      ],
+      "lat": 16.06,
+      "lon": 108.245
+    },
+    {
+      "id": "area-dad-hai-chau",
+      "name": "Hai Chau riverside",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 16.068,
+      "lon": 108.222
+    },
+    {
+      "id": "area-dad-an-thuong",
+      "name": "An Thuong",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "beach"
+      ],
+      "lat": 16.048,
+      "lon": 108.245
+    },
+    {
+      "id": "area-dad-non-nuoc",
+      "name": "Non Nuoc / Ngu Hanh Son",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 16.01,
+      "lon": 108.262
+    }
+  ]
+}

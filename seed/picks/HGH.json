@@ -1,0 +1,477 @@
+{
+  "city": "HGH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hgh-broken-bridge",
+      "title": "Broken Bridge and Bai Causeway",
+      "nameLocal": "断桥残雪",
+      "category": "viewpoint",
+      "summary": "Start a West Lake walk at the Broken Bridge and follow the willow-lined Bai Causeway to Solitary Hill.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Broken Bridge and Bai Causeway, Hangzhou",
+      "lat": 30.258,
+      "lon": 120.152
+    },
+    {
+      "id": "pick-hgh-su-causeway",
+      "title": "Su Causeway",
+      "nameLocal": "苏堤",
+      "category": "park_garden",
+      "summary": "Three-kilometre causeway of willows, peach trees and six arched bridges crossing West Lake from north to south.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Su Causeway, Hangzhou",
+      "lat": 30.245,
+      "lon": 120.14
+    },
+    {
+      "id": "pick-hgh-three-pools",
+      "title": "Three Pools Mirroring the Moon",
+      "nameLocal": "三潭印月",
+      "category": "tour",
+      "summary": "Island in West Lake reached by boat, with zigzag bridges and the three stone lanterns shown on the one-yuan note.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Three Pools Mirroring the Moon, Hangzhou",
+      "lat": 30.238,
+      "lon": 120.144
+    },
+    {
+      "id": "pick-hgh-lingyin-temple",
+      "title": "Lingyin Temple",
+      "nameLocal": "灵隐寺",
+      "category": "temple_shrine",
+      "summary": "Large Zen temple in a wooded valley, reached through Feilai Feng's caves of hundreds of carved Buddhas.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Lingyin Temple, Hangzhou",
+      "lat": 30.242,
+      "lon": 120.101
+    },
+    {
+      "id": "pick-hgh-leifeng-pagoda",
+      "title": "Leifeng Pagoda",
+      "nameLocal": "雷峰塔",
+      "category": "viewpoint",
+      "summary": "Rebuilt pagoda on the south shore of West Lake with the old brick ruins inside and a top-floor panorama.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Leifeng Pagoda, Hangzhou",
+      "lat": 30.231,
+      "lon": 120.149
+    },
+    {
+      "id": "pick-hgh-yue-fei-temple",
+      "title": "Yue Fei Temple",
+      "nameLocal": "岳王庙",
+      "category": "temple_shrine",
+      "summary": "Memorial temple and tomb of the Song general Yue Fei, with kneeling iron statues of the traitors who framed him.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Yue Fei Temple, Hangzhou",
+      "lat": 30.26,
+      "lon": 120.139
+    },
+    {
+      "id": "pick-hgh-zhejiang-museum-gushan",
+      "title": "Zhejiang Provincial Museum (Gushan)",
+      "nameLocal": "浙江省博物馆孤山馆区",
+      "category": "museum",
+      "summary": "Free museum in garden pavilions on Solitary Hill, with Hemudu relics, Yue celadon and Song-era treasures.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zhejiang Provincial Museum (Gushan), Hangzhou",
+      "lat": 30.255,
+      "lon": 120.145
+    },
+    {
+      "id": "pick-hgh-xiling-seal-society",
+      "title": "Xiling Seal Art Society",
+      "nameLocal": "西泠印社",
+      "category": "cultural_centre",
+      "summary": "Hillside garden of the society of seal carvers founded in 1904, with stone inscriptions and lake views from the top.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Xiling Seal Art Society, Hangzhou",
+      "lat": 30.257,
+      "lon": 120.142
+    },
+    {
+      "id": "pick-hgh-tea-museum",
+      "title": "China National Tea Museum",
+      "nameLocal": "中国茶叶博物馆",
+      "category": "museum",
+      "summary": "Free museum among tea bushes in the West Lake hills, covering the history of tea with tastings of Longjing.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "China National Tea Museum, Hangzhou",
+      "lat": 30.235,
+      "lon": 120.128
+    },
+    {
+      "id": "pick-hgh-longjing-village",
+      "title": "Longjing Village",
+      "nameLocal": "龙井村",
+      "category": "nature_spot",
+      "summary": "Hillside village of terraced Dragon Well tea fields; sit at a farmhouse to drink fresh tea, best during the spring picking.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Longjing Village, Hangzhou",
+      "lat": 30.226,
+      "lon": 120.123
+    },
+    {
+      "id": "pick-hgh-nine-creeks",
+      "title": "Nine Creeks in Misty Forest",
+      "nameLocal": "九溪烟树",
+      "category": "hike",
+      "summary": "Shaded walk along a stream through tea fields and woods, ending near the Qiantang River; start at Longjing Village.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nine Creeks in Misty Forest, Hangzhou",
+      "lat": 30.205,
+      "lon": 120.118
+    },
+    {
+      "id": "pick-hgh-liuhe-pagoda",
+      "title": "Liuhe Pagoda",
+      "nameLocal": "六和塔",
+      "category": "viewpoint",
+      "summary": "Song-dynasty pagoda on Yuelun Hill above the Qiantang River, climbable for views of the river and its bridge.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Liuhe Pagoda, Hangzhou",
+      "lat": 30.2,
+      "lon": 120.13
+    },
+    {
+      "id": "pick-hgh-xixi-wetland",
+      "title": "Xixi National Wetland Park",
+      "nameLocal": "西溪国家湿地公园",
+      "category": "park_garden",
+      "summary": "Marshland of reedy canals and fish ponds on the west edge of the city, explored by electric boat or on foot.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Xixi National Wetland Park, Hangzhou",
+      "lat": 30.27,
+      "lon": 120.07
+    },
+    {
+      "id": "pick-hgh-gongchen-bridge",
+      "title": "Gongchen Bridge",
+      "nameLocal": "拱宸桥",
+      "category": "historic_site",
+      "summary": "Arched stone bridge over the Grand Canal at the heart of a quarter of canal museums and old warehouse lanes.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gongchen Bridge, Hangzhou",
+      "lat": 30.318,
+      "lon": 120.141
+    },
+    {
+      "id": "pick-hgh-hefang-street",
+      "title": "Hefang Street",
+      "nameLocal": "河坊街",
+      "category": "shopping",
+      "summary": "Restored Qing pedestrian street of tea shops, pharmacies and snack stalls at the foot of Wushan Hill.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hefang Street, Hangzhou",
+      "lat": 30.243,
+      "lon": 120.167
+    },
+    {
+      "id": "pick-hgh-hu-qing-yu-tang",
+      "title": "Hu Qing Yu Tang",
+      "nameLocal": "胡庆余堂",
+      "category": "museum",
+      "summary": "Traditional Chinese medicine shop founded in 1874, with a carved courtyard and a museum of herbal remedies.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Hu Qing Yu Tang, Hangzhou",
+      "lat": 30.244,
+      "lon": 120.17
+    },
+    {
+      "id": "pick-hgh-gaoyin-street",
+      "title": "Gaoyin Street",
+      "nameLocal": "高银街",
+      "category": "street_food",
+      "summary": "Food street off Hefang Street of Hangzhou restaurants serving dongpo pork, beggar's chicken and fried river shrimp.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Gaoyin Street, Hangzhou",
+      "lat": 30.244,
+      "lon": 120.168
+    },
+    {
+      "id": "pick-hgh-louwailou",
+      "title": "Louwailou",
+      "nameLocal": "楼外楼",
+      "category": "restaurant",
+      "summary": "Lakeside restaurant on Solitary Hill open since 1848, for West Lake vinegar fish and Longjing shrimp.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "mapsQuery": "Louwailou, Hangzhou",
+      "lat": 30.255,
+      "lon": 120.143
+    },
+    {
+      "id": "pick-hgh-zhiweiguan",
+      "title": "Zhiweiguan",
+      "nameLocal": "知味观",
+      "category": "restaurant",
+      "summary": "Hangzhou snack house founded in 1913 near the lake for xiaolongbao, cat-ear noodles and sweet osmanthus treats.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Zhiweiguan, Hangzhou",
+      "lat": 30.251,
+      "lon": 120.166
+    },
+    {
+      "id": "pick-hgh-hubin",
+      "title": "Hubin Pedestrian Street",
+      "nameLocal": "湖滨步行街",
+      "category": "shopping",
+      "summary": "Shopping streets on the lake's east shore with flagship stores and the musical fountain nearby on summer evenings.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Hubin Pedestrian Street, Hangzhou",
+      "lat": 30.257,
+      "lon": 120.163
+    },
+    {
+      "id": "pick-hgh-nanshan-road",
+      "title": "Nanshan Road",
+      "nameLocal": "南山路",
+      "category": "bar",
+      "summary": "Tree-lined lakeside road of bars, cafes and the China Academy of Art, the easiest spot for a drink near West Lake.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Nanshan Road, Hangzhou",
+      "lat": 30.245,
+      "lon": 120.16
+    },
+    {
+      "id": "pick-hgh-songcheng",
+      "title": "Songcheng",
+      "nameLocal": "宋城",
+      "category": "theme_park",
+      "summary": "Song-dynasty theme park on the city's south-west edge, best for its large evening show The Romance of the Song Dynasty.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Songcheng, Hangzhou",
+      "lat": 30.165,
+      "lon": 120.098
+    },
+    {
+      "id": "pick-hgh-wuzhen",
+      "title": "Wuzhen",
+      "nameLocal": "乌镇",
+      "category": "historic_site",
+      "summary": "Water town of canals, stone bridges and wooden houses; stay into the evening for the lit-up Xizha section.",
+      "durationMin": 600,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Wuzhen, Hangzhou",
+      "lat": 30.745,
+      "lon": 120.49
+    },
+    {
+      "id": "pick-hgh-qiandao-lake",
+      "title": "Qiandao Lake",
+      "nameLocal": "千岛湖",
+      "category": "nature_spot",
+      "summary": "Reservoir with more than a thousand forested islands, toured by boat with stops to climb island lookouts.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "dayTrip": true,
+      "mapsQuery": "Qiandao Lake, Hangzhou",
+      "lat": 29.605,
+      "lon": 119.04
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hgh-hubin",
+      "name": "Hubin (West Lake east shore)",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 30.258,
+      "lon": 120.163
+    },
+    {
+      "id": "area-hgh-wulin",
+      "name": "Wulin Square",
+      "vibes": [
+        "transit",
+        "food"
+      ],
+      "lat": 30.273,
+      "lon": 120.164
+    },
+    {
+      "id": "area-hgh-hefang",
+      "name": "Hefang Street and Drum Tower",
+      "vibes": [
+        "culture",
+        "food",
+        "budget"
+      ],
+      "lat": 30.244,
+      "lon": 120.168
+    },
+    {
+      "id": "area-hgh-longjing",
+      "name": "Longjing tea hills",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 30.23,
+      "lon": 120.125
+    }
+  ]
+}

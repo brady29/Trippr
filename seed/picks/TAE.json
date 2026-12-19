@@ -1,0 +1,328 @@
+{
+  "city": "TAE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tae-seomun-market",
+      "title": "Seomun Market",
+      "nameLocal": "서문시장",
+      "category": "market",
+      "summary": "Daegu's biggest traditional market, a Joseon-era trading hub with a busy food alley and a night market of stalls.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Seomun Market, Daegu",
+      "lat": 35.869,
+      "lon": 128.581
+    },
+    {
+      "id": "pick-tae-anjirang-gopchang",
+      "title": "Anjirang Gopchang Alley",
+      "nameLocal": "안지랑곱창골목",
+      "category": "street_food",
+      "summary": "Street of cheap restaurants grilling pork intestines over charcoal, a Daegu late-night tradition with beer and soju.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Anjirang Gopchang Alley, Daegu",
+      "lat": 35.837,
+      "lon": 128.578
+    },
+    {
+      "id": "pick-tae-dongin-jjimgalbi",
+      "title": "Dongin-dong Jjimgalbi Alley",
+      "nameLocal": "동인동 찜갈비골목",
+      "category": "restaurant",
+      "summary": "Cluster of restaurants serving Daegu's fiery garlic-and-chili braised short ribs in dented aluminium pots.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Dongin-dong Jjimgalbi Alley, Daegu",
+      "lat": 35.869,
+      "lon": 128.604
+    },
+    {
+      "id": "pick-tae-kim-kwang-seok",
+      "title": "Kim Kwang-seok Street",
+      "nameLocal": "김광석다시그리기길",
+      "category": "landmark",
+      "summary": "Mural alley beside Bangcheon Market dedicated to the folk singer Kim Kwang-seok, with his songs playing along the wall.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kim Kwang-seok Street, Daegu",
+      "lat": 35.86,
+      "lon": 128.607
+    },
+    {
+      "id": "pick-tae-cheongna-hill",
+      "title": "Cheongna Hill",
+      "nameLocal": "청라언덕",
+      "category": "historic_site",
+      "summary": "Hill of early-1900s red-brick missionary houses, start of the Modern History Alleys walk down the 3·1 Movement steps.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cheongna Hill, Daegu",
+      "lat": 35.866,
+      "lon": 128.588
+    },
+    {
+      "id": "pick-tae-gyesan-cathedral",
+      "title": "Gyesan Cathedral",
+      "nameLocal": "계산성당",
+      "category": "place_of_worship",
+      "summary": "Gothic brick cathedral from 1902, the oldest in the region, at the foot of the 3·1 Movement stairs.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gyesan Cathedral, Daegu",
+      "lat": 35.869,
+      "lon": 128.589
+    },
+    {
+      "id": "pick-tae-herbal-medicine-museum",
+      "title": "Yangnyeongsi Oriental Medicine Museum",
+      "nameLocal": "약령시한의약박물관",
+      "category": "museum",
+      "summary": "Museum on Daegu's centuries-old herbal medicine market, set among herb shops whose smell fills the street.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Yangnyeongsi Oriental Medicine Museum, Daegu",
+      "lat": 35.867,
+      "lon": 128.591
+    },
+    {
+      "id": "pick-tae-modern-history-museum",
+      "title": "Daegu Modern History Museum",
+      "nameLocal": "대구근대역사관",
+      "category": "museum",
+      "summary": "Free museum in a 1932 bank building telling the story of the city's change in the early 20th century.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Daegu Modern History Museum, Daegu",
+      "lat": 35.871,
+      "lon": 128.599
+    },
+    {
+      "id": "pick-tae-national-museum",
+      "title": "Daegu National Museum",
+      "nameLocal": "국립대구박물관",
+      "category": "museum",
+      "summary": "Regional national museum with Silla-era Buddhist art, Joseon scholars' objects and a textile and clothing gallery.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Daegu National Museum, Daegu",
+      "lat": 35.846,
+      "lon": 128.638
+    },
+    {
+      "id": "pick-tae-dongseongno",
+      "title": "Dongseongno",
+      "nameLocal": "동성로",
+      "category": "shopping",
+      "summary": "Pedestrian downtown of fashion shops, cafés and bars, busiest on weekend evenings.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Dongseongno, Daegu",
+      "lat": 35.869,
+      "lon": 128.596
+    },
+    {
+      "id": "pick-tae-apsan-park",
+      "title": "Apsan Park Observatory",
+      "nameLocal": "앞산공원 전망대",
+      "category": "viewpoint",
+      "summary": "Cable car up Apsan to a deck above the whole basin of the city, best for the night view of Daegu's lights.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Apsan Park Observatory, Daegu",
+      "lat": 35.829,
+      "lon": 128.584
+    },
+    {
+      "id": "pick-tae-83-tower",
+      "title": "83 Tower and E-World",
+      "nameLocal": "83타워",
+      "category": "theme_park",
+      "summary": "Observation tower on Duryu Park's hill joined to the E-World amusement park, known for its spring cherry blossom nights.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "83 Tower and E-World, Daegu",
+      "lat": 35.853,
+      "lon": 128.565
+    },
+    {
+      "id": "pick-tae-suseong-lake",
+      "title": "Suseong Lake",
+      "nameLocal": "수성못",
+      "category": "park_garden",
+      "summary": "Lake with a 2 km boardwalk loop, duck boats and lakeside cafés; the musical fountain runs on summer evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Suseong Lake, Daegu",
+      "lat": 35.828,
+      "lon": 128.617
+    },
+    {
+      "id": "pick-tae-donghwasa",
+      "title": "Donghwasa Temple",
+      "nameLocal": "동화사",
+      "category": "temple_shrine",
+      "summary": "Large temple on Palgongsan with a 33-metre stone Buddha, among maple woods that colour in autumn.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Donghwasa Temple, Daegu",
+      "lat": 35.995,
+      "lon": 128.7
+    },
+    {
+      "id": "pick-tae-gatbawi",
+      "title": "Gatbawi Buddha Hike",
+      "nameLocal": "갓바위",
+      "category": "hike",
+      "summary": "Steep stone-step climb to a 9th-century seated Buddha wearing a flat stone hat, high on the Palgongsan ridge.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gatbawi Buddha Hike, Daegu",
+      "lat": 35.977,
+      "lon": 128.73
+    },
+    {
+      "id": "pick-tae-lions-park",
+      "title": "Daegu Samsung Lions Park",
+      "nameLocal": "대구삼성라이온즈파크",
+      "category": "sports_venue",
+      "summary": "Home ballpark of the Samsung Lions; KBO games bring cheer squads, chants and fried chicken in the stands.",
+      "durationMin": 210,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Daegu Samsung Lions Park, Daegu",
+      "lat": 35.841,
+      "lon": 128.681
+    },
+    {
+      "id": "pick-tae-haeinsa",
+      "title": "Haeinsa Temple",
+      "nameLocal": "해인사",
+      "category": "temple_shrine",
+      "summary": "Mountain temple in Gayasan that houses the Tripitaka Koreana, over 80,000 13th-century carved woodblocks.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Haeinsa Temple, Daegu",
+      "lat": 35.801,
+      "lon": 128.098,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tae-dongseongno",
+      "name": "Dongseongno",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 35.869,
+      "lon": 128.596
+    },
+    {
+      "id": "area-tae-dongdaegu",
+      "name": "Dongdaegu Station",
+      "vibes": [
+        "transit"
+      ],
+      "lat": 35.879,
+      "lon": 128.628
+    },
+    {
+      "id": "area-tae-suseong",
+      "name": "Suseong Lake",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 35.829,
+      "lon": 128.616
+    }
+  ]
+}

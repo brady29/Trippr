@@ -1,0 +1,457 @@
+{
+  "city": "HLS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hls-suomenlinna",
+      "title": "Suomenlinna",
+      "category": "historic_site",
+      "summary": "An 18th-century sea fortress spread over six islands, a 15-minute public ferry ride from Market Square; bring a picnic.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Suomenlinna, Helsinki",
+      "lat": 60.146,
+      "lon": 24.988
+    },
+    {
+      "id": "pick-hls-cathedral",
+      "title": "Helsinki Cathedral",
+      "nameLocal": "Helsingin tuomiokirkko",
+      "category": "place_of_worship",
+      "summary": "The white, green-domed Lutheran cathedral at the top of Senate Square's steps, the city's best-known skyline.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Helsingin tuomiokirkko, Helsinki",
+      "lat": 60.17,
+      "lon": 24.952
+    },
+    {
+      "id": "pick-hls-uspenski",
+      "title": "Uspenski Cathedral",
+      "nameLocal": "Uspenskin katedraali",
+      "category": "place_of_worship",
+      "summary": "A red-brick Orthodox cathedral on a rock above the harbour, with golden onion domes and a richly painted interior.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Uspenskin katedraali, Helsinki",
+      "lat": 60.168,
+      "lon": 24.96
+    },
+    {
+      "id": "pick-hls-temppeliaukio",
+      "title": "Temppeliaukio Church",
+      "nameLocal": "Temppeliaukion kirkko",
+      "category": "place_of_worship",
+      "summary": "A church blasted into bedrock and topped with a copper dome; its acoustics make it a favourite concert venue.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Temppeliaukion kirkko, Helsinki",
+      "lat": 60.173,
+      "lon": 24.925
+    },
+    {
+      "id": "pick-hls-ateneum",
+      "title": "Ateneum",
+      "category": "gallery",
+      "summary": "The national gallery of Finnish art from the golden age of Gallen-Kallela and Schjerfbeck, opposite the railway station.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 33,
+      "mapsQuery": "Ateneum, Helsinki",
+      "lat": 60.17,
+      "lon": 24.944
+    },
+    {
+      "id": "pick-hls-kiasma",
+      "title": "Kiasma",
+      "nameLocal": "Nykytaiteen museo Kiasma",
+      "category": "gallery",
+      "summary": "Contemporary art in a curving Steven Holl building by the Parliament, with changing international exhibitions.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Nykytaiteen museo Kiasma, Helsinki",
+      "lat": 60.172,
+      "lon": 24.937
+    },
+    {
+      "id": "pick-hls-amos-rex",
+      "title": "Amos Rex",
+      "category": "gallery",
+      "summary": "An underground art museum whose domed skylights pop up as a playground in the square outside the Lasipalatsi.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Amos Rex, Helsinki",
+      "lat": 60.169,
+      "lon": 24.936
+    },
+    {
+      "id": "pick-hls-oodi",
+      "title": "Oodi Central Library",
+      "nameLocal": "Helsingin keskustakirjasto Oodi",
+      "category": "cultural_centre",
+      "summary": "A wave-shaped library with 3D printers, music studios and a top-floor reading room and terrace facing Parliament.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Helsingin keskustakirjasto Oodi, Helsinki",
+      "lat": 60.174,
+      "lon": 24.938
+    },
+    {
+      "id": "pick-hls-sibelius-monument",
+      "title": "Sibelius Monument",
+      "nameLocal": "Sibelius-monumentti",
+      "category": "monument",
+      "summary": "Hundreds of welded steel pipes forming a wave-like tribute to the composer, in a seaside park in Töölö.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sibelius-monumentti, Helsinki",
+      "lat": 60.182,
+      "lon": 24.913
+    },
+    {
+      "id": "pick-hls-seurasaari",
+      "title": "Seurasaari Open-Air Museum",
+      "nameLocal": "Seurasaaren ulkomuseo",
+      "category": "museum",
+      "summary": "Old wooden farmhouses, a church and manors moved from around Finland to a forested island linked by a footbridge.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Seurasaaren ulkomuseo, Helsinki",
+      "lat": 60.185,
+      "lon": 24.884
+    },
+    {
+      "id": "pick-hls-esplanadi",
+      "title": "Esplanadi Park",
+      "nameLocal": "Esplanadin puisto",
+      "category": "park_garden",
+      "summary": "A tree-lined boulevard park between the shopping streets, with a bandstand, statues and the old Kappeli café.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Esplanadin puisto, Helsinki",
+      "lat": 60.168,
+      "lon": 24.948
+    },
+    {
+      "id": "pick-hls-kaivopuisto",
+      "title": "Kaivopuisto",
+      "category": "park_garden",
+      "summary": "A seaside park on the southern tip of the centre with rocky shores, island views and a coastal path to walk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kaivopuisto, Helsinki",
+      "lat": 60.157,
+      "lon": 24.955
+    },
+    {
+      "id": "pick-hls-nuuksio",
+      "title": "Nuuksio National Park",
+      "nameLocal": "Nuuksion kansallispuisto",
+      "category": "hike",
+      "summary": "Lake and forest trails with marked loops and fire pits, reached by train and bus from the city in under an hour.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nuuksion kansallispuisto, Helsinki",
+      "lat": 60.307,
+      "lon": 24.507,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hls-porvoo",
+      "title": "Porvoo",
+      "category": "historic_site",
+      "summary": "A wooden old town of red riverside storehouses and cobbled lanes, an hour away by bus or by summer boat.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Porvoo, Helsinki",
+      "lat": 60.393,
+      "lon": 25.664,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hls-market-square",
+      "title": "Market Square",
+      "nameLocal": "Kauppatori",
+      "category": "market",
+      "summary": "A harbourside market of berries, smoked fish and reindeer pelts, and the departure point for Suomenlinna ferries.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kauppatori, Helsinki",
+      "lat": 60.167,
+      "lon": 24.953
+    },
+    {
+      "id": "pick-hls-old-market-hall",
+      "title": "Old Market Hall",
+      "nameLocal": "Vanha kauppahalli",
+      "category": "market",
+      "summary": "An 1889 brick hall by the harbour with stalls for salmon soup, cheese and Finnish pastries at its counters.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Vanha kauppahalli, Helsinki",
+      "lat": 60.167,
+      "lon": 24.955
+    },
+    {
+      "id": "pick-hls-hakaniemi-market-hall",
+      "title": "Hakaniemi Market Hall",
+      "nameLocal": "Hakaniemen kauppahalli",
+      "category": "market",
+      "summary": "A two-storey market hall with fish, meat and baked goods downstairs and Finnish crafts and design upstairs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hakaniemen kauppahalli, Helsinki",
+      "lat": 60.179,
+      "lon": 24.951
+    },
+    {
+      "id": "pick-hls-cafe-regatta",
+      "title": "Café Regatta",
+      "category": "cafe",
+      "summary": "A tiny red cabin café on the shore of Seurasaari bay where you can grill sausages at the fire pit with your coffee.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Café Regatta, Helsinki",
+      "lat": 60.18,
+      "lon": 24.909
+    },
+    {
+      "id": "pick-hls-ekberg",
+      "title": "Café Ekberg",
+      "category": "dessert_bakery",
+      "summary": "Finland's oldest bakery café, trading since 1852 on Bulevardi; try the Runeberg torte or a cardamom bun.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Ekberg, Helsinki",
+      "lat": 60.165,
+      "lon": 24.938
+    },
+    {
+      "id": "pick-hls-loyly",
+      "title": "Löyly",
+      "category": "onsen_spa",
+      "summary": "Wood-clad public saunas on the shore of Hernesaari, with ladders straight into the sea; book ahead at weekends.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 38,
+      "mapsQuery": "Löyly, Helsinki",
+      "lat": 60.152,
+      "lon": 24.938
+    },
+    {
+      "id": "pick-hls-allas",
+      "title": "Allas Sea Pool",
+      "category": "onsen_spa",
+      "summary": "Heated and seawater pools with saunas on a deck in the South Harbour, looking at the cathedral and the ferries.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 27,
+      "mapsQuery": "Allas Sea Pool, Helsinki",
+      "lat": 60.167,
+      "lon": 24.956
+    },
+    {
+      "id": "pick-hls-kotiharju",
+      "title": "Kotiharju Sauna",
+      "nameLocal": "Kotiharjun sauna",
+      "category": "onsen_spa",
+      "summary": "A wood-heated public sauna in Kallio since 1928, where bathers cool off on the street outside between rounds.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kotiharjun sauna, Helsinki",
+      "lat": 60.183,
+      "lon": 24.954
+    },
+    {
+      "id": "pick-hls-kallio",
+      "title": "Kallio",
+      "category": "nightlife",
+      "summary": "A working-class district turned nightlife quarter, with cheap bars on Helsinginkatu and old-style karaoke pubs.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Kallio, Helsinki",
+      "lat": 60.184,
+      "lon": 24.95
+    },
+    {
+      "id": "pick-hls-design-district",
+      "title": "Design District",
+      "category": "shopping",
+      "summary": "Blocks around Punavuori and Kaartinkaupunki full of Finnish design shops, galleries and vintage stores.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Design District, Helsinki",
+      "lat": 60.164,
+      "lon": 24.942
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hls-centre",
+      "name": "Kluuvi and Kaartinkaupunki",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 60.169,
+      "lon": 24.947
+    },
+    {
+      "id": "area-hls-kallio",
+      "name": "Kallio",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 60.184,
+      "lon": 24.95
+    },
+    {
+      "id": "area-hls-punavuori",
+      "name": "Punavuori",
+      "vibes": [
+        "food",
+        "culture"
+      ],
+      "lat": 60.16,
+      "lon": 24.94
+    },
+    {
+      "id": "area-hls-toolo",
+      "name": "Töölö",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 60.18,
+      "lon": 24.925
+    }
+  ]
+}

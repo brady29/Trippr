@@ -1,0 +1,403 @@
+{
+  "city": "TSN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tsn-italian-style-town",
+      "title": "Italian Style Town",
+      "nameLocal": "意式风情区",
+      "category": "historic_site",
+      "summary": "Former Italian concession of villas and piazzas, including Liang Qichao's house, with bars and restaurants that fill at night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Italian Style Town, Tianjin",
+      "lat": 39.137,
+      "lon": 117.201
+    },
+    {
+      "id": "pick-tsn-tianjin-eye",
+      "title": "Tianjin Eye",
+      "nameLocal": "天津之眼",
+      "category": "viewpoint",
+      "summary": "Ferris wheel built across the Yongle Bridge over the Hai River; a ride at dusk shows the river lights coming on.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Tianjin Eye, Tianjin",
+      "lat": 39.153,
+      "lon": 117.18
+    },
+    {
+      "id": "pick-tsn-ancient-culture-street",
+      "title": "Ancient Culture Street",
+      "nameLocal": "古文化街",
+      "category": "shopping",
+      "summary": "Qing-style shopping street around the Tianhou Temple with clay figurines, kites and New Year prints.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ancient Culture Street, Tianjin",
+      "lat": 39.143,
+      "lon": 117.185
+    },
+    {
+      "id": "pick-tsn-mingliu-teahouse",
+      "title": "Mingliu Teahouse",
+      "nameLocal": "名流茶馆",
+      "category": "performance",
+      "summary": "Teahouse theatre for xiangsheng crosstalk, the rapid-fire comic dialogue Tianjin is famous for.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Mingliu Teahouse, Tianjin",
+      "lat": 39.142,
+      "lon": 117.186
+    },
+    {
+      "id": "pick-tsn-dabeiyuan",
+      "title": "Dabeiyuan Temple",
+      "nameLocal": "大悲院",
+      "category": "temple_shrine",
+      "summary": "Largest Buddhist temple in the city, a quiet group of halls north of the Hai River.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Dabeiyuan Temple, Tianjin",
+      "lat": 39.153,
+      "lon": 117.186
+    },
+    {
+      "id": "pick-tsn-wanghailou-church",
+      "title": "Wanghailou Church",
+      "nameLocal": "望海楼教堂",
+      "category": "place_of_worship",
+      "summary": "Twin-towered 1869 Catholic church by the river, rebuilt after the Tianjin Massacre of 1870.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Wanghailou Church, Tianjin",
+      "lat": 39.148,
+      "lon": 117.19
+    },
+    {
+      "id": "pick-tsn-drum-tower",
+      "title": "Tianjin Drum Tower",
+      "nameLocal": "天津鼓楼",
+      "category": "historic_site",
+      "summary": "Rebuilt gate tower at the centre of the old walled city, surrounded by a pedestrian street of antique shops.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tianjin Drum Tower, Tianjin",
+      "lat": 39.139,
+      "lon": 117.174
+    },
+    {
+      "id": "pick-tsn-five-great-avenues",
+      "title": "Five Great Avenues",
+      "nameLocal": "五大道",
+      "category": "historic_site",
+      "summary": "Leafy district of 2,000 European villas from the concession era; explore by bike or horse carriage from Minyuan Square.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Five Great Avenues, Tianjin",
+      "lat": 39.112,
+      "lon": 117.196
+    },
+    {
+      "id": "pick-tsn-porcelain-house",
+      "title": "Porcelain House",
+      "nameLocal": "瓷房子",
+      "category": "museum",
+      "summary": "French-style mansion encrusted inside and out with millions of shards of old porcelain and dozens of vases.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Porcelain House, Tianjin",
+      "lat": 39.118,
+      "lon": 117.2
+    },
+    {
+      "id": "pick-tsn-xikai-church",
+      "title": "Xikai Church",
+      "nameLocal": "西开教堂",
+      "category": "place_of_worship",
+      "summary": "Romanesque cathedral of red and yellow brick with three green domes, at the end of Binjiang Road.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Xikai Church, Tianjin",
+      "lat": 39.118,
+      "lon": 117.202
+    },
+    {
+      "id": "pick-tsn-binjiang-road",
+      "title": "Binjiang Road",
+      "nameLocal": "滨江道",
+      "category": "shopping",
+      "summary": "Main pedestrian shopping street of central Tianjin, crowded and bright in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Binjiang Road, Tianjin",
+      "lat": 39.125,
+      "lon": 117.199
+    },
+    {
+      "id": "pick-tsn-jiefang-north-road",
+      "title": "Jiefang North Road",
+      "nameLocal": "解放北路",
+      "category": "historic_site",
+      "summary": "Former Wall Street of the concessions, lined with stone bank buildings from the early 1900s.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jiefang North Road, Tianjin",
+      "lat": 39.127,
+      "lon": 117.207
+    },
+    {
+      "id": "pick-tsn-haihe-cruise",
+      "title": "Hai River Cruise",
+      "nameLocal": "海河游船",
+      "category": "tour",
+      "summary": "Evening boat ride under the city's lit-up bridges past the Italian Style Town and the Tianjin Eye.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Hai River Cruise, Tianjin",
+      "lat": 39.135,
+      "lon": 117.205
+    },
+    {
+      "id": "pick-tsn-tianjin-museum",
+      "title": "Tianjin Museum",
+      "nameLocal": "天津博物馆",
+      "category": "museum",
+      "summary": "Swan-shaped museum at the Culture Center with bronzes, porcelain and modern Tianjin history.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tianjin Museum, Tianjin",
+      "lat": 39.087,
+      "lon": 117.208
+    },
+    {
+      "id": "pick-tsn-water-park",
+      "title": "Tianjin Water Park",
+      "nameLocal": "天津水上公园",
+      "category": "park_garden",
+      "summary": "Large lakeside park of islands and bridges, the city's favourite for boating and summer walks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tianjin Water Park, Tianjin",
+      "lat": 39.088,
+      "lon": 117.165
+    },
+    {
+      "id": "pick-tsn-goubuli",
+      "title": "Goubuli Baozi",
+      "nameLocal": "狗不理包子",
+      "category": "restaurant",
+      "summary": "Restaurant chain founded in 1858 for steamed buns with 18 pleats; the old flagship is on Shandong Road.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Goubuli Baozi, Tianjin",
+      "lat": 39.125,
+      "lon": 117.203
+    },
+    {
+      "id": "pick-tsn-guifaxiang",
+      "title": "Guifaxiang Mahua",
+      "nameLocal": "桂发祥十八街麻花",
+      "category": "dessert_bakery",
+      "summary": "Shop selling the city's crunchy twisted dough sticks with sesame and nuts, packed in tins to take home.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Guifaxiang Mahua, Tianjin",
+      "lat": 39.142,
+      "lon": 117.186
+    },
+    {
+      "id": "pick-tsn-nanshi-food-street",
+      "title": "Nanshi Food Street",
+      "nameLocal": "南市食品街",
+      "category": "street_food",
+      "summary": "Covered food complex for Tianjin snacks: jianbing guozi, fried ear-hole cakes, mahua and tea soup.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nanshi Food Street, Tianjin",
+      "lat": 39.133,
+      "lon": 117.183
+    },
+    {
+      "id": "pick-tsn-yangliuqing",
+      "title": "Yangliuqing Ancient Town",
+      "nameLocal": "杨柳青古镇",
+      "category": "historic_site",
+      "summary": "Canal town west of the city known for woodblock New Year prints and the vast Shi family courtyard mansion.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Yangliuqing Ancient Town, Tianjin",
+      "lat": 39.138,
+      "lon": 117.003
+    },
+    {
+      "id": "pick-tsn-binhai-library",
+      "title": "Tianjin Binhai Library",
+      "nameLocal": "天津滨海图书馆",
+      "category": "landmark",
+      "summary": "Library with a giant eye-shaped atrium wrapped in terraced bookshelves, in Binhai's cultural centre.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tianjin Binhai Library, Tianjin",
+      "dayTrip": true,
+      "lat": 39.039,
+      "lon": 117.709
+    },
+    {
+      "id": "pick-tsn-huangyaguan",
+      "title": "Huangyaguan Great Wall",
+      "nameLocal": "黄崖关长城",
+      "category": "historic_site",
+      "summary": "Restored Ming wall climbing steep hills in Jizhou, the only section of the Great Wall inside Tianjin.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Huangyaguan Great Wall, Tianjin",
+      "dayTrip": true,
+      "lat": 40.248,
+      "lon": 117.452
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tsn-binjiang",
+      "name": "Binjiang Road and Heping",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": 39.125,
+      "lon": 117.2
+    },
+    {
+      "id": "area-tsn-five-avenues",
+      "name": "Five Great Avenues",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 39.112,
+      "lon": 117.196
+    },
+    {
+      "id": "area-tsn-italian-town",
+      "name": "Italian Style Town and Tianjin Station",
+      "vibes": [
+        "transit",
+        "nightlife"
+      ],
+      "lat": 39.137,
+      "lon": 117.205
+    }
+  ]
+}

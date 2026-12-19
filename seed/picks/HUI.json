@@ -1,0 +1,364 @@
+{
+  "city": "HUI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hui-imperial-city",
+      "title": "Imperial City",
+      "nameLocal": "Đại Nội Huế",
+      "category": "castle_palace",
+      "summary": "The walled palace complex of the Nguyen emperors, with the Noon Gate, restored throne hall and quiet ruined courtyards.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Đại Nội Huế, Hue",
+      "lat": 16.47,
+      "lon": 107.579
+    },
+    {
+      "id": "pick-hui-thien-mu-pagoda",
+      "title": "Thien Mu Pagoda",
+      "nameLocal": "Chùa Thiên Mụ",
+      "category": "temple_shrine",
+      "summary": "A seven-tier octagonal tower above the Perfume River, also home to the car that carried monk Thich Quang Duc in 1963.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chùa Thiên Mụ, Hue",
+      "lat": 16.453,
+      "lon": 107.545
+    },
+    {
+      "id": "pick-hui-tu-duc-tomb",
+      "title": "Tomb of Tu Duc",
+      "nameLocal": "Lăng Tự Đức",
+      "category": "historic_site",
+      "summary": "A tranquil walled garden of lotus ponds, pavilions and pines that the emperor used as a retreat long before his death.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Lăng Tự Đức, Hue",
+      "lat": 16.433,
+      "lon": 107.566
+    },
+    {
+      "id": "pick-hui-khai-dinh-tomb",
+      "title": "Tomb of Khai Dinh",
+      "nameLocal": "Lăng Khải Định",
+      "category": "historic_site",
+      "summary": "A hillside tomb in dark concrete blending French and Vietnamese styles, its inner hall covered in glass and porcelain mosaics.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Lăng Khải Định, Hue",
+      "lat": 16.399,
+      "lon": 107.59
+    },
+    {
+      "id": "pick-hui-minh-mang-tomb",
+      "title": "Tomb of Minh Mang",
+      "nameLocal": "Lăng Minh Mạng",
+      "category": "historic_site",
+      "summary": "Symmetrical gates, lakes and temples laid out along a long axis in a forested valley south of the city.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Lăng Minh Mạng, Hue",
+      "lat": 16.387,
+      "lon": 107.571
+    },
+    {
+      "id": "pick-hui-tu-hieu-pagoda",
+      "title": "Tu Hieu Pagoda",
+      "nameLocal": "Chùa Từ Hiếu",
+      "category": "temple_shrine",
+      "summary": "A peaceful pine-wood pagoda with a crescent pond, where Thich Nhat Hanh was ordained and spent his final years.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chùa Từ Hiếu, Hue",
+      "lat": 16.437,
+      "lon": 107.569
+    },
+    {
+      "id": "pick-hui-royal-antiquities-museum",
+      "title": "Hue Museum of Royal Antiquities",
+      "nameLocal": "Bảo tàng Cổ vật Cung đình Huế",
+      "category": "museum",
+      "summary": "Long An Palace, a wooden hall from 1845, displays the court's ceramics, costumes and lacquer furniture.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Bảo tàng Cổ vật Cung đình Huế, Hue",
+      "lat": 16.473,
+      "lon": 107.583
+    },
+    {
+      "id": "pick-hui-an-dinh-palace",
+      "title": "An Dinh Palace",
+      "nameLocal": "Cung An Định",
+      "category": "castle_palace",
+      "summary": "The European-style residence of the last emperors, with ornate murals and a ballroom, across the river from the citadel.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Cung An Định, Hue",
+      "lat": 16.463,
+      "lon": 107.596
+    },
+    {
+      "id": "pick-hui-dong-ba-market",
+      "title": "Dong Ba Market",
+      "nameLocal": "Chợ Đông Ba",
+      "category": "market",
+      "summary": "Hue's main market by the river, with stalls of conical hats, sesame candy and bun bo Hue served at the food counters.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chợ Đông Ba, Hue",
+      "lat": 16.473,
+      "lon": 107.588
+    },
+    {
+      "id": "pick-hui-truong-tien-bridge",
+      "title": "Truong Tien Bridge",
+      "nameLocal": "Cầu Trường Tiền",
+      "category": "landmark",
+      "summary": "An 1899 steel bridge across the Perfume River whose arches light up in changing colours after dark.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Trường Tiền, Hue",
+      "lat": 16.468,
+      "lon": 107.589
+    },
+    {
+      "id": "pick-hui-perfume-river-boat",
+      "title": "Perfume River dragon boat",
+      "nameLocal": "Sông Hương",
+      "category": "tour",
+      "summary": "Dragon-shaped boats run upriver to Thien Mu and the tombs by day, and short evening trips include sung folk music.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Bến thuyền Tòa Khâm, Huế",
+      "lat": 16.467,
+      "lon": 107.587
+    },
+    {
+      "id": "pick-hui-vong-canh-hill",
+      "title": "Vong Canh Hill",
+      "nameLocal": "Đồi Vọng Cảnh",
+      "category": "viewpoint",
+      "summary": "A pine-covered hill with a broad view down the Perfume River, best at sunset on the way back from Tu Duc's tomb.",
+      "durationMin": 40,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Đồi Vọng Cảnh, Hue",
+      "lat": 16.43,
+      "lon": 107.562
+    },
+    {
+      "id": "pick-hui-thanh-toan-bridge",
+      "title": "Thanh Toan Tiled Bridge",
+      "nameLocal": "Cầu ngói Thanh Toàn",
+      "category": "historic_site",
+      "summary": "An 18th-century covered bridge with a tiled roof over a village canal amid rice fields, a quiet bike ride from town.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cầu ngói Thanh Toàn, Hue",
+      "lat": 16.485,
+      "lon": 107.692
+    },
+    {
+      "id": "pick-hui-quan-hanh",
+      "title": "Quan Hanh",
+      "nameLocal": "Quán Hạnh",
+      "category": "restaurant",
+      "summary": "A busy local spot to sample Hue's small rice cakes in one sitting: banh beo, banh nam, banh loc and crisp banh khoai.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Quán Hạnh, Hue",
+      "lat": 16.465,
+      "lon": 107.596
+    },
+    {
+      "id": "pick-hui-night-market",
+      "title": "Hue Night Market",
+      "nameLocal": "Chợ đêm Huế",
+      "category": "street_food",
+      "summary": "Riverside stalls by Truong Tien Bridge sell snacks, sweet soups and souvenirs as locals stroll the waterfront.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Chợ đêm Huế, Hue",
+      "lat": 16.467,
+      "lon": 107.588
+    },
+    {
+      "id": "pick-hui-pham-ngu-lao-street",
+      "title": "Pham Ngu Lao Street",
+      "nameLocal": "Phố Phạm Ngũ Lão",
+      "category": "bar",
+      "summary": "The backpacker strip south of the river, lined with bars, cheap eateries and pavement tables that stay busy late.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Phố Phạm Ngũ Lão, Hue",
+      "lat": 16.47,
+      "lon": 107.595
+    },
+    {
+      "id": "pick-hui-thuan-an-beach",
+      "title": "Thuan An Beach",
+      "nameLocal": "Bãi biển Thuận An",
+      "category": "beach",
+      "summary": "The nearest sea beach, where the Perfume River meets the coast; seafood shacks along the sand serve the catch.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bãi biển Thuận An, Hue",
+      "lat": 16.56,
+      "lon": 107.64
+    },
+    {
+      "id": "pick-hui-bach-ma-national-park",
+      "title": "Bach Ma National Park",
+      "nameLocal": "Vườn quốc gia Bạch Mã",
+      "category": "hike",
+      "summary": "Cloud forest on a 1,450 m mountain with French villa ruins, the Five Lakes trail and a summit view toward the sea.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Vườn quốc gia Bạch Mã",
+      "lat": 16.195,
+      "lon": 107.855,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-hui-vinh-moc-tunnels",
+      "title": "Vinh Moc Tunnels",
+      "nameLocal": "Địa đạo Vịnh Mốc",
+      "category": "historic_site",
+      "summary": "Three levels of tunnels where a whole village lived through wartime bombing near the DMZ, usually seen on a DMZ day tour.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Địa đạo Vịnh Mốc, Quảng Trị",
+      "lat": 17.06,
+      "lon": 107.104,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hui-citadel",
+      "name": "Inside the Citadel",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 16.472,
+      "lon": 107.578
+    },
+    {
+      "id": "area-hui-pham-ngu-lao",
+      "name": "Pham Ngu Lao backpacker area",
+      "vibes": [
+        "budget",
+        "nightlife"
+      ],
+      "lat": 16.47,
+      "lon": 107.595
+    },
+    {
+      "id": "area-hui-vy-da",
+      "name": "Vy Da riverside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 16.475,
+      "lon": 107.605
+    }
+  ]
+}

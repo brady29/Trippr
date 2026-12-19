@@ -1,0 +1,337 @@
+{
+  "city": "SYX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-syx-dadonghai",
+      "title": "Dadonghai Beach",
+      "nameLocal": "大东海",
+      "category": "beach",
+      "summary": "Sheltered beach bay close to the city with calm water for swimming and seafront restaurants.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dadonghai Beach, Sanya",
+      "lat": 18.222,
+      "lon": 109.522
+    },
+    {
+      "id": "pick-syx-sanya-bay",
+      "title": "Sanya Bay",
+      "nameLocal": "三亚湾",
+      "category": "beach",
+      "summary": "Long city beach lined by the Coconut Dream Corridor promenade, best at sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sanya Bay, Sanya",
+      "lat": 18.265,
+      "lon": 109.48
+    },
+    {
+      "id": "pick-syx-yalong-bay",
+      "title": "Yalong Bay",
+      "nameLocal": "亚龙湾",
+      "category": "beach",
+      "summary": "Crescent of white sand and clear water east of the city, backed by resort hotels.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yalong Bay, Sanya",
+      "lat": 18.229,
+      "lon": 109.635
+    },
+    {
+      "id": "pick-syx-yalong-forest-park",
+      "title": "Yalong Bay Tropical Paradise Forest Park",
+      "nameLocal": "亚龙湾热带天堂森林公园",
+      "category": "hike",
+      "summary": "Rainforest hill behind Yalong Bay with a swaying rope bridge and boardwalks over the bay.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Yalong Bay Tropical Paradise Forest Park, Sanya",
+      "lat": 18.247,
+      "lon": 109.62
+    },
+    {
+      "id": "pick-syx-luhuitou",
+      "title": "Luhuitou Park",
+      "nameLocal": "鹿回头公园",
+      "category": "viewpoint",
+      "summary": "Hilltop park with a deer statue and views over Sanya city and Dadonghai, popular at dusk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Luhuitou Park, Sanya",
+      "lat": 18.217,
+      "lon": 109.506
+    },
+    {
+      "id": "pick-syx-tianya-haijiao",
+      "title": "Tianya Haijiao",
+      "nameLocal": "天涯海角",
+      "category": "landmark",
+      "summary": "Rocky beach whose boulders are carved with 'ends of the earth' inscriptions; a classic Chinese tourist stop.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 16,
+      "mapsQuery": "Tianya Haijiao, Sanya",
+      "lat": 18.295,
+      "lon": 109.35
+    },
+    {
+      "id": "pick-syx-nanshan-cultural-zone",
+      "title": "Nanshan Cultural Tourism Zone",
+      "nameLocal": "南山文化旅游区",
+      "category": "temple_shrine",
+      "summary": "Seaside Buddhist park with the 108 m three-faced Guanyin statue standing out in the water.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 26,
+      "mapsQuery": "Nanshan Cultural Tourism Zone, Sanya",
+      "dayTrip": true,
+      "lat": 18.3,
+      "lon": 109.21
+    },
+    {
+      "id": "pick-syx-daxiaodongtian",
+      "title": "Daxiaodongtian",
+      "nameLocal": "大小洞天",
+      "category": "nature_spot",
+      "summary": "Coastal park of granite boulders, sea caves and Daoist sites at the western tip of Sanya.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Daxiaodongtian, Sanya",
+      "dayTrip": true,
+      "lat": 18.3,
+      "lon": 109.17
+    },
+    {
+      "id": "pick-syx-first-market",
+      "title": "Sanya First Market",
+      "nameLocal": "第一市场",
+      "category": "market",
+      "summary": "Seafood market where you choose fish, crab and shellfish, then take them to a nearby restaurant to be cooked.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sanya First Market, Sanya",
+      "lat": 18.252,
+      "lon": 109.502
+    },
+    {
+      "id": "pick-syx-chunyuan-seafood",
+      "title": "Chunyuan Seafood Square",
+      "nameLocal": "春园海鲜广场",
+      "category": "street_food",
+      "summary": "Open-air seafood plaza packed with tables where locals eat freshly cooked shellfish late into the night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chunyuan Seafood Square, Sanya",
+      "lat": 18.256,
+      "lon": 109.508
+    },
+    {
+      "id": "pick-syx-wuzhizhou-island",
+      "title": "Wuzhizhou Island",
+      "nameLocal": "蜈支洲岛",
+      "category": "nature_spot",
+      "summary": "Small island off Haitang Bay with clear water for snorkelling and diving, reached by a short boat ride.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Wuzhizhou Island, Sanya",
+      "dayTrip": true,
+      "lat": 18.312,
+      "lon": 109.76
+    },
+    {
+      "id": "pick-syx-houhai-surf",
+      "title": "Houhai Village",
+      "nameLocal": "后海村",
+      "category": "sport_activity",
+      "summary": "Fishing village with a beginner-friendly surf break and many small surf schools and board-rental shops.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Houhai Village, Sanya",
+      "dayTrip": true,
+      "lat": 18.288,
+      "lon": 109.733
+    },
+    {
+      "id": "pick-syx-atlantis-aquaventure",
+      "title": "Atlantis Sanya Aquaventure",
+      "nameLocal": "三亚亚特兰蒂斯水世界",
+      "category": "theme_park",
+      "summary": "Water park at the Atlantis resort on Haitang Bay, with slides, a lazy river and an aquarium next door.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Atlantis Sanya Aquaventure, Sanya",
+      "dayTrip": true,
+      "lat": 18.315,
+      "lon": 109.745
+    },
+    {
+      "id": "pick-syx-duty-free-mall",
+      "title": "Sanya International Duty Free Shopping Complex",
+      "nameLocal": "三亚国际免税城",
+      "category": "shopping",
+      "summary": "Huge duty-free mall on Haitang Bay where Hainan's offshore duty-free allowance makes luxury brands cheaper.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sanya International Duty Free Shopping Complex, Sanya",
+      "dayTrip": true,
+      "lat": 18.303,
+      "lon": 109.718
+    },
+    {
+      "id": "pick-syx-yanoda",
+      "title": "Yanoda Rainforest",
+      "nameLocal": "呀诺达雨林文化旅游区",
+      "category": "nature_spot",
+      "summary": "Rainforest reserve north of the city with boardwalks, waterfalls and a zipline over the canopy.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Yanoda Rainforest, Sanya",
+      "dayTrip": true,
+      "lat": 18.405,
+      "lon": 109.62
+    },
+    {
+      "id": "pick-syx-binglang-valley",
+      "title": "Binglang Valley",
+      "nameLocal": "槟榔谷",
+      "category": "cultural_centre",
+      "summary": "Li and Miao heritage park among betel-nut groves with brocade weaving and traditional boat-shaped houses.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Binglang Valley, Sanya",
+      "dayTrip": true,
+      "lat": 18.47,
+      "lon": 109.515
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-syx-dadonghai",
+      "name": "Dadonghai",
+      "vibes": [
+        "beach",
+        "food",
+        "nightlife"
+      ],
+      "lat": 18.223,
+      "lon": 109.519
+    },
+    {
+      "id": "area-syx-sanya-bay",
+      "name": "Sanya Bay",
+      "vibes": [
+        "beach",
+        "budget",
+        "central"
+      ],
+      "lat": 18.265,
+      "lon": 109.48
+    },
+    {
+      "id": "area-syx-yalong-bay",
+      "name": "Yalong Bay",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 18.23,
+      "lon": 109.635
+    },
+    {
+      "id": "area-syx-haitang-bay",
+      "name": "Haitang Bay",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 18.31,
+      "lon": 109.73
+    }
+  ]
+}
