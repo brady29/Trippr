@@ -457,7 +457,9 @@ describe("revoking", () => {
 
 describe("the demo share", () => {
   it("is a listed copy of the demo route with names hidden, made once", async () => {
+    expect((await anon.get("/shares/demo")).status).toBe(404);
     const first = await seedDemoShare(h.db, { tripId: TRIP });
+    expect((await anon.get<{ slug: string }>("/shares/demo")).body).toEqual({ slug: first!.slug });
     expect(first?.created).toBe(true);
     expect(first!.slug).toMatch(SLUG);
     const again = await seedDemoShare(h.db, { tripId: TRIP });
