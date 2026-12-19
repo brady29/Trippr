@@ -1,0 +1,296 @@
+{
+  "city": "KVF",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kvf-bridge-river-kwai",
+      "title": "Bridge over the River Kwai",
+      "nameLocal": "สะพานข้ามแม่น้ำแคว",
+      "category": "historic_site",
+      "summary": "Steel bridge of the Death Railway built by Allied POWs in 1943; walk across between trains and visit the riverside memorials.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bridge over the River Kwai, Kanchanaburi",
+      "lat": 14.041,
+      "lon": 99.504
+    },
+    {
+      "id": "pick-kvf-kanchanaburi-war-cemetery",
+      "title": "Kanchanaburi War Cemetery",
+      "category": "monument",
+      "summary": "Immaculate cemetery holding nearly 7,000 POWs who died building the railway, opposite the railway museum.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kanchanaburi War Cemetery, Kanchanaburi",
+      "lat": 14.032,
+      "lon": 99.526
+    },
+    {
+      "id": "pick-kvf-thailand-burma-railway-centre",
+      "title": "Thailand–Burma Railway Centre",
+      "category": "museum",
+      "summary": "Clear, well-researched museum on the Death Railway's construction; visit before the cemetery and the bridge.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Thailand–Burma Railway Centre, Kanchanaburi",
+      "lat": 14.032,
+      "lon": 99.526
+    },
+    {
+      "id": "pick-kvf-jeath-war-museum",
+      "title": "JEATH War Museum",
+      "category": "museum",
+      "summary": "Small museum beside Wat Chai Chumphon with a replica bamboo POW hut and photos and drawings from the camps.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "JEATH War Museum, Kanchanaburi",
+      "lat": 14.017,
+      "lon": 99.532
+    },
+    {
+      "id": "pick-kvf-chungkai-war-cemetery",
+      "title": "Chungkai War Cemetery",
+      "category": "monument",
+      "summary": "Peaceful riverside cemetery on the site of a POW base camp, reached by a short bike or tuk-tuk ride across the river.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chungkai War Cemetery, Kanchanaburi",
+      "lat": 14.003,
+      "lon": 99.51
+    },
+    {
+      "id": "pick-kvf-wat-tham-khao-pun",
+      "title": "Wat Tham Khao Pun",
+      "nameLocal": "วัดถ้ำเขาปูน",
+      "category": "temple_shrine",
+      "summary": "Cave temple of narrow passages and Buddha shrines in a limestone hill near Chungkai, once used by Japanese soldiers.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Wat Tham Khao Pun, Kanchanaburi",
+      "lat": 13.995,
+      "lon": 99.503
+    },
+    {
+      "id": "pick-kvf-wat-tham-suea",
+      "title": "Wat Tham Suea",
+      "nameLocal": "วัดถ้ำเสือ",
+      "category": "temple_shrine",
+      "summary": "Hilltop temple with a giant golden Buddha and a pagoda looking over rice fields and the Mae Klong dam; climb or ride the funicular.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wat Tham Suea, Kanchanaburi",
+      "lat": 13.951,
+      "lon": 99.628
+    },
+    {
+      "id": "pick-kvf-pak-phraek-road",
+      "title": "Pak Phraek Road",
+      "nameLocal": "ถนนปากแพรก",
+      "category": "historic_site",
+      "summary": "Old street of wooden and colonial shophouses with plaques on their history; a weekend walking street with food stalls.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pak Phraek Road, Kanchanaburi",
+      "lat": 14.024,
+      "lon": 99.528
+    },
+    {
+      "id": "pick-kvf-kanchanaburi-night-market",
+      "title": "Kanchanaburi Night Market",
+      "category": "market",
+      "summary": "Evening food market near the bus station; grab grilled meats, noodles and Thai desserts.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kanchanaburi Night Market, Kanchanaburi",
+      "lat": 14.021,
+      "lon": 99.531
+    },
+    {
+      "id": "pick-kvf-mae-nam-kwai-road",
+      "title": "Mae Nam Kwai Road",
+      "category": "nightlife",
+      "summary": "Traveller strip along the river with guesthouses, bars, massage shops and cheap Thai food; the town's nightlife.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mae Nam Kwai Road, Kanchanaburi",
+      "lat": 14.03,
+      "lon": 99.519
+    },
+    {
+      "id": "pick-kvf-erawan-national-park",
+      "title": "Erawan National Park",
+      "nameLocal": "อุทยานแห่งชาติเอราวัณ",
+      "category": "nature_spot",
+      "summary": "Seven-tier waterfall with turquoise pools you can swim in; walk to the top tiers early before the crowds.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Erawan National Park, Kanchanaburi",
+      "lat": 14.369,
+      "lon": 99.144,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kvf-hellfire-pass",
+      "title": "Hellfire Pass Memorial Museum",
+      "category": "museum",
+      "summary": "Australian-run museum and walking trail through the deepest railway cutting POWs dug by hand; deeply moving.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hellfire Pass Memorial Museum, Kanchanaburi",
+      "lat": 14.354,
+      "lon": 98.955,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kvf-tham-krasae",
+      "title": "Tham Krasae Bridge",
+      "nameLocal": "สะพานถ้ำกระแซ",
+      "category": "historic_site",
+      "summary": "Wooden viaduct of the Death Railway clinging to a cliff above the Kwai Noi; ride the train across it from Kanchanaburi.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tham Krasae Bridge, Kanchanaburi",
+      "lat": 14.199,
+      "lon": 99.287,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kvf-sai-yok-noi",
+      "title": "Sai Yok Noi Waterfall",
+      "nameLocal": "น้ำตกไทรโยคน้อย",
+      "category": "nature_spot",
+      "summary": "Easy roadside waterfall on the way to Hellfire Pass, best in the rainy season; a stop on the Nam Tok train line.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sai Yok Noi Waterfall, Kanchanaburi",
+      "lat": 14.236,
+      "lon": 99.059,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kvf-mueang-sing",
+      "title": "Prasat Mueang Sing Historical Park",
+      "nameLocal": "อุทยานประวัติศาสตร์เมืองสิงห์",
+      "category": "historic_site",
+      "summary": "Laterite Khmer temple from around the 12th century in a quiet riverside park, the westernmost Angkor-era site.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Prasat Mueang Sing Historical Park, Kanchanaburi",
+      "lat": 14.038,
+      "lon": 99.243,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kvf-mae-nam-kwai-road",
+      "name": "Mae Nam Kwai Road",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "food"
+      ],
+      "lat": 14.03,
+      "lon": 99.519
+    },
+    {
+      "id": "area-kvf-river-kwai-bridge",
+      "name": "River Kwai Bridge",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 14.04,
+      "lon": 99.505
+    },
+    {
+      "id": "area-kvf-town-centre",
+      "name": "Town centre",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": 14.02,
+      "lon": 99.53
+    }
+  ]
+}

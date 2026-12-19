@@ -1,0 +1,369 @@
+{
+  "city": "GYG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-gyg-bulguksa",
+      "title": "Bulguksa Temple",
+      "nameLocal": "불국사",
+      "category": "temple_shrine",
+      "summary": "Eighth-century Silla temple of stone terraces, bridges and two famous pagodas on the slopes of Tohamsan; arrive at opening.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Bulguksa Temple, Gyeongju",
+      "lat": 35.79,
+      "lon": 129.332
+    },
+    {
+      "id": "pick-gyg-seokguram",
+      "title": "Seokguram Grotto",
+      "nameLocal": "석굴암",
+      "category": "temple_shrine",
+      "summary": "Granite Buddha in a man-made cave temple high on Tohamsan, reached by bus or a forest trail up from Bulguksa.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Seokguram Grotto, Gyeongju",
+      "lat": 35.795,
+      "lon": 129.349
+    },
+    {
+      "id": "pick-gyg-daereungwon",
+      "title": "Daereungwon Tomb Complex",
+      "nameLocal": "대릉원",
+      "category": "historic_site",
+      "summary": "Park of grassy Silla royal burial mounds in the town centre; step inside Cheonmachong to see how the tombs were built.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Daereungwon Tomb Complex, Gyeongju",
+      "lat": 35.838,
+      "lon": 129.211
+    },
+    {
+      "id": "pick-gyg-cheomseongdae",
+      "title": "Cheomseongdae Observatory",
+      "nameLocal": "첨성대",
+      "category": "historic_site",
+      "summary": "Seventh-century stone tower, among the oldest surviving observatories in Asia, set in fields that bloom with flowers.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cheomseongdae Observatory, Gyeongju",
+      "lat": 35.835,
+      "lon": 129.219
+    },
+    {
+      "id": "pick-gyg-donggung-wolji",
+      "title": "Donggung Palace and Wolji Pond",
+      "nameLocal": "동궁과 월지",
+      "category": "castle_palace",
+      "summary": "Rebuilt pavilions of a Silla crown prince's palace mirrored in a lotus pond; most visitors come for the lit-up evening view.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Donggung Palace and Wolji Pond, Gyeongju",
+      "lat": 35.835,
+      "lon": 129.226
+    },
+    {
+      "id": "pick-gyg-gyeongju-national-museum",
+      "title": "Gyeongju National Museum",
+      "nameLocal": "국립경주박물관",
+      "category": "museum",
+      "summary": "Free museum of Silla gold crowns, the giant Emille Bell and finds from the royal tombs; the best place to understand the ruins.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gyeongju National Museum, Gyeongju",
+      "lat": 35.829,
+      "lon": 129.228
+    },
+    {
+      "id": "pick-gyg-hwangnyongsa-site",
+      "title": "Hwangnyongsa Temple Site",
+      "nameLocal": "황룡사지",
+      "category": "historic_site",
+      "summary": "Open field of foundation stones from Silla's biggest temple, burned by the Mongols; a small museum nearby shows a model.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hwangnyongsa Temple Site, Gyeongju",
+      "lat": 35.837,
+      "lon": 129.234
+    },
+    {
+      "id": "pick-gyg-bunhwangsa",
+      "title": "Bunhwangsa Temple",
+      "nameLocal": "분황사",
+      "category": "temple_shrine",
+      "summary": "Small working temple beside the Hwangnyongsa site with a stone-brick pagoda guarded by carved lions, dating from 634.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 2,
+      "mapsQuery": "Bunhwangsa Temple, Gyeongju",
+      "lat": 35.84,
+      "lon": 129.233
+    },
+    {
+      "id": "pick-gyg-gyochon-village",
+      "title": "Gyochon Traditional Village",
+      "nameLocal": "교촌마을",
+      "category": "historic_site",
+      "summary": "Hanok village of the Choi clan, famous for its family-brewed liquor; free to wander and next to Woljeonggyo Bridge.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gyochon Traditional Village, Gyeongju",
+      "lat": 35.83,
+      "lon": 129.215
+    },
+    {
+      "id": "pick-gyg-woljeonggyo",
+      "title": "Woljeonggyo Bridge",
+      "nameLocal": "월정교",
+      "category": "landmark",
+      "summary": "Reconstructed covered Silla bridge over the Hyeongsan River, glowing gold when lit at night; walk across from Gyochon.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Woljeonggyo Bridge, Gyeongju",
+      "lat": 35.829,
+      "lon": 129.217
+    },
+    {
+      "id": "pick-gyg-hwangnidan-gil",
+      "title": "Hwangnidan-gil",
+      "nameLocal": "황리단길",
+      "category": "shopping",
+      "summary": "Lanes of hanok houses turned into cafés, bakeries and small shops beside the tomb park; busiest and most fun at weekends.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hwangnidan-gil, Gyeongju",
+      "lat": 35.837,
+      "lon": 129.209
+    },
+    {
+      "id": "pick-gyg-namsan-samneung",
+      "title": "Namsan Samneung Valley Trail",
+      "nameLocal": "경주 남산 삼릉",
+      "category": "hike",
+      "summary": "Trail through pine woods past rock-carved Buddhas up Gyeongju's sacred mountain, starting from three royal tombs.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Namsan Samneung Valley Trail, Gyeongju",
+      "lat": 35.808,
+      "lon": 129.207
+    },
+    {
+      "id": "pick-gyg-yangdong-village",
+      "title": "Yangdong Folk Village",
+      "nameLocal": "양동마을",
+      "category": "historic_site",
+      "summary": "UNESCO-listed clan village of tiled and thatched houses on hillsides north of town, still lived in today.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Yangdong Folk Village, Gyeongju",
+      "lat": 35.996,
+      "lon": 129.256
+    },
+    {
+      "id": "pick-gyg-bomun-lake",
+      "title": "Bomun Lake",
+      "nameLocal": "보문호",
+      "category": "nature_spot",
+      "summary": "Resort lake east of town ringed by a walking and cycling path, with cherry blossom tunnels in early April.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bomun Lake, Gyeongju",
+      "lat": 35.845,
+      "lon": 129.285
+    },
+    {
+      "id": "pick-gyg-gyeongju-world",
+      "title": "Gyeongju World",
+      "nameLocal": "경주월드",
+      "category": "theme_park",
+      "summary": "Theme park by Bomun Lake with some of Korea's steepest roller coasters and a summer water zone.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gyeongju World, Gyeongju",
+      "lat": 35.838,
+      "lon": 129.284
+    },
+    {
+      "id": "pick-gyg-hwangnam-bread",
+      "title": "Hwangnam Bread",
+      "nameLocal": "황남빵",
+      "category": "dessert_bakery",
+      "summary": "Bakery that has made Gyeongju's red-bean-filled pastry since 1939; buy a warm box to eat while you walk.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hwangnam Bread, Gyeongju",
+      "lat": 35.838,
+      "lon": 129.21
+    },
+    {
+      "id": "pick-gyg-jungang-market",
+      "title": "Gyeongju Jungang Market",
+      "nameLocal": "경주중앙시장",
+      "category": "market",
+      "summary": "Town-centre market with a night market of food stalls in the evenings; try local beef dishes and hotteok.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Gyeongju Jungang Market, Gyeongju",
+      "lat": 35.844,
+      "lon": 129.207
+    },
+    {
+      "id": "pick-gyg-munmu-underwater-tomb",
+      "title": "Tomb of King Munmu",
+      "nameLocal": "문무대왕릉",
+      "category": "historic_site",
+      "summary": "Rock islet off the east coast said to hold the ashes of a Silla king who vowed to guard the sea as a dragon.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tomb of King Munmu, Gyeongju",
+      "lat": 35.739,
+      "lon": 129.488,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-gyg-hwangnam-dong",
+      "name": "Hwangnam-dong",
+      "vibes": [
+        "central",
+        "food",
+        "culture"
+      ],
+      "lat": 35.837,
+      "lon": 129.21
+    },
+    {
+      "id": "area-gyg-bomun",
+      "name": "Bomun Lake Resort",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 35.843,
+      "lon": 129.287
+    },
+    {
+      "id": "area-gyg-bulguksa",
+      "name": "Bulguksa area",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 35.788,
+      "lon": 129.33
+    },
+    {
+      "id": "area-gyg-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 35.841,
+      "lon": 129.205
+    }
+  ]
+}

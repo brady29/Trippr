@@ -1,0 +1,403 @@
+{
+  "city": "CLT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-clt-nascar-hall-of-fame",
+      "title": "NASCAR Hall of Fame",
+      "category": "museum",
+      "summary": "Interactive racing museum uptown with simulators, a pit-stop challenge and a ramp of historic stock cars.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "NASCAR Hall of Fame, Charlotte",
+      "lat": 35.221,
+      "lon": -80.846
+    },
+    {
+      "id": "pick-clt-mint-museum-uptown",
+      "title": "Mint Museum Uptown",
+      "category": "museum",
+      "summary": "Five-floor museum of American art, craft and design in the Levine Center for the Arts, strong on contemporary studio glass.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Mint Museum Uptown, Charlotte",
+      "lat": 35.224,
+      "lon": -80.849
+    },
+    {
+      "id": "pick-clt-bechtler-museum",
+      "title": "Bechtler Museum of Modern Art",
+      "category": "gallery",
+      "summary": "Mid-century modern collection with Miró, Giacometti and Warhol, fronted by Niki de Saint Phalle's mirrored Firebird sculpture.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Bechtler Museum of Modern Art, Charlotte",
+      "lat": 35.224,
+      "lon": -80.848
+    },
+    {
+      "id": "pick-clt-gantt-center",
+      "title": "Harvey B. Gantt Center for African-American Arts + Culture",
+      "category": "cultural_centre",
+      "summary": "Arts centre in a striking stepped building honouring the Brooklyn neighbourhood that once stood here, with changing exhibitions.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Harvey B. Gantt Center for African-American Arts + Culture, Charlotte",
+      "lat": 35.224,
+      "lon": -80.849
+    },
+    {
+      "id": "pick-clt-discovery-place-science",
+      "title": "Discovery Place Science",
+      "category": "science_tech",
+      "summary": "Hands-on science museum uptown with a rainforest, live demos and a big-screen theatre; best with kids.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Discovery Place Science, Charlotte",
+      "lat": 35.229,
+      "lon": -80.841
+    },
+    {
+      "id": "pick-clt-billy-graham-library",
+      "title": "Billy Graham Library",
+      "category": "museum",
+      "summary": "Barn-shaped museum on the evangelist's life with his restored family homeplace and his and Ruth Graham's graves in the garden.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Billy Graham Library, Charlotte",
+      "lat": 35.199,
+      "lon": -80.942
+    },
+    {
+      "id": "pick-clt-romare-bearden-park",
+      "title": "Romare Bearden Park",
+      "category": "park_garden",
+      "summary": "Uptown park designed after the collage artist's work, with skyline and ballpark views; food trucks gather at lunchtime.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Romare Bearden Park, Charlotte",
+      "lat": 35.226,
+      "lon": -80.849
+    },
+    {
+      "id": "pick-clt-freedom-park",
+      "title": "Freedom Park",
+      "category": "park_garden",
+      "summary": "Big green park with a lake, ballfields and a stretch of the Little Sugar Creek Greenway, a favourite for running and picnics.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Freedom Park, Charlotte",
+      "lat": 35.193,
+      "lon": -80.836
+    },
+    {
+      "id": "pick-clt-wing-haven",
+      "title": "Wing Haven Gardens & Bird Sanctuary",
+      "category": "park_garden",
+      "summary": "Walled 1920s garden in Myers Park built by a couple who loved birds, now a peaceful sanctuary of paths and fountains.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Wing Haven Gardens & Bird Sanctuary, Charlotte",
+      "lat": 35.19,
+      "lon": -80.84
+    },
+    {
+      "id": "pick-clt-us-national-whitewater-center",
+      "title": "U.S. National Whitewater Center",
+      "category": "sport_activity",
+      "summary": "Man-made whitewater river for rafting and kayaking, with zip lines, climbing and forest trails on the Catawba River.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "U.S. National Whitewater Center, Charlotte",
+      "lat": 35.273,
+      "lon": -81.006
+    },
+    {
+      "id": "pick-clt-rail-trail",
+      "title": "Charlotte Rail Trail",
+      "category": "hike",
+      "summary": "Walking and cycling path beside the light rail through South End, passing murals, breweries and patios.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Charlotte Rail Trail, Charlotte",
+      "lat": 35.211,
+      "lon": -80.859
+    },
+    {
+      "id": "pick-clt-crowders-mountain",
+      "title": "Crowders Mountain State Park",
+      "category": "hike",
+      "summary": "Rocky ridge west of the city; the climb to Kings Pinnacle or the Crowders summit gives long views back to the skyline.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Crowders Mountain State Park, Charlotte",
+      "lat": 35.213,
+      "lon": -81.294,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-clt-optimist-hall",
+      "title": "Optimist Hall",
+      "category": "street_food",
+      "summary": "Food hall in a restored 1890s textile mill with a few dozen local counters, from dumplings to barbecue and doughnuts.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Optimist Hall, Charlotte",
+      "lat": 35.237,
+      "lon": -80.83
+    },
+    {
+      "id": "pick-clt-camp-north-end",
+      "title": "Camp North End",
+      "category": "street_food",
+      "summary": "Former Ford plant and army depot turned into food stalls, bars, studios and events spaces with weekend markets.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Camp North End, Charlotte",
+      "lat": 35.245,
+      "lon": -80.833
+    },
+    {
+      "id": "pick-clt-charlotte-regional-farmers-market",
+      "title": "Charlotte Regional Farmers Market",
+      "category": "market",
+      "summary": "State-run market with Carolina growers, peaches, plants and local crafts in big open sheds near the airport.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Charlotte Regional Farmers Market, Charlotte",
+      "lat": 35.197,
+      "lon": -80.906
+    },
+    {
+      "id": "pick-clt-merts-heart-and-soul",
+      "title": "Mert's Heart and Soul",
+      "category": "restaurant",
+      "summary": "Uptown soul food since 1998: shrimp and grits, salmon cakes, fried chicken and cornbread.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mert's Heart and Soul, Charlotte",
+      "lat": 35.228,
+      "lon": -80.84
+    },
+    {
+      "id": "pick-clt-olde-mecklenburg-brewery",
+      "title": "Olde Mecklenburg Brewery",
+      "category": "bar",
+      "summary": "German-style brewery with a big shady beer garden and a Bavarian menu, a long-standing favourite south of the centre.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Olde Mecklenburg Brewery, Charlotte",
+      "lat": 35.187,
+      "lon": -80.882
+    },
+    {
+      "id": "pick-clt-noda-brewing",
+      "title": "NoDa Brewing Company",
+      "category": "bar",
+      "summary": "Brewery on North Tryon that helped start the city's craft beer boom, with a big taproom and patio and food trucks.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "NoDa Brewing Company, Charlotte",
+      "lat": 35.251,
+      "lon": -80.811
+    },
+    {
+      "id": "pick-clt-charlotte-motor-speedway",
+      "title": "Charlotte Motor Speedway",
+      "category": "sports_venue",
+      "summary": "Big NASCAR oval in Concord; races fill it in spring and autumn, and tours and driving experiences run on other days.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Charlotte Motor Speedway, Charlotte",
+      "lat": 35.352,
+      "lon": -80.683
+    },
+    {
+      "id": "pick-clt-truist-field",
+      "title": "Truist Field",
+      "category": "sports_venue",
+      "summary": "Uptown home of the minor-league Charlotte Knights, with skyline views from almost every seat and cheap tickets.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Truist Field, Charlotte",
+      "lat": 35.229,
+      "lon": -80.849
+    },
+    {
+      "id": "pick-clt-carowinds",
+      "title": "Carowinds",
+      "category": "theme_park",
+      "summary": "Theme park on the state line with record-breaking roller coasters and a water park in summer.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Carowinds, Charlotte",
+      "lat": 35.103,
+      "lon": -80.941
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-clt-uptown",
+      "name": "Uptown",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 35.227,
+      "lon": -80.843
+    },
+    {
+      "id": "area-clt-south-end",
+      "name": "South End",
+      "vibes": [
+        "food",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 35.212,
+      "lon": -80.858
+    },
+    {
+      "id": "area-clt-noda",
+      "name": "NoDa",
+      "vibes": [
+        "nightlife",
+        "culture",
+        "budget"
+      ],
+      "lat": 35.247,
+      "lon": -80.813
+    },
+    {
+      "id": "area-clt-dilworth",
+      "name": "Dilworth",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 35.207,
+      "lon": -80.851
+    }
+  ]
+}

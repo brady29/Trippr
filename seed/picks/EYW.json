@@ -1,0 +1,387 @@
+{
+  "city": "EYW",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-eyw-hemingway-home",
+      "title": "Ernest Hemingway Home and Museum",
+      "category": "museum",
+      "summary": "Spanish Colonial house where Hemingway wrote in the 1930s, now home to dozens of six-toed cats; short guided tours run all day.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Ernest Hemingway Home and Museum, Key West",
+      "lat": 24.551,
+      "lon": -81.801
+    },
+    {
+      "id": "pick-eyw-mallory-square",
+      "title": "Mallory Square",
+      "category": "viewpoint",
+      "summary": "Waterfront square where crowds gather nightly for sunset, with jugglers, food carts and buskers; come half an hour before.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mallory Square, Key West",
+      "lat": 24.56,
+      "lon": -81.807
+    },
+    {
+      "id": "pick-eyw-duval-street",
+      "title": "Duval Street",
+      "category": "shopping",
+      "summary": "Old Town's main street, running a mile from the Gulf to the Atlantic, lined with bars, galleries and shops; livelier after dark.",
+      "durationMin": 90,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Duval Street, Key West",
+      "lat": 24.555,
+      "lon": -81.802
+    },
+    {
+      "id": "pick-eyw-southernmost-point",
+      "title": "Southernmost Point Buoy",
+      "category": "landmark",
+      "summary": "Painted concrete buoy marking the continental US's southern tip, 90 miles from Cuba; the photo queue is shortest at sunrise.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Southernmost Point Buoy, Key West",
+      "lat": 24.547,
+      "lon": -81.798
+    },
+    {
+      "id": "pick-eyw-fort-zachary-taylor",
+      "title": "Fort Zachary Taylor Historic State Park",
+      "category": "beach",
+      "summary": "Civil War brick fort with the island's best swimming beach beside it; bring water shoes for the rocky entry and snorkel off the point.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Fort Zachary Taylor Historic State Park, Key West",
+      "lat": 24.546,
+      "lon": -81.81
+    },
+    {
+      "id": "pick-eyw-key-west-lighthouse",
+      "title": "Key West Lighthouse and Keeper's Quarters",
+      "category": "museum",
+      "summary": "Climb 88 steps to the top of the 1848 lighthouse for a view over Old Town's tin roofs, opposite the Hemingway house.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Key West Lighthouse and Keeper's Quarters, Key West",
+      "lat": 24.551,
+      "lon": -81.801
+    },
+    {
+      "id": "pick-eyw-truman-little-white-house",
+      "title": "Harry S. Truman Little White House",
+      "category": "museum",
+      "summary": "Truman's winter White House, shown on guided tours with original furniture and his poker table, in the leafy Truman Annex.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Harry S. Truman Little White House, Key West",
+      "lat": 24.556,
+      "lon": -81.806
+    },
+    {
+      "id": "pick-eyw-butterfly-conservatory",
+      "title": "Key West Butterfly and Nature Conservatory",
+      "category": "aquarium_zoo",
+      "summary": "Glass dome full of free-flying butterflies, birds and two resident flamingos at the quiet end of Duval Street.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Key West Butterfly and Nature Conservatory, Key West",
+      "lat": 24.548,
+      "lon": -81.797
+    },
+    {
+      "id": "pick-eyw-key-west-cemetery",
+      "title": "Key West Cemetery",
+      "category": "historic_site",
+      "summary": "Above-ground 19th-century cemetery known for its wry epitaphs, including 'I told you I was sick'; free maps at the gate.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Key West Cemetery, Key West",
+      "lat": 24.553,
+      "lon": -81.798
+    },
+    {
+      "id": "pick-eyw-mel-fisher-museum",
+      "title": "Mel Fisher Maritime Museum",
+      "category": "museum",
+      "summary": "Gold bars, emeralds and coins raised from the 1622 wreck of the Atocha, plus exhibits on the island's shipwreck salvage past.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Mel Fisher Maritime Museum, Key West",
+      "lat": 24.558,
+      "lon": -81.806
+    },
+    {
+      "id": "pick-eyw-historic-seaport",
+      "title": "Key West Historic Seaport",
+      "category": "landmark",
+      "summary": "Harbour boardwalk at Key West Bight, lined with fishing boats, raw bars and snorkel-trip docks; good for an early evening walk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Key West Historic Seaport, Key West",
+      "lat": 24.561,
+      "lon": -81.801
+    },
+    {
+      "id": "pick-eyw-smathers-beach",
+      "title": "Smathers Beach",
+      "category": "beach",
+      "summary": "Longest sandy beach on the island, along South Roosevelt Boulevard, with palms, kayak rentals and calm shallow water.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Smathers Beach, Key West",
+      "lat": 24.551,
+      "lon": -81.77
+    },
+    {
+      "id": "pick-eyw-kermits-key-lime",
+      "title": "Kermit's Key West Key Lime Shoppe",
+      "category": "dessert_bakery",
+      "summary": "Old Town shop devoted to key lime pie, frozen key lime pie on a stick and every key-lime product you can think of.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kermit's Key West Key Lime Shoppe, Key West",
+      "lat": 24.56,
+      "lon": -81.804
+    },
+    {
+      "id": "pick-eyw-blue-heaven",
+      "title": "Blue Heaven",
+      "category": "restaurant",
+      "summary": "Bahama Village courtyard restaurant where chickens wander under the trees; known for its breakfast and towering key lime pie.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Blue Heaven, Key West",
+      "lat": 24.552,
+      "lon": -81.801
+    },
+    {
+      "id": "pick-eyw-bos-fish-wagon",
+      "title": "B.O.'s Fish Wagon",
+      "category": "restaurant",
+      "summary": "Ramshackle open-air shack near the seaport serving grouper sandwiches and conch fritters, with live music some evenings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "B.O.'s Fish Wagon, Key West",
+      "lat": 24.559,
+      "lon": -81.8
+    },
+    {
+      "id": "pick-eyw-green-parrot",
+      "title": "Green Parrot Bar",
+      "category": "bar",
+      "summary": "Locals' corner bar since 1890, with open sides, cheap drinks and live blues, funk and rock bands at weekends.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Green Parrot Bar, Key West",
+      "lat": 24.552,
+      "lon": -81.802
+    },
+    {
+      "id": "pick-eyw-sloppy-joes",
+      "title": "Sloppy Joe's Bar",
+      "category": "bar",
+      "summary": "Big Duval Street bar tied to Hemingway's era, with live bands from midday to late and a rowdy, touristy energy.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sloppy Joe's Bar, Key West",
+      "lat": 24.559,
+      "lon": -81.805
+    },
+    {
+      "id": "pick-eyw-captain-tonys",
+      "title": "Captain Tony's Saloon",
+      "category": "bar",
+      "summary": "The original 1930s Sloppy Joe's site, a dim bar with a tree growing through the roof and walls covered in signed bills.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Captain Tony's Saloon, Key West",
+      "lat": 24.559,
+      "lon": -81.805
+    },
+    {
+      "id": "pick-eyw-dry-tortugas",
+      "title": "Dry Tortugas National Park",
+      "category": "nature_spot",
+      "summary": "Ferry or seaplane to remote Fort Jefferson, a vast brick fort ringed by clear water and reef; snorkel gear comes with the ferry.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Dry Tortugas National Park, Key West",
+      "lat": 24.628,
+      "lon": -82.873,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-eyw-bahia-honda",
+      "title": "Bahia Honda State Park",
+      "category": "beach",
+      "summary": "White-sand beaches in the Lower Keys beside the broken span of Flagler's old railway bridge; a clear-water swim on the way back.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Bahia Honda State Park, Key West",
+      "lat": 24.656,
+      "lon": -81.277,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-eyw-old-town",
+      "name": "Old Town",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 24.556,
+      "lon": -81.802
+    },
+    {
+      "id": "area-eyw-bahama-village",
+      "name": "Bahama Village",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 24.551,
+      "lon": -81.803
+    },
+    {
+      "id": "area-eyw-truman-annex",
+      "name": "Truman Annex",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 24.553,
+      "lon": -81.807
+    },
+    {
+      "id": "area-eyw-new-town",
+      "name": "New Town",
+      "vibes": [
+        "beach",
+        "budget",
+        "quiet"
+      ],
+      "lat": 24.556,
+      "lon": -81.765
+    }
+  ]
+}

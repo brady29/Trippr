@@ -1,0 +1,223 @@
+{
+  "city": "KHG",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-khg-id-kah-mosque",
+      "title": "Id Kah Mosque",
+      "nameLocal": "艾提尕尔清真寺",
+      "category": "place_of_worship",
+      "summary": "China's largest mosque, a 15th-century yellow-tiled gateway opening onto courtyards of poplars; dress modestly.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Id Kah Mosque, Kashgar",
+      "lat": 39.472,
+      "lon": 75.986
+    },
+    {
+      "id": "pick-khg-kashgar-old-city",
+      "title": "Kashgar Old City",
+      "nameLocal": "喀什古城",
+      "category": "historic_site",
+      "summary": "Rebuilt mud-brick lanes of the old Uyghur town, with craft workshops, tea houses and a gate-opening ceremony each morning.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kashgar Old City, Kashgar",
+      "lat": 39.47,
+      "lon": 75.992
+    },
+    {
+      "id": "pick-khg-abakh-khoja-mausoleum",
+      "title": "Abakh Khoja Mausoleum",
+      "nameLocal": "香妃园",
+      "category": "historic_site",
+      "summary": "Tiled 17th-century tomb of a Sufi ruling family, linked by legend to the Fragrant Concubine, with a mosque and gardens.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Abakh Khoja Mausoleum, Kashgar",
+      "lat": 39.49,
+      "lon": 76.02
+    },
+    {
+      "id": "pick-khg-grand-bazaar",
+      "title": "Kashgar International Grand Bazaar",
+      "nameLocal": "喀什国际大巴扎",
+      "category": "market",
+      "summary": "Huge covered bazaar of carpets, knives, dried fruit, hats and spices, busiest on Sundays.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Kashgar International Grand Bazaar, Kashgar",
+      "lat": 39.466,
+      "lon": 76.005
+    },
+    {
+      "id": "pick-khg-old-teahouse",
+      "title": "Old Teahouse",
+      "category": "cafe",
+      "summary": "Century-old teahouse on a balcony over the Old City lanes, with musicians, raisin tea and fresh naan.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Old Teahouse, Kashgar Old City",
+      "lat": 39.471,
+      "lon": 75.989
+    },
+    {
+      "id": "pick-khg-night-market",
+      "title": "Kashgar Night Market",
+      "category": "street_food",
+      "summary": "Evening food stalls near Id Kah Square: lamb kebabs, polo pilaf, hand-pulled laghman noodles and pomegranate juice.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Kashgar Night Market, Kashgar",
+      "lat": 39.47,
+      "lon": 75.988
+    },
+    {
+      "id": "pick-khg-yusuf-khass-hajib-tomb",
+      "title": "Tomb of Yusuf Khass Hajib",
+      "nameLocal": "玉素甫·哈斯·哈吉甫麻扎",
+      "category": "monument",
+      "summary": "Tiled mausoleum of the 11th-century poet who wrote the Kutadgu Bilig, a classic of Turkic literature.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tomb of Yusuf Khass Hajib, Kashgar",
+      "lat": 39.461,
+      "lon": 75.996
+    },
+    {
+      "id": "pick-khg-peoples-square",
+      "title": "People's Square",
+      "nameLocal": "人民广场",
+      "category": "landmark",
+      "summary": "Big central square watched over by one of China's largest Mao statues; locals gather here in the evening.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "People's Square, Kashgar",
+      "lat": 39.468,
+      "lon": 75.992
+    },
+    {
+      "id": "pick-khg-pantuo-city",
+      "title": "Pantuo City",
+      "nameLocal": "盘橐城",
+      "category": "historic_site",
+      "summary": "Rebuilt fort commemorating Han general Ban Chao, who held Kashgar for China in the first century.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pantuo City, Kashgar",
+      "lat": 39.459,
+      "lon": 76.002
+    },
+    {
+      "id": "pick-khg-karakul-lake",
+      "title": "Karakul Lake",
+      "nameLocal": "喀拉库勒湖",
+      "category": "nature_spot",
+      "summary": "High-altitude lake on the Karakoram Highway under the snow peaks of Muztagh Ata; carry your passport for checkpoints.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Karakul Lake, Kashgar",
+      "lat": 38.44,
+      "lon": 75.06,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-khg-white-sand-lake",
+      "title": "White Sand Lake",
+      "nameLocal": "白沙湖",
+      "category": "nature_spot",
+      "summary": "Turquoise reservoir beside pale dunes on the Karakoram Highway, a stop on the drive to Karakul Lake.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "White Sand Lake, Kashgar",
+      "lat": 38.72,
+      "lon": 75.2,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-khg-old-city",
+      "name": "Old City",
+      "vibes": [
+        "culture",
+        "central",
+        "food"
+      ],
+      "lat": 39.47,
+      "lon": 75.991
+    },
+    {
+      "id": "area-khg-peoples-square",
+      "name": "People's Square",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 39.467,
+      "lon": 75.994
+    },
+    {
+      "id": "area-khg-grand-bazaar",
+      "name": "Grand Bazaar area",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 39.466,
+      "lon": 76.004
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "city": "RGN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-rgn-shwedagon",
+      "title": "Shwedagon Pagoda",
+      "nameLocal": "ရွှေတိဂုံဘုရား",
+      "category": "temple_shrine",
+      "summary": "Gilded stupa on Singuttara Hill ringed by shrines; walk the platform clockwise and stay for the golden glow at sunset.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Shwedagon Pagoda, Yangon",
+      "lat": 16.798,
+      "lon": 96.15
+    },
+    {
+      "id": "pick-rgn-sule-pagoda",
+      "title": "Sule Pagoda",
+      "nameLocal": "ဆူးလေဘုရား",
+      "category": "temple_shrine",
+      "summary": "Octagonal golden stupa at the hub of downtown's grid, beside Maha Bandula Park and City Hall.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Sule Pagoda, Yangon",
+      "lat": 16.775,
+      "lon": 96.159
+    },
+    {
+      "id": "pick-rgn-botahtaung-pagoda",
+      "title": "Botahtaung Pagoda",
+      "nameLocal": "ဗိုလ်တထောင်ဘုရား",
+      "category": "temple_shrine",
+      "summary": "Riverside pagoda whose hollow stupa you can walk through, past mirrored mosaic walls and a hair relic of the Buddha.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Botahtaung Pagoda, Yangon",
+      "lat": 16.769,
+      "lon": 96.172
+    },
+    {
+      "id": "pick-rgn-chaukhtatgyi",
+      "title": "Chaukhtatgyi Buddha",
+      "nameLocal": "ချောက်ထပ်ကြီးဘုရား",
+      "category": "temple_shrine",
+      "summary": "Huge reclining Buddha with glass eyes and painted soles under a metal shed, a short ride north of Shwedagon.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chaukhtatgyi Buddha, Yangon",
+      "lat": 16.808,
+      "lon": 96.149
+    },
+    {
+      "id": "pick-rgn-national-museum",
+      "title": "National Museum of Myanmar",
+      "category": "museum",
+      "summary": "Museum on Pyay Road with the gilded Lion Throne of the last Burmese kings and galleries on regional cultures.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Museum of Myanmar, Yangon",
+      "lat": 16.79,
+      "lon": 96.141
+    },
+    {
+      "id": "pick-rgn-pansodan-street",
+      "title": "Pansodan Street",
+      "category": "historic_site",
+      "summary": "Downtown street of grand but fading British-era banks and offices, with sidewalk book stalls near the river end.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Pansodan Street, Yangon",
+      "lat": 16.773,
+      "lon": 96.163
+    },
+    {
+      "id": "pick-rgn-strand-hotel",
+      "title": "The Strand Hotel",
+      "category": "historic_site",
+      "summary": "Colonial hotel from 1901 facing the river; stop in at the bar or the lobby café for high tea in old-world surroundings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Strand Hotel, Yangon",
+      "lat": 16.769,
+      "lon": 96.162
+    },
+    {
+      "id": "pick-rgn-kandawgyi-lake",
+      "title": "Kandawgyi Lake",
+      "nameLocal": "ကန်တော်ကြီး",
+      "category": "park_garden",
+      "summary": "Park around a lake east of Shwedagon, with a boardwalk and the pagoda's spire reflected in the water at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Kandawgyi Lake, Yangon",
+      "lat": 16.791,
+      "lon": 96.164
+    },
+    {
+      "id": "pick-rgn-karaweik-palace",
+      "title": "Karaweik Palace",
+      "category": "landmark",
+      "summary": "Concrete replica of a royal barge floating on Kandawgyi Lake, home to a dinner-and-dance show and lit up at night.",
+      "durationMin": 45,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Karaweik Palace, Yangon",
+      "lat": 16.788,
+      "lon": 96.166
+    },
+    {
+      "id": "pick-rgn-inya-lake",
+      "title": "Inya Lake",
+      "nameLocal": "အင်းလျားကန်",
+      "category": "nature_spot",
+      "summary": "Large lake in the north of the city with a lakeshore promenade popular with families and couples at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Inya Lake, Yangon",
+      "lat": 16.835,
+      "lon": 96.148
+    },
+    {
+      "id": "pick-rgn-bogyoke-market",
+      "title": "Bogyoke Aung San Market",
+      "nameLocal": "ဗိုလ်ချုပ်အောင်ဆန်းဈေး",
+      "category": "market",
+      "summary": "Colonial-era covered market of jade, lacquerware, longyi fabric and gems; bargain politely.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bogyoke Aung San Market, Yangon",
+      "lat": 16.78,
+      "lon": 96.155
+    },
+    {
+      "id": "pick-rgn-theingyi-zei",
+      "title": "Theingyi Zei",
+      "nameLocal": "သိမ်ကြီးဈေး",
+      "category": "market",
+      "summary": "Sprawling downtown market of spices, dried fish, herbal medicines and household goods; a real local market.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Theingyi Zei, Yangon",
+      "lat": 16.775,
+      "lon": 96.155
+    },
+    {
+      "id": "pick-rgn-19th-street",
+      "title": "19th Street",
+      "category": "street_food",
+      "summary": "Chinatown lane of barbecue skewers, grilled fish and cold draught beer on plastic stools every evening.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "19th Street, Latha, Yangon",
+      "lat": 16.775,
+      "lon": 96.15
+    },
+    {
+      "id": "pick-rgn-danuphyu-daw-saw-yee",
+      "title": "Danuphyu Daw Saw Yee Myanma Restaurant",
+      "category": "restaurant",
+      "summary": "Downtown curry house where you point at pots of Burmese curries and get a table of side dishes with rice.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Danuphyu Daw Saw Yee Myanma Restaurant, Yangon",
+      "lat": 16.777,
+      "lon": 96.155
+    },
+    {
+      "id": "pick-rgn-rangoon-tea-house",
+      "title": "Rangoon Tea House",
+      "category": "cafe",
+      "summary": "Colonial-building tea house on Pansodan serving Burmese milk tea, mohinga and samosa salad in a smart setting.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Rangoon Tea House, Yangon",
+      "lat": 16.773,
+      "lon": 96.163
+    },
+    {
+      "id": "pick-rgn-circular-railway",
+      "title": "Yangon Circular Railway",
+      "category": "tour",
+      "summary": "Slow local train loop through suburbs and markets, starting from Yangon Central Station; ride part or all of it.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Yangon Central Railway Station",
+      "lat": 16.781,
+      "lon": 96.161
+    },
+    {
+      "id": "pick-rgn-dala-ferry",
+      "title": "Dala Ferry",
+      "category": "tour",
+      "summary": "Short ferry across the Yangon River from Pansodan Jetty to Dala, a rural township of villages and markets.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Pansodan Jetty, Yangon",
+      "lat": 16.768,
+      "lon": 96.166
+    },
+    {
+      "id": "pick-rgn-bago",
+      "title": "Bago",
+      "category": "temple_shrine",
+      "summary": "Former Mon royal capital with the towering Shwemawdaw Pagoda and the huge Shwethalyaung reclining Buddha.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shwemawdaw Pagoda, Bago",
+      "lat": 17.336,
+      "lon": 96.497,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-rgn-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "food",
+        "budget"
+      ],
+      "lat": 16.775,
+      "lon": 96.158
+    },
+    {
+      "id": "area-rgn-bahan",
+      "name": "Bahan",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 16.807,
+      "lon": 96.155
+    },
+    {
+      "id": "area-rgn-kandawgyi",
+      "name": "Kandawgyi Lake",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 16.792,
+      "lon": 96.163
+    },
+    {
+      "id": "area-rgn-sanchaung",
+      "name": "Sanchaung",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": 16.805,
+      "lon": 96.13
+    }
+  ]
+}

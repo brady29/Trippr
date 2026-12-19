@@ -1,0 +1,457 @@
+{
+  "city": "PHX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-phx-heard-museum",
+      "title": "Heard Museum",
+      "category": "museum",
+      "summary": "Museum of Native American art and culture with Hopi katsina dolls, contemporary art and a moving gallery on boarding schools.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Heard Museum, Phoenix",
+      "lat": 33.472,
+      "lon": -112.072
+    },
+    {
+      "id": "pick-phx-phoenix-art-museum",
+      "title": "Phoenix Art Museum",
+      "category": "museum",
+      "summary": "Largest art museum in the Southwest, with Western American art, fashion galleries and the miniature Thorne Rooms.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Phoenix Art Museum, Phoenix",
+      "lat": 33.467,
+      "lon": -112.073
+    },
+    {
+      "id": "pick-phx-arizona-science-center",
+      "title": "Arizona Science Center",
+      "category": "science_tech",
+      "summary": "Four floors of hands-on exhibits plus a planetarium and giant-screen theatre downtown; a cool escape on hot days.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Arizona Science Center, Phoenix",
+      "lat": 33.449,
+      "lon": -112.066
+    },
+    {
+      "id": "pick-phx-heritage-square",
+      "title": "Heritage Square",
+      "category": "historic_site",
+      "summary": "Block of restored 1890s Victorian houses downtown, including the Rosson House museum, a cluster of cafés and Pizzeria Bianco.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heritage Square, Phoenix",
+      "lat": 33.449,
+      "lon": -112.066
+    },
+    {
+      "id": "pick-phx-arizona-capitol-museum",
+      "title": "Arizona Capitol Museum",
+      "category": "museum",
+      "summary": "Free museum in the copper-domed 1901 territorial capitol, with relics from the USS Arizona and early statehood.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arizona Capitol Museum, Phoenix",
+      "lat": 33.448,
+      "lon": -112.097
+    },
+    {
+      "id": "pick-phx-roosevelt-row",
+      "title": "Roosevelt Row",
+      "category": "gallery",
+      "summary": "Arts district north of downtown full of murals, small galleries and cafés; liveliest during First Friday art walks.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Roosevelt Row, Phoenix",
+      "lat": 33.459,
+      "lon": -112.069
+    },
+    {
+      "id": "pick-phx-desert-botanical-garden",
+      "title": "Desert Botanical Garden",
+      "category": "park_garden",
+      "summary": "Trails through cacti and desert plants from around the world in Papago Park; go early in summer or for evening light.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Desert Botanical Garden, Phoenix",
+      "lat": 33.462,
+      "lon": -111.945
+    },
+    {
+      "id": "pick-phx-hole-in-the-rock",
+      "title": "Hole-in-the-Rock",
+      "category": "viewpoint",
+      "summary": "Short scramble up a red sandstone butte in Papago Park to a natural window framing the city; a classic sunset spot.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hole-in-the-Rock, Phoenix",
+      "lat": 33.454,
+      "lon": -111.946
+    },
+    {
+      "id": "pick-phx-camelback-mountain",
+      "title": "Camelback Mountain",
+      "category": "hike",
+      "summary": "Steep, rocky climb from the Echo Canyon trailhead to the city's best summit view; start at dawn and carry plenty of water.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Camelback Mountain, Phoenix",
+      "lat": 33.521,
+      "lon": -111.974
+    },
+    {
+      "id": "pick-phx-piestewa-peak",
+      "title": "Piestewa Peak",
+      "category": "hike",
+      "summary": "Popular summit trail in the Phoenix Mountains Preserve with steady stone steps and a 360-degree view over the city.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piestewa Peak, Phoenix",
+      "lat": 33.546,
+      "lon": -112.022
+    },
+    {
+      "id": "pick-phx-dobbins-lookout",
+      "title": "Dobbins Lookout",
+      "category": "viewpoint",
+      "summary": "Highest point you can drive to in South Mountain Park, looking north over the whole valley; superb at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dobbins Lookout, Phoenix",
+      "lat": 33.348,
+      "lon": -112.059
+    },
+    {
+      "id": "pick-phx-phoenix-zoo",
+      "title": "Phoenix Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Large zoo among the red buttes of Papago Park with an Arizona trail, orangutans and a giraffe-feeding deck.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Phoenix Zoo, Phoenix",
+      "lat": 33.45,
+      "lon": -111.948
+    },
+    {
+      "id": "pick-phx-pizzeria-bianco",
+      "title": "Pizzeria Bianco",
+      "category": "restaurant",
+      "summary": "Chris Bianco's wood-fired pizza in a 1929 brick building in Heritage Square, long rated among the best in the US.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pizzeria Bianco, Phoenix",
+      "lat": 33.449,
+      "lon": -112.066
+    },
+    {
+      "id": "pick-phx-carolinas-mexican-food",
+      "title": "Carolina's Mexican Food",
+      "category": "restaurant",
+      "summary": "No-frills family kitchen near downtown since 1968, known for thin, chewy flour tortillas and burritos.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Carolina's Mexican Food, Phoenix",
+      "lat": 33.438,
+      "lon": -112.057
+    },
+    {
+      "id": "pick-phx-lo-los-chicken-and-waffles",
+      "title": "Lo-Lo's Chicken & Waffles",
+      "category": "restaurant",
+      "summary": "Soul food spot on South Central Avenue serving fried chicken with waffles and grits; the first of a local chain.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lo-Lo's Chicken & Waffles, Phoenix",
+      "lat": 33.437,
+      "lon": -112.074
+    },
+    {
+      "id": "pick-phx-matts-big-breakfast",
+      "title": "Matt's Big Breakfast",
+      "category": "restaurant",
+      "summary": "Small downtown breakfast diner known for thick-cut bacon, griddle cakes and local eggs; expect a line at weekends.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Matt's Big Breakfast, Phoenix",
+      "lat": 33.457,
+      "lon": -112.071
+    },
+    {
+      "id": "pick-phx-crescent-ballroom",
+      "title": "Crescent Ballroom",
+      "category": "performance",
+      "summary": "Intimate downtown music venue in an old garage, with indie and touring bands and a Mexican kitchen in the lounge.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Crescent Ballroom, Phoenix",
+      "lat": 33.452,
+      "lon": -112.08
+    },
+    {
+      "id": "pick-phx-chase-field",
+      "title": "Chase Field",
+      "category": "sports_venue",
+      "summary": "Downtown home of the Arizona Diamondbacks, a retractable-roof ballpark with a pool beyond the outfield wall.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "mapsQuery": "Chase Field, Phoenix",
+      "lat": 33.445,
+      "lon": -112.067
+    },
+    {
+      "id": "pick-phx-mill-avenue",
+      "title": "Mill Avenue",
+      "category": "nightlife",
+      "summary": "Tempe's main street by Arizona State University, lined with bars, patios and music, next to Tempe Town Lake.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mill Avenue, Tempe",
+      "lat": 33.425,
+      "lon": -111.94
+    },
+    {
+      "id": "pick-phx-old-town-scottsdale",
+      "title": "Old Town Scottsdale",
+      "category": "shopping",
+      "summary": "Western-themed blocks of galleries, boot shops and bars; Thursday evenings bring the long-running Scottsdale ArtWalk.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Old Town Scottsdale",
+      "lat": 33.494,
+      "lon": -111.926
+    },
+    {
+      "id": "pick-phx-musical-instrument-museum",
+      "title": "Musical Instrument Museum",
+      "category": "museum",
+      "summary": "Thousands of instruments from every country, with headphones that play each display as you walk; allow half a day.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Musical Instrument Museum, Phoenix",
+      "lat": 33.668,
+      "lon": -111.978,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-phx-taliesin-west",
+      "title": "Taliesin West",
+      "category": "historic_site",
+      "summary": "Frank Lloyd Wright's winter home and studio on the desert edge of Scottsdale, shown only on guided tours.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Taliesin West, Phoenix",
+      "lat": 33.606,
+      "lon": -111.845,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-phx-lost-dutchman",
+      "title": "Lost Dutchman State Park",
+      "category": "hike",
+      "summary": "Desert trails among saguaros at the foot of the Superstition Mountains; the Treasure Loop is a good short option.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Lost Dutchman State Park, Phoenix",
+      "lat": 33.462,
+      "lon": -111.48,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-phx-sedona",
+      "title": "Sedona",
+      "category": "viewpoint",
+      "summary": "Red-rock town two hours north; walk to Cathedral Rock or around Bell Rock and drive back through Oak Creek Canyon.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sedona, Phoenix",
+      "lat": 34.87,
+      "lon": -111.761,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-phx-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 33.45,
+      "lon": -112.072
+    },
+    {
+      "id": "area-phx-old-town-scottsdale",
+      "name": "Old Town Scottsdale",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 33.494,
+      "lon": -111.926
+    },
+    {
+      "id": "area-phx-tempe",
+      "name": "Tempe",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "transit"
+      ],
+      "lat": 33.425,
+      "lon": -111.94
+    },
+    {
+      "id": "area-phx-arcadia",
+      "name": "Arcadia",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 33.5,
+      "lon": -111.97
+    }
+  ]
+}

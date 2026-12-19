@@ -1,0 +1,456 @@
+{
+  "city": "SUZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-suz-humble-administrators-garden",
+      "title": "Humble Administrator's Garden",
+      "nameLocal": "拙政园",
+      "category": "park_garden",
+      "summary": "Suzhou's largest classical garden, a maze of ponds, pavilions and zigzag bridges; arrive at opening to beat tour groups.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Humble Administrator's Garden, Suzhou",
+      "lat": 31.326,
+      "lon": 120.629
+    },
+    {
+      "id": "pick-suz-lingering-garden",
+      "title": "Lingering Garden",
+      "nameLocal": "留园",
+      "category": "park_garden",
+      "summary": "Ming-era garden of linked courtyards and framed windows, centred on the tall Guanyun Peak rock.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 11,
+      "mapsQuery": "Lingering Garden, Suzhou",
+      "lat": 31.317,
+      "lon": 120.59
+    },
+    {
+      "id": "pick-suz-master-of-the-nets-garden",
+      "title": "Master of the Nets Garden",
+      "nameLocal": "网师园",
+      "category": "park_garden",
+      "summary": "Small, perfectly balanced garden around one pond; summer evening visits add live Kunqu and pingtan in the halls.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 8,
+      "mapsQuery": "Master of the Nets Garden, Suzhou",
+      "lat": 31.297,
+      "lon": 120.633
+    },
+    {
+      "id": "pick-suz-lion-grove-garden",
+      "title": "Lion Grove Garden",
+      "nameLocal": "狮子林",
+      "category": "park_garden",
+      "summary": "Garden of eroded Taihu rocks piled into a labyrinth of grottoes and paths that children love to scramble through.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Lion Grove Garden, Suzhou",
+      "lat": 31.323,
+      "lon": 120.627
+    },
+    {
+      "id": "pick-suz-canglang-pavilion",
+      "title": "Canglang Pavilion",
+      "nameLocal": "沧浪亭",
+      "category": "park_garden",
+      "summary": "Oldest of Suzhou's surviving gardens, from the Song dynasty, quiet and wooded with a long covered corridor by the water.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Canglang Pavilion, Suzhou",
+      "lat": 31.296,
+      "lon": 120.626
+    },
+    {
+      "id": "pick-suz-couples-retreat-garden",
+      "title": "Couple's Retreat Garden",
+      "nameLocal": "耦园",
+      "category": "park_garden",
+      "summary": "Twin gardens on a canal near Pingjiang Road, built for a scholar and his poet wife, usually calmer than the big names.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Couple's Retreat Garden, Suzhou",
+      "lat": 31.32,
+      "lon": 120.637
+    },
+    {
+      "id": "pick-suz-suzhou-museum",
+      "title": "Suzhou Museum",
+      "nameLocal": "苏州博物馆",
+      "category": "museum",
+      "summary": "I. M. Pei's white-walled museum of Wu culture with its own rock garden; free but book ahead online.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Suzhou Museum, Suzhou",
+      "lat": 31.324,
+      "lon": 120.628
+    },
+    {
+      "id": "pick-suz-suzhou-silk-museum",
+      "title": "Suzhou Silk Museum",
+      "nameLocal": "苏州丝绸博物馆",
+      "category": "museum",
+      "summary": "Silkworms, looms and the history of Suzhou's silk trade, with weavers working old jacquard machines.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Suzhou Silk Museum, Suzhou",
+      "lat": 31.325,
+      "lon": 120.616
+    },
+    {
+      "id": "pick-suz-kunqu-opera-museum",
+      "title": "China Kunqu Opera Museum",
+      "nameLocal": "中国昆曲博物馆",
+      "category": "museum",
+      "summary": "Old guild hall with a carved wooden stage and costumes, covering the 600-year-old opera form born near Suzhou.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "China Kunqu Opera Museum, Suzhou",
+      "lat": 31.318,
+      "lon": 120.632
+    },
+    {
+      "id": "pick-suz-north-temple-pagoda",
+      "title": "North Temple Pagoda",
+      "nameLocal": "北寺塔",
+      "category": "temple_shrine",
+      "summary": "Nine-storey wooden-eaved pagoda you can climb for views across the old city's tiled roofs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "North Temple Pagoda, Suzhou",
+      "lat": 31.322,
+      "lon": 120.616
+    },
+    {
+      "id": "pick-suz-hanshan-temple",
+      "title": "Hanshan Temple",
+      "nameLocal": "寒山寺",
+      "category": "temple_shrine",
+      "summary": "Temple made famous by a Tang poem about its midnight bell, beside the Maple Bridge over the Grand Canal.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Hanshan Temple, Suzhou",
+      "lat": 31.311,
+      "lon": 120.567
+    },
+    {
+      "id": "pick-suz-tiger-hill",
+      "title": "Tiger Hill",
+      "nameLocal": "虎丘",
+      "category": "historic_site",
+      "summary": "Wooded hill with a 1,000-year-old leaning brick pagoda, Sword Pond and legends of the king of Wu's tomb.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Tiger Hill, Suzhou",
+      "lat": 31.338,
+      "lon": 120.578
+    },
+    {
+      "id": "pick-suz-panmen",
+      "title": "Panmen Gate",
+      "nameLocal": "盘门",
+      "category": "historic_site",
+      "summary": "Only surviving combined land and water gate of the old city walls, with Ruiguang Pagoda and a moated park beside it.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Panmen Gate, Suzhou",
+      "lat": 31.29,
+      "lon": 120.613
+    },
+    {
+      "id": "pick-suz-pingjiang-road",
+      "title": "Pingjiang Road",
+      "nameLocal": "平江路",
+      "category": "historic_site",
+      "summary": "Canal-side lane of whitewashed houses, teahouses and small shops; walk it end to end, ideally in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pingjiang Road, Suzhou",
+      "lat": 31.317,
+      "lon": 120.633
+    },
+    {
+      "id": "pick-suz-shantang-street",
+      "title": "Shantang Street",
+      "nameLocal": "山塘街",
+      "category": "street_food",
+      "summary": "Lantern-lit canal street from Changmen toward Tiger Hill, lined with snack stalls; take a boat along it at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Shantang Street, Suzhou",
+      "lat": 31.318,
+      "lon": 120.596
+    },
+    {
+      "id": "pick-suz-guanqian-street",
+      "title": "Guanqian Street",
+      "nameLocal": "观前街",
+      "category": "shopping",
+      "summary": "Pedestrian shopping street around the Taoist Xuanmiao Temple with old-name food shops and department stores.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Guanqian Street, Suzhou",
+      "lat": 31.311,
+      "lon": 120.622
+    },
+    {
+      "id": "pick-suz-songhelou",
+      "title": "Songhelou",
+      "nameLocal": "松鹤楼",
+      "category": "restaurant",
+      "summary": "Old Suzhou restaurant, founded in the Qing dynasty, known for squirrel-shaped mandarin fish in sweet-and-sour sauce.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Songhelou, Suzhou",
+      "lat": 31.312,
+      "lon": 120.625
+    },
+    {
+      "id": "pick-suz-huangtianyuan",
+      "title": "Huangtianyuan",
+      "nameLocal": "黄天源",
+      "category": "dessert_bakery",
+      "summary": "Historic Guanqian Street shop selling Suzhou's sticky rice cakes and seasonal sweets, popular with locals.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Huangtianyuan, Suzhou",
+      "lat": 31.311,
+      "lon": 120.622
+    },
+    {
+      "id": "pick-suz-shiquan-street",
+      "title": "Shiquan Street",
+      "nameLocal": "十全街",
+      "category": "street_food",
+      "summary": "Tree-lined street by the Master of the Nets Garden with noodle shops, bars and small restaurants.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Shiquan Street, Suzhou",
+      "lat": 31.299,
+      "lon": 120.627
+    },
+    {
+      "id": "pick-suz-jinji-lake",
+      "title": "Jinji Lake",
+      "nameLocal": "金鸡湖",
+      "category": "nature_spot",
+      "summary": "Lake in the modern industrial park with a waterfront promenade, the Gate to the East tower and a nightly light show.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jinji Lake, Suzhou",
+      "lat": 31.315,
+      "lon": 120.68
+    },
+    {
+      "id": "pick-suz-li-gong-di",
+      "title": "Li Gong Di",
+      "nameLocal": "李公堤",
+      "category": "nightlife",
+      "summary": "Causeway across Jinji Lake lined with bars and restaurants in a Suzhou-style setting, lively in the evening.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Li Gong Di, Suzhou",
+      "lat": 31.307,
+      "lon": 120.684
+    },
+    {
+      "id": "pick-suz-tongli",
+      "title": "Tongli",
+      "nameLocal": "同里古镇",
+      "category": "historic_site",
+      "summary": "Canal town of stone bridges and Ming and Qing houses, with the Tuisi Garden; quieter than Zhouzhuang.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Tongli, Suzhou",
+      "lat": 31.164,
+      "lon": 120.721
+    },
+    {
+      "id": "pick-suz-zhouzhuang",
+      "title": "Zhouzhuang",
+      "nameLocal": "周庄古镇",
+      "category": "historic_site",
+      "summary": "Best-known water town near Suzhou, with the twin bridges and a lattice of canals; come early or stay for the evening.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Zhouzhuang, Suzhou",
+      "lat": 31.117,
+      "lon": 120.845,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-suz-pingjiang",
+      "name": "Pingjiang Road",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 31.316,
+      "lon": 120.632
+    },
+    {
+      "id": "area-suz-guanqian",
+      "name": "Guanqian",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 31.311,
+      "lon": 120.622
+    },
+    {
+      "id": "area-suz-jinji-lake",
+      "name": "Jinji Lake",
+      "vibes": [
+        "nightlife",
+        "transit"
+      ],
+      "lat": 31.315,
+      "lon": 120.675
+    },
+    {
+      "id": "area-suz-shantang",
+      "name": "Shantang Street",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 31.317,
+      "lon": 120.6
+    }
+  ]
+}

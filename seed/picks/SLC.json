@@ -1,0 +1,422 @@
+{
+  "city": "SLC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-slc-temple-square",
+      "title": "Temple Square",
+      "category": "place_of_worship",
+      "summary": "Ten-acre headquarters of the Church of Jesus Christ of Latter-day Saints, with the Tabernacle, visitor centres and gardens.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Temple Square, Salt Lake City",
+      "lat": 40.77,
+      "lon": -111.892
+    },
+    {
+      "id": "pick-slc-utah-state-capitol",
+      "title": "Utah State Capitol",
+      "category": "landmark",
+      "summary": "Domed capitol on Capitol Hill, free to walk through, with murals inside and wide views over the valley from the steps.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Utah State Capitol, Salt Lake City",
+      "lat": 40.777,
+      "lon": -111.888
+    },
+    {
+      "id": "pick-slc-cathedral-of-the-madeleine",
+      "title": "Cathedral of the Madeleine",
+      "category": "place_of_worship",
+      "summary": "Romanesque Catholic cathedral with an unusually colourful painted interior and gargoyles, on South Temple.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathedral of the Madeleine, Salt Lake City",
+      "lat": 40.768,
+      "lon": -111.881
+    },
+    {
+      "id": "pick-slc-natural-history-museum-utah",
+      "title": "Natural History Museum of Utah",
+      "category": "museum",
+      "summary": "Dinosaur halls with a wall of Utah fossils, in a terraced building on the foothills with views over the valley.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families",
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Natural History Museum of Utah, Salt Lake City",
+      "lat": 40.764,
+      "lon": -111.823
+    },
+    {
+      "id": "pick-slc-utah-museum-of-fine-arts",
+      "title": "Utah Museum of Fine Arts",
+      "category": "museum",
+      "summary": "University art museum with a broad collection from ancient to contemporary, including land-art pieces tied to Utah.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Utah Museum of Fine Arts, Salt Lake City",
+      "lat": 40.76,
+      "lon": -111.843
+    },
+    {
+      "id": "pick-slc-this-is-the-place",
+      "title": "This Is The Place Heritage Park",
+      "category": "historic_site",
+      "summary": "Living-history pioneer village at the mouth of Emigration Canyon, where the 1847 Mormon pioneers first saw the valley.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "This Is The Place Heritage Park, Salt Lake City",
+      "lat": 40.753,
+      "lon": -111.816
+    },
+    {
+      "id": "pick-slc-clark-planetarium",
+      "title": "Clark Planetarium",
+      "category": "science_tech",
+      "summary": "Planetarium in the Gateway with dome shows, an IMAX screen and free space exhibits on the lower floors.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Clark Planetarium, Salt Lake City",
+      "lat": 40.767,
+      "lon": -111.903
+    },
+    {
+      "id": "pick-slc-gilgal-sculpture-garden",
+      "title": "Gilgal Sculpture Garden",
+      "category": "gallery",
+      "summary": "Odd little garden of stone sculptures, including a sphinx with Joseph Smith's face, tucked behind houses in the city centre.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gilgal Sculpture Garden, Salt Lake City",
+      "lat": 40.758,
+      "lon": -111.871
+    },
+    {
+      "id": "pick-slc-red-butte-garden",
+      "title": "Red Butte Garden",
+      "category": "park_garden",
+      "summary": "Botanic garden and trails in the foothills by the university, with summer outdoor concerts and valley views.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Red Butte Garden, Salt Lake City",
+      "lat": 40.766,
+      "lon": -111.825
+    },
+    {
+      "id": "pick-slc-ensign-peak",
+      "title": "Ensign Peak",
+      "category": "hike",
+      "summary": "Short, steep trail above the Capitol to a summit with a panorama of the city and the Great Salt Lake; best at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ensign Peak, Salt Lake City",
+      "lat": 40.791,
+      "lon": -111.888
+    },
+    {
+      "id": "pick-slc-liberty-park",
+      "title": "Liberty Park",
+      "category": "park_garden",
+      "summary": "The city's big central park, with a pond, an aviary, tennis and a long jogging loop under old trees.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Liberty Park, Salt Lake City",
+      "lat": 40.745,
+      "lon": -111.874
+    },
+    {
+      "id": "pick-slc-hogle-zoo",
+      "title": "Utah's Hogle Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Zoo at the mouth of Emigration Canyon with an African savanna, polar bears and a small train for children.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Utah's Hogle Zoo, Salt Lake City",
+      "lat": 40.75,
+      "lon": -111.815
+    },
+    {
+      "id": "pick-slc-red-iguana",
+      "title": "Red Iguana",
+      "category": "restaurant",
+      "summary": "Family-run Mexican institution west of downtown known for its many moles; queues form, so go off-peak.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Red Iguana, Salt Lake City",
+      "lat": 40.772,
+      "lon": -111.912
+    },
+    {
+      "id": "pick-slc-downtown-farmers-market",
+      "title": "Downtown Farmers Market",
+      "category": "market",
+      "summary": "Summer Saturday market in Pioneer Park with Utah peaches, Green River melons, crafts and food stalls.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Downtown Farmers Market, Salt Lake City",
+      "lat": 40.762,
+      "lon": -111.898
+    },
+    {
+      "id": "pick-slc-caputos",
+      "title": "Caputo's Market & Deli",
+      "category": "market",
+      "summary": "Italian deli and grocer facing Pioneer Park with big sandwiches, cured meats and a large chocolate collection.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caputo's Market & Deli, Salt Lake City",
+      "lat": 40.762,
+      "lon": -111.897
+    },
+    {
+      "id": "pick-slc-ruths-diner",
+      "title": "Ruth's Diner",
+      "category": "restaurant",
+      "summary": "Diner in an old trolley car up Emigration Canyon, running since 1930; known for big breakfasts and mile-high biscuits.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ruth's Diner, Salt Lake City",
+      "lat": 40.768,
+      "lon": -111.784
+    },
+    {
+      "id": "pick-slc-crown-burgers",
+      "title": "Crown Burgers",
+      "category": "restaurant",
+      "summary": "Local chain behind Utah's pastrami-topped burger; dip the fries in fry sauce, the state's ketchup-and-mayo staple.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Crown Burgers, Salt Lake City",
+      "lat": 40.765,
+      "lon": -111.879
+    },
+    {
+      "id": "pick-slc-city-creek-center",
+      "title": "City Creek Center",
+      "category": "shopping",
+      "summary": "Downtown open-air mall with a retractable roof and a creek running through it, across from Temple Square.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "City Creek Center, Salt Lake City",
+      "lat": 40.769,
+      "lon": -111.893
+    },
+    {
+      "id": "pick-slc-delta-center",
+      "title": "Delta Center",
+      "category": "sports_venue",
+      "summary": "Downtown arena of the NBA's Utah Jazz and the NHL's Utah Mammoth, also the city's main concert venue.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Delta Center, Salt Lake City",
+      "lat": 40.768,
+      "lon": -111.901
+    },
+    {
+      "id": "pick-slc-antelope-island",
+      "title": "Antelope Island State Park",
+      "category": "nature_spot",
+      "summary": "Island in the Great Salt Lake reached by causeway, with roaming bison, salty beaches and empty hiking trails.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Antelope Island State Park, Salt Lake City",
+      "lat": 41.055,
+      "lon": -112.242,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-slc-snowbird-aerial-tram",
+      "title": "Snowbird Aerial Tram",
+      "category": "viewpoint",
+      "summary": "Tram from Snowbird in Little Cottonwood Canyon to Hidden Peak at 11,000 feet; skiing in winter, wildflower hikes in summer.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Snowbird Aerial Tram, Salt Lake City",
+      "lat": 40.581,
+      "lon": -111.657,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-slc-park-city-main-street",
+      "title": "Park City Main Street",
+      "category": "shopping",
+      "summary": "Old silver-mining street of saloons, galleries and restaurants under two ski resorts, a short drive over Parleys Summit.",
+      "durationMin": 420,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Park City Main Street, Salt Lake City",
+      "lat": 40.643,
+      "lon": -111.496,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-slc-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 40.763,
+      "lon": -111.891
+    },
+    {
+      "id": "area-slc-sugar-house",
+      "name": "Sugar House",
+      "vibes": [
+        "food",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 40.723,
+      "lon": -111.857
+    },
+    {
+      "id": "area-slc-ninth-and-ninth",
+      "name": "9th and 9th",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 40.75,
+      "lon": -111.866
+    },
+    {
+      "id": "area-slc-the-avenues",
+      "name": "The Avenues",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 40.775,
+      "lon": -111.875
+    }
+  ]
+}

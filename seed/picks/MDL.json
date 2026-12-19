@@ -1,0 +1,284 @@
+{
+  "city": "MDL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mdl-mandalay-hill",
+      "title": "Mandalay Hill",
+      "category": "viewpoint",
+      "summary": "Covered stairways climb barefoot past shrines to a summit temple with sunset views over the plain and the Irrawaddy.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mandalay Hill, Mandalay",
+      "lat": 22.002,
+      "lon": 96.109
+    },
+    {
+      "id": "pick-mdl-kuthodaw-pagoda",
+      "title": "Kuthodaw Pagoda",
+      "nameLocal": "ကုသိုလ်တော်ဘုရား",
+      "category": "temple_shrine",
+      "summary": "Golden stupa surrounded by 729 white shrines, each sheltering a marble slab of Buddhist scripture.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kuthodaw Pagoda, Mandalay",
+      "lat": 21.995,
+      "lon": 96.113
+    },
+    {
+      "id": "pick-mdl-sandamuni-pagoda",
+      "title": "Sandamuni Pagoda",
+      "category": "temple_shrine",
+      "summary": "Field of white shrines holding more inscribed scripture slabs, beside Kuthodaw at the foot of Mandalay Hill.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sandamuni Pagoda, Mandalay",
+      "lat": 21.995,
+      "lon": 96.108
+    },
+    {
+      "id": "pick-mdl-kyauktawgyi-pagoda",
+      "title": "Kyauktawgyi Pagoda",
+      "category": "temple_shrine",
+      "summary": "Pagoda at the south stairs of Mandalay Hill sheltering a huge Buddha carved from a single block of marble.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kyauktawgyi Pagoda, Mandalay",
+      "lat": 21.998,
+      "lon": 96.107
+    },
+    {
+      "id": "pick-mdl-shwenandaw-monastery",
+      "title": "Shwenandaw Monastery",
+      "nameLocal": "ရွှေနန်းတော်ကျောင်း",
+      "category": "temple_shrine",
+      "summary": "Teak monastery once part of the royal palace, covered in intricate carvings; the only original palace building left.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shwenandaw Monastery, Mandalay",
+      "lat": 21.994,
+      "lon": 96.112
+    },
+    {
+      "id": "pick-mdl-mahamuni-pagoda",
+      "title": "Mahamuni Pagoda",
+      "nameLocal": "မဟာမုနိဘုရား",
+      "category": "temple_shrine",
+      "summary": "Most revered Buddha in Myanmar, thick with gold leaf; come before dawn for the daily face-washing ritual.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mahamuni Pagoda, Mandalay",
+      "lat": 21.952,
+      "lon": 96.078
+    },
+    {
+      "id": "pick-mdl-palace-moat",
+      "title": "Mandalay Palace Moat",
+      "category": "park_garden",
+      "summary": "Wide moat around the palace walls with Mandalay Hill behind; locals walk and jog the banks at sunset.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mandalay Palace Moat",
+      "lat": 21.983,
+      "lon": 96.096
+    },
+    {
+      "id": "pick-mdl-zegyo-market",
+      "title": "Zegyo Market",
+      "nameLocal": "ဈေးချို",
+      "category": "market",
+      "summary": "Big central market of fabric, spices and household goods with food stalls around its edges.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Zegyo Market, Mandalay",
+      "lat": 21.982,
+      "lon": 96.084
+    },
+    {
+      "id": "pick-mdl-jade-market",
+      "title": "Mandalay Jade Market",
+      "category": "market",
+      "summary": "Noisy market where jade is cut, polished and traded at open stalls; you can watch the cutters at work.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mandalay Jade Market, Mandalay",
+      "lat": 21.963,
+      "lon": 96.088
+    },
+    {
+      "id": "pick-mdl-gold-leaf-workshops",
+      "title": "King Galon Gold Leaf Workshop",
+      "category": "tour",
+      "summary": "Family workshop where men hammer gold into the leaf pilgrims press onto Buddha statues; free short demonstrations.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "King Galon Gold Leaf Workshop, Mandalay",
+      "lat": 21.97,
+      "lon": 96.095
+    },
+    {
+      "id": "pick-mdl-u-bein-bridge",
+      "title": "U Bein Bridge",
+      "nameLocal": "ဦးပိန်တံတား",
+      "category": "landmark",
+      "summary": "1.2-km teak footbridge across Taungthaman Lake at Amarapura; walk it or take a rowboat out at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "U Bein Bridge, Mandalay",
+      "lat": 21.892,
+      "lon": 96.058
+    },
+    {
+      "id": "pick-mdl-mahagandayon",
+      "title": "Mahagandayon Monastery",
+      "category": "temple_shrine",
+      "summary": "Large teaching monastery in Amarapura where hundreds of monks file in for their late-morning meal; watch respectfully.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mahagandayon Monastery, Mandalay",
+      "lat": 21.898,
+      "lon": 96.063
+    },
+    {
+      "id": "pick-mdl-mingun-pahtodawgyi",
+      "title": "Mingun Pahtodawgyi",
+      "category": "historic_site",
+      "summary": "Vast cracked brick base of a pagoda King Bodawpaya never finished, reached by boat up the Irrawaddy.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mingun Pahtodawgyi, Mandalay",
+      "lat": 22.051,
+      "lon": 96.017
+    },
+    {
+      "id": "pick-mdl-mingun-bell",
+      "title": "Mingun Bell",
+      "category": "landmark",
+      "summary": "Enormous bronze bell cast in 1808 for the unfinished pagoda; step underneath and strike it.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mingun Bell, Mandalay",
+      "lat": 22.053,
+      "lon": 96.018
+    },
+    {
+      "id": "pick-mdl-pyin-oo-lwin",
+      "title": "National Kandawgyi Gardens",
+      "category": "park_garden",
+      "summary": "Big botanical gardens in the cool hill town of Pyin Oo Lwin, a former British summer station with colonial houses.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "National Kandawgyi Gardens, Pyin Oo Lwin",
+      "lat": 22.017,
+      "lon": 96.476,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mdl-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "budget",
+        "food"
+      ],
+      "lat": 21.977,
+      "lon": 96.085
+    },
+    {
+      "id": "area-mdl-mandalay-hill",
+      "name": "Mandalay Hill",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 21.993,
+      "lon": 96.103
+    },
+    {
+      "id": "area-mdl-amarapura",
+      "name": "Amarapura",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 21.9,
+      "lon": 96.06
+    }
+  ]
+}

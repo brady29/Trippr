@@ -1,0 +1,372 @@
+{
+  "city": "AVL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-avl-biltmore-estate",
+      "title": "Biltmore Estate",
+      "category": "castle_palace",
+      "summary": "America's largest house, a 250-room Vanderbilt château with formal gardens, a winery and miles of estate trails; book the house tour ahead.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 110,
+      "mapsQuery": "Biltmore Estate, Asheville",
+      "lat": 35.54,
+      "lon": -82.552
+    },
+    {
+      "id": "pick-avl-river-arts-district",
+      "title": "River Arts District",
+      "category": "gallery",
+      "summary": "Old warehouses along the French Broad River turned into working artist studios; many artists welcome visitors while the area rebuilds.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "River Arts District, Asheville",
+      "lat": 35.588,
+      "lon": -82.567
+    },
+    {
+      "id": "pick-avl-folk-art-center",
+      "title": "Folk Art Center",
+      "category": "gallery",
+      "summary": "Southern Highland Craft Guild gallery on the Blue Ridge Parkway with Appalachian pottery, quilts and woodwork for sale and on show.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Folk Art Center, Asheville",
+      "lat": 35.603,
+      "lon": -82.489
+    },
+    {
+      "id": "pick-avl-grove-arcade",
+      "title": "Grove Arcade",
+      "category": "shopping",
+      "summary": "Ornate 1929 arcade building downtown with local shops and cafés under its vaulted ceilings, handy for a rainy hour.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Grove Arcade, Asheville",
+      "lat": 35.597,
+      "lon": -82.556
+    },
+    {
+      "id": "pick-avl-asheville-pinball-museum",
+      "title": "Asheville Pinball Museum",
+      "category": "arcade_gaming",
+      "summary": "Room packed with playable vintage pinball machines and classic arcade cabinets; one entry fee covers unlimited play.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Asheville Pinball Museum, Asheville",
+      "lat": 35.596,
+      "lon": -82.553
+    },
+    {
+      "id": "pick-avl-pack-square-park",
+      "title": "Pack Square Park",
+      "category": "park_garden",
+      "summary": "Downtown's central green next to the Vance Monument site and City Hall's Art Deco tower; a good starting point for walking the centre.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pack Square Park, Asheville",
+      "lat": 35.595,
+      "lon": -82.55
+    },
+    {
+      "id": "pick-avl-thomas-wolfe-memorial",
+      "title": "Thomas Wolfe Memorial",
+      "category": "museum",
+      "summary": "Boarding house where the novelist grew up, the model for the house in Look Homeward, Angel; guided tours run through the rooms.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Thomas Wolfe Memorial, Asheville",
+      "lat": 35.597,
+      "lon": -82.55
+    },
+    {
+      "id": "pick-avl-basilica-of-st-lawrence",
+      "title": "Basilica of St. Lawrence",
+      "category": "place_of_worship",
+      "summary": "Spanish Renaissance church by Rafael Guastavino, with a huge freestanding tiled dome; quietly impressive and free to step inside.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica of St. Lawrence, Asheville",
+      "lat": 35.597,
+      "lon": -82.557
+    },
+    {
+      "id": "pick-avl-nc-arboretum",
+      "title": "North Carolina Arboretum",
+      "category": "park_garden",
+      "summary": "Gardens, a bonsai collection and forest trails at the edge of Pisgah National Forest, just south of the city.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "North Carolina Arboretum, Asheville",
+      "lat": 35.499,
+      "lon": -82.611
+    },
+    {
+      "id": "pick-avl-botanical-gardens-asheville",
+      "title": "Botanical Gardens at Asheville",
+      "category": "park_garden",
+      "summary": "Small free garden of native Appalachian plants along a creek next to the university, good for a short, quiet walk.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Botanical Gardens at Asheville, Asheville",
+      "lat": 35.614,
+      "lon": -82.566
+    },
+    {
+      "id": "pick-avl-craggy-gardens",
+      "title": "Craggy Gardens",
+      "category": "hike",
+      "summary": "Blue Ridge Parkway stop where a short trail climbs through rhododendron tunnels to a bald with wide mountain views; check road status first.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Craggy Gardens, Asheville",
+      "lat": 35.699,
+      "lon": -82.38
+    },
+    {
+      "id": "pick-avl-wicked-weed-funkatorium",
+      "title": "Wicked Weed Funkatorium",
+      "category": "bar",
+      "summary": "Sour and wild-ale taproom in the South Slope brewery district, a short walk from Wicked Weed's main brewpub on Biltmore Avenue.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Wicked Weed Funkatorium, Asheville",
+      "lat": 35.59,
+      "lon": -82.552
+    },
+    {
+      "id": "pick-avl-highland-brewing",
+      "title": "Highland Brewing",
+      "category": "bar",
+      "summary": "Asheville's oldest brewery, with a big taproom, rooftop bar and lawn with live music and food trucks on the east side of town.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Highland Brewing, Asheville",
+      "lat": 35.571,
+      "lon": -82.499
+    },
+    {
+      "id": "pick-avl-french-broad-chocolate-lounge",
+      "title": "French Broad Chocolate Lounge",
+      "category": "dessert_bakery",
+      "summary": "Chocolate café on Pack Square serving truffles, sipping chocolate and cakes made from beans they roast themselves.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "French Broad Chocolate Lounge, Asheville",
+      "lat": 35.594,
+      "lon": -82.551
+    },
+    {
+      "id": "pick-avl-wnc-farmers-market",
+      "title": "WNC Farmers Market",
+      "category": "market",
+      "summary": "State-run market with mountain apples, honey, sourwood jams and local crafts in sheds off the interstate.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "WNC Farmers Market, Asheville",
+      "lat": 35.568,
+      "lon": -82.594
+    },
+    {
+      "id": "pick-avl-malaprops",
+      "title": "Malaprop's Bookstore/Cafe",
+      "category": "shopping",
+      "summary": "Independent bookshop and café downtown since 1982, strong on Southern and Appalachian writers and signed copies.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Malaprop's Bookstore/Cafe, Asheville",
+      "lat": 35.596,
+      "lon": -82.553
+    },
+    {
+      "id": "pick-avl-orange-peel",
+      "title": "The Orange Peel",
+      "category": "performance",
+      "summary": "Mid-sized rock and indie venue with a sprung dance floor, among the best-regarded small stages in the Southeast.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "The Orange Peel, Asheville",
+      "lat": 35.591,
+      "lon": -82.551
+    },
+    {
+      "id": "pick-avl-grove-park-inn-spa",
+      "title": "Spa at Omni Grove Park Inn",
+      "category": "onsen_spa",
+      "summary": "Underground stone spa beneath the 1913 Grove Park Inn, with mineral pools, waterfalls and mountain-view terraces.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Spa at Omni Grove Park Inn, Asheville",
+      "lat": 35.62,
+      "lon": -82.542
+    },
+    {
+      "id": "pick-avl-oconaluftee-visitor-center",
+      "title": "Oconaluftee Visitor Center",
+      "category": "tour",
+      "summary": "Great Smoky Mountains gateway near Cherokee, with a farm museum, a riverside trail and elk grazing in the fields at dusk.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Oconaluftee Visitor Center, Asheville",
+      "lat": 35.513,
+      "lon": -83.306,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-avl-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 35.595,
+      "lon": -82.553
+    },
+    {
+      "id": "area-avl-west-asheville",
+      "name": "West Asheville",
+      "vibes": [
+        "food",
+        "budget",
+        "nightlife"
+      ],
+      "lat": 35.578,
+      "lon": -82.59
+    },
+    {
+      "id": "area-avl-biltmore-village",
+      "name": "Biltmore Village",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 35.567,
+      "lon": -82.544
+    },
+    {
+      "id": "area-avl-montford",
+      "name": "Montford",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 35.606,
+      "lon": -82.562
+    }
+  ]
+}

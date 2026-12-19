@@ -1,0 +1,307 @@
+{
+  "city": "YNS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-yns-west-street",
+      "title": "West Street",
+      "nameLocal": "西街",
+      "category": "street_food",
+      "summary": "Stone-paved old street of bars, cafés and restaurants; try Yangshuo's beer fish and sticky rice snacks here.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "West Street, Yangshuo",
+      "lat": 24.776,
+      "lon": 110.494
+    },
+    {
+      "id": "pick-yns-impression-liu-sanjie",
+      "title": "Impression Liu Sanjie",
+      "nameLocal": "印象·刘三姐",
+      "category": "performance",
+      "summary": "Zhang Yimou's night show on the Li River, with hundreds of performers and lit-up karst peaks as the backdrop.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Impression Liu Sanjie, Yangshuo",
+      "lat": 24.78,
+      "lon": 110.503
+    },
+    {
+      "id": "pick-yns-yangshuo-park",
+      "title": "Yangshuo Park",
+      "nameLocal": "阳朔公园",
+      "category": "park_garden",
+      "summary": "Small town park with a pagoda on Xilang Hill; climb for an easy view over rooftops and karst peaks.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yangshuo Park, Yangshuo",
+      "lat": 24.779,
+      "lon": 110.49
+    },
+    {
+      "id": "pick-yns-yulong-river",
+      "title": "Yulong River",
+      "nameLocal": "遇龙河",
+      "category": "nature_spot",
+      "summary": "Quiet river through rice fields and karst hills; float down on a bamboo raft or cycle the paths along its banks.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Yulong River, Yangshuo",
+      "lat": 24.763,
+      "lon": 110.425
+    },
+    {
+      "id": "pick-yns-ten-mile-gallery",
+      "title": "Ten Mile Gallery",
+      "nameLocal": "十里画廊",
+      "category": "sport_activity",
+      "summary": "Flat road from town to Moon Hill flanked by karst peaks and farms; rent a bicycle or e-bike and stop wherever you like.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Ten Mile Gallery, Yangshuo",
+      "lat": 24.745,
+      "lon": 110.465
+    },
+    {
+      "id": "pick-yns-moon-hill",
+      "title": "Moon Hill",
+      "nameLocal": "月亮山",
+      "category": "hike",
+      "summary": "Stairs up through forest to a huge natural arch in a limestone peak, with views over the valley; also a climbing crag.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Moon Hill, Yangshuo",
+      "lat": 24.722,
+      "lon": 110.451
+    },
+    {
+      "id": "pick-yns-butterfly-spring",
+      "title": "Butterfly Spring",
+      "nameLocal": "蝴蝶泉",
+      "category": "nature_spot",
+      "summary": "Scenic area along the Ten Mile Gallery road with a butterfly garden, a cave and stairs up a karst hill for valley views.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Butterfly Spring, Yangshuo",
+      "lat": 24.745,
+      "lon": 110.462
+    },
+    {
+      "id": "pick-yns-silver-cave",
+      "title": "Silver Cave",
+      "nameLocal": "银子岩",
+      "category": "nature_spot",
+      "summary": "Large show cave with lit stalactite halls, south of town; a reliable choice on a rainy day.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Silver Cave, Yangshuo",
+      "lat": 24.613,
+      "lon": 110.444
+    },
+    {
+      "id": "pick-yns-fuli-ancient-town",
+      "title": "Fuli Ancient Town",
+      "nameLocal": "福利古镇",
+      "category": "historic_site",
+      "summary": "Riverside town known for hand-painted fans, with old lanes, a market and few tourists, a short ride from Yangshuo.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fuli Ancient Town, Yangshuo",
+      "lat": 24.835,
+      "lon": 110.545
+    },
+    {
+      "id": "pick-yns-xingping",
+      "title": "Xingping Ancient Town",
+      "nameLocal": "兴坪古镇",
+      "category": "historic_site",
+      "summary": "Old river town on the Li River with Ming and Qing houses; the 20-yuan note scenery is just upriver.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Xingping Ancient Town, Yangshuo",
+      "lat": 24.927,
+      "lon": 110.519
+    },
+    {
+      "id": "pick-yns-laozhai-hill",
+      "title": "Laozhai Hill",
+      "nameLocal": "老寨山",
+      "category": "viewpoint",
+      "summary": "Steep stairway above Xingping to a pavilion overlooking a sweeping bend of the Li River; best at sunrise or sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Laozhai Hill, Yangshuo",
+      "lat": 24.928,
+      "lon": 110.524
+    },
+    {
+      "id": "pick-yns-xianggong-hill",
+      "title": "Xianggong Hill",
+      "nameLocal": "相公山",
+      "category": "viewpoint",
+      "summary": "Hilltop platform where photographers gather at dawn for mist on the Li River between rows of karst peaks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Xianggong Hill, Yangshuo",
+      "lat": 24.951,
+      "lon": 110.468
+    },
+    {
+      "id": "pick-yns-li-river-xingping-raft",
+      "title": "Li River Bamboo Raft at Xingping",
+      "nameLocal": "漓江",
+      "category": "tour",
+      "summary": "Motorised bamboo rafts run the most scenic stretch of the Li River from Xingping past Nine Horse Fresco Hill.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Xingping Pier, Yangshuo",
+      "lat": 24.927,
+      "lon": 110.522
+    },
+    {
+      "id": "pick-yns-reed-flute-cave",
+      "title": "Reed Flute Cave",
+      "nameLocal": "芦笛岩",
+      "category": "nature_spot",
+      "summary": "Guilin's colourfully lit limestone cave, paired with Elephant Trunk Hill on a day in the city.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Reed Flute Cave, Guilin",
+      "lat": 25.304,
+      "lon": 110.27,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-yns-longji-rice-terraces",
+      "title": "Longji Rice Terraces",
+      "nameLocal": "龙脊梯田",
+      "category": "viewpoint",
+      "summary": "Rice terraces carved up mountainsides around Zhuang and Yao villages; stay overnight in Ping'an if you can.",
+      "durationMin": 660,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ping'an Village, Longji",
+      "lat": 25.758,
+      "lon": 110.12,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-yns-west-street",
+      "name": "West Street",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 24.777,
+      "lon": 110.494
+    },
+    {
+      "id": "area-yns-yulong-river",
+      "name": "Yulong River countryside",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 24.765,
+      "lon": 110.42
+    },
+    {
+      "id": "area-yns-xingping",
+      "name": "Xingping",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 24.927,
+      "lon": 110.519
+    }
+  ]
+}

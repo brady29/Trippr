@@ -1,0 +1,360 @@
+{
+  "city": "ANC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-anc-anchorage-museum",
+      "title": "Anchorage Museum",
+      "category": "museum",
+      "summary": "Alaska's largest museum, with Alaska Native objects from the Smithsonian, northern art and a hands-on science floor for rainy days.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Anchorage Museum, Anchorage",
+      "lat": 61.216,
+      "lon": -149.885
+    },
+    {
+      "id": "pick-anc-alaska-native-heritage-center",
+      "title": "Alaska Native Heritage Center",
+      "category": "cultural_centre",
+      "summary": "Dances, storytelling and full-size village houses from Alaska's Native cultures, set around a small lake on the east side of town.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Alaska Native Heritage Center, Anchorage",
+      "lat": 61.232,
+      "lon": -149.716
+    },
+    {
+      "id": "pick-anc-alaska-aviation-museum",
+      "title": "Alaska Aviation Museum",
+      "category": "museum",
+      "summary": "Bush planes and hangar exhibits on the shore of Lake Hood, the world's busiest seaplane base; watch floatplanes take off outside.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Alaska Aviation Museum, Anchorage",
+      "lat": 61.179,
+      "lon": -149.97
+    },
+    {
+      "id": "pick-anc-tony-knowles-coastal-trail",
+      "title": "Tony Knowles Coastal Trail",
+      "category": "hike",
+      "summary": "Paved shoreline trail from Elderberry Park downtown to Kincaid Park; rent a bike and look out for moose and views of Denali on clear days.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tony Knowles Coastal Trail, Anchorage",
+      "lat": 61.217,
+      "lon": -149.909
+    },
+    {
+      "id": "pick-anc-kincaid-park",
+      "title": "Kincaid Park",
+      "category": "park_garden",
+      "summary": "Wooded bluffs at the end of the coastal trail with miles of forest paths, regular moose sightings and wide views over Cook Inlet.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kincaid Park, Anchorage",
+      "lat": 61.154,
+      "lon": -150.051
+    },
+    {
+      "id": "pick-anc-flattop-mountain",
+      "title": "Flattop Mountain Trail",
+      "category": "hike",
+      "summary": "Short, steep climb from the Glen Alps trailhead in Chugach State Park to a flat summit overlooking the city, the inlet and the Alaska Range.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Flattop Mountain Trail, Anchorage",
+      "lat": 61.103,
+      "lon": -149.682
+    },
+    {
+      "id": "pick-anc-earthquake-park",
+      "title": "Earthquake Park",
+      "category": "park_garden",
+      "summary": "Bluff-top park where the 1964 quake slid a neighbourhood into the sea; signs explain the slide and the skyline view is one of the best.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Earthquake Park, Anchorage",
+      "lat": 61.197,
+      "lon": -149.963
+    },
+    {
+      "id": "pick-anc-westchester-lagoon",
+      "title": "Westchester Lagoon",
+      "category": "park_garden",
+      "summary": "Lagoon on the coastal trail where locals skate in winter and watch ducks and geese in summer, with the downtown skyline across the water.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Westchester Lagoon, Anchorage",
+      "lat": 61.207,
+      "lon": -149.92
+    },
+    {
+      "id": "pick-anc-ship-creek",
+      "title": "Ship Creek",
+      "category": "nature_spot",
+      "summary": "Salmon run right through downtown here in summer; anglers line the banks below the rail yard and a viewing platform lets you watch.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ship Creek, Anchorage",
+      "lat": 61.224,
+      "lon": -149.887
+    },
+    {
+      "id": "pick-anc-alaska-zoo",
+      "title": "Alaska Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Wooded zoo focused on northern and rescued animals: polar and brown bears, musk oxen, moose, wolves and snow leopards.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Alaska Zoo, Anchorage",
+      "lat": 61.122,
+      "lon": -149.792
+    },
+    {
+      "id": "pick-anc-anchorage-market",
+      "title": "Anchorage Market",
+      "category": "market",
+      "summary": "Summer weekend open-air market downtown with reindeer sausage stands, Alaska Native crafts and local smoked salmon.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Anchorage Market, Anchorage",
+      "lat": 61.219,
+      "lon": -149.889
+    },
+    {
+      "id": "pick-anc-snow-city-cafe",
+      "title": "Snow City Cafe",
+      "category": "restaurant",
+      "summary": "Busy downtown breakfast spot known for crab cakes Benedict and reindeer sausage; expect a weekend wait, so arrive early.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Snow City Cafe, Anchorage",
+      "lat": 61.218,
+      "lon": -149.9
+    },
+    {
+      "id": "pick-anc-moose-s-tooth",
+      "title": "Moose's Tooth Pub & Pizzeria",
+      "category": "restaurant",
+      "summary": "Anchorage's favourite pizza house, with loaded pies and beer from its own Broken Tooth brewery; queues are part of the experience.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Moose's Tooth Pub & Pizzeria, Anchorage",
+      "lat": 61.19,
+      "lon": -149.868
+    },
+    {
+      "id": "pick-anc-bear-tooth-theatrepub",
+      "title": "Bear Tooth Theatrepub",
+      "category": "cinema",
+      "summary": "Second-run films and live shows with pizza and local beer served at your seat, run by the same family as Moose's Tooth.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Bear Tooth Theatrepub, Anchorage",
+      "lat": 61.19,
+      "lon": -149.869
+    },
+    {
+      "id": "pick-anc-49th-state-brewing",
+      "title": "49th State Brewing",
+      "category": "bar",
+      "summary": "Downtown brewpub with a rooftop deck facing Cook Inlet, solid house beers and a menu of Alaska seafood and yak burgers.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "49th State Brewing, Anchorage",
+      "lat": 61.219,
+      "lon": -149.896
+    },
+    {
+      "id": "pick-anc-humpys",
+      "title": "Humpy's Great Alaskan Alehouse",
+      "category": "bar",
+      "summary": "Long-running downtown alehouse with dozens of taps, halibut tacos and live music most nights; a local gathering spot.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Humpy's Great Alaskan Alehouse, Anchorage",
+      "lat": 61.216,
+      "lon": -149.893
+    },
+    {
+      "id": "pick-anc-alyeska-aerial-tram",
+      "title": "Alyeska Aerial Tram",
+      "category": "viewpoint",
+      "summary": "Tram from Girdwood up Mount Alyeska to views of seven glaciers and Turnagain Arm; the Seward Highway drive there is half the trip.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 55,
+      "mapsQuery": "Alyeska Aerial Tram, Anchorage",
+      "lat": 60.97,
+      "lon": -149.098,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-anc-alaska-wildlife-conservation-center",
+      "title": "Alaska Wildlife Conservation Center",
+      "category": "aquarium_zoo",
+      "summary": "Big open enclosures with rescued bears, wood bison, moose and elk at the head of Turnagain Arm; pair it with Portage Glacier nearby.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Alaska Wildlife Conservation Center, Anchorage",
+      "lat": 60.822,
+      "lon": -148.978,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-anc-downtown",
+      "name": "Downtown",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 61.217,
+      "lon": -149.89
+    },
+    {
+      "id": "area-anc-midtown",
+      "name": "Midtown",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 61.19,
+      "lon": -149.88
+    },
+    {
+      "id": "area-anc-spenard",
+      "name": "Spenard",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 61.193,
+      "lon": -149.918
+    },
+    {
+      "id": "area-anc-south-addition",
+      "name": "South Addition",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 61.208,
+      "lon": -149.9
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "city": "NAC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nac-todaiji",
+      "title": "Todai-ji",
+      "nameLocal": "東大寺",
+      "category": "temple_shrine",
+      "summary": "Huge wooden hall housing a 15-metre bronze Buddha; squeeze through the pillar hole said to bring enlightenment.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Todai-ji, Nara",
+      "lat": 34.689,
+      "lon": 135.84
+    },
+    {
+      "id": "pick-nac-nara-park",
+      "title": "Nara Park",
+      "nameLocal": "奈良公園",
+      "category": "park_garden",
+      "summary": "Wide lawns and woods where over a thousand bowing deer roam free; buy shika senbei crackers and hold them up high.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nara Park, Nara",
+      "lat": 34.685,
+      "lon": 135.843
+    },
+    {
+      "id": "pick-nac-kasuga-taisha",
+      "title": "Kasuga Taisha",
+      "nameLocal": "春日大社",
+      "category": "temple_shrine",
+      "summary": "Vermilion shrine in the forest, reached by a path lined with some 2,000 stone lanterns and hung with bronze ones.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Kasuga Taisha, Nara",
+      "lat": 34.681,
+      "lon": 135.848
+    },
+    {
+      "id": "pick-nac-kofukuji",
+      "title": "Kofuku-ji",
+      "nameLocal": "興福寺",
+      "category": "temple_shrine",
+      "summary": "Temple with a five-storey pagoda and a National Treasure Hall holding the three-faced Ashura statue.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Kofuku-ji, Nara",
+      "lat": 34.683,
+      "lon": 135.831
+    },
+    {
+      "id": "pick-nac-nigatsudo",
+      "title": "Nigatsu-do",
+      "nameLocal": "二月堂",
+      "category": "temple_shrine",
+      "summary": "Hillside hall in the Todai-ji complex with a wooden balcony looking out over Nara's rooftops; free and best at sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nigatsu-do, Nara",
+      "lat": 34.689,
+      "lon": 135.844
+    },
+    {
+      "id": "pick-nac-nara-national-museum",
+      "title": "Nara National Museum",
+      "nameLocal": "奈良国立博物館",
+      "category": "museum",
+      "summary": "Buddhist sculpture spanning 1,300 years; the autumn Shosoin exhibition draws the biggest crowds of the year.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Nara National Museum, Nara",
+      "lat": 34.683,
+      "lon": 135.838
+    },
+    {
+      "id": "pick-nac-isuien",
+      "title": "Isuien Garden",
+      "nameLocal": "依水園",
+      "category": "park_garden",
+      "summary": "Edo and Meiji-era stroll garden that borrows Todai-ji's gate and Mount Wakakusa as its backdrop; tea is served inside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Isuien Garden, Nara",
+      "lat": 34.686,
+      "lon": 135.836
+    },
+    {
+      "id": "pick-nac-mount-wakakusa",
+      "title": "Mount Wakakusa",
+      "nameLocal": "若草山",
+      "category": "viewpoint",
+      "summary": "Grassy hill above Nara Park with the best view over the city and Nara Basin; open spring to autumn, burned each January.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Mount Wakakusa, Nara",
+      "lat": 34.688,
+      "lon": 135.854
+    },
+    {
+      "id": "pick-nac-naramachi",
+      "title": "Naramachi",
+      "nameLocal": "ならまち",
+      "category": "historic_site",
+      "summary": "Old merchant quarter of narrow wooden machiya houses holding cafés, craft shops and small museums, south of Sarusawa Pond.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Naramachi, Nara",
+      "lat": 34.677,
+      "lon": 135.83
+    },
+    {
+      "id": "pick-nac-higashimuki",
+      "title": "Higashimuki Shopping Street",
+      "nameLocal": "東向商店街",
+      "category": "shopping",
+      "summary": "Covered arcade from Kintetsu Nara Station lined with sweets, souvenir and snack shops; handy on a rainy day.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Higashimuki Shopping Street, Nara",
+      "lat": 34.683,
+      "lon": 135.828
+    },
+    {
+      "id": "pick-nac-nakatanidou",
+      "title": "Nakatanidou",
+      "nameLocal": "中谷堂",
+      "category": "dessert_bakery",
+      "summary": "Mochi shop known for its lightning-fast pounding shows; buy yomogi mochi warm and filled with red bean.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nakatanidou, Nara",
+      "lat": 34.682,
+      "lon": 135.829
+    },
+    {
+      "id": "pick-nac-hiraso",
+      "title": "Hiraso",
+      "nameLocal": "平宗",
+      "category": "restaurant",
+      "summary": "Long-running specialist in kakinoha-zushi, mackerel or salmon sushi wrapped in persimmon leaves, with a restaurant in Naramachi.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Hiraso, Nara",
+      "lat": 34.679,
+      "lon": 135.831
+    },
+    {
+      "id": "pick-nac-harushika",
+      "title": "Harushika Sake Brewery",
+      "nameLocal": "春鹿",
+      "category": "bar",
+      "summary": "Naramachi sake brewery with a tasting counter where you sample several sakes and keep the glass.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Harushika Sake Brewery, Nara",
+      "lat": 34.677,
+      "lon": 135.833
+    },
+    {
+      "id": "pick-nac-heijo-palace",
+      "title": "Heijo Palace Site",
+      "nameLocal": "平城宮跡",
+      "category": "historic_site",
+      "summary": "Vast open site of the eighth-century imperial palace with the rebuilt Suzaku Gate and Great Audience Hall.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heijo Palace Site, Nara",
+      "lat": 34.691,
+      "lon": 135.796
+    },
+    {
+      "id": "pick-nac-toshodaiji",
+      "title": "Toshodai-ji",
+      "nameLocal": "唐招提寺",
+      "category": "temple_shrine",
+      "summary": "Quiet temple founded by the Chinese monk Ganjin in 759, with a sweeping eighth-century main hall and mossy grounds.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 11,
+      "mapsQuery": "Toshodai-ji, Nara",
+      "lat": 34.676,
+      "lon": 135.785
+    },
+    {
+      "id": "pick-nac-yakushiji",
+      "title": "Yakushi-ji",
+      "nameLocal": "薬師寺",
+      "category": "temple_shrine",
+      "summary": "Temple with twin pagodas, one 1,300 years old and one rebuilt, a short walk from Toshodai-ji in western Nara.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 11,
+      "mapsQuery": "Yakushi-ji, Nara",
+      "lat": 34.668,
+      "lon": 135.784
+    },
+    {
+      "id": "pick-nac-horyuji",
+      "title": "Horyu-ji",
+      "nameLocal": "法隆寺",
+      "category": "temple_shrine",
+      "summary": "Home to the world's oldest surviving wooden buildings, from around 600, with a treasure hall of early Buddhist art.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 17,
+      "mapsQuery": "Horyu-ji, Nara",
+      "lat": 34.614,
+      "lon": 135.734
+    },
+    {
+      "id": "pick-nac-yoshino",
+      "title": "Yoshino",
+      "nameLocal": "吉野山",
+      "category": "viewpoint",
+      "summary": "Mountain town of temples and some 30,000 cherry trees; Kinpusen-ji's huge wooden hall is worth the trip in any season.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kinpusen-ji, Yoshino",
+      "lat": 34.367,
+      "lon": 135.858,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nac-kintetsu-nara",
+      "name": "Kintetsu Nara Station",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 34.684,
+      "lon": 135.828
+    },
+    {
+      "id": "area-nac-naramachi",
+      "name": "Naramachi",
+      "vibes": [
+        "quiet",
+        "culture",
+        "food"
+      ],
+      "lat": 34.677,
+      "lon": 135.83
+    },
+    {
+      "id": "area-nac-jr-nara",
+      "name": "JR Nara Station",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 34.681,
+      "lon": 135.82
+    },
+    {
+      "id": "area-nac-takabatake",
+      "name": "Takabatake",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 34.679,
+      "lon": 135.845
+    }
+  ]
+}
