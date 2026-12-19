@@ -490,9 +490,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Shofuku-ji, Fukuoka",
-      "lat": 33.598,
-      "lon": 130.413,
-      "verified": null
+      "lat": 33.5962,
+      "lon": 130.41371,
+      "verified": {
+        "source": "overture",
+        "id": "fbd7dc06-832a-4da7-82a9-a0467c54e5f2",
+        "name": "Shofukuji Temple",
+        "distanceM": 211,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 33.598,
+        "authorLon": 130.413,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-fuk-futamigaura",
@@ -509,9 +519,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sakurai Futamigaura, Fukuoka",
-      "lat": 33.64,
-      "lon": 130.195,
-      "verified": null
+      "lat": 33.64049,
+      "lon": 130.19649,
+      "verified": {
+        "source": "overture",
+        "id": "4d5770a5-fbf0-433e-b8d5-213bff7c7b62",
+        "name": "Sakurai Futamigaura's Couple Stones",
+        "distanceM": 148,
+        "score": 0.735,
+        "release": "2026-12-16.0",
+        "authorLat": 33.64,
+        "authorLon": 130.195,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

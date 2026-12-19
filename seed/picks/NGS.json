@@ -311,9 +311,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fukusaya Castella, Nagasaki",
-      "lat": 32.742,
-      "lon": 129.881,
-      "verified": null
+      "lat": 32.74165,
+      "lon": 129.87941,
+      "verified": {
+        "source": "overture",
+        "id": "da53dfb2-0f84-4114-8c43-910e0729fd69",
+        "name": "Fukusaya",
+        "distanceM": 154,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 32.742,
+        "authorLon": 129.881,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ngs-hamanomachi",

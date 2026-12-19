@@ -167,9 +167,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Greyfriars Kirkyard, Edinburgh",
-      "lat": 55.947,
-      "lon": -3.192,
-      "verified": null
+      "lat": 55.94667,
+      "lon": -3.19213,
+      "verified": {
+        "source": "overture",
+        "id": "8f3327bc-5b7f-4718-ba49-397071f46a0f",
+        "name": "Greyfriars Kirkyard Cemetery Edinburgh",
+        "distanceM": 37,
+        "score": 0.679,
+        "release": "2026-12-16.0",
+        "authorLat": 55.947,
+        "authorLon": -3.192,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-edn-dean-village",
@@ -323,9 +333,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Calton Hill, Edinburgh",
-      "lat": 55.955,
-      "lon": -3.183,
-      "verified": null
+      "lat": 55.95559,
+      "lon": -3.18235,
+      "verified": {
+        "source": "overture",
+        "id": "7dba4bfb-cb1f-4a4b-b6e3-ac4100f9e4dd",
+        "name": "Edinburgh Calton Hill",
+        "distanceM": 77,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 55.955,
+        "authorLon": -3.183,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-edn-botanic-garden",
@@ -501,9 +521,19 @@
         "rain"
       ],
       "mapsQuery": "The Witchery by the Castle, Edinburgh",
-      "lat": 55.949,
-      "lon": -3.197,
-      "verified": null
+      "lat": 55.94878,
+      "lon": -3.19562,
+      "verified": {
+        "source": "overture",
+        "id": "fbd9b0a8-c487-4ac7-aaff-3d1046204e12",
+        "name": "The Witchery",
+        "distanceM": 89,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 55.949,
+        "authorLon": -3.197,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-edn-the-shore-leith",

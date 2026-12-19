@@ -115,9 +115,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Teshima Art Museum, Takamatsu",
-      "lat": 34.493,
-      "lon": 134.06,
-      "verified": null
+      "lat": 34.49002,
+      "lon": 134.09079,
+      "verified": {
+        "source": "overture",
+        "id": "03bb4742-3486-4994-a152-dd80c9a43bc7",
+        "name": "豊島美術館",
+        "distanceM": 2841,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.493,
+        "authorLon": 134.06,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tak-megijima",
@@ -213,9 +223,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Udon Bakaichidai, Takamatsu",
-      "lat": 34.336,
-      "lon": 134.059,
-      "verified": null
+      "lat": 34.3368,
+      "lon": 134.05852,
+      "verified": {
+        "source": "overture",
+        "id": "6fc83988-cc72-45ba-b2f0-8888adc2d99b",
+        "name": "手打十段うどんバカ一代",
+        "distanceM": 99,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 34.336,
+        "authorLon": 134.059,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tak-marugamemachi",
@@ -312,9 +332,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Isamu Noguchi Garden Museum, Takamatsu",
-      "lat": 34.355,
-      "lon": 134.137,
-      "verified": null
+      "lat": 34.35501,
+      "lon": 134.12502,
+      "verified": {
+        "source": "overture",
+        "id": "6d8e9da0-8f4d-4cef-b21c-329639d52d40",
+        "name": "イサム・ノグチ庭園美術館 (Isamu Noguchi Museum)",
+        "distanceM": 1100,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 34.355,
+        "authorLon": 134.137,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tak-art-museum",

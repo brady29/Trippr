@@ -178,9 +178,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Nomura Samurai House, Kanazawa",
-      "lat": 36.563,
-      "lon": 136.65,
-      "verified": null
+      "lat": 36.56421,
+      "lon": 136.65002,
+      "verified": {
+        "source": "overture",
+        "id": "9d1b488b-9e29-412e-b6a8-66be04fcf39a",
+        "name": "Nomura-ke Samurai Residence",
+        "distanceM": 134,
+        "score": 0.703,
+        "release": "2026-12-16.0",
+        "authorLat": 36.563,
+        "authorLon": 136.65,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmq-myoryu-ji",
@@ -198,9 +208,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "Myoryu-ji, Kanazawa",
-      "lat": 36.555,
-      "lon": 136.651,
-      "verified": null
+      "lat": 36.55537,
+      "lon": 136.64905,
+      "verified": {
+        "source": "overture",
+        "id": "1a54fe5c-836e-43bc-8071-a5ef726beec7",
+        "name": "妙立寺 (忍者寺)",
+        "distanceM": 179,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.555,
+        "authorLon": 136.651,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmq-nishi-chaya",
@@ -349,9 +369,19 @@
         "rain"
       ],
       "mapsQuery": "Hakuza Hikarigura, Kanazawa",
-      "lat": 36.572,
-      "lon": 136.667,
-      "verified": null
+      "lat": 36.57249,
+      "lon": 136.66716,
+      "verified": {
+        "source": "overture",
+        "id": "7d11ad63-57ec-40a8-a921-cf70f0d91ac3",
+        "name": "箔座株式会社箔座ひかり藏",
+        "distanceM": 57,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.572,
+        "authorLon": 136.667,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmq-tsuzumi-gate",

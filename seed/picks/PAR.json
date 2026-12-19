@@ -184,9 +184,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilique du Sacré-Cœur de Montmartre, Paris",
-      "lat": 48.887,
-      "lon": 2.343,
-      "verified": null
+      "lat": 48.88664,
+      "lon": 2.34305,
+      "verified": {
+        "source": "overture",
+        "id": "96c17d51-465e-4135-b1b8-25f41d46b7bc",
+        "name": "Basilica of Sacre-Coeur de Montmartre",
+        "distanceM": 40,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 48.887,
+        "authorLon": 2.343,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-par-versailles",

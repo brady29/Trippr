@@ -362,9 +362,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Nikka Miyagikyo Distillery, Sendai",
-      "lat": 38.31,
-      "lon": 140.636,
-      "verified": null
+      "lat": 38.30819,
+      "lon": 140.65132,
+      "verified": {
+        "source": "overture",
+        "id": "e54bc831-a858-448d-8e02-d60a8655ba4d",
+        "name": "ニッカウヰスキー 仙台工場・宮城峡蒸溜所",
+        "distanceM": 1352,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 38.31,
+        "authorLon": 140.636,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sdj-matsushima",

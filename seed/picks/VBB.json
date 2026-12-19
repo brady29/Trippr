@@ -157,7 +157,8 @@
       "mapsQuery": "Peggy Guggenheim Collection, Venice",
       "lat": 45.431,
       "lon": 12.331,
-      "verified": null
+      "verified": null,
+      "nameLocal": "Collezione Peggy Guggenheim"
     },
     {
       "id": "pick-vbb-frari",
@@ -280,9 +281,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ghetto Ebraico, Venice",
-      "lat": 45.445,
-      "lon": 12.326,
-      "verified": null
+      "lat": 45.44537,
+      "lon": 12.32691,
+      "verified": {
+        "source": "overture",
+        "id": "045c88bf-7550-49a5-af2a-26d9800136df",
+        "name": "Campo Ebraico Ghetto Di Venezia",
+        "distanceM": 82,
+        "score": 0.684,
+        "release": "2026-12-16.0",
+        "authorLat": 45.445,
+        "authorLon": 12.326,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vbb-murano-glass-museum",
@@ -326,9 +337,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Burano, Venice",
-      "lat": 45.485,
-      "lon": 12.417,
-      "verified": null
+      "lat": 45.48563,
+      "lon": 12.41693,
+      "verified": {
+        "source": "overture",
+        "id": "8438e329-5fe9-4dea-94a5-c43e85753030",
+        "name": "Isla Burano",
+        "distanceM": 70,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 45.485,
+        "authorLon": 12.417,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vbb-lido-beach",
@@ -524,9 +545,19 @@
         "nightlife"
       ],
       "mapsQuery": "Fondamenta della Misericordia, Venice",
-      "lat": 45.444,
-      "lon": 12.333,
-      "verified": null
+      "lat": 45.44384,
+      "lon": 12.33501,
+      "verified": {
+        "source": "overture",
+        "id": "61cbf918-6d2e-4ee1-9e01-737ce2819800",
+        "name": "Fondamenta Misericordia - Venezia",
+        "distanceM": 158,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 45.444,
+        "authorLon": 12.333,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vbb-libreria-acqua-alta",

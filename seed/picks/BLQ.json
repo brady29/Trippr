@@ -96,9 +96,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Archiginnasio, Bologna",
-      "lat": 44.492,
-      "lon": 11.343,
-      "verified": null
+      "lat": 44.49191,
+      "lon": 11.34319,
+      "verified": {
+        "source": "overture",
+        "id": "f5db1c4c-6e12-4c18-a08b-11f26f87f34b",
+        "name": "Biblioteca dell'Archiginnasio",
+        "distanceM": 18,
+        "score": 0.65,
+        "release": "2026-12-16.0",
+        "authorLat": 44.492,
+        "authorLon": 11.343,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-blq-santo-stefano",
@@ -508,9 +518,19 @@
         "nightlife"
       ],
       "mapsQuery": "Piazza Verdi, Bologna",
-      "lat": 44.497,
-      "lon": 11.35,
-      "verified": null
+      "lat": 44.4962,
+      "lon": 11.35084,
+      "verified": {
+        "source": "overture",
+        "id": "b8c3ba99-6bcf-469b-8a21-0135b0547892",
+        "name": "Piazza Giuseppe Verdi",
+        "distanceM": 111,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": 44.497,
+        "authorLon": 11.35,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-blq-stadio-dall-ara",

@@ -475,9 +475,19 @@
         "rain"
       ],
       "mapsQuery": "Ferry Building Marketplace, San Francisco",
-      "lat": 37.796,
-      "lon": -122.394,
-      "verified": null
+      "lat": 37.79544,
+      "lon": -122.39362,
+      "verified": {
+        "source": "overture",
+        "id": "f8d3f52e-aa05-4f73-a066-f8908e4983f1",
+        "name": "Ferry Building",
+        "distanceM": 71,
+        "score": 0.703,
+        "release": "2026-12-16.0",
+        "authorLat": 37.796,
+        "authorLon": -122.394,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sfo-la-taqueria",

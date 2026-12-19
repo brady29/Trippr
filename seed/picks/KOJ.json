@@ -240,9 +240,19 @@
         "rain"
       ],
       "mapsQuery": "Reimeikan, Kagoshima",
-      "lat": 31.598,
-      "lon": 130.556,
-      "verified": null
+      "lat": 31.59859,
+      "lon": 130.55467,
+      "verified": {
+        "source": "overture",
+        "id": "8ab5ec2d-4376-4f76-81eb-504ad2e62828",
+        "name": "鹿児島県歴史資料センター 黎明館",
+        "distanceM": 142,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 31.598,
+        "authorLon": 130.556,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-koj-meiji-restoration-museum",
@@ -311,9 +321,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Terukuni Shrine, Kagoshima",
-      "lat": 31.594,
-      "lon": 130.553,
-      "verified": null
+      "lat": 31.59467,
+      "lon": 130.55022,
+      "verified": {
+        "source": "overture",
+        "id": "20460bdc-44da-420e-befe-68a1696c93da",
+        "name": "Terukuni Shrine Honden",
+        "distanceM": 274,
+        "score": 0.788,
+        "release": "2026-12-16.0",
+        "authorLat": 31.594,
+        "authorLon": 130.553,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-koj-amuran",

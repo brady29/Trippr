@@ -290,9 +290,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Discovery Park, Seattle",
-      "lat": 47.657,
-      "lon": -122.41,
-      "verified": null
+      "lat": 47.65914,
+      "lon": -122.41516,
+      "verified": {
+        "source": "overture",
+        "id": "e893de34-b8fe-4b0a-97c6-98b0ef2d98b7",
+        "name": "Discovery Park, Seattle",
+        "distanceM": 454,
+        "score": 0.758,
+        "release": "2026-12-16.0",
+        "authorLat": 47.657,
+        "authorLon": -122.41,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sea-ballard-locks",

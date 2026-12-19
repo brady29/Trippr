@@ -124,9 +124,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Sapporo Jogai Market, Sapporo",
-      "lat": 43.068,
-      "lon": 141.326,
-      "verified": null
+      "lat": 43.07079,
+      "lon": 141.32016,
+      "verified": {
+        "source": "overture",
+        "id": "bb5b8c49-0360-4a41-bc7d-7bedff6f6267",
+        "name": "Sapporo Jogai Shijo",
+        "distanceM": 567,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 43.068,
+        "authorLon": 141.326,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-spk-beer-museum",

@@ -473,9 +473,19 @@
         "families"
       ],
       "mapsQuery": "Ghibli Park, Nagoya",
-      "lat": 35.17,
-      "lon": 137.09,
-      "verified": null
+      "lat": 35.17503,
+      "lon": 137.08907,
+      "verified": {
+        "source": "overture",
+        "id": "ae3d6e3f-88cf-4acc-9328-d63c09ae5909",
+        "name": "ジブリパーク (Ghibli Park)",
+        "distanceM": 565,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 137.09,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ngo-inuyama-castle",
