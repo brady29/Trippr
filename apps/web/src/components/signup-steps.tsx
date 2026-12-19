@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   airportForTimeZone,
   airportLabel,
@@ -341,6 +341,14 @@ export function PlacesField({ id, value, onChange }: { id: string; value: HomePl
   );
 }
 
+const noChanges = () => () => {};
+
+/**
+ * Today where the person is, as the date boxes write it. Empty on the server and while the page hydrates (the
+ * welcome is rendered on the server, whose day can differ), so the boxes get their lower bound just after.
+ */
+const useLocalToday = (): string => useSyncExternalStore(noChanges, () => new Date().toLocaleDateString("en-CA"), () => "");
+
 /** An ISO date `days` after `iso`. */
 const addDays = (iso: string, days: number) => {
   const d = new Date(`${iso}T12:00:00`);
@@ -356,37 +364,39 @@ export function suggestedDates(today: string): { startDate: string; latestReturn
 
 /** "When?": the day the trip starts and the day everyone has to be home. Both can wait. */
 export function WhenFields({ id, startDate, latestReturn, onChange }: { id: string; startDate: string; latestReturn: string; onChange: (dates: { startDate?: string; latestReturn?: string }) => void }) {
-  // Today where the person is, as the date boxes write it.
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = useLocalToday();
   const backwards = Boolean(startDate && latestReturn && latestReturn <= startDate);
-  // Autofill: with neither date answered, the step opens with a guess in both, said to be one.
+  // Autofill: with neither date answered, the step opens with a guess in both, said to be one. Once, when the step
+  // opens and today's date is known (it isn't while the page hydrates).
   const [guessed, setGuessed] = useState(false);
+  const asked = useRef(false);
   useEffect(() => {
+    if (!today || asked.current) return;
+    asked.current = true;
     if (startDate || latestReturn) return;
     onChange(suggestedDates(today));
     setGuessed(true);
-    // Once, when the step opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [today]);
   const field = `${LINE} [color-scheme:dark]`;
   return (
     <div>
       <div className="grid grid-cols-2 gap-5">
         <div>
           <FieldLabel htmlFor={`${id}-start`}>Leaving on</FieldLabel>
-          <input id={`${id}-start`} type="date" value={startDate} min={today} onChange={(e) => onChange({ startDate: e.target.value })} className={field} />
+          <input id={`${id}-start`} type="date" value={startDate} min={today || undefined} onChange={(e) => onChange({ startDate: e.target.value })} className={field} />
         </div>
         <div>
           <FieldLabel htmlFor={`${id}-home`}>Home by</FieldLabel>
-          <input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today} onChange={(e) => onChange({ latestReturn: e.target.value })} className={field} />
+          <input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today || undefined} onChange={(e) => onChange({ latestReturn: e.target.value })} className={field} />
         </div>
       </div>
       <p className={`mt-3 text-sm ${backwards ? "text-[#ff8a7a]" : "text-[#a3a3a3]"}`} role={backwards ? "alert" : undefined} data-testid="when-note">
         {backwards
           ? "Home by has to be after the day you leave."
           : guessed
-            ? "Filled in with a guess: two weeks, a couple of months out. Change either, or clear them and Gadaboo suggests a length."
-            : "A rough guess is fine, and you can leave either one empty. Gadaboo suggests a length if you do."}
+            ? "Filled in with a guess: two weeks, a couple of months out. Change either, or clear them and Gadaboo pencils in a start and a length. You can change both on the trip."
+            : "A rough guess is fine, and you can leave either one empty: Gadaboo pencils in a start about two months out and suggests a length. You can change both on the trip."}
       </p>
     </div>
   );

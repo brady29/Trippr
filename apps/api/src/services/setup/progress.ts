@@ -1,4 +1,4 @@
-import type { SetupStep, SetupStepKey, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
+import type { SetupStep, SetupStepKey, TripSetupDraft, TripSetupResult, TripSetupStatus } from "@gadaboo/contracts";
 import type { StoredSetup } from "../../repositories/setup";
 import type { SavedAnswers } from "./types";
 
@@ -66,6 +66,16 @@ function parseSteps(json: string | null | undefined): SetupStep[] | null {
   }
 }
 
+function parseDraft(json: string | null | undefined): TripSetupDraft | null {
+  if (!json) return null;
+  try {
+    const draft = JSON.parse(json) as TripSetupDraft | null;
+    return draft && typeof draft.routeId === "string" && Array.isArray(draft.stops) ? draft : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Whether a stored run is still going at `now`: it says running and its deadline hasn't passed. */
 export function isLive(stored: Pick<StoredSetup, "state" | "deadline">, now: Date): boolean {
   if (stored.state !== "running" || !stored.deadline) return false;
@@ -89,6 +99,8 @@ export function statusOf(stored: StoredSetup, now: Date): TripSetupStatus {
     answers: stored.answers ? (JSON.parse(stored.answers) as SavedAnswers) : null,
     steps,
     result: stored.result ? (JSON.parse(stored.result) as TripSetupResult) : null,
+    // The draft is the run's to show while it goes, and what's left of it if it failed; a done run has its result.
+    draft: state === "running" || state === "failed" ? parseDraft(stored.draft) : null,
     error: stopped ? STOPPED_MESSAGE : stored.error,
   };
 }

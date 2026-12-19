@@ -100,11 +100,27 @@ export interface TripSetupResult {
   createdAt: string;
 }
 
+/**
+ * A first route, written by the built-in rules within seconds of a run starting while the AI planner works on the
+ * real plan. The run's plan replaces its stops when it is done (or, if the group changed the route meanwhile, goes on
+ * a new route beside it). If the AI planner fails, this draft stands and the run finishes it.
+ */
+export interface TripSetupDraft {
+  routeId: string;
+  /** Who drafted it: always the rules, for now. */
+  planner: PlannerKind;
+  summary: string;
+  stops: SetupStop[];
+  createdAt: string;
+}
+
 export interface TripSetupStatus {
   /** none: no quiz saved. ready: saved, not run. running, done, failed: the last run. */
   state: "none" | "ready" | "running" | "done" | "failed";
   answers?: TripSetupAnswers | null;
   steps: SetupStep[];
   result?: TripSetupResult | null;
+  /** The run's first route while it is running (or once it failed); null when there is none or the run is done. */
+  draft?: TripSetupDraft | null;
   error?: string | null;
 }

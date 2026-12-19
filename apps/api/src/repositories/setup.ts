@@ -27,6 +27,8 @@ export interface StoredSetup {
   deadline?: string | null;
   /** JSON: SetupStep[], the run's progress. */
   steps?: string | null;
+  /** JSON: TripSetupDraft, the run's first route while the planner works. */
+  draft?: string | null;
 }
 
 export interface SetupClaim {
@@ -92,6 +94,12 @@ export function setupRepository(db: GraphClient) {
     /** A run's progress steps (JSON); false when the run is no longer the trip's current one. */
     async progress(tripId: string, runId: string, steps: string): Promise<boolean> {
       const rows = await db.query(q("setup/progress"), { tripId, runId, steps });
+      return rows.length > 0;
+    },
+
+    /** A run's first route (JSON); false when the run is no longer the trip's current one. */
+    async draft(tripId: string, runId: string, draft: string): Promise<boolean> {
+      const rows = await db.query(q("setup/draft"), { tripId, runId, draft });
       return rows.length > 0;
     },
 

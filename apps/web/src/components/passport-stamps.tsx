@@ -202,7 +202,9 @@ function UaeStamp() {
 function ItalyStamp() {
   const stars = Array.from({ length: 12 }, (_, i) => {
     const a = (Math.PI / 6) * i - Math.PI / 2;
-    return [32 + 17 * Math.cos(a), 32 + 17 * Math.sin(a)] as const;
+    // Rounded: the server and the browser can differ in the last digits of sin and cos, which broke hydration.
+    const at = (v: number) => Math.round(v * 100) / 100;
+    return [at(32 + 17 * Math.cos(a)), at(32 + 17 * Math.sin(a))] as const;
   });
   return (
     <Stamp viewBox="0 0 170 116" seed={41} ink="#1d3c8f" label="Italy Schengen entry stamp, Fiumicino, 26 March 2027">

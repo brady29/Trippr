@@ -20,11 +20,11 @@ import {
 } from "@/lib/geo/globe";
 import { canAutoPlan, draftSummary, EMPTY_DRAFT, loadDraft, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { localToday } from "@/lib/local-date";
-import { RouteGlobe, type GlobeStop } from "./route-globe";
+import { RouteGlobe, whenIdle, type GlobeStop } from "./route-globe";
 import { Flaps } from "./shell";
 import { AirportField, GroupField, PlacesField, SIGNUP_STEPS, WhenFields } from "./signup-steps";
 import { TryIt } from "./try-it";
-import { Button } from "./ui";
+import { Button, buttonClass } from "./ui";
 
 /** A sample trip for the welcome scene: westward round the world, from Tokyo to Mexico City. */
 export const SAMPLE: GlobeStop[] = [
@@ -251,136 +251,195 @@ function useGlobeStage(plan: FlightPlan, step: number) {
   const stepRef = useRef(step);
   stepRef.current = step;
 
+  // The globe starts once the page has painted and the browser has an idle moment, and only once the stage is on
+  // screen (it is hidden while the app checks whether someone is signed in, and may never be shown).
   useEffect(() => {
-    const box = pin.current;
-    if (!box || !back.current || !land.current || !front.current) return;
-    let flying = planRef.current;
-    let globe: RouteGlobe;
-    try {
-      globe = new RouteGlobe(back.current, land.current, front.current, flying.stops);
-    } catch {
-      return;
+    function startGlobe(): (() => void) | undefined {
+      const box = pin.current;
+      if (!box || !back.current || !land.current || !front.current) return;
+      let flying = planRef.current;
+      let globe: RouteGlobe;
+      try {
+        globe = new RouteGlobe(back.current, land.current, front.current, flying.stops);
+      } catch {
+        return;
+      }
+      globe.loadLand({ light: true });
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+      // The same test as the stylesheet's lg breakpoint, so the camera and the layout always agree.
+      const wideQuery = window.matchMedia?.("(min-width: 1024px)");
+      let wide = wideQuery?.matches ?? true;
+      const onWide = (e: MediaQueryListEvent) => (wide = e.matches);
+      wideQuery?.addEventListener("change", onWide);
+      const fit = () => {
+        const r = box.getBoundingClientRect();
+        globe.resize(r.width, r.height);
+      };
+      fit();
+      const sizes = new ResizeObserver(fit);
+      sizes.observe(box);
+      // Off screen or in a background tab the loop sleeps (no frames at all), and wakes when the stage comes back.
+      let onScreen = true;
+      const seen = new IntersectionObserver(([e]) => {
+        onScreen = e?.isIntersecting ?? true;
+        wake();
+      });
+      seen.observe(box);
+      document.addEventListener("visibilitychange", wake);
+      // While someone types in a field, or for a moment after they press a link or a button, the globe's own slow
+      // motion holds still, so their keys and taps aren't queued behind its frames. A flight to the next stop still
+      // flies.
+      let typing = false;
+      let quietUntil = 0;
+      const onFocusIn = (e: FocusEvent) => {
+        typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement;
+      };
+      const onFocusOut = () => (typing = false);
+      const onPress = (e: PointerEvent) => {
+        if (e.target instanceof Element && e.target.closest("a, button")) quietUntil = performance.now() + 2000;
+      };
+      document.addEventListener("focusin", onFocusIn);
+      document.addEventListener("focusout", onFocusOut);
+      document.addEventListener("pointerdown", onPress, true);
+
+      let cam: Scene | null = null;
+      let last = performance.now();
+      // When the route last came to start from someone's home; the globe takes a moment to come round to it.
+      let homeSince = flying.fromHome ? last : 0;
+      // Degrees the finished globe has turned by itself; it turns only once the camera has pulled back.
+      let spin = 0;
+      let shownLeg = -2;
+      // The flight between steps: where it set off from on the timeline, where it is going, when it left and for how long.
+      let p = stepProgress(stepRef.current, flying.legs);
+      let flight = { from: p, to: p, since: last, ms: 1 };
+      let drawnFrom = { p: Number.NaN, revision: -1, wide };
+      let tick = 0;
+      const written = { leg: "", coord: "", km: "", stops: "", bars: -1, hud: -1, dim: -1 };
+      let raf = 0;
+      let clock = reduced ? 0 : last / 1000;
+      function wake() {
+        if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+      }
+      const frame = (now: number) => {
+        raf = 0;
+        if (!onScreen || document.hidden) return;
+        raf = requestAnimationFrame(frame);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        // A new route: hand it to the globe, and draw this frame whatever else is true.
+        let changed = false;
+        if (planRef.current !== flying) {
+          flying = planRef.current;
+          globe.setStops(flying.stops);
+          if (flying.fromHome) homeSince = now;
+          written.bars = -1;
+          changed = true;
+        }
+        // A new step (or the same step on a new route): fly from wherever the scene is now.
+        const goal = stepProgress(stepRef.current, flying.legs);
+        if (goal !== flight.to) {
+          const legsAway = Math.abs(goal - p) / ((BEATS.route[1] - BEATS.route[0]) / flying.legs);
+          flight = { from: p, to: goal, since: now, ms: reduced ? 1 : clamp(900 + legsAway * 650, 1400, 4200) };
+        }
+        p = lerp(flight.from, flight.to, easeInOutCubic(clamp((now - flight.since) / flight.ms)));
+
+        const still = reduced || typing || now < quietUntil;
+        if (!still) clock = now / 1000;
+        const time = clock;
+        if (!still) spin = (spin + dt * 7 * easeInOutCubic(range(p, ...BEATS.pull))) % 360;
+        const homeMix = !flying.fromHome ? 0 : reduced ? 1 : easeInOutCubic(clamp((now - homeSince) / 1800));
+        const target = scene(p, time, wide, flying, spin, homeMix);
+        if (!cam || reduced) cam = target;
+        else {
+          const k = 1 - Math.exp(-dt * 5.5);
+          const prev: Scene = cam;
+          cam = {
+            ...mixCam(prev, target, k),
+            drawn: lerp(prev.drawn, target.drawn, k),
+            lit: target.lit.map((v, i) => lerp(prev.lit[i] ?? 0, v, k)),
+            dim: lerp(prev.dim, target.dim, k),
+            hud: lerp(prev.hud, target.hud, k),
+          };
+        }
+        // Nothing moved: with reduced motion or while held still the frame would be the same as the last, so skip it;
+        // otherwise only the slow ambient motion is left, which needs half the frames.
+        const same = !changed && p === drawnFrom.p && globe.revision === drawnFrom.revision && wide === drawnFrom.wide;
+        const settled =
+          Math.abs(lonDelta(cam.lon, target.lon)) < 0.05 && Math.abs(cam.lat - target.lat) < 0.05 && Math.abs(cam.radius - target.radius) < 0.001 && Math.abs(cam.drawn - target.drawn) < 0.001;
+        const moving = !settled || homeMix < 1;
+        if (same && (still ? !moving : settled && tick++ % 2)) return;
+        drawnFrom = { p, revision: globe.revision, wide };
+        globe.draw({ ...cam, ghost: 1, time });
+
+        // The readouts, written only when they change.
+        const { stops, vecs, legKm, legs } = flying;
+        const drawn = Math.min(cam.drawn, legs);
+        const i = Math.min(legs - 1, Math.floor(drawn));
+        const frac = clamp(drawn - i);
+        const from = stops[i]!;
+        const to = stops[i + 1]!;
+        const legLine = `${from.code} → ${to.code} · ${MODE_NAME[to.mode ?? "flight"] ?? "Flight"}`;
+        const flown = legKm.slice(0, i).reduce((a, b) => a + b, 0) + (legKm[i] ?? 0) * frac;
+        const where = coord(slerp(vecs[i]!, vecs[i + 1]!, frac));
+        const lit = cam.lit.filter((v) => v > 0.5).length;
+        if (legText.current && written.leg !== legLine) legText.current.textContent = written.leg = legLine;
+        if (coordText.current && written.coord !== where) coordText.current.textContent = written.coord = where;
+        const kmLine = km(flown);
+        if (kmText.current && written.km !== kmLine) kmText.current.textContent = written.km = kmLine;
+        // Home is one stop, though the route both leaves it and lands back on it.
+        const places = stops.filter((st) => st.label !== false).length;
+        const stopsLine = `${Math.min(lit, places)}/${places}`;
+        if (stopsText.current && written.stops !== stopsLine) stopsText.current.textContent = written.stops = stopsLine;
+        const done = drawn >= legs - 0.001 ? legs : i;
+        if (bars.current && written.bars !== done) {
+          written.bars = done;
+          [...bars.current.children].forEach((b, j) => b.toggleAttribute("data-on", j < done || (j === i && drawn > 0.02)));
+        }
+        const hudA = Math.round(cam.hud * 100) / 100;
+        if (hud.current && written.hud !== hudA) hud.current.style.opacity = String((written.hud = hudA));
+        const dimA = Math.round(cam.dim * 100) / 100;
+        if (written.dim !== dimA) box.style.setProperty("--globe-dim", String((written.dim = dimA)));
+        const nextLeg = p > BEATS.route[0] - 0.01 ? i : -1;
+        if (nextLeg !== shownLeg) {
+          shownLeg = nextLeg;
+          setLeg(nextLeg);
+        }
+      };
+      wake();
+      return () => {
+        cancelAnimationFrame(raf);
+        wideQuery?.removeEventListener("change", onWide);
+        document.removeEventListener("visibilitychange", wake);
+        document.removeEventListener("focusin", onFocusIn);
+        document.removeEventListener("focusout", onFocusOut);
+        document.removeEventListener("pointerdown", onPress, true);
+        sizes.disconnect();
+        seen.disconnect();
+        globe.dispose();
+      };
     }
-    globe.loadLand();
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    // The same test as the stylesheet's lg breakpoint, so the camera and the layout always agree.
-    const wideQuery = window.matchMedia?.("(min-width: 1024px)");
-    let wide = wideQuery?.matches ?? true;
-    const onWide = (e: MediaQueryListEvent) => (wide = e.matches);
-    wideQuery?.addEventListener("change", onWide);
-    const fit = () => {
-      const r = box.getBoundingClientRect();
-      globe.resize(r.width, r.height);
-    };
-    fit();
-    const sizes = new ResizeObserver(fit);
-    sizes.observe(box);
-    let onScreen = true;
-    const seen = new IntersectionObserver(([e]) => (onScreen = e?.isIntersecting ?? true));
-    seen.observe(box);
 
-    let cam: Scene | null = null;
-    let last = performance.now();
-    // When the route last came to start from someone's home; the globe takes a moment to come round to it.
-    let homeSince = flying.fromHome ? last : 0;
-    // Degrees the finished globe has turned by itself; it turns only once the camera has pulled back.
-    let spin = 0;
-    let shownLeg = -2;
-    // The flight between steps: where it set off from on the timeline, where it is going, when it left and for how long.
-    let p = stepProgress(stepRef.current, flying.legs);
-    let flight = { from: p, to: p, since: last, ms: 1 };
-    let drawnFrom = { p: Number.NaN, revision: -1, wide };
-    let tick = 0;
-    const written = { leg: "", coord: "", km: "", stops: "", bars: -1, hud: -1, dim: -1 };
-    let raf = 0;
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
-      // A new route: hand it to the globe, and draw this frame whatever else is true.
-      let changed = false;
-      if (planRef.current !== flying) {
-        flying = planRef.current;
-        globe.setStops(flying.stops);
-        if (flying.fromHome) homeSince = now;
-        written.bars = -1;
-        changed = true;
-      }
-      // A new step (or the same step on a new route): fly from wherever the scene is now.
-      const goal = stepProgress(stepRef.current, flying.legs);
-      if (goal !== flight.to) {
-        const legsAway = Math.abs(goal - p) / ((BEATS.route[1] - BEATS.route[0]) / flying.legs);
-        flight = { from: p, to: goal, since: now, ms: reduced ? 1 : clamp(900 + legsAway * 650, 1400, 4200) };
-      }
-      p = lerp(flight.from, flight.to, easeInOutCubic(clamp((now - flight.since) / flight.ms)));
-      if (!onScreen || document.hidden) return;
-
-      const time = reduced ? 0 : now / 1000;
-      if (!reduced) spin = (spin + dt * 7 * easeInOutCubic(range(p, ...BEATS.pull))) % 360;
-      const homeMix = !flying.fromHome ? 0 : reduced ? 1 : easeInOutCubic(clamp((now - homeSince) / 1800));
-      const target = scene(p, time, wide, flying, spin, homeMix);
-      if (!cam || reduced) cam = target;
-      else {
-        const k = 1 - Math.exp(-dt * 5.5);
-        const prev: Scene = cam;
-        cam = {
-          ...mixCam(prev, target, k),
-          drawn: lerp(prev.drawn, target.drawn, k),
-          lit: target.lit.map((v, i) => lerp(prev.lit[i] ?? 0, v, k)),
-          dim: lerp(prev.dim, target.dim, k),
-          hud: lerp(prev.hud, target.hud, k),
-        };
-      }
-      // Nothing moved: with reduced motion the frame would be the same as the last, so skip it; otherwise only the
-      // slow ambient motion is left, which needs half the frames.
-      const same = !changed && p === drawnFrom.p && globe.revision === drawnFrom.revision && wide === drawnFrom.wide;
-      const settled =
-        Math.abs(lonDelta(cam.lon, target.lon)) < 0.05 && Math.abs(cam.lat - target.lat) < 0.05 && Math.abs(cam.radius - target.radius) < 0.001 && Math.abs(cam.drawn - target.drawn) < 0.001;
-      if (same && (reduced || (settled && tick++ % 2))) return;
-      drawnFrom = { p, revision: globe.revision, wide };
-      globe.draw({ ...cam, ghost: 1, time });
-
-      // The readouts, written only when they change.
-      const { stops, vecs, legKm, legs } = flying;
-      const drawn = Math.min(cam.drawn, legs);
-      const i = Math.min(legs - 1, Math.floor(drawn));
-      const frac = clamp(drawn - i);
-      const from = stops[i]!;
-      const to = stops[i + 1]!;
-      const legLine = `${from.code} → ${to.code} · ${MODE_NAME[to.mode ?? "flight"] ?? "Flight"}`;
-      const flown = legKm.slice(0, i).reduce((a, b) => a + b, 0) + (legKm[i] ?? 0) * frac;
-      const where = coord(slerp(vecs[i]!, vecs[i + 1]!, frac));
-      const lit = cam.lit.filter((v) => v > 0.5).length;
-      if (legText.current && written.leg !== legLine) legText.current.textContent = written.leg = legLine;
-      if (coordText.current && written.coord !== where) coordText.current.textContent = written.coord = where;
-      const kmLine = km(flown);
-      if (kmText.current && written.km !== kmLine) kmText.current.textContent = written.km = kmLine;
-      // Home is one stop, though the route both leaves it and lands back on it.
-      const places = stops.filter((st) => st.label !== false).length;
-      const stopsLine = `${Math.min(lit, places)}/${places}`;
-      if (stopsText.current && written.stops !== stopsLine) stopsText.current.textContent = written.stops = stopsLine;
-      const done = drawn >= legs - 0.001 ? legs : i;
-      if (bars.current && written.bars !== done) {
-        written.bars = done;
-        [...bars.current.children].forEach((b, j) => b.toggleAttribute("data-on", j < done || (j === i && drawn > 0.02)));
-      }
-      const hudA = Math.round(cam.hud * 100) / 100;
-      if (hud.current && written.hud !== hudA) hud.current.style.opacity = String((written.hud = hudA));
-      const dimA = Math.round(cam.dim * 100) / 100;
-      if (written.dim !== dimA) box.style.setProperty("--globe-dim", String((written.dim = dimA)));
-      const nextLeg = p > BEATS.route[0] - 0.01 ? i : -1;
-      if (nextLeg !== shownLeg) {
-        shownLeg = nextLeg;
-        setLeg(nextLeg);
-      }
-    };
-    raf = requestAnimationFrame(frame);
+    const box = pin.current;
+    if (!box) return;
+    let stop: (() => void) | undefined;
+    // A browser that can't say what is on screen starts it at once.
+    if (typeof IntersectionObserver === "undefined") {
+      stop = startGlobe();
+      return () => stop?.();
+    }
+    let cancelIdle: (() => void) | undefined;
+    const shown = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting || stop || cancelIdle) return;
+      cancelIdle = whenIdle(() => {
+        shown.disconnect();
+        stop = startGlobe();
+      });
+    });
+    shown.observe(box);
     return () => {
-      cancelAnimationFrame(raf);
-      wideQuery?.removeEventListener("change", onWide);
-      sizes.disconnect();
-      seen.disconnect();
-      globe.dispose();
+      shown.disconnect();
+      cancelIdle?.();
+      stop?.();
     };
   }, []);
 
@@ -535,6 +594,18 @@ export function Welcome({ children, signIn, guest }: { children: ReactNode; sign
                 <p className="mt-4 text-[16px] leading-relaxed text-[#d4d4d4]">
                   Tell Gadaboo where the group wants to go and when, and it drafts a route for everyone. Everyone votes on ideas, and it keeps an eye on visa days, fixed-date events, bookings and the budget.
                 </p>
+                {/* A whole trip in one tap, before any question: the sample's shared page, drawn on the server. A plain
+                    link, so it works before the page's script has loaded; not prefetched, so it doesn't count a view
+                    or compete with the first screen for the connection. */}
+                <Link
+                  href="/sample"
+                  prefetch={false}
+                  className={buttonClass({ variant: "board" }, "mt-5 h-11 gap-2 rounded-full border-white/25 bg-black/55 px-5 text-white backdrop-blur-md hover:border-white/60 hover:text-white")}
+                  data-testid="welcome-sample"
+                >
+                  Look around a sample trip
+                  <span aria-hidden>→</span>
+                </Link>
                 <hr className="my-6 border-white/15" />
               </>
             ) : null}

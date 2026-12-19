@@ -22,6 +22,7 @@
  */
 import type { GraphJSON, GraphNode } from "@gadaboo/contracts";
 import maplibregl, { type GeoJSONSource, type LngLatBoundsLike } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import type { GraphIndex, JourneyStep } from "@/lib/graph";
 import { placeNode } from "@/lib/graph";

@@ -34,3 +34,15 @@ export async function fetchGallery(filter: { country: string | null; length: Gal
     return null;
   }
 }
+
+/** The slug of the demo's listed share, or null when sharing is off, it wasn't made, or the API can't be reached. */
+export async function fetchDemoShareSlug(): Promise<string | null> {
+  try {
+    const res = await fetch(`${API_URL}/shares/demo`, { next: { revalidate: 300 } });
+    if (!res.ok) return null;
+    const { slug } = (await res.json()) as { slug?: unknown };
+    return typeof slug === "string" ? slug : null;
+  } catch {
+    return null;
+  }
+}

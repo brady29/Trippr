@@ -1,14 +1,17 @@
 "use client";
 
-import { PLACEHOLDER_NAME } from "@gadaboo/contracts";
+import { PLACEHOLDER_NAME, tripSetupBody, type TripDetail, type TripSetupStatus } from "@gadaboo/contracts";
+import { shortDate } from "@gadaboo/rules";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { api } from "@/lib/api";
-import { signupTripDraft, tripBody } from "@/lib/new-trip";
-import { refreshAfter } from "@/lib/query-keys";
-import { claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
+import { useAuth } from "@/lib/auth";
+import { localToday } from "@/lib/local-date";
+import { signupTripDraft, tripBody, type NewTripBody } from "@/lib/new-trip";
+import { keys, refreshAfter } from "@/lib/query-keys";
+import { autoPlanDates, claimDraft, draftTripName, saveDraft, type SignupDraft } from "@/lib/signup-draft";
 import { START_TRIP_EVENT } from "./new-trip";
 import { Button, Spinner } from "./ui";
 
@@ -79,11 +82,26 @@ export function FirstTripWelcome({ name, returning = false }: { name?: string | 
 }
 
 /**
- * Straight after sign-up, when the welcome page's answers are enough to plan from (lib/signup-draft canAutoPlan):
- * makes the first trip from them and opens its setup page, where the planner agent starts on its own. The answers
- * are claimed off this device before the trip is sent (claimDraft), so a reload or a second open tab can't make it
- * twice: a tab that finds them already taken calls `onTaken`. If making it fails, the answers are put back and go to
- * `onFailed`, which opens the new-trip form with them filled in. The card stays up until the setup page opens.
+ * What the new trip's setup page asks for first, put in the cache before it opens so it starts planning without
+ * waiting on them: the setup state (the API answered "ready" for a trip made with `plan` on, so it is exactly that),
+ * and the trip as it was sent, owned by the person who made it. The trip has no routes yet as far as this copy knows
+ * and is marked stale, so the page asks for the real one at once and it replaces this one.
+ */
+export function seedNewTrip(qc: ReturnType<typeof useQueryClient>, id: string, body: NewTripBody, me: { id: string; name: string } | null) {
+  const status: TripSetupStatus = { state: "ready", answers: tripSetupBody.safeParse(body.setup).data ?? null, steps: [] };
+  qc.setQueryData(keys.tripSetup(id), status);
+  const { setup: _setup, mustDos: _mustDos, ...trip } = body;
+  const detail: TripDetail = { trip: { ...trip, id }, role: "owner", members: me ? [{ id: me.id, name: me.name, role: "owner" }] : [], routes: [] };
+  qc.setQueryData(keys.trip(id), detail, { updatedAt: 0 });
+}
+
+/**
+ * Straight after sign-up (or after "Plan a trip" as a guest), when the welcome page's answers are enough to plan from
+ * (lib/signup-draft canAutoPlan): makes the first trip from them and opens its setup page, where the planner agent
+ * starts on its own. The answers are claimed off this device before the trip is sent (claimDraft), so a reload or a
+ * second open tab can't make it twice: a tab that finds them already taken calls `onTaken`. If making it fails, the
+ * answers are put back and go to `onFailed`, which opens the new-trip form with them filled in. The card stays up
+ * until the setup page opens.
  */
 export function FirstTripAutoPlan({
   draft,
@@ -96,10 +114,15 @@ export function FirstTripAutoPlan({
 }) {
   const router = useRouter();
   const qc = useQueryClient();
+  const { me } = useAuth();
   const started = useRef(false);
   const create = useMutation({
-    mutationFn: (claimed: SignupDraft) => api<{ id: string; routeId: string }>("/trips", { method: "POST", body: tripBody(signupTripDraft(claimed)) }),
-    onSuccess: ({ id }) => {
+    mutationFn: async (claimed: SignupDraft) => {
+      const body = tripBody(signupTripDraft(claimed, localToday()));
+      return { body, made: await api<{ id: string; routeId: string }>("/trips", { method: "POST", body }) };
+    },
+    onSuccess: ({ body, made: { id } }) => {
+      seedNewTrip(qc, id, body, me);
       router.replace(`/trips/${id}/setup`);
       refreshAfter(qc, { kind: "tripList" });
     },
@@ -115,6 +138,7 @@ export function FirstTripAutoPlan({
     void claimDraft().then((claimed) => (claimed ? mutate(claimed) : onTaken()));
   }, [mutate, onTaken]);
   const where = draftTripName(draft).replace(/ trip$/, "");
+  const dates = autoPlanDates(draft, localToday());
   return (
     <section className="rounded-3xl bg-board px-5 py-6 text-amber-soft shadow-[var(--lift)] sm:px-7" role="status" aria-live="polite" data-testid="first-trip-autoplan">
       <div className="text-xs text-amber-soft/75">
@@ -125,6 +149,14 @@ export function FirstTripAutoPlan({
       <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">
         I&apos;m making the trip from what you told me on the way in, then drafting a route: cities, nights, areas to stay in and ideas to vote on. You can change all of it after.
       </p>
+      {dates.pencilled ? (
+        <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90" data-testid="first-trip-pencilled">
+          You didn&apos;t pick a start date, so I&apos;ve pencilled in {shortDate(dates.startDate)}. Change it on the trip whenever you know.
+        </p>
+      ) : null}
+      {me?.guest ? (
+        <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-amber-soft/90">You&apos;re planning as a guest: sign up any time to keep the trip and invite your group.</p>
+      ) : null}
       <div className="mt-4">
         <Spinner />
       </div>

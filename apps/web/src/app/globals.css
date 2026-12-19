@@ -197,6 +197,18 @@ body {
   background-color: var(--color-paper);
 }
 
+/*
+ * Before the account is checked, pages for someone signed out (the welcome, the public bar) are drawn on the server
+ * so they show at once. Where the boot script found a sign-in on this device (html[data-auth="maybe"]) they stay
+ * hidden and the spinner shows instead, until the app knows which to draw.
+ */
+html[data-auth="maybe"] .auth-guess {
+  display: none !important;
+}
+html:not([data-auth="maybe"]) .auth-maybe-only {
+  display: none !important;
+}
+
 /* Titles and the logo in Newsreader, a serif made for reading on screens, over Public Sans text. */
 :root {
   --ff-display-weight: 500;

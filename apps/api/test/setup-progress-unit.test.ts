@@ -34,6 +34,19 @@ describe("statusOf", () => {
     }
   });
 
+  it("shows a run's draft while it runs and once it failed, never once it is done", () => {
+    const draft = { routeId: "r_1", planner: "rules", summary: "A first draft", stops: [{ stopId: "s_1", cityCode: "TYO", cityName: "Tokyo", countryIso: "JP", nights: 7, arrive: "2027-05-01", why: null, mustDos: [] }], createdAt: "2027-01-10T11:59:00.000Z" };
+    const json = JSON.stringify(draft);
+    expect(statusOf(stored({ state: "running", run: "su_1", deadline: "2027-01-10T12:05:00.000Z", steps: JSON.stringify(working()), draft: json }), NOW).draft).toEqual(draft);
+    expect(statusOf(stored({ state: "failed", error: "The planner broke", draft: json }), NOW).draft).toEqual(draft);
+    // A run whose instance went away is failed, and what it drafted is still there to open.
+    expect(statusOf(stored({ state: "running", run: "su_1", deadline: "2027-01-10T11:00:00.000Z", draft: json }), NOW).draft).toEqual(draft);
+    expect(statusOf(stored({ state: "done", result: JSON.stringify({ summary: "A plan", routeId: "r_1" }), draft: json }), NOW).draft).toBeNull();
+    // A run that hasn't drafted yet, or a draft that can't be read, is no draft.
+    expect(statusOf(stored({ state: "running", run: "su_1", deadline: "2027-01-10T12:05:00.000Z" }), NOW).draft).toBeNull();
+    expect(statusOf(stored({ state: "running", run: "su_1", deadline: "2027-01-10T12:05:00.000Z", draft: "{oops" }), NOW).draft).toBeNull();
+  });
+
   it("passes done and failed through, with their result and error", () => {
     const result = { summary: "A plan", routeId: "r_1" };
     const done = freshSteps().map((s) => ({ ...s, status: s.key === "stays" ? ("skipped" as const) : ("done" as const) }));

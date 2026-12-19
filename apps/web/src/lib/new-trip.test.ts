@@ -329,11 +329,17 @@ describe("prefill from the welcome page", () => {
   });
 
   it("makes a first trip Gadaboo plans, that the API takes, straight from the answers", () => {
-    const made = signupTripDraft(signup());
+    const made = signupTripDraft(signup(), "2027-01-10");
     expect(made).toMatchObject({ name: "Kyoto and Vietnam trip", home: toronto, places: [inCity(kyoto), vietnam], startDate: "2027-05-03", latestReturn: "2027-05-17", travellers: 4, plan: true });
     const body = tripBody(made);
     expect(body.setup).toMatchObject({ cityCodes: [kyoto.code], countries: ["VN"], plan: true });
     expect(createTripBody.safeParse(body).success).toBe(true);
+  });
+
+  it("pencils in a start when the welcome page's dates were left empty", () => {
+    const made = signupTripDraft({ ...signup(), startDate: "", latestReturn: "" }, "2027-01-10");
+    expect(made).toMatchObject({ startDate: "2027-03-07", latestReturn: "" });
+    expect(createTripBody.safeParse(tripBody(made)).success).toBe(true);
   });
 });
 

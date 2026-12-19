@@ -700,9 +700,9 @@ function Sidebar({
 }
 
 /** Logo only, for pages people can see before signing in. */
-function PublicBar() {
+function PublicBar({ guess = false }: { guess?: boolean }) {
   return (
-    <header className="bg-board">
+    <header className={`bg-board ${guess ? "auth-guess" : ""}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
         <Link href="/" className="flex items-center text-xl text-amber">
           <Wordmark />
@@ -738,11 +738,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (phone) set(false);
   }, [path, phone, set]);
 
-  if (status === "loading") return <>{children}</>;
-  if (status === "signedOut") {
+  // Until the account is checked the page is drawn as for someone signed out (on the server too), with the bar kept
+  // out of sight where this device may be signed in (see lib/session-hint.ts). The same tree both ways, so the page
+  // isn't drawn again from scratch once the answer is "signed out".
+  if (status === "loading" || status === "signedOut") {
     return (
       <>
-        <PublicBar />
+        <PublicBar guess={status === "loading"} />
         {children}
       </>
     );

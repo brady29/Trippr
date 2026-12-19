@@ -41,18 +41,19 @@ const page = (props: { compact?: boolean; lead?: ReactNode } = {}) =>
   );
 
 describe("RequireAuth, signed out", () => {
-  it("shows the home page's whole welcome, with the account card, on the home page", () => {
+  it("shows the home page's whole welcome, with the account card, on the home page", async () => {
     page();
-    expect(screen.getByTestId("home-welcome")).toBeTruthy();
+    // The welcome's code loads on its own, only where it is drawn.
+    expect(await screen.findByTestId("home-welcome")).toBeTruthy();
     expect(screen.getByTestId("join-card")).toBeTruthy();
     expect(screen.queryByTestId("join-gate")).toBeNull();
     expect(screen.queryByText("The page")).toBeNull();
   });
 
-  it("says where a link into a trip goes, instead of the home page's pitch", () => {
+  it("says where a link into a trip goes, instead of the home page's pitch", async () => {
     nav.path = "/trips/asia-2027/map";
     page();
-    expect(screen.getByTestId("join-gate")).toBeTruthy();
+    expect(await screen.findByTestId("join-gate")).toBeTruthy();
     expect(screen.queryByTestId("home-welcome")).toBeNull();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sign in to see this trip's map.");
     // Someone new to the trip is told, before they make an account, that they'll need its invite too.
@@ -95,10 +96,11 @@ describe("RequireAuth, signed out", () => {
     expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
   });
 
-  it("promises no account where only the demo is offered", () => {
+  it("promises no account where only the demo is offered", async () => {
     auth.value = { ...auth.value, canCreateAccount: false, config: { devLogin: false, demo: true, external: false } };
     nav.path = "/trips/asia-2027/swipe";
     page();
+    await screen.findByTestId("join-gate");
     expect(screen.getByTestId("join-gate-pitch").textContent).not.toMatch(/create a free account/i);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^This link opens/);
     expect(screen.queryByTestId("join-gate-invite-tip")).toBeNull();
@@ -110,6 +112,37 @@ describe("RequireAuth, signed out", () => {
     page({ compact: true, lead: "Create a free account to join" });
     expect(screen.queryByText("Create a free account to join")).toBeNull();
     expect(screen.getByText("Signing in isn't set up here yet.")).toBeTruthy();
+  });
+});
+
+describe("RequireAuth, before the account is checked", () => {
+  it("draws the home page's welcome, which the stylesheet hides where this device may be signed in", async () => {
+    auth.value = { ...auth.value, status: "loading" };
+    const { container } = page();
+    expect(await screen.findByTestId("home-welcome")).toBeTruthy();
+    expect(container.querySelector(".auth-guess [data-testid='home-welcome']")).toBeTruthy();
+    expect(container.querySelector(".auth-maybe-only")).toBeTruthy();
+    expect(screen.queryByText("The page")).toBeNull();
+  });
+
+  it("shows only a spinner on any other page", () => {
+    auth.value = { ...auth.value, status: "loading" };
+    nav.path = "/trips/asia-2027/map";
+    page();
+    expect(screen.queryByTestId("home-welcome")).toBeNull();
+    expect(screen.queryByTestId("join-gate")).toBeNull();
+    expect(screen.queryByText("The page")).toBeNull();
+  });
+});
+
+describe("RequireAuth, sent back from /sample", () => {
+  it("opens the read-only demo when there is no shared sample trip", async () => {
+    const signInDemo = vi.fn(async () => {});
+    auth.value = { ...auth.value, signInDemo };
+    window.history.replaceState(null, "", "/?sample=demo");
+    page();
+    await waitFor(() => expect(signInDemo).toHaveBeenCalledOnce());
+    expect(window.location.search).toBe("");
   });
 });
 

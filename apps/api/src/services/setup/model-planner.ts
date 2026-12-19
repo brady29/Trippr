@@ -70,9 +70,32 @@ How to work:
 - whoIsGoing, when given, describes the members from their own taste quizzes. Plan for the group as a whole: give each person something they'd love, and keep food ideas within what they won't eat.
 - Tips: two to five short, practical points this route needs (visas or entry rules, rail passes, the season, booking ahead). No filler.
 - The summary is two to four plain sentences to the group about the shape of the trip and any trade-off you made. No marketing language.
-- Keep tool use focused: a handful of calls is usually enough. Then answer with the JSON plan and nothing else.`;
+- The quiz already carries what city_details says about the cities they picked (cityDetails) and what cities_in_country says about the countries they want (citiesInCountries). Don't look those up again; use the tools for anything else.
+- Keep tool use focused: a few calls are usually enough. Then answer with the JSON plan and nothing else.`;
 
-function brief(input: PlannerInput): string {
+/** What the planner nearly always looks up first, looked up before it starts so it needs fewer rounds. */
+export interface LookedUp {
+  /** city_details for the picked cities and the must-dos' cities. */
+  cityDetails: Awaited<ReturnType<PlannerTools["cityDetails"]>>;
+  /** cities_in_country for each country they want, by its code. */
+  citiesInCountries: Record<string, Awaited<ReturnType<PlannerTools["citiesInCountry"]>>>;
+}
+
+/** Cities per country in the brief: what cities_in_country gives when asked without a reason to want more. */
+const COUNTRY_CITIES = 12;
+
+/** The lookups the brief carries: the picked and must-do cities' details, and the wanted countries' best-known cities. */
+export async function lookUpFirst(input: PlannerInput, tools: PlannerTools): Promise<LookedUp> {
+  const codes = [...new Set([...input.answers.cityCodes, ...input.mustDos.map((m) => m.cityCode)])];
+  const isos = [...new Set(input.answers.countries)];
+  const [cityDetails, countries] = await Promise.all([
+    codes.length ? tools.cityDetails(codes) : Promise.resolve([]),
+    Promise.all(isos.map(async (iso) => [iso, await tools.citiesInCountry(iso, COUNTRY_CITIES)] as const)),
+  ]);
+  return { cityDetails, citiesInCountries: Object.fromEntries(countries) };
+}
+
+function brief(input: PlannerInput, lookedUp?: LookedUp): string {
   const a = input.answers;
   const budget =
     input.budgetPerPerson != null
@@ -102,14 +125,28 @@ function brief(input: PlannerInput): string {
       },
       mustDos: input.mustDos.map((m) => ({ city: `${m.cityName} (${m.cityCode})`, what: m.title, from: m.from, to: m.to })),
       ...(input.group?.length ? { whoIsGoing: input.group } : {}),
+      ...(lookedUp?.cityDetails.length ? { cityDetails: lookedUp.cityDetails } : {}),
+      ...(lookedUp && Object.keys(lookedUp.citiesInCountries).length
+        ? {
+            citiesInCountries: Object.fromEntries(
+              Object.entries(lookedUp.citiesInCountries).map(([iso, cities]) => [
+                iso,
+                cities.map((c) => ({ code: c.code, name: c.name, population: c.population, ideas: c.ideas })),
+              ]),
+            ),
+          }
+        : {}),
     },
     null,
     2,
   );
 }
 
-/** Model requests per plan: lookup rounds and the answer (the last one has no tools, so the model answers). */
-const MAX_ROUNDS = 10;
+/**
+ * Model requests per plan by default: lookup rounds and the answer (the last one has no tools, so the model answers).
+ * The brief already carries the picked cities' details and the named countries' cities, so a few rounds are enough.
+ */
+export const MAX_ROUNDS = 6;
 
 /** The route step's detail while the planner waits on the model after its lookups. */
 export const WRITING_PROGRESS = "Putting the plan together. This can take a minute or two";
@@ -160,6 +197,8 @@ export interface ModelPlannerOptions {
   name: string;
   /** How hard the model thinks on each round (default low). */
   thinking?: Effort;
+  /** Model requests per plan (default MAX_ROUNDS). */
+  rounds?: number;
 }
 
 /** The AI planner: one Model request with Gadaboo's tools and map and web grounding. */
@@ -168,18 +207,20 @@ export function createModelPlanner(model: Model, options: ModelPlannerOptions): 
     kind: "gemini",
     model: options.name,
     async plan(input: PlannerInput, tools: PlannerTools, progress, limits): Promise<Plan> {
+      // The lookups it nearly always makes first (Gadaboo's own data, quick); without them it still plans, with its tools.
+      const lookedUp = await lookUpFirst(input, tools).catch(() => undefined);
       let answer;
       try {
         answer = await model.answer({
           purpose: "planner",
           instructions: [SYSTEM],
-          input: `Here is the group's quiz. Plan their trip.\n\n${brief(input)}`,
+          input: `Here is the group's quiz. Plan their trip.\n\n${brief(input, lookedUp)}`,
           output: planDraftSchema,
           tools: plannerTools(tools),
           ground: ["maps", "web"],
           // A plan takes several rounds, so each one thinks lightly unless the settings say otherwise.
           effort: options.thinking ?? "low",
-          limits: { rounds: MAX_ROUNDS, outputTokens: 16000 },
+          limits: { rounds: options.rounds ?? MAX_ROUNDS, outputTokens: 16000 },
           ...(limits.deadline !== undefined ? { deadline: limits.deadline } : {}),
           ...(limits.signal ? { signal: limits.signal } : {}),
           on(event) {

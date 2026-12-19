@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 import { alignBoard, flapSequence } from "@/lib/flaps";
 import { usePageTitle } from "@/lib/title";
 import { PlanATripButton } from "./guest";
-import { JoinCard, JoinGate, SignInLink } from "./join";
+import { JoinCard, SignInLink } from "./join";
 import { Spinner } from "./ui";
-import { Welcome } from "./welcome";
+
+// Only the signed-out home page draws the welcome (its globe, passports and sample trip), and only signed-out links
+// into the app draw the gate: every other page loads without their code.
+const Welcome = dynamic(() => import("./welcome").then((m) => m.Welcome));
+const JoinGate = dynamic(() => import("./join").then((m) => m.JoinGate));
 
 /** Names the browser tab from a page that isn't drawn in the browser itself (the 404 page). */
 export function PageTitle({ parts }: { parts: (string | null | undefined)[] }) {
@@ -179,13 +184,36 @@ export function BoardStat({
  * Renders children only when signed in. Signed out, the home page shows the whole welcome, whose questions end at the
  * account card; any other page says where its link goes and lets the person in right there (`compact`: just the
  * card, for a page that already says what it is, like an invite).
+ *
+ * The home page doesn't wait to know: until the account is checked (and on the server) it draws the welcome, which
+ * the stylesheet hides behind a spinner where this device may be signed in (see lib/session-hint.ts). So someone new
+ * sees it in the first paint, before any script has run.
  */
 export function RequireAuth({ children, compact = false, lead }: { children: ReactNode; compact?: boolean; lead?: ReactNode }) {
   const { status } = useAuth();
   const path = usePathname();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  if (!mounted || status === "loading") {
+  const checking = !mounted || status === "loading";
+  if (path === "/" && !compact && (checking || status === "signedOut")) {
+    return (
+      <>
+        {checking ? (
+          <div className="auth-maybe-only mx-auto max-w-6xl px-4 py-10">
+            <Spinner />
+          </div>
+        ) : (
+          <SampleFallback />
+        )}
+        <div className={checking ? "auth-guess" : undefined}>
+          <Welcome signIn={<SignInLink />} guest={<PlanATripButton variant="secondary" />}>
+            <JoinCard starts />
+          </Welcome>
+        </div>
+      </>
+    );
+  }
+  if (checking) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-10">
         <Spinner />
@@ -194,13 +222,27 @@ export function RequireAuth({ children, compact = false, lead }: { children: Rea
   }
   if (status === "signedOut") {
     if (compact) return <JoinCard lead={lead} demo={false} />;
-    return path === "/" ? (
-      <Welcome signIn={<SignInLink />} guest={<PlanATripButton variant="secondary" />}>
-        <JoinCard starts />
-      </Welcome>
-    ) : (
-      <JoinGate />
-    );
+    // The home page was drawn above, signed out or not yet known.
+    return <JoinGate />;
   }
   return <>{children}</>;
+}
+
+/**
+ * /sample sends someone here with ?sample=demo when this server has no shared sample trip to show: open the
+ * read-only demo account instead, which lands on its sample trip.
+ */
+function SampleFallback() {
+  const { config, signInDemo } = useAuth();
+  const tried = useRef(false);
+  useEffect(() => {
+    if (tried.current || !config) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("sample") !== "demo") return;
+    tried.current = true;
+    url.searchParams.delete("sample");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    if (config.demo) signInDemo().catch(() => undefined);
+  }, [config, signInDemo]);
+  return null;
 }

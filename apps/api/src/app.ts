@@ -223,6 +223,9 @@ export async function buildApp({
   await app.register(cors, {
     origin: parseWebOrigins(config.WEB_ORIGIN).cors,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    // Browsers keep a preflight's answer this long (seconds; Chrome stops at two hours), so most requests from the
+    // web app go out without one first.
+    maxAge: 86_400,
   });
 
   // Basic hardening headers on every API answer (the API serves JSON and calendar files, never pages).
