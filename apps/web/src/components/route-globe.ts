@@ -242,7 +242,7 @@ const landCache = new Map<number, Float32Array>();
 const LAND_SLICE = 12_000;
 
 /** Runs `fn` when the browser is idle, or soon, where it has no idle callback; returns a cancel. */
-function whenIdle(fn: () => void): () => void {
+export function whenIdle(fn: () => void): () => void {
   if (typeof window.requestIdleCallback === "function") {
     const id = window.requestIdleCallback(fn, { timeout: 200 });
     return () => window.cancelIdleCallback(id);
@@ -259,6 +259,12 @@ function whenIdle(fn: () => void): () => void {
 function handheld(): boolean {
   const ua = navigator.userAgent;
   return /Android|iPhone|iPad|iPod|Mobi/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+/** Whether the connection is slow, or the person asked to save data (where the browser says). */
+function lightLink(): boolean {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  return Boolean(c?.saveData) || /(^|-)(2g|3g)$/.test(c?.effectiveType ?? "");
 }
 
 /**
@@ -351,17 +357,20 @@ export class RouteGlobe {
 
   /**
    * Puts the Earth on the globe: the small photo first, so there's a planet within a moment, then the sharpest one
-   * the device should hold: 8K on a computer, 4K on a phone or tablet (an 8K photo takes about 180 MB of graphics
-   * memory, and a phone's browser drops the whole context when short of it). Without WebGL2 it builds the pale land
+   * the device should hold: 8K on a computer, 4K on a phone or tablet or for a `light` backdrop (an 8K photo takes
+   * about 180 MB of graphics memory, and a phone's browser drops the whole context when short of it). Without WebGL2
+   * it builds the pale land
    * dots instead, in idle slices so the page answers taps while it works. Until either is ready the body is plain dark grey.
    */
-  loadLand() {
+  loadLand({ light = false }: { light?: boolean } = {}) {
     this.gl = setupGl(this.glCanvas);
     if (!this.gl) return this.loadDots();
     const { gl } = this.gl;
     gl.viewport(0, 0, this.glCanvas.width, this.glCanvas.height);
     const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-    const sharp = max >= 8192 && !handheld() ? EARTH.large : max >= 4096 ? EARTH.mid : null;
+    // `light`: a backdrop, never zoomed in on (the welcome page). 4K at most, and the small photo alone on a slow or
+    // data-saving connection: the 8K photo is nearly 2 MB, more than the rest of the page together.
+    const sharp = light ? (max >= 4096 && !lightLink() ? EARTH.mid : null) : max >= 8192 && !handheld() ? EARTH.large : max >= 4096 ? EARTH.mid : null;
     this.fetchPhoto(EARTH.small, () => {
       if (sharp) this.fetchPhoto(sharp);
     });
