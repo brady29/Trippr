@@ -1,0 +1,351 @@
+{
+  "city": "AUA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-aua-eagle-beach",
+      "title": "Eagle Beach",
+      "category": "beach",
+      "summary": "A wide white beach with calm turquoise water and the two leaning fofoti trees that appear on every Aruba postcard.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Eagle Beach, Oranjestad",
+      "lat": 12.551,
+      "lon": -70.058
+    },
+    {
+      "id": "pick-aua-palm-beach",
+      "title": "Palm Beach",
+      "category": "beach",
+      "summary": "The high-rise hotel strip's long beach, with piers, watersports, beach bars and a busy promenade of restaurants behind it.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Palm Beach, Oranjestad",
+      "lat": 12.573,
+      "lon": -70.046
+    },
+    {
+      "id": "pick-aua-arashi-beach",
+      "title": "Arashi Beach",
+      "category": "beach",
+      "summary": "A quieter beach near the northern tip with palapas, clear water and snorkelling along the rocks; locals' favourite on weekends.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arashi Beach, Oranjestad",
+      "lat": 12.609,
+      "lon": -70.051
+    },
+    {
+      "id": "pick-aua-baby-beach",
+      "title": "Baby Beach",
+      "category": "beach",
+      "summary": "A shallow, nearly enclosed lagoon at the southern tip of the island, waist-deep and calm enough for small children.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Baby Beach, Oranjestad",
+      "lat": 12.42,
+      "lon": -69.887
+    },
+    {
+      "id": "pick-aua-mangel-halto",
+      "title": "Mangel Halto",
+      "category": "beach",
+      "summary": "A small beach in Pos Chiquito among mangroves, with a shallow reef and a drop-off that make it one of the best shore snorkels on the island.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mangel Halto, Oranjestad",
+      "lat": 12.462,
+      "lon": -69.966
+    },
+    {
+      "id": "pick-aua-california-lighthouse",
+      "title": "California Lighthouse",
+      "category": "viewpoint",
+      "summary": "A stone lighthouse on the island's north-west tip with views across dunes and both coasts; climb the tower for the wider view.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "California Lighthouse, Oranjestad",
+      "lat": 12.614,
+      "lon": -70.051
+    },
+    {
+      "id": "pick-aua-arikok",
+      "title": "Arikok National Park",
+      "nameLocal": "Parke Nacional Arikok",
+      "category": "hike",
+      "summary": "A rugged park covering a fifth of the island, with cacti, caves with Arawak drawings and a wild north coast reached by 4x4.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Parke Nacional Arikok, Oranjestad",
+      "lat": 12.495,
+      "lon": -69.95
+    },
+    {
+      "id": "pick-aua-natural-pool",
+      "title": "Natural Pool",
+      "nameLocal": "Conchi",
+      "category": "nature_spot",
+      "summary": "A rock-ringed pool on Arikok's wild coast where waves crash over the edge; reached by 4x4, horse or a long hot hike.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Conchi, Oranjestad",
+      "lat": 12.538,
+      "lon": -69.936
+    },
+    {
+      "id": "pick-aua-casibari",
+      "title": "Casibari Rock Formations",
+      "category": "viewpoint",
+      "summary": "Giant tonalite boulders in the island's interior with steps and tunnels leading to a lookout over the desert landscape.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Casibari Rock Formations, Oranjestad",
+      "lat": 12.531,
+      "lon": -69.992
+    },
+    {
+      "id": "pick-aua-alto-vista",
+      "title": "Alto Vista Chapel",
+      "category": "place_of_worship",
+      "summary": "A small yellow chapel on the windy north coast, reached by a road lined with white crosses marking the stations of the cross.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alto Vista Chapel, Oranjestad",
+      "lat": 12.574,
+      "lon": -69.995
+    },
+    {
+      "id": "pick-aua-fort-zoutman",
+      "title": "Fort Zoutman",
+      "category": "historic_site",
+      "summary": "Aruba's oldest building, a 1798 fort beside the Willem III clock tower, housing a small historical museum in Oranjestad.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Fort Zoutman, Oranjestad",
+      "lat": 12.519,
+      "lon": -70.035
+    },
+    {
+      "id": "pick-aua-archaeological-museum",
+      "title": "National Archaeological Museum Aruba",
+      "category": "museum",
+      "summary": "Exhibits on 5,000 years of Indigenous life on Aruba, with pottery, burial urns and tools in a restored colonial complex.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "National Archaeological Museum Aruba, Oranjestad",
+      "lat": 12.521,
+      "lon": -70.034
+    },
+    {
+      "id": "pick-aua-main-street",
+      "title": "Main Street",
+      "nameLocal": "Caya G.F. Betico Croes",
+      "category": "shopping",
+      "summary": "Oranjestad's pastel-coloured shopping street, Caya G.F. Betico Croes, with a free streetcar running past Dutch-colonial facades.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Caya Betico Croes, Oranjestad",
+      "lat": 12.521,
+      "lon": -70.034
+    },
+    {
+      "id": "pick-aua-san-nicolas-murals",
+      "title": "San Nicolas Murals",
+      "category": "gallery",
+      "summary": "Dozens of large murals from the Aruba Art Fair cover walls in the old refinery town of San Nicolas, best seen on a walk.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "San Nicolas, Aruba",
+      "lat": 12.433,
+      "lon": -69.908
+    },
+    {
+      "id": "pick-aua-zeerovers",
+      "title": "Zeerovers",
+      "category": "street_food",
+      "summary": "A fishermen's dock in Savaneta frying the day's catch and shrimp by the pound, eaten at picnic tables over the water.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Zeerovers, Oranjestad",
+      "lat": 12.451,
+      "lon": -69.955
+    },
+    {
+      "id": "pick-aua-charlies-bar",
+      "title": "Charlie's Bar",
+      "category": "bar",
+      "summary": "A San Nicolas bar open since 1941, every surface covered in license plates, flags and souvenirs left by decades of visitors.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Charlie's Bar, Oranjestad",
+      "lat": 12.434,
+      "lon": -69.909
+    },
+    {
+      "id": "pick-aua-moomba",
+      "title": "Moomba Beach Bar",
+      "category": "bar",
+      "summary": "A thatched beach bar on Palm Beach with tables in the sand, sunset drinks and live music most evenings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Moomba Beach Bar, Oranjestad",
+      "lat": 12.576,
+      "lon": -70.046
+    },
+    {
+      "id": "pick-aua-antilla",
+      "title": "Antilla Shipwreck",
+      "category": "sport_activity",
+      "summary": "A 120 m German cargo ship scuttled in 1940 off Malmok, the largest wreck in the Caribbean, reached by snorkel or dive boat.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Antilla Shipwreck, Oranjestad",
+      "lat": 12.62,
+      "lon": -70.054
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-aua-downtown",
+      "name": "Downtown Oranjestad",
+      "vibes": [
+        "central",
+        "budget",
+        "food"
+      ],
+      "lat": 12.52,
+      "lon": -70.034
+    },
+    {
+      "id": "area-aua-eagle-beach",
+      "name": "Eagle Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 12.553,
+      "lon": -70.058
+    },
+    {
+      "id": "area-aua-palm-beach",
+      "name": "Palm Beach",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "food"
+      ],
+      "lat": 12.573,
+      "lon": -70.045
+    },
+    {
+      "id": "area-aua-savaneta",
+      "name": "Savaneta",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 12.452,
+      "lon": -69.95
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "city": "CSW",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-csw-el-arco",
+      "title": "El Arco",
+      "category": "landmark",
+      "summary": "Rock arch at Land's End where the Pacific meets the Sea of Cortez, seen by glass-bottom boat or water taxi.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "El Arco de Cabo San Lucas",
+      "lat": 22.87595,
+      "lon": -109.89468,
+      "verified": {
+        "source": "overture",
+        "id": "a1efe8a9-f3a8-4c96-a372-9429e1a15890",
+        "name": "El Arco",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.875,
+        "authorLon": -109.897
+      }
+    },
+    {
+      "id": "pick-csw-playa-del-amor",
+      "title": "Lover's Beach",
+      "nameLocal": "Playa del Amor",
+      "category": "beach",
+      "summary": "Sliver of sand by the arch reached only by water taxi; swim on the calm bay side, not the Pacific side.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Lover's Beach, Cabo San Lucas",
+      "lat": 22.87608,
+      "lon": -109.89701,
+      "verified": {
+        "source": "overture",
+        "id": "2015914b-585f-46b3-85ad-162da2ab8b23",
+        "name": "Lovers Beach",
+        "distanceM": 144,
+        "score": 0.893,
+        "release": "2026-12-16.0",
+        "authorLat": 22.877,
+        "authorLon": -109.898
+      }
+    },
+    {
+      "id": "pick-csw-playa-el-medano",
+      "title": "Médano Beach",
+      "nameLocal": "Playa El Médano",
+      "category": "beach",
+      "summary": "Main swimming beach facing the arch, lined with beach bars, water-sports rentals and boats offshore.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Médano Beach, Cabo San Lucas",
+      "lat": 22.88738,
+      "lon": -109.90472,
+      "verified": {
+        "source": "overture",
+        "id": "e2481890-c2d1-47b6-ac65-51803ebe457d",
+        "name": "Medano Beach",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.888,
+        "authorLon": -109.903
+      }
+    },
+    {
+      "id": "pick-csw-marina",
+      "title": "Cabo San Lucas Marina",
+      "category": "tour",
+      "summary": "Harbour boardwalk of restaurants and sport-fishing boats, the start for whale-watching trips December to April.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cabo San Lucas Marina, Cabo San Lucas",
+      "lat": 22.88542,
+      "lon": -109.91158,
+      "verified": {
+        "source": "overture",
+        "id": "c86513c9-b4b5-40b6-a5fa-0426fdff832b",
+        "name": "Cabo San Lucas Marina",
+        "distanceM": 226,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.884,
+        "authorLon": -109.91
+      }
+    },
+    {
+      "id": "pick-csw-playa-chileno",
+      "title": "Chileno Beach",
+      "nameLocal": "Playa Chileno",
+      "category": "beach",
+      "summary": "Public cove on the Corridor with shade palapas and reef snorkelling close to shore.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chileno Beach, Cabo San Lucas",
+      "lat": 22.95343,
+      "lon": -109.80369,
+      "verified": {
+        "source": "overture",
+        "id": "c5f2c79f-5508-48d1-91f2-8ad6391d32d8",
+        "name": "Chileno Beach",
+        "distanceM": 511,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.95,
+        "authorLon": -109.807
+      }
+    },
+    {
+      "id": "pick-csw-bahia-santa-maria",
+      "title": "Santa María Bay",
+      "nameLocal": "Bahía Santa María",
+      "category": "beach",
+      "summary": "Horseshoe bay in a marine reserve, sheltered and full of tropical fish; bring your own snorkel gear.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santa María Bay, Cabo San Lucas",
+      "lat": 22.932,
+      "lon": -109.825,
+      "verified": null
+    },
+    {
+      "id": "pick-csw-playa-monumentos",
+      "title": "Monuments Beach",
+      "nameLocal": "Playa Monumentos",
+      "category": "beach",
+      "summary": "Rocky point known for its surf break and sunset views back toward the arch; strong currents mean no swimming.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Monuments Beach, Cabo San Lucas",
+      "lat": 22.89826,
+      "lon": -109.86922,
+      "verified": {
+        "source": "overture",
+        "id": "30c4328b-b57f-458e-90a3-a71b0ac33694",
+        "name": "Playa Monumentos",
+        "distanceM": 988,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.893,
+        "authorLon": -109.877
+      }
+    },
+    {
+      "id": "pick-csw-cabo-wabo",
+      "title": "Cabo Wabo Cantina",
+      "category": "nightlife",
+      "summary": "Sammy Hagar's rock club, open since 1990, with live bands, tequila from its own label and a long bar.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cabo Wabo Cantina, Cabo San Lucas",
+      "lat": 22.88361,
+      "lon": -109.91325,
+      "verified": {
+        "source": "overture",
+        "id": "fa3854a5-f6a3-4566-93e5-7df3fc88330e",
+        "name": "Cabo Wabo Cantina",
+        "distanceM": 441,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.887,
+        "authorLon": -109.911
+      }
+    },
+    {
+      "id": "pick-csw-el-squid-roe",
+      "title": "El Squid Roe",
+      "category": "nightlife",
+      "summary": "Three-level party bar with dancing on the tables and staff pouring shots, the town's classic late night out.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "El Squid Roe, Cabo San Lucas",
+      "lat": 22.88657,
+      "lon": -109.91185,
+      "verified": {
+        "source": "overture",
+        "id": "d2fefab3-8131-4078-8972-e0bf94151105",
+        "name": "El Squid Roe",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.886,
+        "authorLon": -109.911
+      }
+    },
+    {
+      "id": "pick-csw-tacos-gardenias",
+      "title": "Tacos Gardenias",
+      "category": "restaurant",
+      "summary": "Locals' taquería a few blocks from the marina for fish, shrimp and al pastor tacos with a big salsa bar.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tacos Gardenias, Cabo San Lucas",
+      "lat": 22.88964,
+      "lon": -109.90816,
+      "verified": {
+        "source": "overture",
+        "id": "18f7b6b5-39e1-4812-b81b-b0791884fd63",
+        "name": "Tacos Gardenias",
+        "distanceM": 724,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.888,
+        "authorLon": -109.915
+      }
+    },
+    {
+      "id": "pick-csw-puerto-paraiso",
+      "title": "Puerto Paraíso",
+      "category": "shopping",
+      "summary": "Air-conditioned marina-front mall with shops, restaurants and a cinema, a break from the midday heat.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Puerto Paraíso, Cabo San Lucas",
+      "lat": 22.88679,
+      "lon": -109.9092,
+      "verified": {
+        "source": "overture",
+        "id": "df020f57-3b0e-4f9b-b937-f720825d203c",
+        "name": "Clōe Puerto Paraíso",
+        "distanceM": 334,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 22.884,
+        "authorLon": -109.908
+      }
+    },
+    {
+      "id": "pick-csw-san-jose-del-cabo",
+      "title": "San José del Cabo",
+      "category": "gallery",
+      "summary": "Colonial town centre 30 minutes east; Thursday evening Art Walks fill its Gallery District in high season.",
+      "durationMin": 300,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Plaza Mijares, San José del Cabo",
+      "dayTrip": true,
+      "lat": 23.06215,
+      "lon": -109.69492,
+      "verified": {
+        "source": "overture",
+        "id": "5a9bd46e-4926-49f8-97a0-9cebcd57f050",
+        "name": "Plaza Mijares",
+        "distanceM": 315,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.062,
+        "authorLon": -109.698
+      }
+    },
+    {
+      "id": "pick-csw-flora-farms",
+      "title": "Flora Farms",
+      "category": "restaurant",
+      "summary": "Working organic farm in the foothills above San José, with a farm-to-table restaurant under the trees.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Flora Farms, Cabo San Lucas",
+      "dayTrip": true,
+      "lat": 23.07943,
+      "lon": -109.67712,
+      "verified": {
+        "source": "overture",
+        "id": "52d2e6a5-9830-42ae-b822-cb0a422c6bc2",
+        "name": "Flora Farms",
+        "distanceM": 1151,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.081,
+        "authorLon": -109.666
+      }
+    },
+    {
+      "id": "pick-csw-todos-santos",
+      "title": "Todos Santos",
+      "category": "gallery",
+      "summary": "Pacific-side artists' town of galleries and adobe streets, with surf beaches and whale views nearby.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Todos Santos, Cabo San Lucas",
+      "dayTrip": true,
+      "lat": 23.45039,
+      "lon": -110.22516,
+      "verified": {
+        "source": "overture",
+        "id": "fa8ff6f2-c229-44a8-8236-7c2d03050dce",
+        "name": "Todos Santos",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.448,
+        "authorLon": -110.225
+      }
+    },
+    {
+      "id": "pick-csw-cabo-pulmo",
+      "title": "Cabo Pulmo National Park",
+      "nameLocal": "Parque Nacional Cabo Pulmo",
+      "category": "sport_activity",
+      "summary": "Living coral reef on the Sea of Cortez where fish stocks rebounded after protection; snorkel or dive with a local operator.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Cabo Pulmo National Park, Cabo San Lucas",
+      "dayTrip": true,
+      "lat": 23.43604,
+      "lon": -109.42722,
+      "verified": {
+        "source": "overture",
+        "id": "69650a7c-6b80-4e05-aad4-67409d43ae6a",
+        "name": "Parque Nacional Cabo Pulmo",
+        "distanceM": 557,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.441,
+        "authorLon": -109.428
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-csw-downtown-marina",
+      "name": "Downtown and the Marina",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 22.886,
+      "lon": -109.911
+    },
+    {
+      "id": "area-csw-medano",
+      "name": "Médano Beach",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 22.89,
+      "lon": -109.903
+    },
+    {
+      "id": "area-csw-pedregal",
+      "name": "El Pedregal",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 22.875,
+      "lon": -109.913
+    },
+    {
+      "id": "area-csw-corridor",
+      "name": "Tourist Corridor",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 22.945,
+      "lon": -109.815
+    }
+  ]
+}

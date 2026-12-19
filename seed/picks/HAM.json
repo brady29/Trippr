@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Elbphilharmonie Plaza, Hamburg",
-      "lat": 53.541,
-      "lon": 9.984
+      "lat": 53.54134,
+      "lon": 9.98419,
+      "verified": {
+        "source": "overture",
+        "id": "b47f5f21-e077-43fc-9b70-2f5c00f596ce",
+        "name": "Elbphilharmonie",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.541,
+        "authorLon": 9.984
+      }
     },
     {
       "id": "pick-ham-speicherstadt",
@@ -36,7 +46,8 @@
       "costCad": 0,
       "mapsQuery": "Speicherstadt, Hamburg",
       "lat": 53.544,
-      "lon": 9.991
+      "lon": 9.991,
+      "verified": null
     },
     {
       "id": "pick-ham-miniatur-wunderland",
@@ -54,8 +65,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Miniatur Wunderland, Hamburg",
-      "lat": 53.544,
-      "lon": 9.989
+      "lat": 53.54387,
+      "lon": 9.98909,
+      "verified": {
+        "source": "overture",
+        "id": "22ef9e51-0df4-47da-8532-b6836e9672a1",
+        "name": "Miniatur Wunderland",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.544,
+        "authorLon": 9.989
+      }
     },
     {
       "id": "pick-ham-maritime-museum",
@@ -73,8 +94,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "International Maritime Museum, Hamburg",
-      "lat": 53.543,
-      "lon": 10.0
+      "lat": 53.54333,
+      "lon": 9.99988,
+      "verified": {
+        "source": "overture",
+        "id": "d50c767d-b4fa-4352-8a76-99e7aeeb59a8",
+        "name": "Internationales Maritimes Museum Hamburg",
+        "distanceM": 38,
+        "score": 0.873,
+        "release": "2026-12-16.0",
+        "authorLat": 53.543,
+        "authorLon": 10.0
+      }
     },
     {
       "id": "pick-ham-kunsthalle",
@@ -91,8 +122,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Hamburger Kunsthalle, Hamburg",
-      "lat": 53.556,
-      "lon": 10.002
+      "lat": 53.5554,
+      "lon": 10.00246,
+      "verified": {
+        "source": "overture",
+        "id": "8840e72e-c72c-409f-b245-d6b160ed74ee",
+        "name": "Hamburger Kunsthalle",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.556,
+        "authorLon": 10.002
+      }
     },
     {
       "id": "pick-ham-rathaus",
@@ -109,8 +150,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Hamburg City Hall, Hamburg",
-      "lat": 53.55,
-      "lon": 9.992
+      "lat": 53.55055,
+      "lon": 9.99266,
+      "verified": {
+        "source": "overture",
+        "id": "54f0d58b-11c9-41d8-bfc5-052f10b24f81",
+        "name": "Hamburg City Hall",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.55,
+        "authorLon": 9.992
+      }
     },
     {
       "id": "pick-ham-st-michaelis",
@@ -127,8 +178,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "St. Michael's Church, Hamburg",
-      "lat": 53.548,
-      "lon": 9.979
+      "lat": 53.5485,
+      "lon": 9.97864,
+      "verified": {
+        "source": "overture",
+        "id": "e71b21f4-9101-48ab-ad9c-f49ab0b17998",
+        "name": "Hauptkirche St. Michaelis",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.548,
+        "authorLon": 9.979
+      }
     },
     {
       "id": "pick-ham-old-elbe-tunnel",
@@ -145,8 +206,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Old Elbe Tunnel, Hamburg",
-      "lat": 53.546,
-      "lon": 9.966
+      "lat": 53.54584,
+      "lon": 9.96676,
+      "verified": {
+        "source": "overture",
+        "id": "68dbe3cf-d349-4ea3-99f6-5e6b1c88916f",
+        "name": "Old Elbe Tunnel",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.546,
+        "authorLon": 9.966
+      }
     },
     {
       "id": "pick-ham-ferry-62",
@@ -164,7 +235,8 @@
       "costCad": 5,
       "mapsQuery": "HADAG Ferry Line 62, Hamburg",
       "lat": 53.546,
-      "lon": 9.97
+      "lon": 9.97,
+      "verified": null
     },
     {
       "id": "pick-ham-planten-un-blomen",
@@ -181,8 +253,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Planten un Blomen, Hamburg",
-      "lat": 53.56,
-      "lon": 9.983
+      "lat": 53.56225,
+      "lon": 9.98209,
+      "verified": {
+        "source": "overture",
+        "id": "79438392-6fa9-4139-a742-adc89905600e",
+        "name": "Planten un Blomen",
+        "distanceM": 257,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.56,
+        "authorLon": 9.983
+      }
     },
     {
       "id": "pick-ham-aussenalster",
@@ -199,8 +281,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Outer Alster Lake, Hamburg",
-      "lat": 53.565,
-      "lon": 10.005
+      "lat": 53.56915,
+      "lon": 10.00578,
+      "verified": {
+        "source": "overture",
+        "id": "5e5f382b-634c-4c7d-bc6e-83456996d454",
+        "name": "Außenalster",
+        "distanceM": 464,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.565,
+        "authorLon": 10.005
+      }
     },
     {
       "id": "pick-ham-oevelgoenne",
@@ -217,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Övelgönne Beach, Hamburg",
-      "lat": 53.545,
-      "lon": 9.915
+      "lat": 53.54434,
+      "lon": 9.91248,
+      "verified": {
+        "source": "overture",
+        "id": "ced447ec-f6fb-402a-adbd-a5750927b457",
+        "name": "Elbstrand Övelgönne",
+        "distanceM": 182,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.545,
+        "authorLon": 9.915
+      }
     },
     {
       "id": "pick-ham-blankenese",
@@ -235,8 +337,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Blankenese Stair Quarter, Hamburg",
-      "lat": 53.558,
-      "lon": 9.805
+      "lat": 53.55785,
+      "lon": 9.80713,
+      "verified": {
+        "source": "overture",
+        "id": "60b0f895-8214-41fc-a9b2-e42251449747",
+        "name": "Treppenviertel Blankenese",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.558,
+        "authorLon": 9.805
+      }
     },
     {
       "id": "pick-ham-tierpark-hagenbeck",
@@ -254,7 +366,8 @@
       "costCad": 45,
       "mapsQuery": "Hagenbeck Zoo, Hamburg",
       "lat": 53.596,
-      "lon": 9.94
+      "lon": 9.94,
+      "verified": null
     },
     {
       "id": "pick-ham-fischmarkt",
@@ -268,8 +381,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fish Market, Hamburg",
-      "lat": 53.545,
-      "lon": 9.95
+      "lat": 53.54441,
+      "lon": 9.93949,
+      "verified": {
+        "source": "overture",
+        "id": "47d2d849-2a51-43be-a5ed-766d4c80848f",
+        "name": "Radio Fischmarkt",
+        "distanceM": 698,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 53.545,
+        "authorLon": 9.95
+      }
     },
     {
       "id": "pick-ham-bruecke-10",
@@ -283,8 +406,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Brücke 10, Hamburg",
-      "lat": 53.546,
-      "lon": 9.969
+      "lat": 53.54549,
+      "lon": 9.96379,
+      "verified": {
+        "source": "overture",
+        "id": "222bf478-75dc-4187-b825-d3cce3d13a01",
+        "name": "Brücke 10",
+        "distanceM": 349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.546,
+        "authorLon": 9.969
+      }
     },
     {
       "id": "pick-ham-isemarkt",
@@ -300,8 +433,18 @@
         "rain"
       ],
       "mapsQuery": "Isemarkt, Hamburg",
-      "lat": 53.577,
-      "lon": 9.98
+      "lat": 53.58086,
+      "lon": 9.9811,
+      "verified": {
+        "source": "overture",
+        "id": "b44005c5-d9e0-4402-a3c2-2cfe9e149461",
+        "name": "Isemarkt",
+        "distanceM": 435,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.577,
+        "authorLon": 9.98
+      }
     },
     {
       "id": "pick-ham-reeperbahn",
@@ -317,8 +460,18 @@
         "nightlife"
       ],
       "mapsQuery": "Reeperbahn, Hamburg",
-      "lat": 53.55,
-      "lon": 9.96
+      "lat": 53.54929,
+      "lon": 9.96476,
+      "verified": {
+        "source": "overture",
+        "id": "ceaa6640-1ef7-48ab-8611-37ecef76b62b",
+        "name": "Reeperbahn",
+        "distanceM": 324,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.55,
+        "authorLon": 9.96
+      }
     },
     {
       "id": "pick-ham-schulterblatt",
@@ -334,8 +487,18 @@
         "nightlife"
       ],
       "mapsQuery": "Schulterblatt, Hamburg",
-      "lat": 53.562,
-      "lon": 9.962
+      "lat": 53.56139,
+      "lon": 9.96232,
+      "verified": {
+        "source": "overture",
+        "id": "c6a9407e-570c-4fd5-9a12-395bd441b350",
+        "name": "Schulterblat",
+        "distanceM": 71,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 53.562,
+        "authorLon": 9.962
+      }
     },
     {
       "id": "pick-ham-moenckebergstrasse",
@@ -349,8 +512,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Mönckebergstraße, Hamburg",
-      "lat": 53.551,
-      "lon": 10.0
+      "lat": 53.55125,
+      "lon": 10.00132,
+      "verified": {
+        "source": "overture",
+        "id": "d161aff6-4b98-483b-ab84-f96dd3690e59",
+        "name": "U Mönckebergstraße",
+        "distanceM": 92,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 53.551,
+        "authorLon": 10.0
+      }
     },
     {
       "id": "pick-ham-millerntor",
@@ -366,8 +539,18 @@
         "nightlife"
       ],
       "mapsQuery": "Millerntor Stadium, Hamburg",
-      "lat": 53.555,
-      "lon": 9.968
+      "lat": 53.55457,
+      "lon": 9.9677,
+      "verified": {
+        "source": "overture",
+        "id": "11a507c1-20f2-4095-9798-64b65a0f4364",
+        "name": "Millerntor-Stadion",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 53.555,
+        "authorLon": 9.968
+      }
     },
     {
       "id": "pick-ham-luebeck",
@@ -383,8 +566,18 @@
       "costCad": 0,
       "mapsQuery": "Lübeck Old Town, Lübeck",
       "dayTrip": true,
-      "lat": 53.866,
-      "lon": 10.686
+      "lat": 53.86597,
+      "lon": 10.68117,
+      "verified": {
+        "source": "overture",
+        "id": "ee48e4c7-2d0d-48e0-9661-49f2e0c3e58e",
+        "name": "Lubeck Altstadt",
+        "distanceM": 317,
+        "score": 0.922,
+        "release": "2026-12-16.0",
+        "authorLat": 53.866,
+        "authorLon": 10.686
+      }
     }
   ],
   "areas": [

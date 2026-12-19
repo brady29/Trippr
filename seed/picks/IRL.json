@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 30,
       "mapsQuery": "Palace of Knossos, Heraklion",
-      "lat": 35.298,
-      "lon": 25.163
+      "lat": 35.29812,
+      "lon": 25.16147,
+      "verified": {
+        "source": "overture",
+        "id": "c370c4f9-923c-41a6-8f31-da305387d6d7",
+        "name": "Ανάκτορο της Κνωσού",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.298,
+        "authorLon": 25.163
+      }
     },
     {
       "id": "pick-irl-archaeological-museum",
@@ -34,8 +44,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Heraklion Archaeological Museum, Heraklion",
-      "lat": 35.339,
-      "lon": 25.137
+      "lat": 35.33897,
+      "lon": 25.13712,
+      "verified": {
+        "source": "overture",
+        "id": "92df6dfd-a12a-4d29-bc58-718314cd4b5f",
+        "name": "Heraklion Archaeological Museum",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.137
+      }
     },
     {
       "id": "pick-irl-koules",
@@ -53,8 +73,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Koules Fortress, Heraklion",
-      "lat": 35.344,
-      "lon": 25.137
+      "lat": 35.3444,
+      "lon": 25.1364,
+      "verified": {
+        "source": "overture",
+        "id": "2e67c9d9-642b-4c18-ac8f-2953949d4ace",
+        "name": "Κούλες",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.344,
+        "authorLon": 25.137
+      }
     },
     {
       "id": "pick-irl-historical-museum",
@@ -71,8 +101,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Historical Museum of Crete, Heraklion",
-      "lat": 35.342,
-      "lon": 25.13
+      "lat": 35.34201,
+      "lon": 25.13111,
+      "verified": {
+        "source": "overture",
+        "id": "ec039ec4-15c2-4cad-9bc0-15c8b5b1c0ca",
+        "name": "Ιστορικό Μουσείο Κρήτης",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.342,
+        "authorLon": 25.13
+      }
     },
     {
       "id": "pick-irl-kazantzakis-tomb",
@@ -89,8 +129,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tomb of Nikos Kazantzakis, Heraklion",
-      "lat": 35.333,
-      "lon": 25.126
+      "lat": 35.33298,
+      "lon": 25.13094,
+      "verified": {
+        "source": "overture",
+        "id": "e8c200a3-5e85-4ff1-bb45-d1679560ad96",
+        "name": "Τάφος Καζαντζάκη",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.333,
+        "authorLon": 25.126
+      }
     },
     {
       "id": "pick-irl-morosini-fountain",
@@ -105,8 +155,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Morosini Fountain, Heraklion",
-      "lat": 35.339,
-      "lon": 25.133
+      "lat": 35.33972,
+      "lon": 25.13333,
+      "verified": {
+        "source": "overture",
+        "id": "f3ba5a4c-24f9-4ea9-9327-a408a230df34",
+        "name": "Κρήνη Μοροζίνι",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.133
+      }
     },
     {
       "id": "pick-irl-agios-titos",
@@ -124,7 +184,8 @@
       "costCad": 0,
       "mapsQuery": "Church of Agios Titos, Heraklion",
       "lat": 35.339,
-      "lon": 25.134
+      "lon": 25.134,
+      "verified": null
     },
     {
       "id": "pick-irl-cretaquarium",
@@ -141,8 +202,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Cretaquarium, Heraklion",
-      "lat": 35.334,
-      "lon": 25.284
+      "lat": 35.33239,
+      "lon": 25.28263,
+      "verified": {
+        "source": "overture",
+        "id": "38681b9a-0218-4e8d-a143-d371dc3f6ce3",
+        "name": "Cretaquarium",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.334,
+        "authorLon": 25.284
+      }
     },
     {
       "id": "pick-irl-amoudara-beach",
@@ -159,8 +230,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ammoudara Beach, Heraklion",
-      "lat": 35.336,
-      "lon": 25.075
+      "lat": 35.33844,
+      "lon": 25.06801,
+      "verified": {
+        "source": "overture",
+        "id": "d8b48472-cdce-42cf-849c-18d81d267ec6",
+        "name": "Ammoudara Beach",
+        "distanceM": 689,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.336,
+        "authorLon": 25.075
+      }
     },
     {
       "id": "pick-irl-archanes",
@@ -175,7 +256,8 @@
       "goodFor": [],
       "mapsQuery": "Archanes, Heraklion",
       "lat": 35.238,
-      "lon": 25.161
+      "lon": 25.161,
+      "verified": null
     },
     {
       "id": "pick-irl-psychro-cave",
@@ -192,9 +274,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Psychro Cave, Heraklion",
-      "lat": 35.162,
-      "lon": 25.445,
-      "dayTrip": true
+      "lat": 35.16283,
+      "lon": 25.44506,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "819f4d10-97da-4eac-823d-d8727001b6bc",
+        "name": "Psychro Cave",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.162,
+        "authorLon": 25.445
+      }
     },
     {
       "id": "pick-irl-phaistos",
@@ -213,7 +305,8 @@
       "mapsQuery": "Phaistos, Heraklion",
       "lat": 35.051,
       "lon": 24.814,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-irl-spinalonga",
@@ -230,9 +323,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Spinalonga, Heraklion",
-      "lat": 35.297,
-      "lon": 25.739,
-      "dayTrip": true
+      "lat": 35.26235,
+      "lon": 25.72171,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "39fe9797-09a5-4197-879e-80823d3dffd8",
+        "name": "Spinalonga Restaurant",
+        "distanceM": 4160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.297,
+        "authorLon": 25.739
+      }
     },
     {
       "id": "pick-irl-market-1866",
@@ -247,7 +350,8 @@
       "goodFor": [],
       "mapsQuery": "1866 Street Market, Heraklion",
       "lat": 35.337,
-      "lon": 25.133
+      "lon": 25.133,
+      "verified": null
     },
     {
       "id": "pick-irl-kirkor",
@@ -263,8 +367,18 @@
         "rain"
       ],
       "mapsQuery": "Kirkor Bougatsa, Heraklion",
-      "lat": 35.339,
-      "lon": 25.133
+      "lat": 35.33908,
+      "lon": 25.13296,
+      "verified": {
+        "source": "overture",
+        "id": "522af7bd-0534-4fd9-8b39-65ac5a60e679",
+        "name": "Κιρκόρ",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.339,
+        "authorLon": 25.133
+      }
     },
     {
       "id": "pick-irl-korai-street",
@@ -281,7 +395,8 @@
       ],
       "mapsQuery": "Korai Street, Heraklion",
       "lat": 35.339,
-      "lon": 25.135
+      "lon": 25.135,
+      "verified": null
     }
   ],
   "areas": [

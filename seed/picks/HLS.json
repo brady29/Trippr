@@ -16,8 +16,18 @@
         "families"
       ],
       "mapsQuery": "Suomenlinna, Helsinki",
-      "lat": 60.146,
-      "lon": 24.988
+      "lat": 60.14534,
+      "lon": 24.98775,
+      "verified": {
+        "source": "overture",
+        "id": "4e6bd978-49bb-4968-99c7-ca3f46e2a45f",
+        "name": "Suomenlinna Museum",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.146,
+        "authorLon": 24.988
+      }
     },
     {
       "id": "pick-hls-cathedral",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Helsingin tuomiokirkko, Helsinki",
-      "lat": 60.17,
-      "lon": 24.952
+      "lat": 60.17016,
+      "lon": 24.95225,
+      "verified": {
+        "source": "overture",
+        "id": "dc6d4b08-7229-42f4-ae73-c70da1be552e",
+        "name": "Helsingin tuomiokirkko",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.17,
+        "authorLon": 24.952
+      }
     },
     {
       "id": "pick-hls-uspenski",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Uspenskin katedraali, Helsinki",
-      "lat": 60.168,
-      "lon": 24.96
+      "lat": 60.16856,
+      "lon": 24.9599,
+      "verified": {
+        "source": "overture",
+        "id": "670aaddd-b853-4931-b4a2-0aaab49f9bfe",
+        "name": "Uspenskin katedraali",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.168,
+        "authorLon": 24.96
+      }
     },
     {
       "id": "pick-hls-temppeliaukio",
@@ -71,8 +101,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Temppeliaukion kirkko, Helsinki",
-      "lat": 60.173,
-      "lon": 24.925
+      "lat": 60.18655,
+      "lon": 24.95202,
+      "verified": {
+        "source": "overture",
+        "id": "6ece5b12-8af5-4180-aaee-78c1e801f1a5",
+        "name": "Temppeliaukionkirkko",
+        "distanceM": 2122,
+        "score": 0.968,
+        "release": "2026-12-16.0",
+        "authorLat": 60.173,
+        "authorLon": 24.925
+      }
     },
     {
       "id": "pick-hls-ateneum",
@@ -89,7 +129,8 @@
       "costCad": 33,
       "mapsQuery": "Ateneum, Helsinki",
       "lat": 60.17,
-      "lon": 24.944
+      "lon": 24.944,
+      "verified": null
     },
     {
       "id": "pick-hls-kiasma",
@@ -106,8 +147,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Nykytaiteen museo Kiasma, Helsinki",
-      "lat": 60.172,
-      "lon": 24.937
+      "lat": 60.17177,
+      "lon": 24.93691,
+      "verified": {
+        "source": "overture",
+        "id": "07b858e8-252d-4c85-9704-7c5ae8fd7b1c",
+        "name": "Kiasma Café",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.172,
+        "authorLon": 24.937
+      }
     },
     {
       "id": "pick-hls-amos-rex",
@@ -124,8 +175,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Amos Rex, Helsinki",
-      "lat": 60.169,
-      "lon": 24.936
+      "lat": 60.17068,
+      "lon": 24.93653,
+      "verified": {
+        "source": "overture",
+        "id": "84248131-1b60-4512-b25a-793fec886671",
+        "name": "Amos Rex",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.169,
+        "authorLon": 24.936
+      }
     },
     {
       "id": "pick-hls-oodi",
@@ -144,7 +205,8 @@
       "costCad": 0,
       "mapsQuery": "Helsingin keskustakirjasto Oodi, Helsinki",
       "lat": 60.174,
-      "lon": 24.938
+      "lon": 24.938,
+      "verified": null
     },
     {
       "id": "pick-hls-sibelius-monument",
@@ -159,8 +221,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sibelius-monumentti, Helsinki",
-      "lat": 60.182,
-      "lon": 24.913
+      "lat": 60.18208,
+      "lon": 24.91343,
+      "verified": {
+        "source": "overture",
+        "id": "822e6bc9-30c7-43e4-8fc4-b80b468025be",
+        "name": "Sibelius Monument",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.182,
+        "authorLon": 24.913
+      }
     },
     {
       "id": "pick-hls-seurasaari",
@@ -176,8 +248,18 @@
         "families"
       ],
       "mapsQuery": "Seurasaaren ulkomuseo, Helsinki",
-      "lat": 60.185,
-      "lon": 24.884
+      "lat": 60.18557,
+      "lon": 24.88455,
+      "verified": {
+        "source": "overture",
+        "id": "62d13429-6a1e-4185-b97a-25089b38a6c1",
+        "name": "Seurasaari Open-Air Museum",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.185,
+        "authorLon": 24.884
+      }
     },
     {
       "id": "pick-hls-esplanadi",
@@ -192,8 +274,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Esplanadin puisto, Helsinki",
-      "lat": 60.168,
-      "lon": 24.948
+      "lat": 60.16749,
+      "lon": 24.94762,
+      "verified": {
+        "source": "overture",
+        "id": "c09c7455-641f-49fa-90b6-5b29a2a62306",
+        "name": "Esplanadin puisto",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.168,
+        "authorLon": 24.948
+      }
     },
     {
       "id": "pick-hls-kaivopuisto",
@@ -210,8 +302,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kaivopuisto, Helsinki",
-      "lat": 60.157,
-      "lon": 24.955
+      "lat": 60.1557,
+      "lon": 24.9557,
+      "verified": {
+        "source": "overture",
+        "id": "d3967f6c-72e1-4801-9be9-043d7ba0da13",
+        "name": "Kaivopuisto",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.157,
+        "authorLon": 24.955
+      }
     },
     {
       "id": "pick-hls-nuuksio",
@@ -229,9 +331,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nuuksion kansallispuisto, Helsinki",
-      "lat": 60.307,
-      "lon": 24.507,
-      "dayTrip": true
+      "lat": 60.30557,
+      "lon": 24.51209,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7c3a878e-fae8-4244-b14b-9cb73ef44965",
+        "name": "Nuuksion Kansallispuisto",
+        "distanceM": 322,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.307,
+        "authorLon": 24.507
+      }
     },
     {
       "id": "pick-hls-porvoo",
@@ -245,9 +357,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Porvoo, Helsinki",
-      "lat": 60.393,
-      "lon": 25.664,
-      "dayTrip": true
+      "lat": 60.39264,
+      "lon": 25.66465,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "da0c299a-f261-411c-85b1-8966eb1962f6",
+        "name": "Porvoo",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.393,
+        "authorLon": 25.664
+      }
     },
     {
       "id": "pick-hls-market-square",
@@ -261,8 +383,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kauppatori, Helsinki",
-      "lat": 60.167,
-      "lon": 24.953
+      "lat": 60.16751,
+      "lon": 24.95315,
+      "verified": {
+        "source": "overture",
+        "id": "a792febd-8aa5-430d-8b98-d7888d8f9551",
+        "name": "Market Square",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.167,
+        "authorLon": 24.953
+      }
     },
     {
       "id": "pick-hls-old-market-hall",
@@ -278,8 +410,18 @@
         "rain"
       ],
       "mapsQuery": "Vanha kauppahalli, Helsinki",
-      "lat": 60.167,
-      "lon": 24.955
+      "lat": 60.16611,
+      "lon": 24.95277,
+      "verified": {
+        "source": "overture",
+        "id": "0a3f8c86-f6c2-4552-abc4-7926b429d44d",
+        "name": "Vanha kauppahalli",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.167,
+        "authorLon": 24.955
+      }
     },
     {
       "id": "pick-hls-hakaniemi-market-hall",
@@ -295,8 +437,18 @@
         "rain"
       ],
       "mapsQuery": "Hakaniemen kauppahalli, Helsinki",
-      "lat": 60.179,
-      "lon": 24.951
+      "lat": 60.18009,
+      "lon": 24.95135,
+      "verified": {
+        "source": "overture",
+        "id": "44998b87-6da4-4a6c-b88e-f23381d77b83",
+        "name": "Hakaniemen Kauppahalli",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.179,
+        "authorLon": 24.951
+      }
     },
     {
       "id": "pick-hls-cafe-regatta",
@@ -311,8 +463,18 @@
         "views"
       ],
       "mapsQuery": "Café Regatta, Helsinki",
-      "lat": 60.18,
-      "lon": 24.909
+      "lat": 60.18014,
+      "lon": 24.91211,
+      "verified": {
+        "source": "overture",
+        "id": "f09c46cf-91db-4170-ad44-95e554416521",
+        "name": "Cafe Regatta",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.18,
+        "authorLon": 24.909
+      }
     },
     {
       "id": "pick-hls-ekberg",
@@ -327,8 +489,18 @@
         "rain"
       ],
       "mapsQuery": "Café Ekberg, Helsinki",
-      "lat": 60.165,
-      "lon": 24.938
+      "lat": 60.16469,
+      "lon": 24.93781,
+      "verified": {
+        "source": "overture",
+        "id": "1db1b423-e9c1-4dbb-a481-01d7161c592e",
+        "name": "Ekberg",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.165,
+        "authorLon": 24.938
+      }
     },
     {
       "id": "pick-hls-loyly",
@@ -344,8 +516,18 @@
       ],
       "costCad": 38,
       "mapsQuery": "Löyly, Helsinki",
-      "lat": 60.152,
-      "lon": 24.938
+      "lat": 60.15215,
+      "lon": 24.93015,
+      "verified": {
+        "source": "overture",
+        "id": "3df11fd5-09bd-4913-9937-9faeed679599",
+        "name": "Löyly",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.152,
+        "authorLon": 24.938
+      }
     },
     {
       "id": "pick-hls-allas",
@@ -362,7 +544,17 @@
       "costCad": 27,
       "mapsQuery": "Allas Sea Pool, Helsinki",
       "lat": 60.167,
-      "lon": 24.956
+      "lon": 24.95761,
+      "verified": {
+        "source": "overture",
+        "id": "08c560b8-0d0a-49b4-a44b-098ad4ea952c",
+        "name": "Allas Pool",
+        "distanceM": 89,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 60.167,
+        "authorLon": 24.956
+      }
     },
     {
       "id": "pick-hls-kotiharju",
@@ -378,8 +570,18 @@
         "rain"
       ],
       "mapsQuery": "Kotiharjun sauna, Helsinki",
-      "lat": 60.183,
-      "lon": 24.954
+      "lat": 60.18647,
+      "lon": 24.9573,
+      "verified": {
+        "source": "overture",
+        "id": "9e1c1ce7-0673-4d69-b98e-708c41799ca0",
+        "name": "Kotiharjun Sauna",
+        "distanceM": 426,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.183,
+        "authorLon": 24.954
+      }
     },
     {
       "id": "pick-hls-kallio",
@@ -394,8 +596,18 @@
         "nightlife"
       ],
       "mapsQuery": "Kallio, Helsinki",
-      "lat": 60.184,
-      "lon": 24.95
+      "lat": 60.18255,
+      "lon": 24.95569,
+      "verified": {
+        "source": "overture",
+        "id": "807f8f5b-7bb7-427d-8307-9147e02991e5",
+        "name": "Bär Bar Kallio",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 60.184,
+        "authorLon": 24.95
+      }
     },
     {
       "id": "pick-hls-design-district",
@@ -409,7 +621,8 @@
       "goodFor": [],
       "mapsQuery": "Design District, Helsinki",
       "lat": 60.164,
-      "lon": 24.942
+      "lon": 24.942,
+      "verified": null
     }
   ],
   "areas": [

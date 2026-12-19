@@ -1,0 +1,402 @@
+{
+  "city": "SDQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sdq-catedral-primada",
+      "title": "Catedral Primada de América",
+      "category": "place_of_worship",
+      "summary": "The first cathedral in the Americas, begun in 1512, with a coral-stone Plateresque front facing Parque Colón.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Catedral Primada de América, Santo Domingo",
+      "lat": 18.473,
+      "lon": -69.884
+    },
+    {
+      "id": "pick-sdq-alcazar-colon",
+      "title": "Alcázar de Colón",
+      "category": "castle_palace",
+      "summary": "The palace of Diego Colón, Columbus's son, rebuilt with period furniture and tapestries, facing the wide Plaza de España.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Alcázar de Colón, Santo Domingo",
+      "lat": 18.477,
+      "lon": -69.883
+    },
+    {
+      "id": "pick-sdq-fortaleza-ozama",
+      "title": "Fortaleza Ozama",
+      "category": "historic_site",
+      "summary": "The oldest European fortress in the Americas at the mouth of the Ozama river; climb the Torre del Homenaje for river views.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Fortaleza Ozama, Santo Domingo",
+      "lat": 18.473,
+      "lon": -69.882
+    },
+    {
+      "id": "pick-sdq-casas-reales",
+      "title": "Museo de las Casas Reales",
+      "category": "museum",
+      "summary": "A museum in the 16th-century seat of the Royal Audiencia, covering colonial government, maps, armour and sugar-trade history.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museo de las Casas Reales, Santo Domingo",
+      "lat": 18.476,
+      "lon": -69.883
+    },
+    {
+      "id": "pick-sdq-ruinas-san-francisco",
+      "title": "Ruinas del Monasterio de San Francisco",
+      "category": "historic_site",
+      "summary": "Roofless ruins of the first monastery in the New World; on Sunday evenings Grupo Bonyé plays son and merengue for a dancing crowd.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ruinas del Monasterio de San Francisco, Santo Domingo",
+      "lat": 18.477,
+      "lon": -69.885
+    },
+    {
+      "id": "pick-sdq-panteon",
+      "title": "Panteón de la Patria",
+      "category": "monument",
+      "summary": "A former Jesuit church on Calle Las Damas that now holds the tombs of national heroes, with a ceremonial guard at the door.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Panteón de la Patria, Santo Domingo",
+      "lat": 18.475,
+      "lon": -69.884
+    },
+    {
+      "id": "pick-sdq-faro-colon",
+      "title": "Faro a Colón",
+      "category": "monument",
+      "summary": "A huge cross-shaped concrete monument east of the river that houses what are said to be Columbus's remains, and beams light into the sky.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Faro a Colón, Santo Domingo",
+      "lat": 18.478,
+      "lon": -69.861
+    },
+    {
+      "id": "pick-sdq-museo-hombre",
+      "title": "Museo del Hombre Dominicano",
+      "category": "museum",
+      "summary": "Taíno carvings, ceremonial objects and exhibits on African and Spanish roots in the Plaza de la Cultura museum complex.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo del Hombre Dominicano, Santo Domingo",
+      "lat": 18.473,
+      "lon": -69.911
+    },
+    {
+      "id": "pick-sdq-ambar-mundo",
+      "title": "Amber World Museum",
+      "nameLocal": "Museo Mundo de Ámbar",
+      "category": "museum",
+      "summary": "A small museum on Calle Arzobispo Meriño explaining Dominican amber and larimar, with insects trapped in resin under magnifiers.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Museo Mundo de Ámbar, Santo Domingo",
+      "lat": 18.476,
+      "lon": -69.884
+    },
+    {
+      "id": "pick-sdq-tres-ojos",
+      "title": "Los Tres Ojos",
+      "category": "nature_spot",
+      "summary": "Limestone caves with turquoise lakes in the Parque Mirador del Este; a rope-pulled raft crosses to the fourth, open-air lagoon.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Los Tres Ojos, Santo Domingo",
+      "lat": 18.48,
+      "lon": -69.844
+    },
+    {
+      "id": "pick-sdq-malecon",
+      "title": "Malecón",
+      "category": "viewpoint",
+      "summary": "The seafront Avenida George Washington, a long promenade of sea walls and benches that fills with families on breezy evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Malecón de Santo Domingo",
+      "lat": 18.462,
+      "lon": -69.9
+    },
+    {
+      "id": "pick-sdq-jardin-botanico",
+      "title": "Jardín Botánico Nacional",
+      "nameLocal": "Jardín Botánico Nacional Dr. Rafael Ma. Moscoso",
+      "category": "park_garden",
+      "summary": "A large botanical garden with a Japanese garden, orchid house and palm collection; a small tram loops the grounds for the tired.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Jardín Botánico Nacional Dr. Rafael Ma. Moscoso, Santo Domingo",
+      "lat": 18.493,
+      "lon": -69.955
+    },
+    {
+      "id": "pick-sdq-mirador-sur",
+      "title": "Parque Mirador Sur",
+      "category": "park_garden",
+      "summary": "A long cliff-top park on the western side with shaded running paths and caves; the main avenue closes to traffic at weekends for cycling.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Mirador Sur, Santo Domingo",
+      "lat": 18.443,
+      "lon": -69.96
+    },
+    {
+      "id": "pick-sdq-boca-chica",
+      "title": "Boca Chica",
+      "category": "beach",
+      "summary": "The closest swimmable beach to the capital, on a shallow reef-protected bay lined with fried-fish shacks; busy with locals at weekends.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Boca Chica",
+      "dayTrip": true,
+      "lat": 18.449,
+      "lon": -69.606
+    },
+    {
+      "id": "pick-sdq-mercado-modelo",
+      "title": "Mercado Modelo",
+      "category": "market",
+      "summary": "A crowded market hall on Avenida Mella selling larimar, amber, cigars, rum and Haitian-style paintings; bargain firmly.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Modelo, Santo Domingo",
+      "lat": 18.481,
+      "lon": -69.888
+    },
+    {
+      "id": "pick-sdq-meson-de-la-cava",
+      "title": "Mesón de la Cava",
+      "category": "restaurant",
+      "summary": "A long-running restaurant set inside a natural limestone cave in the Mirador Sur park, reached down a spiral staircase.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mesón de la Cava, Santo Domingo",
+      "lat": 18.443,
+      "lon": -69.952
+    },
+    {
+      "id": "pick-sdq-pat-e-palo",
+      "title": "Pat'e Palo",
+      "category": "restaurant",
+      "summary": "A brasserie on Plaza de España claiming to be the oldest tavern in the Americas, with terrace tables facing the Alcázar.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Pat'e Palo, Santo Domingo",
+      "lat": 18.477,
+      "lon": -69.884
+    },
+    {
+      "id": "pick-sdq-adrian-tropical",
+      "title": "Adrian Tropical",
+      "category": "restaurant",
+      "summary": "A seafront open-air restaurant on the Malecón known for mofongo and other Dominican staples, open late with sea views.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Adrian Tropical, Avenida George Washington, Santo Domingo",
+      "lat": 18.458,
+      "lon": -69.913
+    },
+    {
+      "id": "pick-sdq-calle-el-conde",
+      "title": "Calle El Conde",
+      "category": "shopping",
+      "summary": "The pedestrian main street of the Zona Colonial, from Parque Independencia to Parque Colón, with cafés, cigar and souvenir shops.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Calle El Conde, Santo Domingo",
+      "lat": 18.473,
+      "lon": -69.886
+    },
+    {
+      "id": "pick-sdq-parque-duarte",
+      "title": "Parque Duarte",
+      "category": "landmark",
+      "summary": "A small plaza in the Zona Colonial where locals, students and travellers gather with drinks from nearby colmados on weekend nights.",
+      "durationMin": 60,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Duarte, Santo Domingo",
+      "lat": 18.474,
+      "lon": -69.889
+    },
+    {
+      "id": "pick-sdq-estadio-quisqueya",
+      "title": "Estadio Quisqueya",
+      "nameLocal": "Estadio Quisqueya Juan Marichal",
+      "category": "sports_venue",
+      "summary": "Home of the Licey and Escogido teams in the winter baseball league, from October to January, with loud, drum-filled stands.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Estadio Quisqueya Juan Marichal, Santo Domingo",
+      "lat": 18.484,
+      "lon": -69.92
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sdq-zona-colonial",
+      "name": "Zona Colonial",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 18.474,
+      "lon": -69.885
+    },
+    {
+      "id": "area-sdq-gazcue",
+      "name": "Gazcue",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 18.466,
+      "lon": -69.902
+    },
+    {
+      "id": "area-sdq-piantini",
+      "name": "Piantini and Naco",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 18.47,
+      "lon": -69.937
+    },
+    {
+      "id": "area-sdq-malecon",
+      "name": "Malecón",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": 18.459,
+      "lon": -69.91
+    }
+  ]
+}

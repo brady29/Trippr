@@ -17,7 +17,8 @@
       "mapsQuery": "White Temple (Wat Rong Khun), Chiang Rai",
       "lat": 19.824,
       "lon": 99.763,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-cei-blue-temple",
@@ -32,8 +33,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Blue Temple (Wat Rong Suea Ten), Chiang Rai",
-      "lat": 19.923,
-      "lon": 99.841
+      "lat": 19.92348,
+      "lon": 99.84197,
+      "verified": {
+        "source": "overture",
+        "id": "d5d4cfe7-d112-44c9-91fa-ef0b935ed892",
+        "name": "Wat Rong Suea Ten",
+        "distanceM": 115,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 19.923,
+        "authorLon": 99.841
+      }
     },
     {
       "id": "pick-cei-baan-dam",
@@ -50,7 +61,8 @@
       "mapsQuery": "Baan Dam Museum, Chiang Rai",
       "lat": 19.992,
       "lon": 99.86,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-cei-wat-phra-kaew",
@@ -65,8 +77,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Phra Kaew, Chiang Rai",
-      "lat": 19.912,
-      "lon": 99.828
+      "lat": 19.91183,
+      "lon": 99.82775,
+      "verified": {
+        "source": "overture",
+        "id": "1bb1914e-f26f-4b62-bf00-c0714b7b9a2b",
+        "name": "Wat Phra Kaew",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.912,
+        "authorLon": 99.828
+      }
     },
     {
       "id": "pick-cei-wat-huay-pla-kang",
@@ -83,8 +105,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Huay Pla Kang, Chiang Rai",
-      "lat": 19.948,
-      "lon": 99.791
+      "lat": 19.94938,
+      "lon": 99.80664,
+      "verified": {
+        "source": "overture",
+        "id": "d4fe019b-436b-47e4-bf5a-083716021d00",
+        "name": "วัดห้วยปลากั้ง",
+        "distanceM": 1642,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.948,
+        "authorLon": 99.791
+      }
     },
     {
       "id": "pick-cei-doi-chom-thong",
@@ -101,8 +133,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Phra That Doi Chom Thong, Chiang Rai",
-      "lat": 19.917,
-      "lon": 99.823
+      "lat": 19.91563,
+      "lon": 99.82268,
+      "verified": {
+        "source": "overture",
+        "id": "1032e6a4-f262-478e-9010-fd49986fda95",
+        "name": "วัดพระธาตุดอยจอมทอง",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.917,
+        "authorLon": 99.823
+      }
     },
     {
       "id": "pick-cei-clock-tower",
@@ -117,8 +159,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chiang Rai Clock Tower, Chiang Rai",
-      "lat": 19.908,
-      "lon": 99.832
+      "lat": 19.90712,
+      "lon": 99.83099,
+      "verified": {
+        "source": "overture",
+        "id": "7f3b20e5-4bc1-47c2-9377-181ee1568227",
+        "name": "Chiang Rai Clock Tower",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.908,
+        "authorLon": 99.832
+      }
     },
     {
       "id": "pick-cei-hilltribe-museum",
@@ -135,7 +187,8 @@
       "costCad": 2,
       "mapsQuery": "Hilltribe Museum and Education Center, Chiang Rai",
       "lat": 19.911,
-      "lon": 99.837
+      "lon": 99.837,
+      "verified": null
     },
     {
       "id": "pick-cei-singha-park",
@@ -155,7 +208,8 @@
       "mapsQuery": "Singha Park, Chiang Rai",
       "lat": 19.863,
       "lon": 99.744,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-cei-night-bazaar",
@@ -171,8 +225,18 @@
         "families"
       ],
       "mapsQuery": "Chiang Rai Night Bazaar, Chiang Rai",
-      "lat": 19.906,
-      "lon": 99.832
+      "lat": 19.90538,
+      "lon": 99.83414,
+      "verified": {
+        "source": "overture",
+        "id": "d87e6e5d-fc15-4144-b3f8-2cec50e6dcd2",
+        "name": "Chiang Rai Night Bazaar",
+        "distanceM": 235,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.906,
+        "authorLon": 99.832
+      }
     },
     {
       "id": "pick-cei-saturday-walking-street",
@@ -188,8 +252,18 @@
         "families"
       ],
       "mapsQuery": "Saturday Walking Street, Chiang Rai",
-      "lat": 19.91,
-      "lon": 99.829
+      "lat": 19.90887,
+      "lon": 99.83525,
+      "verified": {
+        "source": "overture",
+        "id": "5b7fdfd6-4e57-4398-b1d8-50efabe79c4f",
+        "name": "ถนนคนเดินเชียงราย",
+        "distanceM": 665,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.91,
+        "authorLon": 99.829
+      }
     },
     {
       "id": "pick-cei-choui-fong",
@@ -207,7 +281,8 @@
       "mapsQuery": "Choui Fong Tea Plantation, Chiang Rai",
       "lat": 20.18,
       "lon": 99.723,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-cei-mae-fah-luang-garden",
@@ -223,9 +298,19 @@
         "views"
       ],
       "mapsQuery": "Mae Fah Luang Garden, Chiang Rai",
-      "lat": 20.32,
-      "lon": 99.81,
-      "dayTrip": true
+      "lat": 20.32098,
+      "lon": 99.80286,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c6373664-ab36-468b-bd4d-6c499784eb66",
+        "name": "สวนแม่ฟ้าหลวง",
+        "distanceM": 753,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.32,
+        "authorLon": 99.81
+      }
     },
     {
       "id": "pick-cei-golden-triangle",
@@ -242,9 +327,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Golden Triangle, Chiang Rai",
-      "lat": 20.355,
-      "lon": 100.083,
-      "dayTrip": true
+      "lat": 20.35301,
+      "lon": 100.07645,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fee13859-6674-4b53-a36b-9990ab478a85",
+        "name": "Golden Triangle Coffee House",
+        "distanceM": 718,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.355,
+        "authorLon": 100.083
+      }
     },
     {
       "id": "pick-cei-khun-korn-waterfall",
@@ -259,9 +354,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Khun Korn Waterfall, Chiang Rai",
-      "lat": 19.866,
-      "lon": 99.64,
-      "dayTrip": true
+      "lat": 19.86121,
+      "lon": 99.6521,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "599bbba9-399a-4713-a87d-c574622c3662",
+        "name": "น้ำตกขุนกรณ์",
+        "distanceM": 1373,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.866,
+        "authorLon": 99.64
+      }
     }
   ],
   "areas": [

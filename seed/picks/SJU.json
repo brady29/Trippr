@@ -1,0 +1,458 @@
+{
+  "city": "SJU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sju-el-morro",
+      "title": "Castillo San Felipe del Morro",
+      "category": "historic_site",
+      "summary": "A six-level Spanish fortress on the headland guarding San Juan Bay; the lawn in front is where locals fly kites on breezy afternoons.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Castillo San Felipe del Morro, San Juan",
+      "lat": 18.471,
+      "lon": -66.124
+    },
+    {
+      "id": "pick-sju-san-cristobal",
+      "title": "Castillo San Cristóbal",
+      "category": "historic_site",
+      "summary": "The largest fort the Spanish built in the Americas, with tunnels, sentry boxes and ramparts over the Atlantic; one ticket also covers El Morro.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Castillo San Cristóbal, San Juan",
+      "lat": 18.467,
+      "lon": -66.111
+    },
+    {
+      "id": "pick-sju-paseo-princesa",
+      "title": "Paseo de la Princesa",
+      "category": "park_garden",
+      "summary": "A tree-lined promenade under the old city walls with the Raíces fountain; follow it on to the San Juan Gate for a shaded seaside walk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paseo de la Princesa, San Juan",
+      "lat": 18.463,
+      "lon": -66.117
+    },
+    {
+      "id": "pick-sju-san-juan-gate",
+      "title": "San Juan Gate",
+      "nameLocal": "Puerta de San Juan",
+      "category": "historic_site",
+      "summary": "The red 18th-century gate in the city walls where arriving ships once unloaded, opening onto the steep lanes up to the cathedral.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Puerta de San Juan, San Juan",
+      "lat": 18.464,
+      "lon": -66.121
+    },
+    {
+      "id": "pick-sju-cathedral",
+      "title": "San Juan Cathedral",
+      "nameLocal": "Catedral Metropolitana Basílica de San Juan Bautista",
+      "category": "place_of_worship",
+      "summary": "One of the oldest cathedrals in the Americas, painted in soft colours and holding the marble tomb of Juan Ponce de León.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Catedral Metropolitana Basílica de San Juan Bautista, San Juan",
+      "lat": 18.466,
+      "lon": -66.118
+    },
+    {
+      "id": "pick-sju-cementerio",
+      "title": "Santa María Magdalena de Pazzis Cemetery",
+      "nameLocal": "Cementerio Santa María Magdalena de Pazzis",
+      "category": "historic_site",
+      "summary": "A colonial cemetery of marble angels and mausoleums sitting just above the surf below El Morro, best seen from the fort's walls.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cementerio Santa María Magdalena de Pazzis, San Juan",
+      "lat": 18.469,
+      "lon": -66.121
+    },
+    {
+      "id": "pick-sju-map",
+      "title": "Museo de Arte de Puerto Rico",
+      "category": "museum",
+      "summary": "The island's main art museum in a former Santurce hospital, tracing Puerto Rican painting from Campeche and Oller to today, with a sculpture garden.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Museo de Arte de Puerto Rico, San Juan",
+      "lat": 18.448,
+      "lon": -66.068
+    },
+    {
+      "id": "pick-sju-museo-americas",
+      "title": "Museo de las Américas",
+      "category": "museum",
+      "summary": "Folk art, santos carvings and exhibits on African heritage in the Americas, set around the courtyard of the Cuartel de Ballajá barracks.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Museo de las Américas, San Juan",
+      "lat": 18.468,
+      "lon": -66.12
+    },
+    {
+      "id": "pick-sju-calle-cerra",
+      "title": "Calle Cerra",
+      "category": "gallery",
+      "summary": "A Santurce street covered in large murals from the Santurce es Ley festival, with more work spilling onto nearby walls and lots.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Calle Cerra, Santurce, San Juan",
+      "lat": 18.451,
+      "lon": -66.071
+    },
+    {
+      "id": "pick-sju-casa-bacardi",
+      "title": "Casa Bacardí",
+      "category": "tour",
+      "summary": "The world's largest premium rum distillery across the bay in Cataño, reached by the short ferry from Old San Juan; tours end with a tasting.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 70,
+      "mapsQuery": "Casa Bacardí, Cataño",
+      "lat": 18.459,
+      "lon": -66.14
+    },
+    {
+      "id": "pick-sju-escambron",
+      "title": "Balneario El Escambrón",
+      "category": "beach",
+      "summary": "A sheltered public beach in Puerta de Tierra with a reef break that keeps the water calm for snorkelling, close to Old San Juan.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Balneario El Escambrón, San Juan",
+      "lat": 18.466,
+      "lon": -66.087
+    },
+    {
+      "id": "pick-sju-condado-beach",
+      "title": "Condado Beach",
+      "nameLocal": "Playa del Condado",
+      "category": "beach",
+      "summary": "A hotel-lined city beach a short ride from Old San Juan; the lagoon side has calmer water for paddleboards and kayaks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa del Condado, San Juan",
+      "lat": 18.459,
+      "lon": -66.075
+    },
+    {
+      "id": "pick-sju-isla-verde",
+      "title": "Isla Verde Beach",
+      "nameLocal": "Playa de Isla Verde",
+      "category": "beach",
+      "summary": "A long stretch of sand by the airport with swimmable water, beach bars and resort pools; the western end near Pine Grove is quieter.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de Isla Verde, San Juan",
+      "lat": 18.443,
+      "lon": -66.02
+    },
+    {
+      "id": "pick-sju-jardin-botanico",
+      "title": "Jardín Botánico de la Universidad de Puerto Rico",
+      "category": "park_garden",
+      "summary": "A university botanical garden in Río Piedras with palm and orchid collections, a lotus lagoon and shaded trails away from the beaches.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardín Botánico UPR, San Juan",
+      "lat": 18.393,
+      "lon": -66.05
+    },
+    {
+      "id": "pick-sju-el-yunque",
+      "title": "El Yunque National Forest",
+      "category": "nature_spot",
+      "summary": "The only tropical rainforest in the US forest system, with waterfalls, the Yokahú tower and trails; some roads and sites need a timed entry.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "El Yunque National Forest, Puerto Rico",
+      "dayTrip": true,
+      "lat": 18.3,
+      "lon": -65.784
+    },
+    {
+      "id": "pick-sju-bio-bay-fajardo",
+      "title": "Laguna Grande Bioluminescent Bay",
+      "category": "nature_spot",
+      "summary": "Kayak at night through a mangrove channel to a lagoon in Fajardo where the water glows blue-green with each paddle stroke.",
+      "durationMin": 480,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 80,
+      "mapsQuery": "Laguna Grande, Fajardo",
+      "dayTrip": true,
+      "lat": 18.381,
+      "lon": -65.63
+    },
+    {
+      "id": "pick-sju-la-placita",
+      "title": "La Placita de Santurce",
+      "nameLocal": "Plaza del Mercado de Santurce",
+      "category": "market",
+      "summary": "A market square with produce stalls by day that turns into an outdoor salsa and bar scene on Thursday to Saturday nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza del Mercado de Santurce, San Juan",
+      "lat": 18.448,
+      "lon": -66.062
+    },
+    {
+      "id": "pick-sju-calle-loiza",
+      "title": "Calle Loíza",
+      "category": "street_food",
+      "summary": "A long Santurce street of local bakeries, cafés, cocktail bars and casual places for mofongo and empanadillas, with murals between them.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle Loíza, San Juan",
+      "lat": 18.452,
+      "lon": -66.057
+    },
+    {
+      "id": "pick-sju-lote-23",
+      "title": "Lote 23",
+      "category": "street_food",
+      "summary": "A food-kiosk park in a Santurce lot with Puerto Rican and international stalls, picnic tables and live music on weekends.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lote 23, San Juan",
+      "lat": 18.449,
+      "lon": -66.066
+    },
+    {
+      "id": "pick-sju-pinones",
+      "title": "Piñones",
+      "category": "street_food",
+      "summary": "A strip of beachside kiosks east of the city frying bacalaítos, alcapurrias and pastelillos, with a boardwalk through the mangroves.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Piñones, Loíza",
+      "lat": 18.447,
+      "lon": -65.935
+    },
+    {
+      "id": "pick-sju-barrachina",
+      "title": "Barrachina",
+      "category": "restaurant",
+      "summary": "A Calle Fortaleza restaurant with a patio that claims to be the birthplace of the piña colada; drop in for one between forts.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Barrachina, San Juan",
+      "lat": 18.465,
+      "lon": -66.117
+    },
+    {
+      "id": "pick-sju-la-factoria",
+      "title": "La Factoría",
+      "category": "bar",
+      "summary": "A run of connected bars behind one unmarked door on Calle San Sebastián, with craft cocktails up front and salsa dancing in the back.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Factoría, San Juan",
+      "lat": 18.466,
+      "lon": -66.117
+    },
+    {
+      "id": "pick-sju-calle-san-sebastian",
+      "title": "Calle San Sebastián",
+      "category": "nightlife",
+      "summary": "The liveliest bar street in Old San Juan, crowded at weekends and home to the January festival of the same name.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle San Sebastián, Viejo San Juan",
+      "lat": 18.467,
+      "lon": -66.118
+    },
+    {
+      "id": "pick-sju-plaza-las-americas",
+      "title": "Plaza Las Américas",
+      "category": "shopping",
+      "summary": "The largest mall in the Caribbean, in Hato Rey, useful for rainy days with department stores, local brands and a big food court.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Plaza Las Américas, San Juan",
+      "lat": 18.422,
+      "lon": -66.075
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sju-old-san-juan",
+      "name": "Old San Juan",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 18.465,
+      "lon": -66.116
+    },
+    {
+      "id": "area-sju-condado",
+      "name": "Condado",
+      "vibes": [
+        "beach",
+        "food"
+      ],
+      "lat": 18.457,
+      "lon": -66.071
+    },
+    {
+      "id": "area-sju-santurce",
+      "name": "Santurce",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 18.448,
+      "lon": -66.062
+    },
+    {
+      "id": "area-sju-isla-verde",
+      "name": "Isla Verde",
+      "vibes": [
+        "beach",
+        "transit"
+      ],
+      "lat": 18.443,
+      "lon": -66.015
+    }
+  ]
+}

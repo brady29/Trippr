@@ -17,8 +17,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Tháp Bà Ponagar, Nha Trang",
-      "lat": 12.265,
-      "lon": 109.195
+      "lat": 12.26566,
+      "lon": 109.19605,
+      "verified": {
+        "source": "overture",
+        "id": "ac2bbe6b-f3ab-441e-9638-e04cbfca4eee",
+        "name": "Tháp Bà Ponagar",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.265,
+        "authorLon": 109.195
+      }
     },
     {
       "id": "pick-cxr-long-son-pagoda",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chùa Long Sơn, Nha Trang",
-      "lat": 12.251,
-      "lon": 109.181
+      "lat": 12.25159,
+      "lon": 109.18069,
+      "verified": {
+        "source": "overture",
+        "id": "b4b05392-449e-452a-a6c0-1f7ad14550cf",
+        "name": "Chùa Long Sơn",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.251,
+        "authorLon": 109.181
+      }
     },
     {
       "id": "pick-cxr-stone-church",
@@ -52,7 +72,8 @@
       "costCad": 0,
       "mapsQuery": "Nhà thờ Núi, Nha Trang",
       "lat": 12.247,
-      "lon": 109.188
+      "lon": 109.188,
+      "verified": null
     },
     {
       "id": "pick-cxr-nha-trang-beach",
@@ -69,8 +90,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Nha Trang, Nha Trang",
-      "lat": 12.239,
-      "lon": 109.197
+      "lat": 12.23666,
+      "lon": 109.1965,
+      "verified": {
+        "source": "overture",
+        "id": "7442e3ff-fded-4e11-a2b8-5e50340b8cc4",
+        "name": "Nha Trang Beach",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.239,
+        "authorLon": 109.197
+      }
     },
     {
       "id": "pick-cxr-hon-chong",
@@ -87,8 +118,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Hòn Chồng, Nha Trang",
-      "lat": 12.273,
-      "lon": 109.205
+      "lat": 12.27187,
+      "lon": 109.2061,
+      "verified": {
+        "source": "overture",
+        "id": "9b68ed1f-a936-4995-be30-8cc701553e89",
+        "name": "Hòn Chồng",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.273,
+        "authorLon": 109.205
+      }
     },
     {
       "id": "pick-cxr-oceanographic-museum",
@@ -107,7 +148,8 @@
       "costCad": 2,
       "mapsQuery": "Viện Hải dương học, Nha Trang",
       "lat": 12.206,
-      "lon": 109.215
+      "lon": 109.215,
+      "verified": null
     },
     {
       "id": "pick-cxr-yersin-museum",
@@ -124,8 +166,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Bảo tàng Alexandre Yersin, Nha Trang",
-      "lat": 12.251,
-      "lon": 109.197
+      "lat": 12.25893,
+      "lon": 109.19875,
+      "verified": {
+        "source": "overture",
+        "id": "aa4c5d47-25a6-4ac5-961b-a68b3cf57a34",
+        "name": "Alexandre Yersin Park",
+        "distanceM": 902,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.251,
+        "authorLon": 109.197
+      }
     },
     {
       "id": "pick-cxr-thap-ba-hot-spring",
@@ -141,8 +193,18 @@
         "families"
       ],
       "mapsQuery": "Suối khoáng nóng Tháp Bà, Nha Trang",
-      "lat": 12.271,
-      "lon": 109.183
+      "lat": 12.27071,
+      "lon": 109.19663,
+      "verified": {
+        "source": "overture",
+        "id": "bcce17cf-8943-425c-91d4-700e7c25c1a7",
+        "name": "Thap Ba Hot Spring Center",
+        "distanceM": 1482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.271,
+        "authorLon": 109.183
+      }
     },
     {
       "id": "pick-cxr-hon-mun",
@@ -156,8 +218,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Hòn Mũn, Nha Trang",
-      "lat": 12.168,
-      "lon": 109.297
+      "lat": 12.16615,
+      "lon": 109.30247,
+      "verified": {
+        "source": "overture",
+        "id": "6a5e3def-a821-4e5e-bfc1-1787b2efb0c3",
+        "name": "Hon Mun",
+        "distanceM": 630,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.168,
+        "authorLon": 109.297
+      }
     },
     {
       "id": "pick-cxr-vinwonders",
@@ -173,8 +245,18 @@
         "families"
       ],
       "mapsQuery": "VinWonders Nha Trang, Nha Trang",
-      "lat": 12.219,
-      "lon": 109.244
+      "lat": 12.21704,
+      "lon": 109.24087,
+      "verified": {
+        "source": "overture",
+        "id": "bd4e6c21-6e31-4134-bd34-455f988090d2",
+        "name": "VinWonders Nha Trang",
+        "distanceM": 404,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.219,
+        "authorLon": 109.244
+      }
     },
     {
       "id": "pick-cxr-cho-dam",
@@ -190,8 +272,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Đầm, Nha Trang",
-      "lat": 12.255,
-      "lon": 109.191
+      "lat": 12.25467,
+      "lon": 109.19104,
+      "verified": {
+        "source": "overture",
+        "id": "f4d11e43-c6d1-4247-b68c-670675f70758",
+        "name": "Chợ Đầm",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.255,
+        "authorLon": 109.191
+      }
     },
     {
       "id": "pick-cxr-night-market",
@@ -208,8 +300,18 @@
         "families"
       ],
       "mapsQuery": "Chợ đêm Nha Trang, Nha Trang",
-      "lat": 12.241,
-      "lon": 109.196
+      "lat": 12.23949,
+      "lon": 109.19553,
+      "verified": {
+        "source": "overture",
+        "id": "d221003c-3875-423f-82fa-96fe61d1b716",
+        "name": "Chợ đêm Nha Trang",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.241,
+        "authorLon": 109.196
+      }
     },
     {
       "id": "pick-cxr-nem-nuong-dang-van-quyen",
@@ -223,8 +325,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Nem nướng Đặng Văn Quyên, Nha Trang",
-      "lat": 12.254,
-      "lon": 109.193
+      "lat": 12.25371,
+      "lon": 109.19375,
+      "verified": {
+        "source": "overture",
+        "id": "cf6aa037-a478-4107-a4e1-278cfc8d721f",
+        "name": "Nem nướng Đặng Văn Quyên",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.254,
+        "authorLon": 109.193
+      }
     },
     {
       "id": "pick-cxr-sailing-club",
@@ -240,8 +352,18 @@
         "nightlife"
       ],
       "mapsQuery": "Sailing Club Nha Trang, Nha Trang",
-      "lat": 12.23,
-      "lon": 109.199
+      "lat": 12.23397,
+      "lon": 109.19785,
+      "verified": {
+        "source": "overture",
+        "id": "f0159216-5509-47c5-bad0-434971530174",
+        "name": "Sailing Club Nha Trang",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.23,
+        "authorLon": 109.199
+      }
     },
     {
       "id": "pick-cxr-ba-ho-falls",
@@ -256,7 +378,8 @@
       "goodFor": [],
       "mapsQuery": "Suối Ba Hồ, Nha Trang",
       "lat": 12.41,
-      "lon": 109.19
+      "lon": 109.19,
+      "verified": null
     },
     {
       "id": "pick-cxr-bai-dai",
@@ -272,7 +395,8 @@
       "costCad": 0,
       "mapsQuery": "Bãi Dài, Nha Trang",
       "lat": 12.03,
-      "lon": 109.205
+      "lon": 109.205,
+      "verified": null
     },
     {
       "id": "pick-cxr-doc-let-beach",
@@ -289,9 +413,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Dốc Lết, Ninh Hòa",
-      "lat": 12.53,
-      "lon": 109.22,
-      "dayTrip": true
+      "lat": 12.53613,
+      "lon": 109.22005,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9584cd18-544c-4946-8a28-cd49d15f2a1e",
+        "name": "Bãi Biển Dốc Lết",
+        "distanceM": 682,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.53,
+        "authorLon": 109.22
+      }
     }
   ],
   "areas": [

@@ -1,0 +1,372 @@
+{
+  "city": "MID",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mid-plaza-grande",
+      "title": "Plaza Grande",
+      "category": "landmark",
+      "summary": "Main square of laurel trees and confidenciales love seats, ringed by the cathedral and the Casa de Montejo.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza Grande, Mérida",
+      "lat": 20.967,
+      "lon": -89.624
+    },
+    {
+      "id": "pick-mid-catedral-san-ildefonso",
+      "title": "Mérida Cathedral",
+      "nameLocal": "Catedral de San Ildefonso",
+      "category": "place_of_worship",
+      "summary": "One of the oldest cathedrals on the American mainland, built from the stones of a Maya temple.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mérida Cathedral, Mérida",
+      "lat": 20.966,
+      "lon": -89.623
+    },
+    {
+      "id": "pick-mid-palacio-de-gobierno",
+      "title": "Palacio de Gobierno",
+      "category": "historic_site",
+      "summary": "Fernando Castro Pacheco's murals of Maya and Yucatecan history line the stairs and upstairs hall.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Palacio de Gobierno, Mérida",
+      "lat": 20.968,
+      "lon": -89.623
+    },
+    {
+      "id": "pick-mid-casa-de-montejo",
+      "title": "Casa de Montejo",
+      "category": "museum",
+      "summary": "Conquistador's 1549 house with a carved plateresque facade of armoured soldiers standing on heads.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Casa de Montejo, Mérida",
+      "lat": 20.966,
+      "lon": -89.624
+    },
+    {
+      "id": "pick-mid-paseo-de-montejo",
+      "title": "Paseo de Montejo",
+      "category": "historic_site",
+      "summary": "Grand boulevard of henequen-era mansions and sculptures; Sunday mornings close it to cars for cyclists.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paseo de Montejo, Mérida",
+      "lat": 20.99,
+      "lon": -89.618
+    },
+    {
+      "id": "pick-mid-palacio-canton",
+      "title": "Palacio Cantón",
+      "category": "museum",
+      "summary": "Beaux-Arts mansion on Paseo de Montejo hosting the regional anthropology museum's Maya collection.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Palacio Cantón, Mérida",
+      "lat": 20.984,
+      "lon": -89.619
+    },
+    {
+      "id": "pick-mid-gran-museo-mundo-maya",
+      "title": "Gran Museo del Mundo Maya",
+      "category": "museum",
+      "summary": "Large modern museum of Maya history and living culture, with an evening light show on its facade.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Gran Museo del Mundo Maya, Mérida",
+      "lat": 21.031,
+      "lon": -89.627
+    },
+    {
+      "id": "pick-mid-parque-santa-lucia",
+      "title": "Parque Santa Lucía",
+      "category": "performance",
+      "summary": "Arcaded little plaza where the free Thursday night Serenata Yucateca brings trova music and jarana dancing.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Santa Lucía, Mérida",
+      "lat": 20.97,
+      "lon": -89.623
+    },
+    {
+      "id": "pick-mid-mercado-lucas-de-galvez",
+      "title": "Mercado Lucas de Gálvez",
+      "category": "market",
+      "summary": "Crowded central market for hammocks, guayaberas and fruit, with cochinita pibil stalls for breakfast.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Lucas de Gálvez, Mérida",
+      "lat": 20.962,
+      "lon": -89.621
+    },
+    {
+      "id": "pick-mid-mercado-de-santiago",
+      "title": "Mercado de Santiago",
+      "category": "market",
+      "summary": "Neighbourhood market with stalls frying panuchos and salbutes and serving fresh juices to locals.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado de Santiago, Mérida",
+      "lat": 20.97,
+      "lon": -89.63
+    },
+    {
+      "id": "pick-mid-la-chaya-maya",
+      "title": "La Chaya Maya",
+      "category": "restaurant",
+      "summary": "Yucatecan classics such as cochinita, relleno negro and papadzules, made by women in traditional huipiles.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "La Chaya Maya, Mérida",
+      "lat": 20.969,
+      "lon": -89.622
+    },
+    {
+      "id": "pick-mid-la-negrita",
+      "title": "La Negrita Cantina",
+      "category": "bar",
+      "summary": "Century-old cantina with live son and salsa bands on weekend afternoons and free botanas with drinks.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Negrita Cantina, Mérida",
+      "lat": 20.973,
+      "lon": -89.624
+    },
+    {
+      "id": "pick-mid-dzibilchaltun",
+      "title": "Dzibilchaltún",
+      "category": "historic_site",
+      "summary": "Maya site with the Temple of the Seven Dolls and a clear cenote you can swim in after exploring.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Dzibilchaltún, Mérida",
+      "lat": 21.092,
+      "lon": -89.592
+    },
+    {
+      "id": "pick-mid-progreso",
+      "title": "Progreso",
+      "category": "beach",
+      "summary": "Mérida's beach town with a long malecón, seafood restaurants and one of the world's longest piers.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Progreso, Mérida",
+      "dayTrip": true,
+      "lat": 21.284,
+      "lon": -89.665
+    },
+    {
+      "id": "pick-mid-uxmal",
+      "title": "Uxmal",
+      "category": "historic_site",
+      "summary": "Puuc-style Maya city with the oval Pyramid of the Magician and finely carved Nunnery Quadrangle.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Uxmal, Mérida",
+      "dayTrip": true,
+      "lat": 20.36,
+      "lon": -89.771
+    },
+    {
+      "id": "pick-mid-chichen-itza",
+      "title": "Chichén Itzá",
+      "category": "historic_site",
+      "summary": "The El Castillo pyramid, the great ball court and the sacred cenote; arrive at opening to beat tour buses.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 45,
+      "mapsQuery": "Chichén Itzá, Mérida",
+      "dayTrip": true,
+      "lat": 20.684,
+      "lon": -88.569
+    },
+    {
+      "id": "pick-mid-izamal",
+      "title": "Izamal",
+      "category": "historic_site",
+      "summary": "Yellow-painted colonial town with a vast Franciscan convent atrium and a huge Maya pyramid in its streets.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Izamal, Mérida",
+      "dayTrip": true,
+      "lat": 20.932,
+      "lon": -89.018
+    },
+    {
+      "id": "pick-mid-celestun",
+      "title": "Celestún Biosphere Reserve",
+      "nameLocal": "Reserva de la Biosfera Ría Celestún",
+      "category": "nature_spot",
+      "summary": "Boat trips through the estuary's mangroves to see flocks of pink flamingos and a petrified forest.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Celestún Biosphere Reserve, Mérida",
+      "dayTrip": true,
+      "lat": 20.859,
+      "lon": -90.384
+    },
+    {
+      "id": "pick-mid-cuzama-cenotes",
+      "title": "Cenotes of Cuzamá",
+      "nameLocal": "Cenotes de Cuzamá",
+      "category": "nature_spot",
+      "summary": "Horse-drawn rail carts on old henequen tracks take you to three underground cenotes for swimming.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Cenotes of Cuzamá, Mérida",
+      "dayTrip": true,
+      "lat": 20.742,
+      "lon": -89.317
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mid-centro",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 20.968,
+      "lon": -89.623
+    },
+    {
+      "id": "area-mid-paseo-de-montejo",
+      "name": "Paseo de Montejo",
+      "vibes": [
+        "quiet",
+        "culture"
+      ],
+      "lat": 20.985,
+      "lon": -89.619
+    },
+    {
+      "id": "area-mid-santa-ana",
+      "name": "Santa Ana",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 20.975,
+      "lon": -89.62
+    },
+    {
+      "id": "area-mid-santiago",
+      "name": "Santiago",
+      "vibes": [
+        "quiet",
+        "budget",
+        "food"
+      ],
+      "lat": 20.97,
+      "lon": -89.63
+    }
+  ]
+}

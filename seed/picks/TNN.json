@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Chihkan Tower, Tainan",
-      "lat": 22.998,
-      "lon": 120.203
+      "lat": 22.99719,
+      "lon": 120.2024,
+      "verified": {
+        "source": "overture",
+        "id": "60ac60e6-4610-4e1f-b65a-02822d507c4c",
+        "name": "赤崁樓",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.998,
+        "authorLon": 120.203
+      }
     },
     {
       "id": "pick-tnn-anping-fort",
@@ -33,8 +43,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Anping Fort, Tainan",
-      "lat": 23.001,
-      "lon": 120.161
+      "lat": 23.00165,
+      "lon": 120.16084,
+      "verified": {
+        "source": "overture",
+        "id": "b3f61097-3a3d-4626-b036-e0312bcdd906",
+        "name": "安平古堡",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.001,
+        "authorLon": 120.161
+      }
     },
     {
       "id": "pick-tnn-anping-tree-house",
@@ -51,8 +71,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Anping Tree House, Tainan",
-      "lat": 23.003,
-      "lon": 120.159
+      "lat": 23.00371,
+      "lon": 120.15981,
+      "verified": {
+        "source": "overture",
+        "id": "53633089-537b-4117-8434-eed96855ecef",
+        "name": "Anping Tree House",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.003,
+        "authorLon": 120.159
+      }
     },
     {
       "id": "pick-tnn-anping-old-street",
@@ -68,8 +98,18 @@
         "families"
       ],
       "mapsQuery": "Anping Old Street, Tainan",
-      "lat": 23.002,
-      "lon": 120.162
+      "lat": 23.00048,
+      "lon": 120.16176,
+      "verified": {
+        "source": "overture",
+        "id": "c1f01dbf-45ad-42ab-b28f-d7ca2fe7ebb0",
+        "name": "安平老街",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.002,
+        "authorLon": 120.162
+      }
     },
     {
       "id": "pick-tnn-confucius-temple",
@@ -84,8 +124,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Tainan Confucius Temple, Tainan",
-      "lat": 22.991,
-      "lon": 120.204
+      "lat": 22.99035,
+      "lon": 120.20427,
+      "verified": {
+        "source": "overture",
+        "id": "7998847f-dedc-424a-98c5-bf12d1000ff2",
+        "name": "Tainan Confucius Temple",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.991,
+        "authorLon": 120.204
+      }
     },
     {
       "id": "pick-tnn-grand-mazu-temple",
@@ -100,8 +150,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Grand Mazu Temple, Tainan",
-      "lat": 22.997,
-      "lon": 120.202
+      "lat": 22.9966,
+      "lon": 120.20161,
+      "verified": {
+        "source": "overture",
+        "id": "e20784ba-c38a-4c10-ab37-94c99aac4e30",
+        "name": "大天后宮",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.202
+      }
     },
     {
       "id": "pick-tnn-wu-miao",
@@ -117,7 +177,8 @@
       "costCad": 0,
       "mapsQuery": "Official God of War Temple, Tainan",
       "lat": 22.997,
-      "lon": 120.203
+      "lon": 120.203,
+      "verified": null
     },
     {
       "id": "pick-tnn-shennong-street",
@@ -133,8 +194,18 @@
         "nightlife"
       ],
       "mapsQuery": "Shennong Street, Tainan",
-      "lat": 22.998,
-      "lon": 120.196
+      "lat": 22.9975,
+      "lon": 120.19654,
+      "verified": {
+        "source": "overture",
+        "id": "c00d7a99-e221-4880-aaba-a77cb2b98693",
+        "name": "Shennong Street",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.998,
+        "authorLon": 120.196
+      }
     },
     {
       "id": "pick-tnn-hayashi",
@@ -151,7 +222,8 @@
       ],
       "mapsQuery": "Hayashi Department Store, Tainan",
       "lat": 22.992,
-      "lon": 120.199
+      "lon": 120.199,
+      "verified": null
     },
     {
       "id": "pick-tnn-blueprint-park",
@@ -166,8 +238,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Blueprint Cultural and Creative Park, Tainan",
-      "lat": 22.987,
-      "lon": 120.199
+      "lat": 22.98697,
+      "lon": 120.19724,
+      "verified": {
+        "source": "overture",
+        "id": "787556d7-dea8-4a50-89df-8ef95be91ab8",
+        "name": "藍晒圖文創園區",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.987,
+        "authorLon": 120.199
+      }
     },
     {
       "id": "pick-tnn-literature-museum",
@@ -185,7 +267,8 @@
       "costCad": 0,
       "mapsQuery": "National Museum of Taiwan Literature, Tainan",
       "lat": 22.991,
-      "lon": 120.202
+      "lon": 120.202,
+      "verified": null
     },
     {
       "id": "pick-tnn-art-museum-2",
@@ -203,7 +286,8 @@
       "costCad": 9,
       "mapsQuery": "Tainan Art Museum Building 2, Tainan",
       "lat": 22.99,
-      "lon": 120.201
+      "lon": 120.201,
+      "verified": null
     },
     {
       "id": "pick-tnn-chimei-museum",
@@ -221,8 +305,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Chimei Museum, Tainan",
-      "lat": 22.935,
-      "lon": 120.226
+      "lat": 22.93456,
+      "lon": 120.22597,
+      "verified": {
+        "source": "overture",
+        "id": "41b05974-3001-4b3e-8f32-04ea90dc6461",
+        "name": "Chimei Museum",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.935,
+        "authorLon": 120.226
+      }
     },
     {
       "id": "pick-tnn-sicao-green-tunnel",
@@ -239,8 +333,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Sicao Green Tunnel, Tainan",
-      "lat": 23.017,
-      "lon": 120.14
+      "lat": 23.01954,
+      "lon": 120.13493,
+      "verified": {
+        "source": "overture",
+        "id": "d9a3b33f-4fdc-46d2-8073-f7f8a4ee9abc",
+        "name": "Sicao Mangrove Green Tunnel",
+        "distanceM": 591,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 23.017,
+        "authorLon": 120.14
+      }
     },
     {
       "id": "pick-tnn-jingzaijiao",
@@ -258,7 +362,8 @@
       "costCad": 0,
       "mapsQuery": "Jingzaijiao Tile-Paved Salt Fields, Tainan",
       "lat": 23.157,
-      "lon": 120.094
+      "lon": 120.094,
+      "verified": null
     },
     {
       "id": "pick-tnn-garden-night-market",
@@ -275,8 +380,18 @@
         "families"
       ],
       "mapsQuery": "Garden Night Market, Tainan",
-      "lat": 23.011,
-      "lon": 120.212
+      "lat": 23.01043,
+      "lon": 120.19934,
+      "verified": {
+        "source": "overture",
+        "id": "aaed1811-f2b5-491c-b605-1d4a3ceb29c6",
+        "name": "花園夜市",
+        "distanceM": 1297,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.011,
+        "authorLon": 120.212
+      }
     },
     {
       "id": "pick-tnn-guohua-street",
@@ -290,8 +405,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Guohua Street, Tainan",
-      "lat": 22.996,
-      "lon": 120.198
+      "lat": 22.99717,
+      "lon": 120.19888,
+      "verified": {
+        "source": "overture",
+        "id": "19fca50f-7667-4c10-a664-721d35ca5007",
+        "name": "國華街",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.996,
+        "authorLon": 120.198
+      }
     },
     {
       "id": "pick-tnn-shuixian-market",
@@ -307,8 +432,18 @@
         "rain"
       ],
       "mapsQuery": "Shuixian Temple Market, Tainan",
-      "lat": 22.997,
-      "lon": 120.198
+      "lat": 22.99715,
+      "lon": 120.19762,
+      "verified": {
+        "source": "overture",
+        "id": "1c363bd0-8b24-42c7-9c80-e189136237b2",
+        "name": "水仙宮市場",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.997,
+        "authorLon": 120.198
+      }
     },
     {
       "id": "pick-tnn-du-hsiao-yueh",
@@ -325,7 +460,8 @@
       ],
       "mapsQuery": "Du Hsiao Yueh, Tainan",
       "lat": 22.991,
-      "lon": 120.2
+      "lon": 120.2,
+      "verified": null
     }
   ],
   "areas": [

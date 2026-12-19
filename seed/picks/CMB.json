@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Gangaramaya Temple, Colombo",
-      "lat": 6.9166,
-      "lon": 79.8564
+      "lat": 6.91672,
+      "lon": 79.85663,
+      "verified": {
+        "source": "overture",
+        "id": "13535aca-306d-4a24-96d6-aa8455b8c634",
+        "name": "Gangarama Temple",
+        "distanceM": 28,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9166,
+        "authorLon": 79.8564
+      }
     },
     {
       "id": "pick-cmb-seema-malaka",
@@ -32,7 +42,8 @@
       "costCad": 2,
       "mapsQuery": "Seema Malaka, Colombo",
       "lat": 6.9156,
-      "lon": 79.8573
+      "lon": 79.8573,
+      "verified": null
     },
     {
       "id": "pick-cmb-red-mosque",
@@ -46,8 +57,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jami Ul-Alfar Mosque, Colombo",
-      "lat": 6.9384,
-      "lon": 79.8536
+      "lat": 6.93836,
+      "lon": 79.85184,
+      "verified": {
+        "source": "overture",
+        "id": "5f8c9c19-4c0e-4356-aca5-4070b55a6afd",
+        "name": "Jami Ul-Alfar Mosque",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9384,
+        "authorLon": 79.8536
+      }
     },
     {
       "id": "pick-cmb-wolvendaal-church",
@@ -62,7 +83,8 @@
       "costCad": 0,
       "mapsQuery": "Wolvendaal Church, Colombo",
       "lat": 6.943,
-      "lon": 79.858
+      "lon": 79.858,
+      "verified": null
     },
     {
       "id": "pick-cmb-national-museum",
@@ -78,8 +100,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Colombo National Museum, Colombo",
-      "lat": 6.9101,
-      "lon": 79.8608
+      "lat": 6.90944,
+      "lon": 79.86086,
+      "verified": {
+        "source": "overture",
+        "id": "a3bc789d-5b1b-45be-ad53-905106f6ff52",
+        "name": "Colombo National Museum",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9101,
+        "authorLon": 79.8608
+      }
     },
     {
       "id": "pick-cmb-independence-hall",
@@ -95,8 +127,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Independence Memorial Hall, Colombo",
-      "lat": 6.904,
-      "lon": 79.868
+      "lat": 6.90417,
+      "lon": 79.86763,
+      "verified": {
+        "source": "overture",
+        "id": "ef33b7cc-af87-4414-b168-ef985b8bf985",
+        "name": "Independence Memorial Museum",
+        "distanceM": 45,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 6.904,
+        "authorLon": 79.868
+      }
     },
     {
       "id": "pick-cmb-number-11",
@@ -112,8 +154,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Number 11, 33rd Lane, Colombo",
-      "lat": 6.8985,
-      "lon": 79.8545
+      "lat": 6.90139,
+      "lon": 79.85777,
+      "verified": {
+        "source": "overture",
+        "id": "ad83eb05-63a5-428e-8c56-43ffe5cb108e",
+        "name": "Geoffrey Bawa's Home Number 11",
+        "distanceM": 484,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 6.8985,
+        "authorLon": 79.8545
+      }
     },
     {
       "id": "pick-cmb-kelaniya",
@@ -127,8 +179,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kelaniya Raja Maha Vihara, Colombo",
-      "lat": 6.953,
-      "lon": 79.919
+      "lat": 6.95197,
+      "lon": 79.91853,
+      "verified": {
+        "source": "overture",
+        "id": "185f27f4-7e95-429c-88cd-373450a3282e",
+        "name": "Kelaniya Raja Maha Viharaya",
+        "distanceM": 126,
+        "score": 0.951,
+        "release": "2026-12-16.0",
+        "authorLat": 6.953,
+        "authorLon": 79.919
+      }
     },
     {
       "id": "pick-cmb-lotus-tower",
@@ -144,8 +206,18 @@
         "families"
       ],
       "mapsQuery": "Lotus Tower, Colombo",
-      "lat": 6.927,
-      "lon": 79.858
+      "lat": 6.92699,
+      "lon": 79.85838,
+      "verified": {
+        "source": "overture",
+        "id": "fa770608-6a1f-45f1-8409-8d8acd85cace",
+        "name": "Lotus Tower",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.927,
+        "authorLon": 79.858
+      }
     },
     {
       "id": "pick-cmb-galle-face-green",
@@ -162,8 +234,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galle Face Green, Colombo",
-      "lat": 6.925,
-      "lon": 79.845
+      "lat": 6.92378,
+      "lon": 79.845,
+      "verified": {
+        "source": "overture",
+        "id": "5d5c7416-309a-4de1-96ee-2bfc6f0d9482",
+        "name": "Galle Face Green",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.925,
+        "authorLon": 79.845
+      }
     },
     {
       "id": "pick-cmb-viharamahadevi-park",
@@ -180,7 +262,8 @@
       "costCad": 0,
       "mapsQuery": "Viharamahadevi Park, Colombo",
       "lat": 6.913,
-      "lon": 79.862
+      "lon": 79.862,
+      "verified": null
     },
     {
       "id": "pick-cmb-mount-lavinia",
@@ -196,8 +279,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Lavinia Beach, Colombo",
-      "lat": 6.832,
-      "lon": 79.863
+      "lat": 6.83839,
+      "lon": 79.86298,
+      "verified": {
+        "source": "overture",
+        "id": "a82ff690-7526-4d5a-b20a-08233bc48f7d",
+        "name": "Mount Lavinia Beach.",
+        "distanceM": 711,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.832,
+        "authorLon": 79.863
+      }
     },
     {
       "id": "pick-cmb-pettah-market",
@@ -210,8 +303,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pettah Market, Colombo",
-      "lat": 6.937,
-      "lon": 79.852
+      "lat": 6.9372,
+      "lon": 79.85418,
+      "verified": {
+        "source": "overture",
+        "id": "5854502c-3d78-47d0-aec2-ac6fd3263a5b",
+        "name": "Pettah Market",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.937,
+        "authorLon": 79.852
+      }
     },
     {
       "id": "pick-cmb-dutch-hospital",
@@ -226,8 +329,18 @@
         "nightlife"
       ],
       "mapsQuery": "Dutch Hospital Shopping Precinct, Colombo",
-      "lat": 6.9338,
-      "lon": 79.8437
+      "lat": 6.93363,
+      "lon": 79.84352,
+      "verified": {
+        "source": "overture",
+        "id": "32d5ffba-5e2a-4377-9a37-5c37f37a1636",
+        "name": "Dutch Hospital Shopping Precinct",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9338,
+        "authorLon": 79.8437
+      }
     },
     {
       "id": "pick-cmb-ministry-of-crab",
@@ -240,8 +353,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Ministry of Crab, Colombo",
-      "lat": 6.9336,
-      "lon": 79.8438
+      "lat": 6.93361,
+      "lon": 79.84329,
+      "verified": {
+        "source": "overture",
+        "id": "c0e88912-1dc8-498e-802a-e32d4c4d8b91",
+        "name": "Ministry Of Crab",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9336,
+        "authorLon": 79.8438
+      }
     },
     {
       "id": "pick-cmb-pilawoos",
@@ -256,8 +379,18 @@
         "nightlife"
       ],
       "mapsQuery": "Hotel de Pilawoos, Colombo",
-      "lat": 6.902,
-      "lon": 79.853
+      "lat": 6.90194,
+      "lon": 79.85283,
+      "verified": {
+        "source": "overture",
+        "id": "ae799370-7710-49e8-8236-d78be158ca7f",
+        "name": "Pilawoos",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.902,
+        "authorLon": 79.853
+      }
     },
     {
       "id": "pick-cmb-green-cabin",
@@ -272,8 +405,18 @@
         "families"
       ],
       "mapsQuery": "Green Cabin, Colombo",
-      "lat": 6.89,
-      "lon": 79.856
+      "lat": 6.9003,
+      "lon": 79.8531,
+      "verified": {
+        "source": "overture",
+        "id": "c618b11f-ba65-477c-a5ad-5707b6bffa2d",
+        "name": "Green Cabin",
+        "distanceM": 1189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.89,
+        "authorLon": 79.856
+      }
     },
     {
       "id": "pick-cmb-gallery-cafe",
@@ -287,7 +430,8 @@
       "goodFor": [],
       "mapsQuery": "Paradise Road The Gallery Café, Colombo",
       "lat": 6.8975,
-      "lon": 79.855
+      "lon": 79.855,
+      "verified": null
     },
     {
       "id": "pick-cmb-barefoot",
@@ -302,8 +446,18 @@
         "rain"
       ],
       "mapsQuery": "Barefoot, Colombo",
-      "lat": 6.892,
-      "lon": 79.856
+      "lat": 6.89671,
+      "lon": 79.85406,
+      "verified": {
+        "source": "overture",
+        "id": "d7edadf2-ec1a-4a6c-9463-8573e9d7ffcf",
+        "name": "Barefoot Garden Cafe",
+        "distanceM": 566,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.892,
+        "authorLon": 79.856
+      }
     },
     {
       "id": "pick-cmb-arcade-independence-square",
@@ -318,8 +472,18 @@
         "families"
       ],
       "mapsQuery": "Arcade Independence Square, Colombo",
-      "lat": 6.903,
-      "lon": 79.867
+      "lat": 6.90274,
+      "lon": 79.8688,
+      "verified": {
+        "source": "overture",
+        "id": "a34f81a6-1ff6-4be3-89f7-01ea5a0d4a32",
+        "name": "Arcade Independence Square",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.903,
+        "authorLon": 79.867
+      }
     },
     {
       "id": "pick-cmb-galle-face-hotel",
@@ -334,8 +498,18 @@
         "views"
       ],
       "mapsQuery": "Galle Face Hotel, Colombo",
-      "lat": 6.921,
-      "lon": 79.846
+      "lat": 6.92058,
+      "lon": 79.84601,
+      "verified": {
+        "source": "overture",
+        "id": "d36a61b5-a4d8-48cc-9a63-b7d5833caa70",
+        "name": "Galle Face Hotel",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.921,
+        "authorLon": 79.846
+      }
     },
     {
       "id": "pick-cmb-premadasa-stadium",
@@ -349,7 +523,8 @@
       "goodFor": [],
       "mapsQuery": "R. Premadasa Stadium, Colombo",
       "lat": 6.94,
-      "lon": 79.872
+      "lon": 79.872,
+      "verified": null
     },
     {
       "id": "pick-cmb-negombo-fish-market",
@@ -363,9 +538,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Lellama Fish Market, Negombo",
-      "lat": 7.212,
-      "lon": 79.837,
-      "dayTrip": true
+      "lat": 7.20315,
+      "lon": 79.82928,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "04b3736e-000d-4891-936b-2207f7595932",
+        "name": "Lellama Fish Market",
+        "distanceM": 1302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.212,
+        "authorLon": 79.837
+      }
     },
     {
       "id": "pick-cmb-galle-fort",
@@ -381,9 +566,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Galle Fort, Colombo",
-      "lat": 6.027,
-      "lon": 80.217,
-      "dayTrip": true
+      "lat": 6.02664,
+      "lon": 80.21756,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4310bca7-7d70-4d72-9db9-06ef73b22dde",
+        "name": "Galle Fort Hotel",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.027,
+        "authorLon": 80.217
+      }
     }
   ],
   "areas": [

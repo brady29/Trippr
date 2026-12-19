@@ -19,7 +19,8 @@
       "costCad": 28,
       "mapsQuery": "Taipei 101 Observatory, Taipei",
       "lat": 25.034,
-      "lon": 121.565
+      "lon": 121.565,
+      "verified": null
     },
     {
       "id": "pick-tpe-national-palace-museum",
@@ -37,8 +38,18 @@
       ],
       "costCad": 17,
       "mapsQuery": "National Palace Museum, Taipei",
-      "lat": 25.102,
-      "lon": 121.549
+      "lat": 25.09942,
+      "lon": 121.54888,
+      "verified": {
+        "source": "overture",
+        "id": "eed3e176-a524-4dcb-9c78-a2bca4900ec5",
+        "name": "國立故宮博物院",
+        "distanceM": 287,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.102,
+        "authorLon": 121.549
+      }
     },
     {
       "id": "pick-tpe-cks-memorial-hall",
@@ -55,8 +66,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chiang Kai-shek Memorial Hall, Taipei",
-      "lat": 25.035,
-      "lon": 121.522
+      "lat": 25.0347,
+      "lon": 121.52161,
+      "verified": {
+        "source": "overture",
+        "id": "e7d89b71-41b7-45c1-87bc-433afc31df41",
+        "name": "中正紀念堂",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.035,
+        "authorLon": 121.522
+      }
     },
     {
       "id": "pick-tpe-longshan-temple",
@@ -71,8 +92,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Longshan Temple, Taipei",
-      "lat": 25.037,
-      "lon": 121.5
+      "lat": 25.03704,
+      "lon": 121.49999,
+      "verified": {
+        "source": "overture",
+        "id": "573b1dc3-d3d9-4bde-9492-d99cdbe3e57c",
+        "name": "艋舺龍山寺",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.037,
+        "authorLon": 121.5
+      }
     },
     {
       "id": "pick-tpe-baoan-temple",
@@ -88,7 +119,8 @@
       "costCad": 0,
       "mapsQuery": "Dalongdong Baoan Temple, Taipei",
       "lat": 25.073,
-      "lon": 121.515
+      "lon": 121.515,
+      "verified": null
     },
     {
       "id": "pick-tpe-dihua-street",
@@ -102,8 +134,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dihua Street, Taipei",
-      "lat": 25.057,
-      "lon": 121.51
+      "lat": 25.05877,
+      "lon": 121.5096,
+      "verified": {
+        "source": "overture",
+        "id": "f9ebb7cd-53bb-480f-8e8d-17e138b480c7",
+        "name": "Dihua Street",
+        "distanceM": 200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.057,
+        "authorLon": 121.51
+      }
     },
     {
       "id": "pick-tpe-huashan-1914",
@@ -120,8 +162,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Huashan 1914 Creative Park, Taipei",
-      "lat": 25.044,
-      "lon": 121.529
+      "lat": 25.04432,
+      "lon": 121.52872,
+      "verified": {
+        "source": "overture",
+        "id": "1f894faa-2bd9-4966-887c-f73c6df8110c",
+        "name": "華山1914文化創意產業園區",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.044,
+        "authorLon": 121.529
+      }
     },
     {
       "id": "pick-tpe-songshan-cultural-park",
@@ -138,8 +190,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Songshan Cultural and Creative Park, Taipei",
-      "lat": 25.044,
-      "lon": 121.561
+      "lat": 25.04474,
+      "lon": 121.55952,
+      "verified": {
+        "source": "overture",
+        "id": "885129a5-15af-430a-8772-229f9da4a32b",
+        "name": "Songshan Cultural and Creative Park",
+        "distanceM": 170,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.044,
+        "authorLon": 121.561
+      }
     },
     {
       "id": "pick-tpe-treasure-hill",
@@ -155,7 +217,8 @@
       "costCad": 0,
       "mapsQuery": "Treasure Hill Artist Village, Taipei",
       "lat": 25.011,
-      "lon": 121.532
+      "lon": 121.532,
+      "verified": null
     },
     {
       "id": "pick-tpe-elephant-mountain",
@@ -172,8 +235,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Elephant Mountain, Taipei",
-      "lat": 25.027,
-      "lon": 121.576
+      "lat": 25.02723,
+      "lon": 121.57648,
+      "verified": {
+        "source": "overture",
+        "id": "7977b27b-12da-478d-a214-0c13e53c8cc1",
+        "name": "象山",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.027,
+        "authorLon": 121.576
+      }
     },
     {
       "id": "pick-tpe-yangmingshan",
@@ -190,8 +263,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yangmingshan National Park, Taipei",
-      "lat": 25.167,
-      "lon": 121.547
+      "lat": 25.15579,
+      "lon": 121.54774,
+      "verified": {
+        "source": "overture",
+        "id": "9326d5ec-8db7-4b0c-81bb-6b2d8423f990",
+        "name": "陽明山國家公園",
+        "distanceM": 1249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.167,
+        "authorLon": 121.547
+      }
     },
     {
       "id": "pick-tpe-beitou-thermal-valley",
@@ -208,8 +291,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Beitou Thermal Valley, Taipei",
-      "lat": 25.137,
-      "lon": 121.509
+      "lat": 25.13795,
+      "lon": 121.51178,
+      "verified": {
+        "source": "overture",
+        "id": "27b31f51-b318-44d6-987e-460cde67d397",
+        "name": "Thermal Valley",
+        "distanceM": 299,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 25.137,
+        "authorLon": 121.509
+      }
     },
     {
       "id": "pick-tpe-maokong-gondola",
@@ -227,8 +320,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Maokong Gondola, Taipei",
-      "lat": 24.996,
-      "lon": 121.576
+      "lat": 24.99557,
+      "lon": 121.57562,
+      "verified": {
+        "source": "overture",
+        "id": "76c6a433-9f9e-49f0-8acc-6b08a37e64a6",
+        "name": "Maokong Gondola",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.996,
+        "authorLon": 121.576
+      }
     },
     {
       "id": "pick-tpe-daan-park",
@@ -245,8 +348,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Daan Forest Park, Taipei",
-      "lat": 25.03,
-      "lon": 121.536
+      "lat": 25.03105,
+      "lon": 121.53552,
+      "verified": {
+        "source": "overture",
+        "id": "9ae3b405-c58a-4fc0-925c-37e4f096b7b2",
+        "name": "大安森林公園",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.03,
+        "authorLon": 121.536
+      }
     },
     {
       "id": "pick-tpe-tamsui",
@@ -264,8 +377,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tamsui Old Street, Taipei",
-      "lat": 25.17,
-      "lon": 121.44
+      "lat": 25.1646,
+      "lon": 121.43752,
+      "verified": {
+        "source": "overture",
+        "id": "4e4a0e2e-ece6-44c0-ac00-eee568a881b1",
+        "name": "淡水老街咖啡",
+        "distanceM": 650,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.17,
+        "authorLon": 121.44
+      }
     },
     {
       "id": "pick-tpe-raohe-night-market",
@@ -283,7 +406,8 @@
       ],
       "mapsQuery": "Raohe Street Night Market, Taipei",
       "lat": 25.051,
-      "lon": 121.577
+      "lon": 121.577,
+      "verified": null
     },
     {
       "id": "pick-tpe-shilin-night-market",
@@ -300,8 +424,18 @@
         "families"
       ],
       "mapsQuery": "Shilin Night Market, Taipei",
-      "lat": 25.088,
-      "lon": 121.524
+      "lat": 25.08819,
+      "lon": 121.52422,
+      "verified": {
+        "source": "overture",
+        "id": "d8c5bdde-16d7-40ab-817d-a26a7a87ee6c",
+        "name": "Shilin Night Market",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.088,
+        "authorLon": 121.524
+      }
     },
     {
       "id": "pick-tpe-ningxia-night-market",
@@ -317,8 +451,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ningxia Night Market, Taipei",
-      "lat": 25.056,
-      "lon": 121.515
+      "lat": 25.05607,
+      "lon": 121.51533,
+      "verified": {
+        "source": "overture",
+        "id": "4b8c7530-f21d-40a4-bae3-3c8e47ca4aca",
+        "name": "寧夏夜市",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.056,
+        "authorLon": 121.515
+      }
     },
     {
       "id": "pick-tpe-yongkang-street",
@@ -332,8 +476,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Yongkang Street, Taipei",
-      "lat": 25.032,
-      "lon": 121.53
+      "lat": 25.03135,
+      "lon": 121.53016,
+      "verified": {
+        "source": "overture",
+        "id": "e28ff0ec-c409-44b6-a5d2-b03013aa940c",
+        "name": "永康街",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.032,
+        "authorLon": 121.53
+      }
     },
     {
       "id": "pick-tpe-din-tai-fung-xinyi",
@@ -350,8 +504,18 @@
         "families"
       ],
       "mapsQuery": "Din Tai Fung Xinyi Road, Taipei",
-      "lat": 25.033,
-      "lon": 121.53
+      "lat": 25.03345,
+      "lon": 121.53011,
+      "verified": {
+        "source": "overture",
+        "id": "7d77d2a9-638f-49c6-be4b-77ef93919534",
+        "name": "鼎泰豐 信義店",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.033,
+        "authorLon": 121.53
+      }
     },
     {
       "id": "pick-tpe-fu-hang-soy-milk",
@@ -365,8 +529,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fu Hang Soy Milk, Taipei",
-      "lat": 25.044,
-      "lon": 121.525
+      "lat": 25.04423,
+      "lon": 121.52484,
+      "verified": {
+        "source": "overture",
+        "id": "f011b5aa-de5e-46e0-a24f-c77adf60b8a1",
+        "name": "Fu Hang Soy Milk",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.044,
+        "authorLon": 121.525
+      }
     },
     {
       "id": "pick-tpe-ximending",
@@ -382,8 +556,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ximending, Taipei",
-      "lat": 25.042,
-      "lon": 121.507
+      "lat": 25.04287,
+      "lon": 121.50729,
+      "verified": {
+        "source": "overture",
+        "id": "eabcd32b-88fb-44f6-abea-14ad0f539029",
+        "name": "西門町a點",
+        "distanceM": 101,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 25.042,
+        "authorLon": 121.507
+      }
     },
     {
       "id": "pick-tpe-guanghua-digital-plaza",
@@ -399,8 +583,18 @@
         "rain"
       ],
       "mapsQuery": "Guanghua Digital Plaza, Taipei",
-      "lat": 25.045,
-      "lon": 121.532
+      "lat": 25.04523,
+      "lon": 121.532,
+      "verified": {
+        "source": "overture",
+        "id": "11a1a5a7-ddcc-4007-8948-bbee87b2c7b3",
+        "name": "光華數位新天地",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.045,
+        "authorLon": 121.532
+      }
     },
     {
       "id": "pick-tpe-jiufen",
@@ -417,9 +611,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jiufen Old Street, Taipei",
-      "lat": 25.11,
-      "lon": 121.845,
-      "dayTrip": true
+      "lat": 25.11004,
+      "lon": 121.84339,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a31e8df2-b74d-40b4-ad20-7b4e43dfc822",
+        "name": "九份老街｜JiuFen's Street Of Old",
+        "distanceM": 162,
+        "score": 0.811,
+        "release": "2026-12-16.0",
+        "authorLat": 25.11,
+        "authorLon": 121.845
+      }
     },
     {
       "id": "pick-tpe-shifen",
@@ -435,9 +639,19 @@
         "families"
       ],
       "mapsQuery": "Shifen Old Street and Waterfall, Taipei",
-      "lat": 25.042,
-      "lon": 121.775,
-      "dayTrip": true
+      "lat": 25.04303,
+      "lon": 121.77691,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e106673c-3742-4f24-8bf2-c3a709e34dad",
+        "name": "十分老街",
+        "distanceM": 224,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.042,
+        "authorLon": 121.775
+      }
     }
   ],
   "areas": [

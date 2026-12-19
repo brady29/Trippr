@@ -130,7 +130,6 @@
     {
       "id": "pick-mex-coyoacan",
       "title": "Coyoacán",
-      "nameLocal": "Jardín Centenario",
       "category": "historic_site",
       "summary": "Colonial village-turned-borough of plazas, churros, cafés and the coyote fountain in Jardín Centenario.",
       "durationMin": 150,
@@ -141,7 +140,7 @@
         "families"
       ],
       "costCad": 0,
-      "mapsQuery": "Coyoacán, Mexico City",
+      "mapsQuery": "Jardín Centenario, Coyoacán, Mexico City",
       "lat": 19.35,
       "lon": -99.162
     },
@@ -164,7 +163,6 @@
     {
       "id": "pick-mex-xochimilco",
       "title": "Xochimilco",
-      "nameLocal": "Embarcadero Nuevo Nativitas",
       "category": "tour",
       "summary": "Hire a painted trajinera to drift the Aztec-era canals while mariachi and food boats pull alongside.",
       "durationMin": 180,
@@ -175,7 +173,7 @@
         "families",
         "nightlife"
       ],
-      "mapsQuery": "Xochimilco, Mexico City",
+      "mapsQuery": "Embarcadero Nuevo Nativitas, Xochimilco, Mexico City",
       "lat": 19.258,
       "lon": -99.099
     },

@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Central Street, Harbin",
       "lat": 45.773,
-      "lon": 126.617
+      "lon": 126.617,
+      "verified": null
     },
     {
       "id": "pick-hrb-st-sophia",
@@ -36,8 +37,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Saint Sophia Cathedral, Harbin",
-      "lat": 45.77,
-      "lon": 126.625
+      "lat": 45.76809,
+      "lon": 126.62152,
+      "verified": {
+        "source": "overture",
+        "id": "bfdcaaf3-aa84-4d14-8b48-5d28ff17ddae",
+        "name": "Saint Sophia Cathedral, Harbin",
+        "distanceM": 343,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 45.77,
+        "authorLon": 126.625
+      }
     },
     {
       "id": "pick-hrb-stalin-park",
@@ -55,8 +66,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Stalin Park, Harbin",
-      "lat": 45.779,
-      "lon": 126.62
+      "lat": 45.77907,
+      "lon": 126.61147,
+      "verified": {
+        "source": "overture",
+        "id": "852449bb-ebe8-48a6-b577-480cd1f3e051",
+        "name": "斯大林公园",
+        "distanceM": 662,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.779,
+        "authorLon": 126.62
+      }
     },
     {
       "id": "pick-hrb-flood-control-monument",
@@ -72,7 +93,8 @@
       "costCad": 0,
       "mapsQuery": "Flood Control Monument, Harbin",
       "lat": 45.779,
-      "lon": 126.618
+      "lon": 126.618,
+      "verified": null
     },
     {
       "id": "pick-hrb-songhua-cableway",
@@ -90,7 +112,8 @@
       ],
       "mapsQuery": "Songhua River Cableway, Harbin",
       "lat": 45.781,
-      "lon": 126.623
+      "lon": 126.623,
+      "verified": null
     },
     {
       "id": "pick-hrb-binzhou-railway-bridge",
@@ -106,8 +129,18 @@
         "views"
       ],
       "mapsQuery": "Binzhou Railway Bridge, Harbin",
-      "lat": 45.778,
-      "lon": 126.628
+      "lat": 45.78423,
+      "lon": 126.62593,
+      "verified": {
+        "source": "overture",
+        "id": "5af98210-7257-4197-a76d-9e5fc1b2f11b",
+        "name": "Binzhou Railway Bridge",
+        "distanceM": 711,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.778,
+        "authorLon": 126.628
+      }
     },
     {
       "id": "pick-hrb-sun-island",
@@ -124,7 +157,8 @@
       ],
       "mapsQuery": "Sun Island, Harbin",
       "lat": 45.795,
-      "lon": 126.605
+      "lon": 126.605,
+      "verified": null
     },
     {
       "id": "pick-hrb-ice-and-snow-world",
@@ -143,7 +177,8 @@
       "costCad": 65,
       "mapsQuery": "Harbin Ice and Snow World, Harbin",
       "lat": 45.785,
-      "lon": 126.56
+      "lon": 126.56,
+      "verified": null
     },
     {
       "id": "pick-hrb-zhaolin-park",
@@ -159,8 +194,18 @@
         "families"
       ],
       "mapsQuery": "Zhaolin Park, Harbin",
-      "lat": 45.776,
-      "lon": 126.611
+      "lat": 45.77377,
+      "lon": 126.61449,
+      "verified": {
+        "source": "overture",
+        "id": "172430e0-f528-4d56-9e10-073b2305cc87",
+        "name": "Zhaolin Park",
+        "distanceM": 367,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.776,
+        "authorLon": 126.611
+      }
     },
     {
       "id": "pick-hrb-polarland",
@@ -177,8 +222,18 @@
         "rain"
       ],
       "mapsQuery": "Harbin Polarland, Harbin",
-      "lat": 45.789,
-      "lon": 126.566
+      "lat": 45.78322,
+      "lon": 126.58127,
+      "verified": {
+        "source": "overture",
+        "id": "3aa7c371-c1d9-408c-a088-86689def7a5f",
+        "name": "Harbin Polarland",
+        "distanceM": 1347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.789,
+        "authorLon": 126.566
+      }
     },
     {
       "id": "pick-hrb-siberian-tiger-park",
@@ -195,8 +250,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Siberian Tiger Park, Harbin",
-      "lat": 45.817,
-      "lon": 126.611
+      "lat": 45.81612,
+      "lon": 126.5927,
+      "verified": {
+        "source": "overture",
+        "id": "05f4d45a-7918-40e6-86e5-d760e3c0b6f9",
+        "name": "Siberian Tiger Park",
+        "distanceM": 1421,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.817,
+        "authorLon": 126.611
+      }
     },
     {
       "id": "pick-hrb-provincial-museum",
@@ -213,8 +278,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heilongjiang Provincial Museum, Harbin",
-      "lat": 45.758,
-      "lon": 126.64
+      "lat": 45.75666,
+      "lon": 126.63513,
+      "verified": {
+        "source": "overture",
+        "id": "9870bb8c-8c22-4c46-8ec8-a5c067407f62",
+        "name": "Heilongjiang Provincial Musuem",
+        "distanceM": 406,
+        "score": 0.978,
+        "release": "2026-12-16.0",
+        "authorLat": 45.758,
+        "authorLon": 126.64
+      }
     },
     {
       "id": "pick-hrb-unit-731-museum",
@@ -232,7 +307,8 @@
       "costCad": 0,
       "mapsQuery": "Unit 731 Museum, Harbin",
       "lat": 45.608,
-      "lon": 126.633
+      "lon": 126.633,
+      "verified": null
     },
     {
       "id": "pick-hrb-laodaowai",
@@ -248,7 +324,8 @@
       "costCad": 0,
       "mapsQuery": "Laodaowai Chinese Baroque Quarter, Harbin",
       "lat": 45.784,
-      "lon": 126.646
+      "lon": 126.646,
+      "verified": null
     },
     {
       "id": "pick-hrb-jile-temple",
@@ -263,8 +340,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jile Temple, Harbin",
-      "lat": 45.775,
-      "lon": 126.668
+      "lat": 45.77639,
+      "lon": 126.66499,
+      "verified": {
+        "source": "overture",
+        "id": "4370756d-d711-41bd-b50b-405c3d61d543",
+        "name": "极乐寺",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.775,
+        "authorLon": 126.668
+      }
     },
     {
       "id": "pick-hrb-grand-theatre",
@@ -281,8 +368,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Harbin Opera House, Harbin",
-      "lat": 45.807,
-      "lon": 126.58
+      "lat": 45.80744,
+      "lon": 126.57816,
+      "verified": {
+        "source": "overture",
+        "id": "b652f2ae-d700-4d26-b9dc-5569b4a78565",
+        "name": "Harbin Opera House 哈尔滨大剧院",
+        "distanceM": 150,
+        "score": 0.813,
+        "release": "2026-12-16.0",
+        "authorLat": 45.807,
+        "authorLon": 126.58
+      }
     },
     {
       "id": "pick-hrb-modern-ice-cream",
@@ -299,7 +396,8 @@
       ],
       "mapsQuery": "Modern Ice Cream, Harbin",
       "lat": 45.774,
-      "lon": 126.617
+      "lon": 126.617,
+      "verified": null
     },
     {
       "id": "pick-hrb-huamei-restaurant",
@@ -315,8 +413,18 @@
         "rain"
       ],
       "mapsQuery": "Huamei Western Restaurant, Harbin",
-      "lat": 45.775,
-      "lon": 126.617
+      "lat": 45.77116,
+      "lon": 126.61327,
+      "verified": {
+        "source": "overture",
+        "id": "9e313e3d-bda4-4387-960a-1a7b1d67bf82",
+        "name": "华梅西餐厅",
+        "distanceM": 516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.775,
+        "authorLon": 126.617
+      }
     },
     {
       "id": "pick-hrb-qiulin",
@@ -332,8 +440,18 @@
         "rain"
       ],
       "mapsQuery": "Qiulin Company, Harbin",
-      "lat": 45.76,
-      "lon": 126.643
+      "lat": 45.7566,
+      "lon": 126.64113,
+      "verified": {
+        "source": "overture",
+        "id": "d3111827-abc3-449c-97c6-122f41c9c358",
+        "name": "秋林公司",
+        "distanceM": 405,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.76,
+        "authorLon": 126.643
+      }
     }
   ],
   "areas": [

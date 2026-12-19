@@ -1,0 +1,346 @@
+{
+  "city": "CUR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cur-handelskade",
+      "title": "Handelskade",
+      "category": "landmark",
+      "summary": "The row of pastel Dutch-colonial merchant houses along Punda's waterfront, best photographed from the Otrobanda side.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Handelskade, Willemstad",
+      "lat": 12.106,
+      "lon": -68.934
+    },
+    {
+      "id": "pick-cur-queen-emma-bridge",
+      "title": "Queen Emma Bridge",
+      "nameLocal": "Koningin Emmabrug",
+      "category": "landmark",
+      "summary": "A floating pontoon footbridge across St Anna Bay that swings open for passing ships, linking Punda and Otrobanda.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Koningin Emmabrug, Willemstad",
+      "lat": 12.106,
+      "lon": -68.936
+    },
+    {
+      "id": "pick-cur-fort-amsterdam",
+      "title": "Fort Amsterdam",
+      "category": "historic_site",
+      "summary": "The 17th-century fort at the harbour mouth that is now the seat of government, with a church whose wall still holds a cannonball.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fort Amsterdam, Willemstad",
+      "lat": 12.104,
+      "lon": -68.935
+    },
+    {
+      "id": "pick-cur-mikve-israel",
+      "title": "Mikvé Israel-Emanuel Synagogue",
+      "category": "place_of_worship",
+      "summary": "The oldest synagogue in continuous use in the Americas, from 1732, with a sand-covered floor and a small Jewish history museum.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Mikvé Israel-Emanuel Synagogue, Willemstad",
+      "lat": 12.108,
+      "lon": -68.934
+    },
+    {
+      "id": "pick-cur-rif-fort",
+      "title": "Rif Fort",
+      "category": "shopping",
+      "summary": "A 19th-century coastal fort in Otrobanda turned into shops and restaurants on the ramparts, with sunset views over the bay.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Rif Fort, Willemstad",
+      "lat": 12.104,
+      "lon": -68.939
+    },
+    {
+      "id": "pick-cur-otrobanda",
+      "title": "Otrobanda",
+      "category": "historic_site",
+      "summary": "The 'other side' of the bay, a maze of old lanes, restored mansions and murals behind the waterfront, quieter than Punda.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Otrobanda, Willemstad",
+      "lat": 12.108,
+      "lon": -68.938
+    },
+    {
+      "id": "pick-cur-pietermaai",
+      "title": "Pietermaai",
+      "category": "nightlife",
+      "summary": "A restored seaside district east of Punda with bars, cafés and restaurants in old merchant houses, livelier on weekend nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pietermaai, Willemstad",
+      "lat": 12.105,
+      "lon": -68.925
+    },
+    {
+      "id": "pick-cur-plasa-bieu",
+      "title": "Plasa Bieu",
+      "nameLocal": "Marshe Bieuw",
+      "category": "street_food",
+      "summary": "The old market hall in Punda where open kitchens serve Curaçaoan lunches like goat stew and fried fish at long shared tables.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Marshe Bieuw, Willemstad",
+      "lat": 12.108,
+      "lon": -68.932
+    },
+    {
+      "id": "pick-cur-chobolobo",
+      "title": "Landhuis Chobolobo",
+      "category": "tour",
+      "summary": "The colonial country house where Blue Curaçao liqueur is distilled from laraha orange peels, with a short tour and tasting.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Landhuis Chobolobo, Willemstad",
+      "lat": 12.115,
+      "lon": -68.905
+    },
+    {
+      "id": "pick-cur-fort-nassau",
+      "title": "Fort Nassau",
+      "category": "viewpoint",
+      "summary": "An 18th-century hilltop fort above Willemstad's harbour, now a restaurant with sweeping views over the city and Schottegat.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Fort Nassau, Willemstad",
+      "lat": 12.118,
+      "lon": -68.929
+    },
+    {
+      "id": "pick-cur-mambo-beach",
+      "title": "Mambo Beach",
+      "category": "beach",
+      "summary": "A busy beach club strip with bars, loungers and a boulevard of shops and restaurants, lively day and night.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mambo Beach, Willemstad",
+      "lat": 12.083,
+      "lon": -68.896
+    },
+    {
+      "id": "pick-cur-jan-thiel",
+      "title": "Jan Thiel Beach",
+      "category": "beach",
+      "summary": "A sheltered beach near Spanish Water with calm water, beach bars and good snorkelling off the rocky edges.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jan Thiel Beach, Willemstad",
+      "lat": 12.078,
+      "lon": -68.88
+    },
+    {
+      "id": "pick-cur-blue-bay",
+      "title": "Blue Bay Beach",
+      "category": "beach",
+      "summary": "A wide beach at a golf resort west of the city with calm water and a reef wall just offshore for snorkelling.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Blue Bay Beach, Willemstad",
+      "lat": 12.135,
+      "lon": -68.984
+    },
+    {
+      "id": "pick-cur-hato-caves",
+      "title": "Hato Caves",
+      "category": "nature_spot",
+      "summary": "Limestone caves near the airport with stalactites, a waterfall and Arawak rock drawings, visited on short guided tours.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Hato Caves, Willemstad",
+      "lat": 12.188,
+      "lon": -68.957
+    },
+    {
+      "id": "pick-cur-tugboat",
+      "title": "Tugboat Wreck",
+      "category": "sport_activity",
+      "summary": "A small sunken tugboat in shallow water at Caracasbaai, covered in coral and an easy snorkel or dive from the shore.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Tugboat Beach, Caracasbaai",
+      "lat": 12.067,
+      "lon": -68.866
+    },
+    {
+      "id": "pick-cur-cas-abao",
+      "title": "Cas Abao",
+      "category": "beach",
+      "summary": "A white-sand beach with palapas and clear water on the western coast, with a dive shop and reef along the bay.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cas Abao Beach, Curaçao",
+      "dayTrip": true,
+      "lat": 12.226,
+      "lon": -69.091
+    },
+    {
+      "id": "pick-cur-kenepa-grandi",
+      "title": "Playa Kenepa Grandi",
+      "category": "beach",
+      "summary": "A small cove below cliffs with crystal water, often with turtles, considered the island's most photogenic beach.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Grote Knip, Curaçao",
+      "dayTrip": true,
+      "lat": 12.334,
+      "lon": -69.151
+    },
+    {
+      "id": "pick-cur-christoffel",
+      "title": "Christoffel National Park",
+      "nameLocal": "Christoffelpark",
+      "category": "hike",
+      "summary": "A wild park on the island's west end, with a steep climb up Mount Christoffel, the highest point, for views over the island.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Christoffelpark, Willemstad",
+      "dayTrip": true,
+      "lat": 12.335,
+      "lon": -69.12
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cur-punda",
+      "name": "Punda",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 12.106,
+      "lon": -68.934
+    },
+    {
+      "id": "area-cur-otrobanda",
+      "name": "Otrobanda",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 12.108,
+      "lon": -68.939
+    },
+    {
+      "id": "area-cur-pietermaai",
+      "name": "Pietermaai",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 12.105,
+      "lon": -68.925
+    },
+    {
+      "id": "area-cur-jan-thiel",
+      "name": "Jan Thiel",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 12.078,
+      "lon": -68.88
+    }
+  ]
+}

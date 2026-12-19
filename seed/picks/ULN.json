@@ -16,7 +16,8 @@
       "costCad": 4,
       "mapsQuery": "Gandan Monastery, Ulaanbaatar",
       "lat": 47.921,
-      "lon": 106.894
+      "lon": 106.894,
+      "verified": null
     },
     {
       "id": "pick-uln-sukhbaatar-square",
@@ -32,7 +33,8 @@
       "costCad": 0,
       "mapsQuery": "Sukhbaatar Square, Ulaanbaatar",
       "lat": 47.919,
-      "lon": 106.918
+      "lon": 106.918,
+      "verified": null
     },
     {
       "id": "pick-uln-chinggis-museum",
@@ -49,8 +51,18 @@
         "families"
       ],
       "mapsQuery": "Chinggis Khaan National Museum, Ulaanbaatar",
-      "lat": 47.923,
-      "lon": 106.922
+      "lat": 47.92262,
+      "lon": 106.91486,
+      "verified": {
+        "source": "overture",
+        "id": "66ccfc15-99a6-4294-92e1-d2ad5baae135",
+        "name": "Chinggis Khaan National Museum",
+        "distanceM": 533,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.923,
+        "authorLon": 106.922
+      }
     },
     {
       "id": "pick-uln-choijin-lama",
@@ -64,8 +76,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Choijin Lama Temple Museum, Ulaanbaatar",
-      "lat": 47.916,
-      "lon": 106.92
+      "lat": 47.91468,
+      "lon": 106.91853,
+      "verified": {
+        "source": "overture",
+        "id": "9205634a-90d8-4813-b9c7-8147f1b637e7",
+        "name": "Choijin Lama Temple Museum",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.916,
+        "authorLon": 106.92
+      }
     },
     {
       "id": "pick-uln-bogd-khan-palace",
@@ -79,8 +101,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Winter Palace of the Bogd Khan, Ulaanbaatar",
-      "lat": 47.896,
-      "lon": 106.906
+      "lat": 47.8975,
+      "lon": 106.90665,
+      "verified": {
+        "source": "overture",
+        "id": "51caf38b-fd8c-496a-b250-684e9ef47319",
+        "name": "Winter Palace of Bogd Khan",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.896,
+        "authorLon": 106.906
+      }
     },
     {
       "id": "pick-uln-zanabazar-museum",
@@ -96,8 +128,18 @@
         "rain"
       ],
       "mapsQuery": "Zanabazar Museum of Fine Arts, Ulaanbaatar",
-      "lat": 47.918,
-      "lon": 106.913
+      "lat": 47.92015,
+      "lon": 106.90923,
+      "verified": {
+        "source": "overture",
+        "id": "47fbc120-07a7-4629-bbc5-010c0cad9b43",
+        "name": "The Fine Arts Zanabazar Museum",
+        "distanceM": 369,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.918,
+        "authorLon": 106.913
+      }
     },
     {
       "id": "pick-uln-national-museum",
@@ -114,8 +156,18 @@
         "families"
       ],
       "mapsQuery": "National Museum of Mongolia, Ulaanbaatar",
-      "lat": 47.921,
-      "lon": 106.916
+      "lat": 47.92064,
+      "lon": 106.91542,
+      "verified": {
+        "source": "overture",
+        "id": "8db39d2b-006d-455e-9d85-55805c68ba13",
+        "name": "National Museum of Mongolia",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.921,
+        "authorLon": 106.916
+      }
     },
     {
       "id": "pick-uln-dinosaur-museum",
@@ -133,7 +185,8 @@
       ],
       "mapsQuery": "Central Museum of Mongolian Dinosaurs, Ulaanbaatar",
       "lat": 47.914,
-      "lon": 106.914
+      "lon": 106.914,
+      "verified": null
     },
     {
       "id": "pick-uln-opera-theatre",
@@ -149,8 +202,18 @@
         "rain"
       ],
       "mapsQuery": "State Opera and Ballet Theatre, Ulaanbaatar",
-      "lat": 47.918,
-      "lon": 106.921
+      "lat": 47.91851,
+      "lon": 106.91946,
+      "verified": {
+        "source": "overture",
+        "id": "cf41325f-d033-4e2d-807c-b97a5932ee27",
+        "name": "Улсын Дуурь Бүжгийн Эрдмийн Театр",
+        "distanceM": 128,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.918,
+        "authorLon": 106.921
+      }
     },
     {
       "id": "pick-uln-zaisan",
@@ -168,7 +231,8 @@
       "costCad": 0,
       "mapsQuery": "Zaisan Memorial, Ulaanbaatar",
       "lat": 47.885,
-      "lon": 106.917
+      "lon": 106.917,
+      "verified": null
     },
     {
       "id": "pick-uln-state-department-store",
@@ -184,8 +248,18 @@
         "rain"
       ],
       "mapsQuery": "State Department Store, Ulaanbaatar",
-      "lat": 47.916,
-      "lon": 106.905
+      "lat": 47.91679,
+      "lon": 106.90631,
+      "verified": {
+        "source": "overture",
+        "id": "cb5fcd12-16b9-456b-9b15-dc34e4b21215",
+        "name": "State Department Store",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.916,
+        "authorLon": 106.905
+      }
     },
     {
       "id": "pick-uln-narantuul",
@@ -200,7 +274,8 @@
       "goodFor": [],
       "mapsQuery": "Narantuul Market, Ulaanbaatar",
       "lat": 47.91,
-      "lon": 106.96
+      "lon": 106.96,
+      "verified": null
     },
     {
       "id": "pick-uln-mercury-market",
@@ -217,7 +292,8 @@
       ],
       "mapsQuery": "Mercury Market, Ulaanbaatar",
       "lat": 47.913,
-      "lon": 106.913
+      "lon": 106.913,
+      "verified": null
     },
     {
       "id": "pick-uln-terelj",
@@ -236,7 +312,8 @@
       "mapsQuery": "Gorkhi-Terelj National Park, Ulaanbaatar",
       "lat": 47.909,
       "lon": 107.42,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-uln-chinggis-statue",
@@ -255,7 +332,8 @@
       "mapsQuery": "Chinggis Khaan Equestrian Statue, Ulaanbaatar",
       "lat": 47.808,
       "lon": 107.53,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-uln-hustai",
@@ -273,7 +351,8 @@
       "mapsQuery": "Hustai National Park, Ulaanbaatar",
       "lat": 47.63,
       "lon": 105.88,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

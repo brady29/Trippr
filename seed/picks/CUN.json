@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Delfines, Cancún",
-      "lat": 21.059,
-      "lon": -86.78
+      "lat": 21.06146,
+      "lon": -86.77909,
+      "verified": {
+        "source": "overture",
+        "id": "ce7e677a-785f-4e64-ba34-71fcc0b1bc32",
+        "name": "Playa Delfines",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.059,
+        "authorLon": -86.78
+      }
     },
     {
       "id": "pick-cun-playa-langosta",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Langosta, Cancún",
-      "lat": 21.144,
-      "lon": -86.79
+      "lat": 21.153,
+      "lon": -86.79759,
+      "verified": {
+        "source": "overture",
+        "id": "4154eb4a-058c-48ce-a07b-b239b7532e12",
+        "name": "Playa Langosta",
+        "distanceM": 1273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.144,
+        "authorLon": -86.79
+      }
     },
     {
       "id": "pick-cun-playa-gaviota-azul",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Playa Gaviota Azul, Cancún",
-      "lat": 21.134,
-      "lon": -86.744
+      "lat": 21.13338,
+      "lon": -86.7422,
+      "verified": {
+        "source": "overture",
+        "id": "f1771f29-d9db-4d0e-b7cd-270bebdbadcc",
+        "name": "Playa Gaviota Azul",
+        "distanceM": 199,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.134,
+        "authorLon": -86.744
+      }
     },
     {
       "id": "pick-cun-museo-maya",
@@ -68,7 +98,8 @@
       "costCad": 5,
       "mapsQuery": "Museo Maya de Cancún, Cancún",
       "lat": 21.073,
-      "lon": -86.776
+      "lon": -86.776,
+      "verified": null
     },
     {
       "id": "pick-cun-el-rey",
@@ -85,8 +116,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "El Rey Archaeological Zone, Cancún",
-      "lat": 21.061,
-      "lon": -86.781
+      "lat": 21.06111,
+      "lon": -86.78175,
+      "verified": {
+        "source": "overture",
+        "id": "13855f63-6bb7-413e-9b1e-c4afc338f180",
+        "name": "zona arqueológica El Rey",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.061,
+        "authorLon": -86.781
+      }
     },
     {
       "id": "pick-cun-el-meco",
@@ -101,8 +142,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "El Meco Archaeological Zone, Cancún",
-      "lat": 21.211,
-      "lon": -86.804
+      "lat": 21.21061,
+      "lon": -86.80365,
+      "verified": {
+        "source": "overture",
+        "id": "1ff49884-9806-4d62-a6da-0913f24fda03",
+        "name": "Zona Arqueológica De El Meco",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.211,
+        "authorLon": -86.804
+      }
     },
     {
       "id": "pick-cun-isla-mujeres",
@@ -118,8 +169,18 @@
         "views"
       ],
       "mapsQuery": "Playa Norte, Isla Mujeres",
-      "lat": 21.262,
-      "lon": -86.75
+      "lat": 21.26103,
+      "lon": -86.75089,
+      "verified": {
+        "source": "overture",
+        "id": "4a0ac59d-6d6f-41ee-b97d-ba6f28d880f2",
+        "name": "Playa Norte",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.262,
+        "authorLon": -86.75
+      }
     },
     {
       "id": "pick-cun-mercado-28",
@@ -134,8 +195,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado 28, Cancún",
-      "lat": 21.163,
-      "lon": -86.829
+      "lat": 21.16129,
+      "lon": -86.83385,
+      "verified": {
+        "source": "overture",
+        "id": "a89a3d34-7b95-45d3-b57c-cf8fcaa65aff",
+        "name": "Mercado 28",
+        "distanceM": 538,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.163,
+        "authorLon": -86.829
+      }
     },
     {
       "id": "pick-cun-mercado-23",
@@ -149,7 +220,8 @@
       "goodFor": [],
       "mapsQuery": "Mercado 23, Cancún",
       "lat": 21.17,
-      "lon": -86.831
+      "lon": -86.831,
+      "verified": null
     },
     {
       "id": "pick-cun-parque-de-las-palapas",
@@ -164,8 +236,18 @@
         "families"
       ],
       "mapsQuery": "Parque de las Palapas, Cancún",
-      "lat": 21.162,
-      "lon": -86.826
+      "lat": 21.16114,
+      "lon": -86.82748,
+      "verified": {
+        "source": "overture",
+        "id": "be7132a8-a53d-4da1-bcef-d832270c7293",
+        "name": "Parque de las Palapas",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.162,
+        "authorLon": -86.826
+      }
     },
     {
       "id": "pick-cun-la-habichuela",
@@ -178,8 +260,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "La Habichuela, Cancún",
-      "lat": 21.163,
-      "lon": -86.825
+      "lat": 21.1624,
+      "lon": -86.82729,
+      "verified": {
+        "source": "overture",
+        "id": "d84d1803-ef85-47ab-bdd0-8836926bc92a",
+        "name": "La Habichuela",
+        "distanceM": 246,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.163,
+        "authorLon": -86.825
+      }
     },
     {
       "id": "pick-cun-coco-bongo",
@@ -194,8 +286,18 @@
         "nightlife"
       ],
       "mapsQuery": "Coco Bongo, Cancún",
-      "lat": 21.134,
-      "lon": -86.747
+      "lat": 21.11772,
+      "lon": -86.75694,
+      "verified": {
+        "source": "overture",
+        "id": "cbda520a-e303-4800-a113-79d04a713e42",
+        "name": "COCO BONGO",
+        "distanceM": 2084,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.134,
+        "authorLon": -86.747
+      }
     },
     {
       "id": "pick-cun-plaza-la-isla",
@@ -211,8 +313,18 @@
         "rain"
       ],
       "mapsQuery": "La Isla Cancún, Cancún",
-      "lat": 21.111,
-      "lon": -86.762
+      "lat": 21.10971,
+      "lon": -86.76292,
+      "verified": {
+        "source": "overture",
+        "id": "7ec2ef17-ebae-487b-b131-141eb255f1bc",
+        "name": "La Isla Cancun",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.111,
+        "authorLon": -86.762
+      }
     },
     {
       "id": "pick-cun-puerto-morelos-reef",
@@ -228,8 +340,18 @@
       ],
       "mapsQuery": "Puerto Morelos lighthouse, Puerto Morelos",
       "dayTrip": true,
-      "lat": 20.847,
-      "lon": -86.873
+      "lat": 20.84991,
+      "lon": -86.87422,
+      "verified": {
+        "source": "overture",
+        "id": "ad590b95-24a7-4e25-803d-98f68a548e85",
+        "name": "Puerto Morelos's Reef National Park",
+        "distanceM": 348,
+        "score": 0.98,
+        "release": "2026-12-16.0",
+        "authorLat": 20.847,
+        "authorLon": -86.873
+      }
     },
     {
       "id": "pick-cun-chichen-itza",
@@ -246,8 +368,18 @@
       "costCad": 45,
       "mapsQuery": "Chichén Itzá, Cancún",
       "dayTrip": true,
-      "lat": 20.684,
-      "lon": -88.569
+      "lat": 20.68299,
+      "lon": -88.56865,
+      "verified": {
+        "source": "overture",
+        "id": "ea00a504-9caa-44be-b027-6410cb9c2e57",
+        "name": "Chichén Itzá",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.684,
+        "authorLon": -88.569
+      }
     }
   ],
   "areas": [

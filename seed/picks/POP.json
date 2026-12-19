@@ -1,0 +1,313 @@
+{
+  "city": "POP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pop-fortaleza-san-felipe",
+      "title": "Fortaleza San Felipe",
+      "category": "historic_site",
+      "summary": "A squat 16th-century Spanish fort on the point at the end of the Malecón, with a small museum and views along the coast.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Fortaleza San Felipe, Puerto Plata",
+      "lat": 19.807,
+      "lon": -70.695
+    },
+    {
+      "id": "pick-pop-teleferico",
+      "title": "Puerto Plata Cable Car",
+      "nameLocal": "Teleférico Puerto Plata",
+      "category": "viewpoint",
+      "summary": "The only cable car in the Caribbean, rising to Pico Isabel de Torres with a botanical garden and a Christ statue at the summit.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Teleférico Puerto Plata, Puerto Plata",
+      "lat": 19.787,
+      "lon": -70.707
+    },
+    {
+      "id": "pick-pop-parque-central",
+      "title": "Parque Central",
+      "nameLocal": "Parque Independencia",
+      "category": "landmark",
+      "summary": "The town square with its white Victorian gazebo, surrounded by gingerbread houses and the art deco cathedral.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Parque Central Puerto Plata",
+      "lat": 19.797,
+      "lon": -70.694
+    },
+    {
+      "id": "pick-pop-catedral",
+      "title": "Cathedral of San Felipe Apóstol",
+      "nameLocal": "Catedral San Felipe Apóstol",
+      "category": "place_of_worship",
+      "summary": "A white art deco cathedral on the central square, rebuilt in the 1950s, with stained glass and a cool interior on hot days.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Catedral San Felipe Apóstol, Puerto Plata",
+      "lat": 19.797,
+      "lon": -70.693
+    },
+    {
+      "id": "pick-pop-calle-sombrillas",
+      "title": "Umbrella Street",
+      "nameLocal": "Calle de las Sombrillas",
+      "category": "landmark",
+      "summary": "A short pedestrian lane strung with colourful umbrellas and lined with souvenir shops, a few steps from the central square.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calle de las Sombrillas, Puerto Plata",
+      "lat": 19.798,
+      "lon": -70.694
+    },
+    {
+      "id": "pick-pop-museo-ambar",
+      "title": "Amber Museum",
+      "nameLocal": "Museo del Ámbar Dominicano",
+      "category": "museum",
+      "summary": "A Victorian mansion on Calle Duarte displaying Dominican amber with trapped insects and plants, plus a shop on the ground floor.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museo del Ámbar Dominicano, Puerto Plata",
+      "lat": 19.797,
+      "lon": -70.692
+    },
+    {
+      "id": "pick-pop-malecon",
+      "title": "Malecón",
+      "category": "viewpoint",
+      "summary": "A seafront promenade running east from the fort, with food stalls and locals gathering on the sea wall in the evening breeze.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Malecón de Puerto Plata",
+      "lat": 19.8,
+      "lon": -70.683
+    },
+    {
+      "id": "pick-pop-brugal",
+      "title": "Brugal Rum Visitor Centre",
+      "category": "tour",
+      "summary": "A short visit to the bottling plant of the Dominican Republic's best-known rum maker, ending with a tasting of the house rums.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brugal Visitor Center, Puerto Plata",
+      "lat": 19.781,
+      "lon": -70.66
+    },
+    {
+      "id": "pick-pop-playa-dorada",
+      "title": "Playa Dorada",
+      "category": "beach",
+      "summary": "A golden beach east of town lined with resorts and a golf course; public access paths lead to swimmable, gently shelving water.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Dorada, Puerto Plata",
+      "lat": 19.776,
+      "lon": -70.645
+    },
+    {
+      "id": "pick-pop-sosua-beach",
+      "title": "Sosúa Beach",
+      "nameLocal": "Playa Sosúa",
+      "category": "beach",
+      "summary": "A sheltered bay with calm water and good snorkelling off the reefs, backed by a lane of bars, stalls and seafood restaurants.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Sosúa, Puerto Plata",
+      "lat": 19.757,
+      "lon": -70.517
+    },
+    {
+      "id": "pick-pop-damajagua",
+      "title": "27 Waterfalls of Damajagua",
+      "nameLocal": "27 Charcos de Damajagua",
+      "category": "nature_spot",
+      "summary": "A river canyon of cascades where guides lead you up and then down by jumping and sliding through the pools; helmets and vests provided.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "27 Charcos de Damajagua, Puerto Plata",
+      "lat": 19.703,
+      "lon": -70.858
+    },
+    {
+      "id": "pick-pop-ocean-world",
+      "title": "Ocean World Adventure Park",
+      "category": "aquarium_zoo",
+      "summary": "A marine park at Cofresí with sea lion and dolphin shows, a shark tank and tropical bird aviaries, popular with families.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ocean World Adventure Park, Puerto Plata",
+      "lat": 19.829,
+      "lon": -70.725
+    },
+    {
+      "id": "pick-pop-cabarete",
+      "title": "Cabarete Beach",
+      "nameLocal": "Playa Cabarete",
+      "category": "beach",
+      "summary": "A wind-blown bay with a string of beachfront bars and restaurants that turns into the north coast's main nightlife after dark.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Cabarete",
+      "dayTrip": true,
+      "lat": 19.751,
+      "lon": -70.411
+    },
+    {
+      "id": "pick-pop-kite-beach",
+      "title": "Kite Beach",
+      "category": "sport_activity",
+      "summary": "One of the Caribbean's best-known kitesurfing spots, with schools along the sand giving lessons in the steady afternoon trade winds.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kite Beach, Cabarete",
+      "dayTrip": true,
+      "lat": 19.756,
+      "lon": -70.428
+    },
+    {
+      "id": "pick-pop-cayo-arena",
+      "title": "Cayo Arena",
+      "category": "tour",
+      "summary": "A tiny sandbar off Punta Rucia, reached by boat through mangroves, ringed by reefs for snorkelling in clear shallow water.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cayo Arena, Punta Rucia",
+      "dayTrip": true,
+      "lat": 19.905,
+      "lon": -71.375
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pop-centro",
+      "name": "Centro Histórico",
+      "vibes": [
+        "central",
+        "culture",
+        "budget"
+      ],
+      "lat": 19.797,
+      "lon": -70.693
+    },
+    {
+      "id": "area-pop-playa-dorada",
+      "name": "Playa Dorada",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 19.776,
+      "lon": -70.645
+    },
+    {
+      "id": "area-pop-sosua",
+      "name": "Sosúa",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 19.757,
+      "lon": -70.517
+    },
+    {
+      "id": "area-pop-cofresi",
+      "name": "Cofresí",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 19.828,
+      "lon": -70.735
+    }
+  ]
+}

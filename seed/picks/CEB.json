@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Magellan's Cross, Cebu",
-      "lat": 10.2936,
-      "lon": 123.9019
+      "lat": 10.2935,
+      "lon": 123.90195,
+      "verified": {
+        "source": "overture",
+        "id": "54ddb2b4-5a3a-40dd-8768-70f8f2f409d4",
+        "name": "Magellan's Cross",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2936,
+        "authorLon": 123.9019
+      }
     },
     {
       "id": "pick-ceb-basilica-santo-nino",
@@ -31,8 +41,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Basilica Minore del Santo Niño, Cebu",
-      "lat": 10.2944,
-      "lon": 123.902
+      "lat": 10.29828,
+      "lon": 123.89962,
+      "verified": {
+        "source": "overture",
+        "id": "ec544e0a-bac8-4554-a473-e087c77f62a4",
+        "name": "Basilica Minore del Santo Niño",
+        "distanceM": 504,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2944,
+        "authorLon": 123.902
+      }
     },
     {
       "id": "pick-ceb-fort-san-pedro",
@@ -46,8 +66,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Fort San Pedro, Cebu",
-      "lat": 10.2925,
-      "lon": 123.9055
+      "lat": 10.29251,
+      "lon": 123.90562,
+      "verified": {
+        "source": "overture",
+        "id": "9b54bd89-3af5-4e85-a505-21405f837ca5",
+        "name": "Fort San Pedro",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2925,
+        "authorLon": 123.9055
+      }
     },
     {
       "id": "pick-ceb-cebu-cathedral",
@@ -61,8 +91,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Cebu Metropolitan Cathedral, Cebu",
-      "lat": 10.2958,
-      "lon": 123.9014
+      "lat": 10.29561,
+      "lon": 123.90303,
+      "verified": {
+        "source": "overture",
+        "id": "e1080f67-71c9-42ae-995b-d3119bce571e",
+        "name": "Cebu Metropolitan Cathedral",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2958,
+        "authorLon": 123.9014
+      }
     },
     {
       "id": "pick-ceb-casa-gorordo",
@@ -78,8 +118,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Casa Gorordo Museum, Cebu",
-      "lat": 10.2988,
-      "lon": 123.9047
+      "lat": 10.29987,
+      "lon": 123.90488,
+      "verified": {
+        "source": "overture",
+        "id": "f75f47ce-304a-4bf3-93a4-113491179200",
+        "name": "Casa Gorordo Museum",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2988,
+        "authorLon": 123.9047
+      }
     },
     {
       "id": "pick-ceb-yap-sandiego",
@@ -96,7 +146,8 @@
       "costCad": 2,
       "mapsQuery": "Yap-Sandiego Ancestral House, Cebu",
       "lat": 10.2978,
-      "lon": 123.905
+      "lon": 123.905,
+      "verified": null
     },
     {
       "id": "pick-ceb-heritage-monument",
@@ -110,8 +161,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Heritage of Cebu Monument, Cebu",
-      "lat": 10.2985,
-      "lon": 123.9054
+      "lat": 10.29886,
+      "lon": 123.90358,
+      "verified": {
+        "source": "overture",
+        "id": "768297c9-bfab-4091-91a8-29e357cb60d3",
+        "name": "Heritage of Cebu Monument",
+        "distanceM": 203,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2985,
+        "authorLon": 123.9054
+      }
     },
     {
       "id": "pick-ceb-museo-sugbo",
@@ -127,8 +188,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Museo Sugbo, Cebu",
-      "lat": 10.302,
-      "lon": 123.906
+      "lat": 10.3038,
+      "lon": 123.90647,
+      "verified": {
+        "source": "overture",
+        "id": "862a7c31-c4ce-496a-a7fb-19c8efd4d002",
+        "name": "Museo Sugbo",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.302,
+        "authorLon": 123.906
+      }
     },
     {
       "id": "pick-ceb-taoist-temple",
@@ -144,8 +215,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cebu Taoist Temple, Cebu",
-      "lat": 10.3365,
-      "lon": 123.8885
+      "lat": 10.3342,
+      "lon": 123.88808,
+      "verified": {
+        "source": "overture",
+        "id": "9a902fa7-8793-4a34-a7f8-7d0996c7adff",
+        "name": "Cebu Taoist Temple",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.3365,
+        "authorLon": 123.8885
+      }
     },
     {
       "id": "pick-ceb-temple-of-leah",
@@ -161,8 +242,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Temple of Leah, Cebu",
-      "lat": 10.3705,
-      "lon": 123.8725
+      "lat": 10.36894,
+      "lon": 123.87328,
+      "verified": {
+        "source": "overture",
+        "id": "cc15217e-9655-4e75-a353-e3745ba277cd",
+        "name": "Temple of Leah",
+        "distanceM": 193,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.3705,
+        "authorLon": 123.8725
+      }
     },
     {
       "id": "pick-ceb-tops-lookout",
@@ -179,7 +270,8 @@
       "costCad": 3,
       "mapsQuery": "Tops Lookout, Cebu",
       "lat": 10.374,
-      "lon": 123.87
+      "lon": 123.87,
+      "verified": null
     },
     {
       "id": "pick-ceb-sirao-garden",
@@ -195,8 +287,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Sirao Flower Garden, Cebu",
-      "lat": 10.4005,
-      "lon": 123.8665
+      "lat": 10.40699,
+      "lon": 123.86666,
+      "verified": {
+        "source": "overture",
+        "id": "af6a4641-c064-4e8a-8cce-d19ce2e9a1fa",
+        "name": "Sirao Flower Farm",
+        "distanceM": 722,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 10.4005,
+        "authorLon": 123.8665
+      }
     },
     {
       "id": "pick-ceb-plaza-independencia",
@@ -212,8 +314,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza Independencia, Cebu",
-      "lat": 10.2935,
-      "lon": 123.9065
+      "lat": 10.29321,
+      "lon": 123.90504,
+      "verified": {
+        "source": "overture",
+        "id": "c6fa5550-8b5f-45a4-9596-c18756027359",
+        "name": "Plaza Independencia",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2935,
+        "authorLon": 123.9065
+      }
     },
     {
       "id": "pick-ceb-mactan-shrine",
@@ -228,8 +340,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mactan Shrine, Cebu",
-      "lat": 10.311,
-      "lon": 124.0155
+      "lat": 10.31059,
+      "lon": 124.01826,
+      "verified": {
+        "source": "overture",
+        "id": "01747255-7b26-43ca-a497-e807c1c51805",
+        "name": "La Vie Mactan",
+        "distanceM": 306,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 10.311,
+        "authorLon": 124.0155
+      }
     },
     {
       "id": "pick-ceb-carbon-market",
@@ -242,8 +364,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Carbon Market, Cebu",
-      "lat": 10.2925,
-      "lon": 123.8985
+      "lat": 10.29204,
+      "lon": 123.89782,
+      "verified": {
+        "source": "overture",
+        "id": "a1255878-b5fc-4b8a-b14a-1b18b9c7967f",
+        "name": "Carbon Market",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2925,
+        "authorLon": 123.8985
+      }
     },
     {
       "id": "pick-ceb-taboan-market",
@@ -256,8 +388,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Taboan Public Market, Cebu",
-      "lat": 10.294,
-      "lon": 123.892
+      "lat": 10.29556,
+      "lon": 123.89133,
+      "verified": {
+        "source": "overture",
+        "id": "55d6ab43-f95f-4832-9d3a-b444816a75e8",
+        "name": "Taboan Public Market",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.294,
+        "authorLon": 123.892
+      }
     },
     {
       "id": "pick-ceb-larsian",
@@ -273,7 +415,8 @@
       ],
       "mapsQuery": "Larsian BBQ, Cebu",
       "lat": 10.3105,
-      "lon": 123.8925
+      "lon": 123.8925,
+      "verified": null
     },
     {
       "id": "pick-ceb-sugbo-mercado",
@@ -289,8 +432,18 @@
         "families"
       ],
       "mapsQuery": "Sugbo Mercado, Cebu",
-      "lat": 10.3305,
-      "lon": 123.906
+      "lat": 10.33113,
+      "lon": 123.90876,
+      "verified": {
+        "source": "overture",
+        "id": "6d1f3a87-3aab-4f74-9429-7aa03136203b",
+        "name": "Sugbo Mercado",
+        "distanceM": 310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.3305,
+        "authorLon": 123.906
+      }
     },
     {
       "id": "pick-ceb-ayala-center",
@@ -306,8 +459,18 @@
         "families"
       ],
       "mapsQuery": "Ayala Center Cebu, Cebu",
-      "lat": 10.318,
-      "lon": 123.905
+      "lat": 10.31777,
+      "lon": 123.90495,
+      "verified": {
+        "source": "overture",
+        "id": "cadf1b11-93ad-479c-8554-444ecb9b0436",
+        "name": "ayala center cebu",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.318,
+        "authorLon": 123.905
+      }
     },
     {
       "id": "pick-ceb-sm-seaside",
@@ -323,8 +486,18 @@
         "families"
       ],
       "mapsQuery": "SM Seaside City Cebu, Cebu",
-      "lat": 10.282,
-      "lon": 123.881
+      "lat": 10.28287,
+      "lon": 123.88181,
+      "verified": {
+        "source": "overture",
+        "id": "27abc2ab-e8f0-4cab-ac4c-e28fcaf35704",
+        "name": "BDO SM Seaside City Cebu B Branch",
+        "distanceM": 131,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": 10.282,
+        "authorLon": 123.881
+      }
     },
     {
       "id": "pick-ceb-kawasan-falls",
@@ -339,9 +512,19 @@
         "families"
       ],
       "mapsQuery": "Kawasan Falls, Cebu",
-      "lat": 9.8065,
-      "lon": 123.374,
-      "dayTrip": true
+      "lat": 9.80227,
+      "lon": 123.37408,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dfd31d27-a8eb-43f6-b82c-b984ec9d07c6",
+        "name": "Kawasan Falls",
+        "distanceM": 470,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.8065,
+        "authorLon": 123.374
+      }
     },
     {
       "id": "pick-ceb-moalboal",
@@ -356,9 +539,19 @@
         "families"
       ],
       "mapsQuery": "Panagsama Beach, Moalboal",
-      "lat": 9.945,
-      "lon": 123.37,
-      "dayTrip": true
+      "lat": 9.9478,
+      "lon": 123.36572,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "818647a0-8dd3-4290-923a-82778a10fa66",
+        "name": "Panagsama Beach",
+        "distanceM": 562,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.945,
+        "authorLon": 123.37
+      }
     }
   ],
   "areas": [

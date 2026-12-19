@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Broken Bridge and Bai Causeway, Hangzhou",
-      "lat": 30.258,
-      "lon": 120.152
+      "lat": 30.25688,
+      "lon": 120.1426,
+      "verified": {
+        "source": "overture",
+        "id": "791421ba-4ab5-45c8-b29f-6bb9d22b71f8",
+        "name": "断桥残雪",
+        "distanceM": 911,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.258,
+        "authorLon": 120.152
+      }
     },
     {
       "id": "pick-hgh-su-causeway",
@@ -37,8 +47,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Su Causeway, Hangzhou",
-      "lat": 30.245,
-      "lon": 120.14
+      "lat": 30.23908,
+      "lon": 120.13553,
+      "verified": {
+        "source": "overture",
+        "id": "e520281f-c20a-4aa8-a9f5-adc15b12cdd8",
+        "name": "Su Causeway",
+        "distanceM": 786,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.245,
+        "authorLon": 120.14
+      }
     },
     {
       "id": "pick-hgh-three-pools",
@@ -57,7 +77,8 @@
       "costCad": 11,
       "mapsQuery": "Three Pools Mirroring the Moon, Hangzhou",
       "lat": 30.238,
-      "lon": 120.144
+      "lon": 120.144,
+      "verified": null
     },
     {
       "id": "pick-hgh-lingyin-temple",
@@ -75,7 +96,8 @@
       "costCad": 14,
       "mapsQuery": "Lingyin Temple, Hangzhou",
       "lat": 30.242,
-      "lon": 120.101
+      "lon": 120.101,
+      "verified": null
     },
     {
       "id": "pick-hgh-leifeng-pagoda",
@@ -93,8 +115,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Leifeng Pagoda, Hangzhou",
-      "lat": 30.231,
-      "lon": 120.149
+      "lat": 30.2332,
+      "lon": 120.14477,
+      "verified": {
+        "source": "overture",
+        "id": "b7a106c9-b8ed-4239-b066-92d0b392d558",
+        "name": "Leifeng Pagoda",
+        "distanceM": 474,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.231,
+        "authorLon": 120.149
+      }
     },
     {
       "id": "pick-hgh-yue-fei-temple",
@@ -110,7 +142,8 @@
       "costCad": 5,
       "mapsQuery": "Yue Fei Temple, Hangzhou",
       "lat": 30.26,
-      "lon": 120.139
+      "lon": 120.139,
+      "verified": null
     },
     {
       "id": "pick-hgh-zhejiang-museum-gushan",
@@ -127,8 +160,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zhejiang Provincial Museum (Gushan), Hangzhou",
-      "lat": 30.255,
-      "lon": 120.145
+      "lat": 30.25333,
+      "lon": 120.13861,
+      "verified": {
+        "source": "overture",
+        "id": "5cbaec77-5818-4643-9009-774fa71a87fd",
+        "name": "Zhejiang Provincial Museum",
+        "distanceM": 641,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 30.255,
+        "authorLon": 120.145
+      }
     },
     {
       "id": "pick-hgh-xiling-seal-society",
@@ -145,8 +188,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Xiling Seal Art Society, Hangzhou",
-      "lat": 30.257,
-      "lon": 120.142
+      "lat": 30.25272,
+      "lon": 120.13555,
+      "verified": {
+        "source": "overture",
+        "id": "57849542-a36e-4aaf-b348-63d7d633d442",
+        "name": "西泠印社",
+        "distanceM": 781,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.257,
+        "authorLon": 120.142
+      }
     },
     {
       "id": "pick-hgh-tea-museum",
@@ -164,8 +217,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "China National Tea Museum, Hangzhou",
-      "lat": 30.235,
-      "lon": 120.128
+      "lat": 30.23472,
+      "lon": 120.11555,
+      "verified": {
+        "source": "overture",
+        "id": "f3a0158b-00ee-41de-ab16-86231fb60d5c",
+        "name": "China National Tea Museum",
+        "distanceM": 1196,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.235,
+        "authorLon": 120.128
+      }
     },
     {
       "id": "pick-hgh-longjing-village",
@@ -181,8 +244,18 @@
         "views"
       ],
       "mapsQuery": "Longjing Village, Hangzhou",
-      "lat": 30.226,
-      "lon": 120.123
+      "lat": 30.22208,
+      "lon": 120.10468,
+      "verified": {
+        "source": "overture",
+        "id": "f261a444-4b67-4146-8520-b57520bd0fb8",
+        "name": "龙井村",
+        "distanceM": 1813,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.226,
+        "authorLon": 120.123
+      }
     },
     {
       "id": "pick-hgh-nine-creeks",
@@ -197,8 +270,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nine Creeks in Misty Forest, Hangzhou",
-      "lat": 30.205,
-      "lon": 120.118
+      "lat": 30.20501,
+      "lon": 120.10847,
+      "verified": {
+        "source": "overture",
+        "id": "304c60d1-c77e-47bc-815a-3921b686ab7a",
+        "name": "九溪烟树",
+        "distanceM": 916,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.205,
+        "authorLon": 120.118
+      }
     },
     {
       "id": "pick-hgh-liuhe-pagoda",
@@ -215,8 +298,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Liuhe Pagoda, Hangzhou",
-      "lat": 30.2,
-      "lon": 120.13
+      "lat": 30.19833,
+      "lon": 120.12733,
+      "verified": {
+        "source": "overture",
+        "id": "c765fe90-a680-4d2b-bded-f675e14bdca6",
+        "name": "Liuhe Pagoda",
+        "distanceM": 316,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.2,
+        "authorLon": 120.13
+      }
     },
     {
       "id": "pick-hgh-xixi-wetland",
@@ -234,8 +327,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Xixi National Wetland Park, Hangzhou",
-      "lat": 30.27,
-      "lon": 120.07
+      "lat": 30.2706,
+      "lon": 120.062,
+      "verified": {
+        "source": "overture",
+        "id": "87ed3e82-0e75-4a1b-abc1-34efd5177afc",
+        "name": "Xixi National Wetland Park",
+        "distanceM": 771,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.27,
+        "authorLon": 120.07
+      }
     },
     {
       "id": "pick-hgh-gongchen-bridge",
@@ -250,8 +353,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Gongchen Bridge, Hangzhou",
-      "lat": 30.318,
-      "lon": 120.141
+      "lat": 30.32047,
+      "lon": 120.13472,
+      "verified": {
+        "source": "overture",
+        "id": "0091513e-f22e-4762-8a30-32aeba6394dd",
+        "name": "拱宸桥",
+        "distanceM": 662,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.318,
+        "authorLon": 120.141
+      }
     },
     {
       "id": "pick-hgh-hefang-street",
@@ -268,7 +381,8 @@
       ],
       "mapsQuery": "Hefang Street, Hangzhou",
       "lat": 30.243,
-      "lon": 120.167
+      "lon": 120.167,
+      "verified": null
     },
     {
       "id": "pick-hgh-hu-qing-yu-tang",
@@ -286,7 +400,8 @@
       "costCad": 4,
       "mapsQuery": "Hu Qing Yu Tang, Hangzhou",
       "lat": 30.244,
-      "lon": 120.17
+      "lon": 120.17,
+      "verified": null
     },
     {
       "id": "pick-hgh-gaoyin-street",
@@ -303,7 +418,8 @@
       ],
       "mapsQuery": "Gaoyin Street, Hangzhou",
       "lat": 30.244,
-      "lon": 120.168
+      "lon": 120.168,
+      "verified": null
     },
     {
       "id": "pick-hgh-louwailou",
@@ -321,7 +437,8 @@
       ],
       "mapsQuery": "Louwailou, Hangzhou",
       "lat": 30.255,
-      "lon": 120.143
+      "lon": 120.143,
+      "verified": null
     },
     {
       "id": "pick-hgh-zhiweiguan",
@@ -338,8 +455,18 @@
         "families"
       ],
       "mapsQuery": "Zhiweiguan, Hangzhou",
-      "lat": 30.251,
-      "lon": 120.166
+      "lat": 30.25499,
+      "lon": 120.15862,
+      "verified": {
+        "source": "overture",
+        "id": "16b748d7-060a-4eb6-908b-7ec8056f1768",
+        "name": "知味观",
+        "distanceM": 836,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.251,
+        "authorLon": 120.166
+      }
     },
     {
       "id": "pick-hgh-hubin",
@@ -356,7 +483,8 @@
       ],
       "mapsQuery": "Hubin Pedestrian Street, Hangzhou",
       "lat": 30.257,
-      "lon": 120.163
+      "lon": 120.163,
+      "verified": null
     },
     {
       "id": "pick-hgh-nanshan-road",
@@ -373,7 +501,8 @@
       ],
       "mapsQuery": "Nanshan Road, Hangzhou",
       "lat": 30.245,
-      "lon": 120.16
+      "lon": 120.16,
+      "verified": null
     },
     {
       "id": "pick-hgh-songcheng",
@@ -389,8 +518,18 @@
         "families"
       ],
       "mapsQuery": "Songcheng, Hangzhou",
-      "lat": 30.165,
-      "lon": 120.098
+      "lat": 30.1727,
+      "lon": 120.09338,
+      "verified": {
+        "source": "overture",
+        "id": "fd7ee9f1-d772-421f-9fee-6072e9c753b3",
+        "name": "Songcheng Park",
+        "distanceM": 964,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.165,
+        "authorLon": 120.098
+      }
     },
     {
       "id": "pick-hgh-wuzhen",
@@ -407,8 +546,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Wuzhen, Hangzhou",
-      "lat": 30.745,
-      "lon": 120.49
+      "lat": 30.75042,
+      "lon": 120.48485,
+      "verified": {
+        "source": "overture",
+        "id": "6b329a69-52bf-4814-872e-b4b73c23a4bc",
+        "name": "Wuzhen 烏鎮",
+        "distanceM": 778,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 30.745,
+        "authorLon": 120.49
+      }
     },
     {
       "id": "pick-hgh-qiandao-lake",
@@ -426,8 +575,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Qiandao Lake, Hangzhou",
-      "lat": 29.605,
-      "lon": 119.04
+      "lat": 29.60916,
+      "lon": 118.99,
+      "verified": {
+        "source": "overture",
+        "id": "37af44ab-dbf5-4f86-b1a2-bbb9039e20cf",
+        "name": "千岛湖",
+        "distanceM": 4856,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.605,
+        "authorLon": 119.04
+      }
     }
   ],
   "areas": [

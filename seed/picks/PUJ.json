@@ -1,0 +1,306 @@
+{
+  "city": "PUJ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-puj-bavaro-beach",
+      "title": "Bávaro Beach",
+      "nameLocal": "Playa Bávaro",
+      "category": "beach",
+      "summary": "A long run of white sand backed by palms and resorts; walk it north or south for miles and stop at the beach bars between hotels.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Bávaro, Punta Cana",
+      "lat": 18.688,
+      "lon": -68.432
+    },
+    {
+      "id": "pick-puj-los-corales",
+      "title": "Los Corales Beach",
+      "nameLocal": "Playa Los Corales",
+      "category": "beach",
+      "summary": "The public stretch of Bávaro beach by El Cortecito and Los Corales, with independent bars, restaurants and boat trips leaving from the sand.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Los Corales, Punta Cana",
+      "lat": 18.682,
+      "lon": -68.418
+    },
+    {
+      "id": "pick-puj-arena-gorda",
+      "title": "Arena Gorda Beach",
+      "nameLocal": "Playa Arena Gorda",
+      "category": "beach",
+      "summary": "A quieter, wide beach north of Bávaro with rougher surf and long walks; mostly resort frontage but open to walkers along the shore.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Playa Arena Gorda, Punta Cana",
+      "lat": 18.73,
+      "lon": -68.468
+    },
+    {
+      "id": "pick-puj-juanillo",
+      "title": "Juanillo Beach",
+      "nameLocal": "Playa Juanillo",
+      "category": "beach",
+      "summary": "A calm, palm-fringed beach inside Cap Cana with clear shallow water and a few beach restaurants; good for a quieter swim.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Juanillo, Punta Cana",
+      "lat": 18.469,
+      "lon": -68.398
+    },
+    {
+      "id": "pick-puj-macao",
+      "title": "Macao Beach",
+      "nameLocal": "Playa Macao",
+      "category": "beach",
+      "summary": "One of the few undeveloped public beaches on this coast, with surf schools and fish shacks; a short ride north of Bávaro.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Playa Macao, Punta Cana",
+      "dayTrip": true,
+      "lat": 18.763,
+      "lon": -68.549
+    },
+    {
+      "id": "pick-puj-indigenous-eyes",
+      "title": "Indigenous Eyes Ecological Reserve",
+      "nameLocal": "Reserva Ecológica Ojos Indígenas",
+      "category": "nature_spot",
+      "summary": "A forest reserve with a dozen freshwater lagoons fed by springs; swim in the clearest one and walk the shaded trail loop.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Reserva Ecológica Ojos Indígenas, Punta Cana",
+      "lat": 18.523,
+      "lon": -68.373
+    },
+    {
+      "id": "pick-puj-hoyo-azul",
+      "title": "Hoyo Azul",
+      "category": "nature_spot",
+      "summary": "A turquoise cenote at the foot of a limestone cliff in Scape Park, reached by a forest trail; arrive early before tour groups.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hoyo Azul, Scape Park, Cap Cana",
+      "lat": 18.502,
+      "lon": -68.38
+    },
+    {
+      "id": "pick-puj-saona",
+      "title": "Saona Island",
+      "nameLocal": "Isla Saona",
+      "category": "tour",
+      "summary": "A catamaran or speedboat day to a protected island off Bayahibe, with a stop at the shallow natural pool full of starfish.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Isla Saona, Dominican Republic",
+      "dayTrip": true,
+      "lat": 18.16,
+      "lon": -68.7
+    },
+    {
+      "id": "pick-puj-altos-de-chavon",
+      "title": "Altos de Chavón",
+      "category": "landmark",
+      "summary": "A replica 16th-century Mediterranean village above the Chavón river in La Romana, with a stone amphitheatre, church and craft shops.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Altos de Chavón, La Romana",
+      "dayTrip": true,
+      "lat": 18.42,
+      "lon": -68.96
+    },
+    {
+      "id": "pick-puj-basilica-higuey",
+      "title": "Basilica of Our Lady of Altagracia",
+      "nameLocal": "Basílica Catedral Nuestra Señora de la Altagracia",
+      "category": "place_of_worship",
+      "summary": "A soaring 1970s concrete basilica in Higüey, the country's main pilgrimage site, with a sculpted bronze door and a vast interior.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basílica Catedral Nuestra Señora de la Altagracia, Punta Cana",
+      "dayTrip": true,
+      "lat": 18.616,
+      "lon": -68.712
+    },
+    {
+      "id": "pick-puj-playa-blanca",
+      "title": "Playa Blanca",
+      "category": "restaurant",
+      "summary": "A beach restaurant at the Puntacana Resort with tables in the sand and seafood on a quiet cove by the reserve.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Playa Blanca Restaurant, Punta Cana",
+      "lat": 18.519,
+      "lon": -68.369
+    },
+    {
+      "id": "pick-puj-huracan-cafe",
+      "title": "Huracán Café",
+      "category": "bar",
+      "summary": "A rustic beach bar and restaurant on Los Corales beach, with hammocks, cocktails and fresh fish at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Huracán Café, Punta Cana",
+      "lat": 18.68,
+      "lon": -68.416
+    },
+    {
+      "id": "pick-puj-coco-bongo",
+      "title": "Coco Bongo",
+      "category": "nightlife",
+      "summary": "A show nightclub at Downtown Punta Cana mixing acrobatics, tribute acts and a dance floor; book ahead for the busier nights.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Coco Bongo Punta Cana",
+      "lat": 18.68,
+      "lon": -68.41
+    },
+    {
+      "id": "pick-puj-palma-real",
+      "title": "Palma Real Shopping Village",
+      "category": "shopping",
+      "summary": "An open-air shopping centre in Bávaro with shaded walkways, a supermarket, souvenir and cigar shops, and restaurants for a resort break.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Palma Real Shopping Village, Punta Cana",
+      "lat": 18.69,
+      "lon": -68.445
+    },
+    {
+      "id": "pick-puj-punta-espada",
+      "title": "Punta Espada Golf Club",
+      "category": "sport_activity",
+      "summary": "A Jack Nicklaus course in Cap Cana with eight holes played along cliffs over the Caribbean, regularly ranked top in the region.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Punta Espada Golf Club, Punta Cana",
+      "lat": 18.453,
+      "lon": -68.375
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-puj-bavaro",
+      "name": "Bávaro",
+      "vibes": [
+        "central",
+        "beach",
+        "food"
+      ],
+      "lat": 18.685,
+      "lon": -68.44
+    },
+    {
+      "id": "area-puj-los-corales",
+      "name": "Los Corales and El Cortecito",
+      "vibes": [
+        "food",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 18.681,
+      "lon": -68.418
+    },
+    {
+      "id": "area-puj-cap-cana",
+      "name": "Cap Cana",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": 18.465,
+      "lon": -68.39
+    },
+    {
+      "id": "area-puj-puntacana-village",
+      "name": "Puntacana Village",
+      "vibes": [
+        "transit",
+        "quiet"
+      ],
+      "lat": 18.566,
+      "lon": -68.382
+    }
+  ]
+}

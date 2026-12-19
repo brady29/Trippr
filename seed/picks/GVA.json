@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jet d'Eau, Geneva",
-      "lat": 46.207,
-      "lon": 6.156
+      "lat": 46.20518,
+      "lon": 6.16049,
+      "verified": {
+        "source": "overture",
+        "id": "c918182b-c807-4a19-b918-86b17cbd5a46",
+        "name": "Café Le Jet d'Eau",
+        "distanceM": 400,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.207,
+        "authorLon": 6.156
+      }
     },
     {
       "id": "pick-gva-st-pierre",
@@ -35,8 +45,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "St. Pierre Cathedral, Geneva",
-      "lat": 46.201,
-      "lon": 6.149
+      "lat": 46.20118,
+      "lon": 6.1482,
+      "verified": {
+        "source": "overture",
+        "id": "d2b95e70-8a4c-4f3d-94b2-966c7e9b19c4",
+        "name": "Cathédrale Saint-Pierre",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.201,
+        "authorLon": 6.149
+      }
     },
     {
       "id": "pick-gva-bourg-de-four",
@@ -52,7 +72,8 @@
       "costCad": 0,
       "mapsQuery": "Place du Bourg-de-Four, Geneva",
       "lat": 46.201,
-      "lon": 6.149
+      "lon": 6.149,
+      "verified": null
     },
     {
       "id": "pick-gva-reformation-wall",
@@ -67,8 +88,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Reformation Wall, Geneva",
-      "lat": 46.2,
-      "lon": 6.146
+      "lat": 46.20022,
+      "lon": 6.14586,
+      "verified": {
+        "source": "overture",
+        "id": "700c3c82-7ddc-43ee-9312-dbdbb0a95fa9",
+        "name": "Mur des Réformateurs",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.2,
+        "authorLon": 6.146
+      }
     },
     {
       "id": "pick-gva-palais-des-nations",
@@ -85,8 +116,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Palais des Nations, Geneva",
-      "lat": 46.227,
-      "lon": 6.14
+      "lat": 46.22666,
+      "lon": 6.14023,
+      "verified": {
+        "source": "overture",
+        "id": "e0ae2f56-50f2-468a-92da-4ed67ad32738",
+        "name": "Palais des Nations",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.227,
+        "authorLon": 6.14
+      }
     },
     {
       "id": "pick-gva-red-cross-museum",
@@ -103,8 +144,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "International Red Cross and Red Crescent Museum, Geneva",
-      "lat": 46.228,
-      "lon": 6.138
+      "lat": 46.22728,
+      "lon": 6.13691,
+      "verified": {
+        "source": "overture",
+        "id": "c971f82d-3d22-43c1-878e-504750c12ff4",
+        "name": "Musée international de la Croix-Rouge et du Croissant-Rouge",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.228,
+        "authorLon": 6.138
+      }
     },
     {
       "id": "pick-gva-patek-philippe-museum",
@@ -121,8 +172,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Patek Philippe Museum, Geneva",
-      "lat": 46.196,
-      "lon": 6.14
+      "lat": 46.19835,
+      "lon": 6.13823,
+      "verified": {
+        "source": "overture",
+        "id": "adca5c42-cadd-4b25-a8d7-94f1b66ce3c0",
+        "name": "Patek Philippe Museum",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.196,
+        "authorLon": 6.14
+      }
     },
     {
       "id": "pick-gva-mah",
@@ -139,8 +200,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museum of Art and History, Geneva",
-      "lat": 46.199,
-      "lon": 6.152
+      "lat": 46.19931,
+      "lon": 6.15159,
+      "verified": {
+        "source": "overture",
+        "id": "2f4fee36-2f24-4dfe-ab37-864966faea36",
+        "name": "Musée d'Art et d'Histoire",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.199,
+        "authorLon": 6.152
+      }
     },
     {
       "id": "pick-gva-cern-science-gateway",
@@ -158,8 +229,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "CERN Science Gateway, Geneva",
-      "lat": 46.234,
-      "lon": 6.055
+      "lat": 46.23347,
+      "lon": 6.05671,
+      "verified": {
+        "source": "overture",
+        "id": "ea4a1fd8-95ff-4009-9939-9f2afd0061cd",
+        "name": "Science Gateway",
+        "distanceM": 144,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 46.234,
+        "authorLon": 6.055
+      }
     },
     {
       "id": "pick-gva-jardin-anglais",
@@ -176,8 +257,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "English Garden and Flower Clock, Geneva",
-      "lat": 46.204,
-      "lon": 6.152
+      "lat": 46.20407,
+      "lon": 6.15191,
+      "verified": {
+        "source": "overture",
+        "id": "2df8cab6-b828-4e98-86fd-acecc5ea3332",
+        "name": "Jardin Anglais",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.204,
+        "authorLon": 6.152
+      }
     },
     {
       "id": "pick-gva-parc-la-grange",
@@ -195,8 +286,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parc La Grange, Geneva",
-      "lat": 46.207,
-      "lon": 6.165
+      "lat": 46.20612,
+      "lon": 6.16702,
+      "verified": {
+        "source": "overture",
+        "id": "39563506-c436-4680-af66-0920b841bcd4",
+        "name": "Parc La Grange",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.207,
+        "authorLon": 6.165
+      }
     },
     {
       "id": "pick-gva-botanical-garden",
@@ -213,8 +314,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Geneva Botanical Garden, Geneva",
-      "lat": 46.226,
-      "lon": 6.147
+      "lat": 46.22756,
+      "lon": 6.14693,
+      "verified": {
+        "source": "overture",
+        "id": "bf71b552-4c7c-44e5-a8b9-7dfe6695e580",
+        "name": "Conservatoire et Jardin Botaniques de Genève",
+        "distanceM": 174,
+        "score": 0.912,
+        "release": "2026-12-16.0",
+        "authorLat": 46.226,
+        "authorLon": 6.147
+      }
     },
     {
       "id": "pick-gva-bains-des-paquis",
@@ -231,8 +342,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bains des Pâquis, Geneva",
-      "lat": 46.211,
-      "lon": 6.153
+      "lat": 46.21038,
+      "lon": 6.15419,
+      "verified": {
+        "source": "overture",
+        "id": "a3a708f1-66e5-49cd-a2b2-39aecd5b844d",
+        "name": "Bains des Pâquis",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.211,
+        "authorLon": 6.153
+      }
     },
     {
       "id": "pick-gva-saleve",
@@ -250,7 +371,8 @@
       "costCad": 25,
       "mapsQuery": "Salève Cable Car, Geneva",
       "lat": 46.18,
-      "lon": 6.214
+      "lon": 6.214,
+      "verified": null
     },
     {
       "id": "pick-gva-carouge",
@@ -265,8 +387,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Carouge, Geneva",
-      "lat": 46.183,
-      "lon": 6.139
+      "lat": 46.18181,
+      "lon": 6.13827,
+      "verified": {
+        "source": "overture",
+        "id": "425aac4d-c10a-4ef1-8472-c57fd9eb8a98",
+        "name": "Carouge",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.183,
+        "authorLon": 6.139
+      }
     },
     {
       "id": "pick-gva-plainpalais-flea-market",
@@ -280,8 +412,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Plainpalais Flea Market, Geneva",
-      "lat": 46.198,
-      "lon": 6.142
+      "lat": 46.19718,
+      "lon": 6.14173,
+      "verified": {
+        "source": "overture",
+        "id": "1ab7f79e-f431-4154-9cde-04b078094129",
+        "name": "Marché de Plainpalais",
+        "distanceM": 93,
+        "score": 0.81,
+        "release": "2026-12-16.0",
+        "authorLat": 46.198,
+        "authorLon": 6.142
+      }
     },
     {
       "id": "pick-gva-halle-de-rive",
@@ -297,8 +439,18 @@
         "rain"
       ],
       "mapsQuery": "Halle de Rive, Geneva",
-      "lat": 46.202,
-      "lon": 6.153
+      "lat": 46.20207,
+      "lon": 6.15469,
+      "verified": {
+        "source": "overture",
+        "id": "caba7fa2-d4f1-4e32-b7ef-67fbd5d5b1f9",
+        "name": "Halle de Rive",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.202,
+        "authorLon": 6.153
+      }
     },
     {
       "id": "pick-gva-cafe-du-soleil",
@@ -314,8 +466,18 @@
         "rain"
       ],
       "mapsQuery": "Café du Soleil, Geneva",
-      "lat": 46.222,
-      "lon": 6.131
+      "lat": 46.22316,
+      "lon": 6.12776,
+      "verified": {
+        "source": "overture",
+        "id": "f5907c22-8948-4b36-a967-9d5827a864b0",
+        "name": "Café du Soleil",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.222,
+        "authorLon": 6.131
+      }
     },
     {
       "id": "pick-gva-chillon",
@@ -335,7 +497,8 @@
       "mapsQuery": "Château de Chillon, Veytaux",
       "dayTrip": true,
       "lat": 46.414,
-      "lon": 6.927
+      "lon": 6.927,
+      "verified": null
     },
     {
       "id": "pick-gva-annecy",
@@ -353,8 +516,18 @@
       "costCad": 0,
       "mapsQuery": "Annecy Old Town, Annecy",
       "dayTrip": true,
-      "lat": 45.899,
-      "lon": 6.129
+      "lat": 45.89843,
+      "lon": 6.12778,
+      "verified": {
+        "source": "overture",
+        "id": "1a001c22-0b95-4cb1-a013-c88a59dffae0",
+        "name": "Annecy Old Town",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.899,
+        "authorLon": 6.129
+      }
     }
   ],
   "areas": [

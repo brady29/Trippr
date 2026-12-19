@@ -1,0 +1,339 @@
+{
+  "city": "NAS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nas-queens-staircase",
+      "title": "Queen's Staircase",
+      "category": "historic_site",
+      "summary": "Sixty-six steps cut into limestone by enslaved people in the 1790s, climbing through a cool gorge to Fort Fincastle on the ridge.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Queen's Staircase, Nassau",
+      "lat": 25.075,
+      "lon": -77.338
+    },
+    {
+      "id": "pick-nas-fort-charlotte",
+      "title": "Fort Charlotte",
+      "category": "historic_site",
+      "summary": "The largest fort on the island, built by Lord Dunmore in the 1780s, with dungeons, moat and views over the harbour mouth.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Fort Charlotte, Nassau",
+      "lat": 25.077,
+      "lon": -77.356
+    },
+    {
+      "id": "pick-nas-national-art-gallery",
+      "title": "National Art Gallery of the Bahamas",
+      "category": "gallery",
+      "summary": "A gallery in the restored Villa Doyle showing Bahamian art from Amos Ferguson's folk paintings to contemporary installations.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "National Art Gallery of the Bahamas, Nassau",
+      "lat": 25.076,
+      "lon": -77.344
+    },
+    {
+      "id": "pick-nas-parliament-square",
+      "title": "Parliament Square",
+      "category": "landmark",
+      "summary": "A cluster of pink colonial government buildings on Bay Street, with a statue of a seated Queen Victoria in front.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Parliament Square, Nassau",
+      "lat": 25.078,
+      "lon": -77.341
+    },
+    {
+      "id": "pick-nas-christ-church",
+      "title": "Christ Church Cathedral",
+      "category": "place_of_worship",
+      "summary": "The Anglican cathedral of the Bahamas, a stone 1840s church on George Street a block from the waterfront.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Christ Church Cathedral, Nassau",
+      "lat": 25.077,
+      "lon": -77.345
+    },
+    {
+      "id": "pick-nas-clifton-heritage",
+      "title": "Clifton Heritage National Park",
+      "category": "park_garden",
+      "summary": "Plantation ruins, a Lucayan site and the underwater sculpture garden on the island's western tip, with snorkelling off the beach.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Clifton Heritage National Park, Nassau",
+      "lat": 25.002,
+      "lon": -77.549
+    },
+    {
+      "id": "pick-nas-ardastra",
+      "title": "Ardastra Gardens",
+      "nameLocal": "Ardastra Gardens, Zoo and Conservation Centre",
+      "category": "aquarium_zoo",
+      "summary": "A small zoo and garden known for its marching flamingos, the national bird, with lemurs and parrots among the tropical plantings.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Ardastra Gardens, Zoo and Conservation Centre, Nassau",
+      "lat": 25.075,
+      "lon": -77.36
+    },
+    {
+      "id": "pick-nas-junkanoo-beach",
+      "title": "Junkanoo Beach",
+      "category": "beach",
+      "summary": "The closest beach to the cruise port and downtown, with bright beach bars and conch stands; handy for a swim between sights.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Junkanoo Beach, Nassau",
+      "lat": 25.079,
+      "lon": -77.351
+    },
+    {
+      "id": "pick-nas-cable-beach",
+      "title": "Cable Beach",
+      "category": "beach",
+      "summary": "A long curve of white sand west of town fronting Baha Mar and other resorts, with calm water and watersports rentals.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cable Beach, Nassau",
+      "lat": 25.077,
+      "lon": -77.411
+    },
+    {
+      "id": "pick-nas-cabbage-beach",
+      "title": "Cabbage Beach",
+      "category": "beach",
+      "summary": "A long, powdery beach on Paradise Island's north shore beside Atlantis; walk east for space away from the resort crowd.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cabbage Beach, Nassau",
+      "lat": 25.088,
+      "lon": -77.318
+    },
+    {
+      "id": "pick-nas-exuma-pigs",
+      "title": "Exuma Swimming Pigs",
+      "category": "tour",
+      "summary": "A boat or seaplane day to Big Major Cay in the Exumas where pigs paddle out to visitors, usually with sandbar and reef stops.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Big Major Cay, Exuma",
+      "dayTrip": true,
+      "lat": 24.184,
+      "lon": -76.46
+    },
+    {
+      "id": "pick-nas-fish-fry",
+      "title": "Arawak Cay Fish Fry",
+      "category": "street_food",
+      "summary": "A row of colourful shacks west of downtown serving conch salad, cracked conch and fried snapper, lively in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Arawak Cay, Nassau",
+      "lat": 25.078,
+      "lon": -77.363
+    },
+    {
+      "id": "pick-nas-potters-cay",
+      "title": "Potter's Cay Dock",
+      "category": "street_food",
+      "summary": "A local market under the Paradise Island bridge where vendors crack and chop fresh conch salad to order beside the fishing boats.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Potter's Cay Dock, Nassau",
+      "lat": 25.077,
+      "lon": -77.326
+    },
+    {
+      "id": "pick-nas-john-watlings",
+      "title": "John Watling's Distillery",
+      "category": "bar",
+      "summary": "A rum distillery in the 18th-century Buena Vista estate in town, with a free tour, a tasting bar and a shaded veranda.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "John Watling's Distillery, Nassau",
+      "lat": 25.074,
+      "lon": -77.344
+    },
+    {
+      "id": "pick-nas-graycliff-chocolatier",
+      "title": "Graycliff Chocolatier",
+      "category": "dessert_bakery",
+      "summary": "A chocolate shop and factory across from the Graycliff hotel offering tastings and hands-on bar-making classes.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Graycliff Chocolatier, Nassau",
+      "lat": 25.076,
+      "lon": -77.343
+    },
+    {
+      "id": "pick-nas-straw-market",
+      "title": "Straw Market",
+      "nameLocal": "Nassau Straw Market",
+      "category": "shopping",
+      "summary": "A covered Bay Street market of straw hats, bags, carvings and T-shirts; prices start high, so bargaining is expected.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nassau Straw Market, Nassau",
+      "lat": 25.078,
+      "lon": -77.344
+    },
+    {
+      "id": "pick-nas-aquaventure",
+      "title": "Aquaventure",
+      "category": "theme_park",
+      "summary": "The Atlantis water park with slides through a Mayan temple, a lazy river with rapids and large aquariums of rays and sharks.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Aquaventure, Atlantis, Paradise Island",
+      "lat": 25.084,
+      "lon": -77.322
+    },
+    {
+      "id": "pick-nas-baha-mar-casino",
+      "title": "Baha Mar Casino",
+      "category": "nightlife",
+      "summary": "The largest casino in the Caribbean, at the Baha Mar resort on Cable Beach, surrounded by bars and lounges open late.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Baha Mar Casino, Nassau",
+      "lat": 25.072,
+      "lon": -77.405
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nas-downtown",
+      "name": "Downtown Nassau",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 25.077,
+      "lon": -77.343
+    },
+    {
+      "id": "area-nas-cable-beach",
+      "name": "Cable Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 25.077,
+      "lon": -77.41
+    },
+    {
+      "id": "area-nas-paradise-island",
+      "name": "Paradise Island",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": 25.085,
+      "lon": -77.32
+    }
+  ]
+}
