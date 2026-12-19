@@ -17,9 +17,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Chocolate Hills Complex, Carmen, Bohol",
-      "lat": 9.829,
-      "lon": 124.14,
-      "dayTrip": true
+      "lat": 9.79865,
+      "lon": 124.16747,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6870ffff-8ded-4350-8ab6-a7c9584b416f",
+        "name": "Chocolate Hills",
+        "distanceM": 4522,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.829,
+        "authorLon": 124.14
+      }
     },
     {
       "id": "pick-tag-tarsier-sanctuary",
@@ -35,8 +45,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Philippine Tarsier Foundation, Corella, Bohol",
-      "lat": 9.687,
-      "lon": 123.95
+      "lat": 9.69078,
+      "lon": 123.95264,
+      "verified": {
+        "source": "overture",
+        "id": "ffd9b996-364e-42dc-9d86-628704e50b21",
+        "name": "Philippine Tarsier Sanctuary",
+        "distanceM": 510,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.687,
+        "authorLon": 123.95
+      }
     },
     {
       "id": "pick-tag-loboc-river",
@@ -52,8 +72,18 @@
         "views"
       ],
       "mapsQuery": "Loboc River Cruise, Bohol",
-      "lat": 9.637,
-      "lon": 124.031
+      "lat": 9.63482,
+      "lon": 124.03017,
+      "verified": {
+        "source": "overture",
+        "id": "f4913b54-6662-44a6-8098-df974ea0324b",
+        "name": "Loboc River Cruise",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.637,
+        "authorLon": 124.031
+      }
     },
     {
       "id": "pick-tag-man-made-forest",
@@ -71,7 +101,8 @@
       "mapsQuery": "Bilar Man-Made Forest, Bohol",
       "lat": 9.702,
       "lon": 124.111,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-tag-sevilla-hanging-bridge",
@@ -88,7 +119,8 @@
       "costCad": 1,
       "mapsQuery": "Sevilla Bamboo Hanging Bridge, Bohol (Tagbilaran)",
       "lat": 9.705,
-      "lon": 124.046
+      "lon": 124.046,
+      "verified": null
     },
     {
       "id": "pick-tag-baclayon-church",
@@ -102,8 +134,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Baclayon Church, Bohol (Tagbilaran)",
-      "lat": 9.622,
-      "lon": 123.912
+      "lat": 9.62268,
+      "lon": 123.91234,
+      "verified": {
+        "source": "overture",
+        "id": "4ec5adb5-238b-4ff9-9ffe-72e622508a3e",
+        "name": "Baclayon Church",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.622,
+        "authorLon": 123.912
+      }
     },
     {
       "id": "pick-tag-blood-compact",
@@ -119,8 +161,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Blood Compact Shrine, Bohol (Tagbilaran)",
-      "lat": 9.63,
-      "lon": 123.878
+      "lat": 9.62743,
+      "lon": 123.87898,
+      "verified": {
+        "source": "overture",
+        "id": "df9a6396-006a-4367-85fd-186dfe05d8c3",
+        "name": "Blood Compact Site",
+        "distanceM": 305,
+        "score": 0.863,
+        "release": "2026-12-16.0",
+        "authorLat": 9.63,
+        "authorLon": 123.878
+      }
     },
     {
       "id": "pick-tag-dauis-church",
@@ -134,8 +186,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dauis Church, Bohol (Tagbilaran)",
-      "lat": 9.625,
-      "lon": 123.865
+      "lat": 9.6258,
+      "lon": 123.86532,
+      "verified": {
+        "source": "overture",
+        "id": "25b28246-a497-4cb0-b79c-039ac78b181f",
+        "name": "Dauis Church",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.625,
+        "authorLon": 123.865
+      }
     },
     {
       "id": "pick-tag-panglao-church",
@@ -149,8 +211,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Panglao Church and Watchtower, Bohol (Tagbilaran)",
-      "lat": 9.579,
-      "lon": 123.745
+      "lat": 9.5779,
+      "lon": 123.74484,
+      "verified": {
+        "source": "overture",
+        "id": "e548a888-3afb-49ee-a716-18be0f0ffcdf",
+        "name": "Panglao Watchtower",
+        "distanceM": 124,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 9.579,
+        "authorLon": 123.745
+      }
     },
     {
       "id": "pick-tag-national-museum-bohol",
@@ -166,8 +238,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Museum Bohol, Bohol (Tagbilaran)",
-      "lat": 9.6475,
-      "lon": 123.8535
+      "lat": 9.66683,
+      "lon": 123.8591,
+      "verified": {
+        "source": "overture",
+        "id": "cfa6aab9-3b61-4e73-a56a-9744d37b3b55",
+        "name": "Bohol National Museum",
+        "distanceM": 2236,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.6475,
+        "authorLon": 123.8535
+      }
     },
     {
       "id": "pick-tag-hinagdanan-cave",
@@ -181,8 +263,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Hinagdanan Cave, Bohol (Tagbilaran)",
-      "lat": 9.623,
-      "lon": 123.799
+      "lat": 9.62537,
+      "lon": 123.80094,
+      "verified": {
+        "source": "overture",
+        "id": "a59c9d78-ffee-4aaa-a678-6d900b8f849a",
+        "name": "Hinagdanan Cave",
+        "distanceM": 338,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.623,
+        "authorLon": 123.799
+      }
     },
     {
       "id": "pick-tag-alona-beach",
@@ -198,8 +290,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alona Beach, Bohol (Tagbilaran)",
-      "lat": 9.549,
-      "lon": 123.774
+      "lat": 9.54856,
+      "lon": 123.77402,
+      "verified": {
+        "source": "overture",
+        "id": "acf017cc-e4de-4da0-ade9-ddf0e8dfdafe",
+        "name": "Alona Beach",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.549,
+        "authorLon": 123.774
+      }
     },
     {
       "id": "pick-tag-dumaluan-beach",
@@ -216,7 +318,8 @@
       "costCad": 1,
       "mapsQuery": "Dumaluan Beach, Bohol (Tagbilaran)",
       "lat": 9.548,
-      "lon": 123.81
+      "lon": 123.81,
+      "verified": null
     },
     {
       "id": "pick-tag-napaling",
@@ -231,7 +334,8 @@
       "costCad": 2,
       "mapsQuery": "Napaling Reef, Bohol (Tagbilaran)",
       "lat": 9.552,
-      "lon": 123.756
+      "lon": 123.756,
+      "verified": null
     },
     {
       "id": "pick-tag-balicasag",
@@ -246,9 +350,19 @@
         "families"
       ],
       "mapsQuery": "Balicasag Island, Bohol (Tagbilaran)",
-      "lat": 9.517,
-      "lon": 123.684,
-      "dayTrip": true
+      "lat": 9.51577,
+      "lon": 123.68503,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1b5d30de-7b2a-4e5c-b696-ab08a484c945",
+        "name": "Balicasag Island",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.517,
+        "authorLon": 123.684
+      }
     },
     {
       "id": "pick-tag-bohol-bee-farm",
@@ -265,7 +379,8 @@
       ],
       "mapsQuery": "Bohol Bee Farm, Bohol (Tagbilaran)",
       "lat": 9.574,
-      "lon": 123.786
+      "lon": 123.786,
+      "verified": null
     },
     {
       "id": "pick-tag-island-city-mall",
@@ -280,8 +395,18 @@
         "rain"
       ],
       "mapsQuery": "Island City Mall, Bohol (Tagbilaran)",
-      "lat": 9.669,
-      "lon": 123.866
+      "lat": 9.65541,
+      "lon": 123.86984,
+      "verified": {
+        "source": "overture",
+        "id": "8599c7a9-4f41-484c-9dc0-db14c0064250",
+        "name": "Island City Mall",
+        "distanceM": 1568,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.669,
+        "authorLon": 123.866
+      }
     }
   ],
   "areas": [

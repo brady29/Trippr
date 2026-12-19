@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Big Buddha, Phuket",
-      "lat": 7.828,
-      "lon": 98.313
+      "lat": 7.82759,
+      "lon": 98.31334,
+      "verified": {
+        "source": "overture",
+        "id": "c682373c-c018-4e25-bf02-567193578d89",
+        "name": "พระพุทธมิ่งมงคลเอกนาคคีรี",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.828,
+        "authorLon": 98.313
+      }
     },
     {
       "id": "pick-hkt-wat-chalong",
@@ -33,8 +43,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Chalong, Phuket",
-      "lat": 7.847,
-      "lon": 98.337
+      "lat": 7.84219,
+      "lon": 98.33423,
+      "verified": {
+        "source": "overture",
+        "id": "d014f07d-2f0e-4040-8805-23ba2ed13559",
+        "name": "ปตท. วัดฉลอง",
+        "distanceM": 616,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 7.847,
+        "authorLon": 98.337
+      }
     },
     {
       "id": "pick-hkt-old-town",
@@ -50,7 +70,8 @@
       "costCad": 0,
       "mapsQuery": "Phuket Old Town (Thalang Road), Phuket",
       "lat": 7.886,
-      "lon": 98.388
+      "lon": 98.388,
+      "verified": null
     },
     {
       "id": "pick-hkt-thaihua-museum",
@@ -67,8 +88,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Phuket Thaihua Museum, Phuket",
-      "lat": 7.886,
-      "lon": 98.385
+      "lat": 7.88519,
+      "lon": 98.3868,
+      "verified": {
+        "source": "overture",
+        "id": "e9467db3-a9e8-40d8-b355-c6e8476827f3",
+        "name": "Phuket Thaihua Museum",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.886,
+        "authorLon": 98.385
+      }
     },
     {
       "id": "pick-hkt-jui-tui-shrine",
@@ -83,8 +114,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jui Tui Shrine, Phuket",
-      "lat": 7.883,
-      "lon": 98.385
+      "lat": 7.88336,
+      "lon": 98.38364,
+      "verified": {
+        "source": "overture",
+        "id": "53c38f1a-fac4-4a57-ab5a-4a33fc853bce",
+        "name": "Jui Tui Shrine",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.883,
+        "authorLon": 98.385
+      }
     },
     {
       "id": "pick-hkt-khao-rang",
@@ -101,8 +142,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Khao Rang Viewpoint, Phuket",
-      "lat": 7.889,
-      "lon": 98.375
+      "lat": 7.8924,
+      "lon": 98.38013,
+      "verified": {
+        "source": "overture",
+        "id": "fcf9a8e9-c056-42aa-8ac0-d6d4dc01f3d5",
+        "name": "Khao Rang Viewpoint",
+        "distanceM": 680,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.889,
+        "authorLon": 98.375
+      }
     },
     {
       "id": "pick-hkt-promthep-cape",
@@ -120,8 +171,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Promthep Cape, Phuket",
-      "lat": 7.762,
-      "lon": 98.306
+      "lat": 7.76183,
+      "lon": 98.30534,
+      "verified": {
+        "source": "overture",
+        "id": "da882f26-e872-4531-9979-edf22d865c66",
+        "name": "Promthep Cape",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.762,
+        "authorLon": 98.306
+      }
     },
     {
       "id": "pick-hkt-karon-viewpoint",
@@ -138,8 +199,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Karon Viewpoint, Phuket",
-      "lat": 7.802,
-      "lon": 98.305
+      "lat": 7.7973,
+      "lon": 98.30222,
+      "verified": {
+        "source": "overture",
+        "id": "39dfc9b1-0c34-4c4a-a2a4-5be6cfde1de3",
+        "name": "จุดชมวิวกะรน",
+        "distanceM": 606,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.802,
+        "authorLon": 98.305
+      }
     },
     {
       "id": "pick-hkt-patong-beach",
@@ -156,8 +227,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Patong Beach, Phuket",
-      "lat": 7.896,
-      "lon": 98.296
+      "lat": 7.89606,
+      "lon": 98.29542,
+      "verified": {
+        "source": "overture",
+        "id": "be713ba4-074f-48ad-b3d0-cd17ff03cbf4",
+        "name": "Patong Beach",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.896,
+        "authorLon": 98.296
+      }
     },
     {
       "id": "pick-hkt-kata-beach",
@@ -174,8 +255,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kata Beach, Phuket",
-      "lat": 7.82,
-      "lon": 98.298
+      "lat": 7.81987,
+      "lon": 98.29804,
+      "verified": {
+        "source": "overture",
+        "id": "c5a83d08-9a5e-4a62-bd61-427ecfb91455",
+        "name": "Kata Beach",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.82,
+        "authorLon": 98.298
+      }
     },
     {
       "id": "pick-hkt-nai-harn-beach",
@@ -192,8 +283,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nai Harn Beach, Phuket",
-      "lat": 7.776,
-      "lon": 98.304
+      "lat": 7.77725,
+      "lon": 98.30596,
+      "verified": {
+        "source": "overture",
+        "id": "7b7e0aed-a49a-4273-a4e4-07060eebb046",
+        "name": "หาดในหาน",
+        "distanceM": 257,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.776,
+        "authorLon": 98.304
+      }
     },
     {
       "id": "pick-hkt-surin-beach",
@@ -208,8 +309,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Surin Beach, Phuket",
-      "lat": 7.976,
-      "lon": 98.278
+      "lat": 7.97564,
+      "lon": 98.28051,
+      "verified": {
+        "source": "overture",
+        "id": "40208e5e-a35e-4de9-ba8c-4bb9d2df3a11",
+        "name": "At Surin Beach Bar & Restaurant",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.976,
+        "authorLon": 98.278
+      }
     },
     {
       "id": "pick-hkt-gibbon-project",
@@ -225,8 +336,18 @@
         "families"
       ],
       "mapsQuery": "Gibbon Rehabilitation Project, Phuket",
-      "lat": 8.045,
-      "lon": 98.394
+      "lat": 8.04184,
+      "lon": 98.39384,
+      "verified": {
+        "source": "overture",
+        "id": "d562f676-b054-4833-ac91-0e209e6c60f8",
+        "name": "The Gibbon Rehabilitation Project",
+        "distanceM": 352,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.045,
+        "authorLon": 98.394
+      }
     },
     {
       "id": "pick-hkt-banzaan-market",
@@ -242,8 +363,18 @@
         "rain"
       ],
       "mapsQuery": "Banzaan Fresh Market, Phuket",
-      "lat": 7.892,
-      "lon": 98.3
+      "lat": 7.89103,
+      "lon": 98.30159,
+      "verified": {
+        "source": "overture",
+        "id": "acfce228-3a8a-4c3f-b623-140939ad6d84",
+        "name": "Banzaan Fresh Market",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.892,
+        "authorLon": 98.3
+      }
     },
     {
       "id": "pick-hkt-lard-yai",
@@ -260,7 +391,8 @@
       ],
       "mapsQuery": "Phuket Walking Street (Lard Yai), Phuket",
       "lat": 7.885,
-      "lon": 98.387
+      "lon": 98.387,
+      "verified": null
     },
     {
       "id": "pick-hkt-mee-ton-poe",
@@ -274,8 +406,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mee Ton Poe, Phuket",
-      "lat": 7.888,
-      "lon": 98.391
+      "lat": 7.88008,
+      "lon": 98.39206,
+      "verified": {
+        "source": "overture",
+        "id": "53b7193b-fcd2-4975-9047-5f1477516a3d",
+        "name": "หมี่ต้นโพธิ์",
+        "distanceM": 888,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.888,
+        "authorLon": 98.391
+      }
     },
     {
       "id": "pick-hkt-raya-restaurant",
@@ -289,8 +431,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Raya Restaurant, Phuket",
-      "lat": 7.886,
-      "lon": 98.391
+      "lat": 7.88591,
+      "lon": 98.39092,
+      "verified": {
+        "source": "overture",
+        "id": "823d4c92-1d34-4969-a6a6-5a018f002e8b",
+        "name": "Raya Restaurant",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.886,
+        "authorLon": 98.391
+      }
     },
     {
       "id": "pick-hkt-bangla-road",
@@ -306,8 +458,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bangla Road, Phuket",
-      "lat": 7.893,
-      "lon": 98.299
+      "lat": 7.89354,
+      "lon": 98.29665,
+      "verified": {
+        "source": "overture",
+        "id": "2630e6ce-03de-4ef1-8262-83219228873a",
+        "name": "Bangla Road",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.893,
+        "authorLon": 98.299
+      }
     },
     {
       "id": "pick-hkt-simon-cabaret",
@@ -323,8 +485,18 @@
         "nightlife"
       ],
       "mapsQuery": "Simon Cabaret, Phuket",
-      "lat": 7.885,
-      "lon": 98.289
+      "lat": 7.87896,
+      "lon": 98.29226,
+      "verified": {
+        "source": "overture",
+        "id": "9aae880a-c30c-455f-a657-4f9f0e74db91",
+        "name": "Simon Cabaret Phuket",
+        "distanceM": 762,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 7.885,
+        "authorLon": 98.289
+      }
     },
     {
       "id": "pick-hkt-phang-nga-bay",
@@ -343,7 +515,8 @@
       "mapsQuery": "Phang Nga Bay, Phuket",
       "lat": 8.275,
       "lon": 98.501,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-hkt-phi-phi",
@@ -361,7 +534,8 @@
       "mapsQuery": "Phi Phi Islands, Phuket",
       "lat": 7.74,
       "lon": 98.77,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

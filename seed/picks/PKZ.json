@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Luang, Pakse",
-      "lat": 15.116,
-      "lon": 105.786
+      "lat": 15.1218,
+      "lon": 105.79782,
+      "verified": {
+        "source": "overture",
+        "id": "bf08e9ed-4b15-49d3-889f-c5b0329ec7dc",
+        "name": "Wat Luang",
+        "distanceM": 1423,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.116,
+        "authorLon": 105.786
+      }
     },
     {
       "id": "pick-pkz-phou-salao",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Phou Salao, Pakse",
-      "lat": 15.104,
-      "lon": 105.809
+      "lat": 15.09499,
+      "lon": 105.81356,
+      "verified": {
+        "source": "overture",
+        "id": "50c4db3b-fc62-4ee6-b958-4d9371c0f8be",
+        "name": "Wat Phousalao",
+        "distanceM": 1115,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 15.104,
+        "authorLon": 105.809
+      }
     },
     {
       "id": "pick-pkz-dao-heuang-market",
@@ -51,7 +71,8 @@
       ],
       "mapsQuery": "Dao Heuang Market, Pakse",
       "lat": 15.111,
-      "lon": 105.806
+      "lon": 105.806,
+      "verified": null
     },
     {
       "id": "pick-pkz-lao-nippon-bridge",
@@ -69,7 +90,8 @@
       "costCad": 0,
       "mapsQuery": "Lao-Nippon Bridge, Pakse",
       "lat": 15.108,
-      "lon": 105.812
+      "lon": 105.812,
+      "verified": null
     },
     {
       "id": "pick-pkz-confluence",
@@ -85,8 +107,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pakse riverside",
-      "lat": 15.115,
-      "lon": 105.79
+      "lat": 15.11794,
+      "lon": 105.79799,
+      "verified": {
+        "source": "overture",
+        "id": "19f55276-381f-47cb-a779-8e1daef9c7ea",
+        "name": "Xe Don / Mekong Confluence",
+        "distanceM": 918,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.115,
+        "authorLon": 105.79
+      }
     },
     {
       "id": "pick-pkz-wat-phou",
@@ -105,7 +137,8 @@
       "mapsQuery": "Vat Phou, Champasak",
       "lat": 14.849,
       "lon": 105.822,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-pkz-don-daeng",
@@ -121,7 +154,8 @@
       "mapsQuery": "Don Daeng, Champasak",
       "lat": 14.89,
       "lon": 105.835,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-pkz-tad-fane",
@@ -137,9 +171,19 @@
         "views"
       ],
       "mapsQuery": "Tad Fane waterfall",
-      "lat": 15.188,
-      "lon": 106.12,
-      "dayTrip": true
+      "lat": 15.18244,
+      "lon": 106.12675,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd1bf25e-e98d-4776-92d5-55a43b68cc20",
+        "name": "ຕາດຟານ",
+        "distanceM": 953,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.188,
+        "authorLon": 106.12
+      }
     },
     {
       "id": "pick-pkz-tad-yuang",
@@ -157,7 +201,8 @@
       "mapsQuery": "Tad Yuang waterfall",
       "lat": 15.18,
       "lon": 106.13,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-pkz-bolaven-coffee",
@@ -170,9 +215,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Paksong, Champasak",
-      "lat": 15.18,
-      "lon": 106.23,
-      "dayTrip": true
+      "lat": 15.18028,
+      "lon": 106.22263,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7147eca0-af4a-4ecd-b8c2-16754c54ad28",
+        "name": "JDB Paksong",
+        "distanceM": 792,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 15.18,
+        "authorLon": 106.23
+      }
     }
   ],
   "areas": [

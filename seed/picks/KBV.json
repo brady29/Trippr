@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Railay West Beach, Krabi",
-      "lat": 8.012,
-      "lon": 98.837
+      "lat": 8.01142,
+      "lon": 98.83792,
+      "verified": {
+        "source": "overture",
+        "id": "022bec71-10da-4595-9250-4abce125fc56",
+        "name": "Railay Beach Cafe",
+        "distanceM": 120,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 8.012,
+        "authorLon": 98.837
+      }
     },
     {
       "id": "pick-kbv-phra-nang-beach",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Phra Nang Cave Beach, Krabi",
-      "lat": 8.006,
-      "lon": 98.837
+      "lat": 8.00593,
+      "lon": 98.83748,
+      "verified": {
+        "source": "overture",
+        "id": "4db2e03e-9d17-485d-b5df-4d547aa9912c",
+        "name": "Phra nang Cave Beach",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.006,
+        "authorLon": 98.837
+      }
     },
     {
       "id": "pick-kbv-railay-viewpoint",
@@ -54,7 +74,8 @@
       "costCad": 0,
       "mapsQuery": "Railay Viewpoint and Lagoon, Krabi",
       "lat": 8.009,
-      "lon": 98.838
+      "lon": 98.838,
+      "verified": null
     },
     {
       "id": "pick-kbv-tonsai-beach",
@@ -68,8 +89,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Tonsai Beach, Krabi",
-      "lat": 8.017,
-      "lon": 98.83
+      "lat": 8.01805,
+      "lon": 98.83224,
+      "verified": {
+        "source": "overture",
+        "id": "407d3080-db98-4598-a57b-fd408224965d",
+        "name": "Tonsai Beach",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.017,
+        "authorLon": 98.83
+      }
     },
     {
       "id": "pick-kbv-ao-nang-beach",
@@ -87,8 +118,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ao Nang Beach, Krabi",
-      "lat": 8.031,
-      "lon": 98.822
+      "lat": 8.03129,
+      "lon": 98.82166,
+      "verified": {
+        "source": "overture",
+        "id": "8ccac9fa-aaa5-4eb3-bab6-a8863458a1db",
+        "name": "Ao Nang beach",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.031,
+        "authorLon": 98.822
+      }
     },
     {
       "id": "pick-kbv-tiger-cave-temple",
@@ -105,8 +146,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tiger Cave Temple, Krabi",
-      "lat": 8.125,
-      "lon": 98.926
+      "lat": 8.12526,
+      "lon": 98.92482,
+      "verified": {
+        "source": "overture",
+        "id": "c191ff50-8e51-4787-8537-7029dea7d769",
+        "name": "Tiger Cave temple",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.125,
+        "authorLon": 98.926
+      }
     },
     {
       "id": "pick-kbv-khao-khanap-nam",
@@ -122,8 +173,18 @@
         "views"
       ],
       "mapsQuery": "Khao Khanap Nam, Krabi",
-      "lat": 8.069,
-      "lon": 98.902
+      "lat": 8.06727,
+      "lon": 98.91714,
+      "verified": {
+        "source": "overture",
+        "id": "fde0c605-a519-464f-8848-12fd1ef6e453",
+        "name": "เขาขนาบน้ำ",
+        "distanceM": 1678,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.069,
+        "authorLon": 98.902
+      }
     },
     {
       "id": "pick-kbv-koh-poda",
@@ -141,7 +202,8 @@
       ],
       "mapsQuery": "Koh Poda, Krabi",
       "lat": 7.972,
-      "lon": 98.808
+      "lon": 98.808,
+      "verified": null
     },
     {
       "id": "pick-kbv-dragon-crest",
@@ -158,7 +220,8 @@
       ],
       "mapsQuery": "Dragon Crest (Khao Ngon Nak), Krabi",
       "lat": 8.069,
-      "lon": 98.753
+      "lon": 98.753,
+      "verified": null
     },
     {
       "id": "pick-kbv-ao-thalane",
@@ -174,8 +237,18 @@
         "families"
       ],
       "mapsQuery": "Ao Thalane, Krabi",
-      "lat": 8.159,
-      "lon": 98.746
+      "lat": 8.15013,
+      "lon": 98.74149,
+      "verified": {
+        "source": "overture",
+        "id": "8e9ac747-b595-41ff-9c57-02e85a56a91c",
+        "name": "อ่าวท่าเลน",
+        "distanceM": 1104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.159,
+        "authorLon": 98.746
+      }
     },
     {
       "id": "pick-kbv-krabi-walking-street",
@@ -191,8 +264,18 @@
         "families"
       ],
       "mapsQuery": "Krabi Town Walking Street, Krabi",
-      "lat": 8.064,
-      "lon": 98.916
+      "lat": 8.06576,
+      "lon": 98.91511,
+      "verified": {
+        "source": "overture",
+        "id": "850b9fd1-d489-48ba-a7a8-f8b6c7404194",
+        "name": "@โวค @ถนนคนเดิน กระบี่",
+        "distanceM": 219,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 8.064,
+        "authorLon": 98.916
+      }
     },
     {
       "id": "pick-kbv-maharaj-market",
@@ -206,8 +289,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Maharaj Market, Krabi",
-      "lat": 8.067,
-      "lon": 98.913
+      "lat": 8.06652,
+      "lon": 98.91327,
+      "verified": {
+        "source": "overture",
+        "id": "8de26d4e-615e-48d8-98c2-46593bbaf847",
+        "name": "Maharaj Market",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.067,
+        "authorLon": 98.913
+      }
     },
     {
       "id": "pick-kbv-emerald-pool",
@@ -225,7 +318,8 @@
       "mapsQuery": "Emerald Pool, Krabi",
       "lat": 7.925,
       "lon": 99.278,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kbv-hong-islands",
@@ -243,7 +337,8 @@
       "mapsQuery": "Hong Islands, Krabi",
       "lat": 8.226,
       "lon": 98.682,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kbv-phi-phi",
@@ -261,7 +356,8 @@
       "mapsQuery": "Phi Phi Islands, Krabi",
       "lat": 7.74,
       "lon": 98.77,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

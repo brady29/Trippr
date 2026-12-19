@@ -17,8 +17,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Kathmandu Durbar Square, Kathmandu",
-      "lat": 27.704,
-      "lon": 85.307
+      "lat": 27.70417,
+      "lon": 85.30664,
+      "verified": {
+        "source": "overture",
+        "id": "56965ec2-2e13-4c44-82c6-83fbbc65049c",
+        "name": "Kathmandu Durbar Square",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.704,
+        "authorLon": 85.307
+      }
     },
     {
       "id": "pick-ktm-swayambhunath",
@@ -35,8 +45,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Swayambhunath, Kathmandu",
-      "lat": 27.715,
-      "lon": 85.29
+      "lat": 27.7149,
+      "lon": 85.28792,
+      "verified": {
+        "source": "overture",
+        "id": "c69cbcc8-62a0-4744-90bb-df61edc0ea24",
+        "name": "Swayambhunath Stupa",
+        "distanceM": 205,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 27.715,
+        "authorLon": 85.29
+      }
     },
     {
       "id": "pick-ktm-boudhanath",
@@ -54,7 +74,17 @@
       "costCad": 3,
       "mapsQuery": "Boudhanath, Kathmandu",
       "lat": 27.7215,
-      "lon": 85.362
+      "lon": 85.362,
+      "verified": {
+        "source": "overture",
+        "id": "0382c9b7-cd55-4e6b-8475-541d02f87adc",
+        "name": "Boudhanath",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.7215,
+        "authorLon": 85.362
+      }
     },
     {
       "id": "pick-ktm-pashupatinath",
@@ -69,8 +99,18 @@
       "goodFor": [],
       "costCad": 15,
       "mapsQuery": "Pashupatinath Temple, Kathmandu",
-      "lat": 27.7105,
-      "lon": 85.348
+      "lat": 27.7091,
+      "lon": 85.34862,
+      "verified": {
+        "source": "overture",
+        "id": "be68aa62-8fa0-45c7-8229-df140336583d",
+        "name": "Pashupatinath Temple",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.7105,
+        "authorLon": 85.348
+      }
     },
     {
       "id": "pick-ktm-patan-durbar-square",
@@ -87,8 +127,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Patan Durbar Square, Kathmandu",
-      "lat": 27.673,
-      "lon": 85.325
+      "lat": 27.67334,
+      "lon": 85.3251,
+      "verified": {
+        "source": "overture",
+        "id": "496be7c8-8a00-4dd5-8b64-1acb2d89e377",
+        "name": "Patan Durbar Square",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.673,
+        "authorLon": 85.325
+      }
     },
     {
       "id": "pick-ktm-patan-museum",
@@ -103,8 +153,18 @@
         "rain"
       ],
       "mapsQuery": "Patan Museum, Kathmandu",
-      "lat": 27.6735,
-      "lon": 85.3255
+      "lat": 27.67327,
+      "lon": 85.32545,
+      "verified": {
+        "source": "overture",
+        "id": "e8e88d6d-7987-41e8-946c-f19a3b3a9ca6",
+        "name": "Patan Museum",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.6735,
+        "authorLon": 85.3255
+      }
     },
     {
       "id": "pick-ktm-bhaktapur-durbar-square",
@@ -121,8 +181,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Bhaktapur Durbar Square, Kathmandu",
-      "lat": 27.672,
-      "lon": 85.428
+      "lat": 27.67208,
+      "lon": 85.42819,
+      "verified": {
+        "source": "overture",
+        "id": "1e45df75-b0a7-4c5b-a9dc-94e01f4148a4",
+        "name": "Bhaktapur Durbar Square",
+        "distanceM": 21,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.672,
+        "authorLon": 85.428
+      }
     },
     {
       "id": "pick-ktm-changu-narayan",
@@ -138,8 +208,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Changu Narayan Temple, Kathmandu",
-      "lat": 27.716,
-      "lon": 85.428
+      "lat": 27.71633,
+      "lon": 85.42782,
+      "verified": {
+        "source": "overture",
+        "id": "0cc8ea88-6c8a-4485-9862-7b8da04420ea",
+        "name": "Changu Narayan Temple",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.716,
+        "authorLon": 85.428
+      }
     },
     {
       "id": "pick-ktm-budhanilkantha",
@@ -153,8 +233,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Budhanilkantha Temple, Kathmandu",
-      "lat": 27.779,
-      "lon": 85.362
+      "lat": 27.77795,
+      "lon": 85.3624,
+      "verified": {
+        "source": "overture",
+        "id": "173f1b99-b141-4d06-8f39-2044da075c82",
+        "name": "Budhanilkantha Temple",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.779,
+        "authorLon": 85.362
+      }
     },
     {
       "id": "pick-ktm-kopan-monastery",
@@ -170,8 +260,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kopan Monastery, Kathmandu",
-      "lat": 27.742,
-      "lon": 85.362
+      "lat": 27.74503,
+      "lon": 85.36324,
+      "verified": {
+        "source": "overture",
+        "id": "f3d1790d-5a5c-4374-8b4a-485aed93902e",
+        "name": "Kopan Monastery School",
+        "distanceM": 358,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 27.742,
+        "authorLon": 85.362
+      }
     },
     {
       "id": "pick-ktm-narayanhiti-palace",
@@ -187,8 +287,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Narayanhiti Palace Museum, Kathmandu",
-      "lat": 27.715,
-      "lon": 85.318
+      "lat": 27.71487,
+      "lon": 85.3182,
+      "verified": {
+        "source": "overture",
+        "id": "c15eb398-3102-46c8-b193-c90935a0f60a",
+        "name": "Narayanhiti Palace Museum",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.715,
+        "authorLon": 85.318
+      }
     },
     {
       "id": "pick-ktm-garden-of-dreams",
@@ -202,8 +312,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Garden of Dreams, Kathmandu",
-      "lat": 27.714,
-      "lon": 85.315
+      "lat": 27.71412,
+      "lon": 85.31455,
+      "verified": {
+        "source": "overture",
+        "id": "7457b276-8da1-4e17-930e-0407bb9c44d4",
+        "name": "Garden of Dreams",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.714,
+        "authorLon": 85.315
+      }
     },
     {
       "id": "pick-ktm-nagarkot",
@@ -219,8 +339,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nagarkot, Kathmandu",
-      "lat": 27.716,
-      "lon": 85.52
+      "lat": 27.71814,
+      "lon": 85.51929,
+      "verified": {
+        "source": "overture",
+        "id": "0b05c054-d8d9-4db1-8cb2-f56b5812a98d",
+        "name": "Nagarkot",
+        "distanceM": 248,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.716,
+        "authorLon": 85.52
+      }
     },
     {
       "id": "pick-ktm-chandragiri",
@@ -236,8 +366,18 @@
         "families"
       ],
       "mapsQuery": "Chandragiri Hills, Kathmandu",
-      "lat": 27.665,
-      "lon": 85.212
+      "lat": 27.66579,
+      "lon": 85.205,
+      "verified": {
+        "source": "overture",
+        "id": "0e3af562-4ace-423e-ae4d-51acd3d9401c",
+        "name": "Chandragiri Hills",
+        "distanceM": 695,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.665,
+        "authorLon": 85.212
+      }
     },
     {
       "id": "pick-ktm-shivapuri",
@@ -252,8 +392,18 @@
         "views"
       ],
       "mapsQuery": "Shivapuri Nagarjun National Park, Kathmandu",
-      "lat": 27.787,
-      "lon": 85.364
+      "lat": 27.79145,
+      "lon": 85.37107,
+      "verified": {
+        "source": "overture",
+        "id": "826b067e-8b50-4fa5-a0a8-fe6b3dff74d4",
+        "name": "Shivapuri Nagarjun National Park HQ",
+        "distanceM": 854,
+        "score": 0.962,
+        "release": "2026-12-16.0",
+        "authorLat": 27.787,
+        "authorLon": 85.364
+      }
     },
     {
       "id": "pick-ktm-taudaha",
@@ -269,8 +419,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taudaha Lake, Kathmandu",
-      "lat": 27.648,
-      "lon": 85.282
+      "lat": 27.6487,
+      "lon": 85.28199,
+      "verified": {
+        "source": "overture",
+        "id": "aee267c3-5f7a-4aef-abc9-b42e429b263e",
+        "name": "Taudaha Lake",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.648,
+        "authorLon": 85.282
+      }
     },
     {
       "id": "pick-ktm-mountain-flight",
@@ -285,8 +445,18 @@
         "views"
       ],
       "mapsQuery": "Tribhuvan International Airport, Kathmandu",
-      "lat": 27.697,
-      "lon": 85.359
+      "lat": 27.6989,
+      "lon": 85.35645,
+      "verified": {
+        "source": "overture",
+        "id": "f7000d0c-d420-487a-8b20-da9cfffd1d7e",
+        "name": "Tribhuvan International Airport",
+        "distanceM": 328,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.697,
+        "authorLon": 85.359
+      }
     },
     {
       "id": "pick-ktm-asan-tole",
@@ -300,7 +470,8 @@
       "goodFor": [],
       "mapsQuery": "Asan Tole, Kathmandu",
       "lat": 27.708,
-      "lon": 85.312
+      "lon": 85.312,
+      "verified": null
     },
     {
       "id": "pick-ktm-honacha",
@@ -313,8 +484,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Honacha, Kathmandu",
-      "lat": 27.6735,
-      "lon": 85.3245
+      "lat": 27.67364,
+      "lon": 85.32478,
+      "verified": {
+        "source": "overture",
+        "id": "e4e57a7e-52b8-4d20-aba7-257f6a40c2aa",
+        "name": "Honacha",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.6735,
+        "authorLon": 85.3245
+      }
     },
     {
       "id": "pick-ktm-krishnarpan",
@@ -328,7 +509,8 @@
       "goodFor": [],
       "mapsQuery": "Krishnarpan, Dwarika's Hotel, Kathmandu",
       "lat": 27.709,
-      "lon": 85.334
+      "lon": 85.334,
+      "verified": null
     },
     {
       "id": "pick-ktm-himalayan-java",
@@ -343,8 +525,18 @@
         "rain"
       ],
       "mapsQuery": "Himalayan Java Coffee, Kathmandu",
-      "lat": 27.7155,
-      "lon": 85.3125
+      "lat": 27.71399,
+      "lon": 85.31391,
+      "verified": {
+        "source": "overture",
+        "id": "f4c9c453-8a2a-49b4-98e1-7c395bbb14de",
+        "name": "Himalayan Java",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.7155,
+        "authorLon": 85.3125
+      }
     },
     {
       "id": "pick-ktm-thamel",
@@ -359,8 +551,18 @@
         "nightlife"
       ],
       "mapsQuery": "Thamel, Kathmandu",
-      "lat": 27.715,
-      "lon": 85.311
+      "lat": 27.71516,
+      "lon": 85.31004,
+      "verified": {
+        "source": "overture",
+        "id": "e529cd9f-7c13-42f0-b7a1-b977e5047733",
+        "name": "Thamel",
+        "distanceM": 96,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.715,
+        "authorLon": 85.311
+      }
     },
     {
       "id": "pick-ktm-freak-street",
@@ -375,8 +577,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Freak Street, Kathmandu",
-      "lat": 27.703,
-      "lon": 85.308
+      "lat": 27.70313,
+      "lon": 85.30759,
+      "verified": {
+        "source": "overture",
+        "id": "efc18271-c1eb-4e66-a9e1-3c620359bb0a",
+        "name": "Freak Street Kaffe",
+        "distanceM": 42,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 27.703,
+        "authorLon": 85.308
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hồ Hoàn Kiếm, Hanoi",
-      "lat": 21.029,
-      "lon": 105.852
+      "lat": 21.03086,
+      "lon": 105.85268,
+      "verified": {
+        "source": "overture",
+        "id": "b9ff5178-9871-49ef-9900-1e76d1afac1c",
+        "name": "Hoan Kiem Lake",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.029,
+        "authorLon": 105.852
+      }
     },
     {
       "id": "pick-han-ngoc-son-temple",
@@ -36,8 +46,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Đền Ngọc Sơn, Hanoi",
-      "lat": 21.031,
-      "lon": 105.852
+      "lat": 21.03072,
+      "lon": 105.85236,
+      "verified": {
+        "source": "overture",
+        "id": "1b1a704c-c7bd-4e21-a1a4-b3bf9c41ce54",
+        "name": "Ngoc Son Temple",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.031,
+        "authorLon": 105.852
+      }
     },
     {
       "id": "pick-han-temple-of-literature",
@@ -54,8 +74,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Temple of Literature, Hanoi",
-      "lat": 21.028,
-      "lon": 105.836
+      "lat": 21.02767,
+      "lon": 105.83518,
+      "verified": {
+        "source": "overture",
+        "id": "2b16a853-d87c-4acf-8913-d818f1f2d35c",
+        "name": "Văn Miếu Quốc Tử Giám",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.028,
+        "authorLon": 105.836
+      }
     },
     {
       "id": "pick-han-ho-chi-minh-mausoleum",
@@ -70,8 +100,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Lăng Chủ tịch Hồ Chí Minh, Hanoi",
-      "lat": 21.037,
-      "lon": 105.835
+      "lat": 21.03689,
+      "lon": 105.83466,
+      "verified": {
+        "source": "overture",
+        "id": "88ca7574-e246-48dc-a6a5-cbaf419496f0",
+        "name": "Ho Chi Minh's Mausoleum",
+        "distanceM": 38,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": 21.037,
+        "authorLon": 105.835
+      }
     },
     {
       "id": "pick-han-one-pillar-pagoda",
@@ -86,8 +126,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Một Cột, Hanoi",
-      "lat": 21.036,
-      "lon": 105.834
+      "lat": 21.03574,
+      "lon": 105.83343,
+      "verified": {
+        "source": "overture",
+        "id": "cb28ab73-f656-4841-b5b7-9443a250b623",
+        "name": "Chùa Một Cột",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.036,
+        "authorLon": 105.834
+      }
     },
     {
       "id": "pick-han-imperial-citadel",
@@ -104,8 +154,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Hoàng thành Thăng Long, Hanoi",
-      "lat": 21.035,
-      "lon": 105.84
+      "lat": 21.03497,
+      "lon": 105.84019,
+      "verified": {
+        "source": "overture",
+        "id": "c3433979-5a53-42c2-b663-43afca393833",
+        "name": "Imperial Citadel of Thang Long",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.035,
+        "authorLon": 105.84
+      }
     },
     {
       "id": "pick-han-ethnology-museum",
@@ -123,8 +183,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bảo tàng Dân tộc học Việt Nam, Hanoi",
-      "lat": 21.041,
-      "lon": 105.799
+      "lat": 21.04117,
+      "lon": 105.79786,
+      "verified": {
+        "source": "overture",
+        "id": "e55bab3c-c110-4ba6-a005-5c43986a6095",
+        "name": "Bảo Tàng Dân Tộc Học Việt Nam",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.041,
+        "authorLon": 105.799
+      }
     },
     {
       "id": "pick-han-hoa-lo-prison",
@@ -142,7 +212,8 @@
       "costCad": 3,
       "mapsQuery": "Di tích Nhà tù Hỏa Lò, Hanoi",
       "lat": 21.025,
-      "lon": 105.847
+      "lon": 105.847,
+      "verified": null
     },
     {
       "id": "pick-han-womens-museum",
@@ -159,8 +230,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Bảo tàng Phụ nữ Việt Nam, Hanoi",
-      "lat": 21.019,
-      "lon": 105.852
+      "lat": 21.02338,
+      "lon": 105.85155,
+      "verified": {
+        "source": "overture",
+        "id": "ebe226c4-ab54-4d5f-9c36-1acfd8788c3a",
+        "name": "Vietnamese Women's Museum",
+        "distanceM": 489,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.019,
+        "authorLon": 105.852
+      }
     },
     {
       "id": "pick-han-fine-arts-museum",
@@ -177,8 +258,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Bảo tàng Mỹ thuật Việt Nam, Hanoi",
-      "lat": 21.031,
-      "lon": 105.837
+      "lat": 21.03054,
+      "lon": 105.83701,
+      "verified": {
+        "source": "overture",
+        "id": "e04cd5c6-9110-45e7-9e96-2e0f9fe01360",
+        "name": "Vietnam National Fine Arts Museum",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.031,
+        "authorLon": 105.837
+      }
     },
     {
       "id": "pick-han-water-puppet-theatre",
@@ -196,8 +287,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Nhà hát Múa rối Thăng Long, Hanoi",
-      "lat": 21.032,
-      "lon": 105.853
+      "lat": 21.03169,
+      "lon": 105.85333,
+      "verified": {
+        "source": "overture",
+        "id": "8f15a154-e22b-46a9-897f-014edcf27ad2",
+        "name": "Thang Long Water Puppet Theatre",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.032,
+        "authorLon": 105.853
+      }
     },
     {
       "id": "pick-han-tran-quoc-pagoda",
@@ -214,8 +315,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chùa Trấn Quốc, Hanoi",
-      "lat": 21.048,
-      "lon": 105.837
+      "lat": 21.04768,
+      "lon": 105.83679,
+      "verified": {
+        "source": "overture",
+        "id": "c39880ab-f0e5-4487-9be0-b5323664a303",
+        "name": "Chùa Trấn Quốc",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.048,
+        "authorLon": 105.837
+      }
     },
     {
       "id": "pick-han-west-lake",
@@ -232,8 +343,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hồ Tây, Hanoi",
-      "lat": 21.058,
-      "lon": 105.822
+      "lat": 21.05608,
+      "lon": 105.82177,
+      "verified": {
+        "source": "overture",
+        "id": "3e33e330-4d93-4d28-8080-b47a0048aa4f",
+        "name": "Tay Ho Pub",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.058,
+        "authorLon": 105.822
+      }
     },
     {
       "id": "pick-han-long-bien-bridge",
@@ -250,8 +371,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu Long Biên, Hanoi",
-      "lat": 21.043,
-      "lon": 105.859
+      "lat": 21.04394,
+      "lon": 105.86006,
+      "verified": {
+        "source": "overture",
+        "id": "f94033d6-e426-4a7f-a6cf-833ffcf3d515",
+        "name": "Long Biên Bridge",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.043,
+        "authorLon": 105.859
+      }
     },
     {
       "id": "pick-han-lotte-observation-deck",
@@ -269,8 +400,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Lotte Center Hà Nội, Hanoi",
-      "lat": 21.032,
-      "lon": 105.813
+      "lat": 21.03199,
+      "lon": 105.81239,
+      "verified": {
+        "source": "overture",
+        "id": "48771bbc-282b-4022-be5e-122ec3424356",
+        "name": "Lotte Center Hanoi",
+        "distanceM": 63,
+        "score": 0.965,
+        "release": "2026-12-16.0",
+        "authorLat": 21.032,
+        "authorLon": 105.813
+      }
     },
     {
       "id": "pick-han-dong-xuan-market",
@@ -286,8 +427,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Đồng Xuân, Hanoi",
-      "lat": 21.038,
-      "lon": 105.849
+      "lat": 21.03795,
+      "lon": 105.84896,
+      "verified": {
+        "source": "overture",
+        "id": "90c1474c-bd9d-4acc-a5e1-07634754c778",
+        "name": "Chợ Đồng Xuân",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.038,
+        "authorLon": 105.849
+      }
     },
     {
       "id": "pick-han-weekend-night-market",
@@ -304,8 +455,18 @@
         "families"
       ],
       "mapsQuery": "Chợ đêm phố cổ Hà Nội, Hanoi",
-      "lat": 21.035,
-      "lon": 105.851
+      "lat": 21.03376,
+      "lon": 105.85088,
+      "verified": {
+        "source": "overture",
+        "id": "cec9262e-907a-4bdf-86c7-c5f21b9cf6e2",
+        "name": "Chợ Đêm Phố Cổ Hà Nội",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.035,
+        "authorLon": 105.851
+      }
     },
     {
       "id": "pick-han-ta-hien-street",
@@ -321,8 +482,18 @@
         "nightlife"
       ],
       "mapsQuery": "Phố Tạ Hiện, Hanoi",
-      "lat": 21.036,
-      "lon": 105.852
+      "lat": 21.03709,
+      "lon": 105.85123,
+      "verified": {
+        "source": "overture",
+        "id": "520127c2-ab05-4a36-a6a5-c57e5233c484",
+        "name": "Phở Hiền",
+        "distanceM": 145,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 21.036,
+        "authorLon": 105.852
+      }
     },
     {
       "id": "pick-han-bun-cha-huong-lien",
@@ -336,8 +507,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bún chả Hương Liên, Hanoi",
-      "lat": 21.018,
-      "lon": 105.854
+      "lat": 21.01805,
+      "lon": 105.8539,
+      "verified": {
+        "source": "overture",
+        "id": "02d48136-2aef-4e0a-8be1-583fe6a1941b",
+        "name": "Bún chả Hương Liên",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.018,
+        "authorLon": 105.854
+      }
     },
     {
       "id": "pick-han-cha-ca-la-vong",
@@ -352,7 +533,8 @@
       "goodFor": [],
       "mapsQuery": "Chả Cá Lã Vọng, Hanoi",
       "lat": 21.036,
-      "lon": 105.849
+      "lon": 105.849,
+      "verified": null
     },
     {
       "id": "pick-han-pho-gia-truyen",
@@ -366,8 +548,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Phở Gia Truyền Bát Đàn, Hanoi",
-      "lat": 21.034,
-      "lon": 105.846
+      "lat": 21.03369,
+      "lon": 105.84641,
+      "verified": {
+        "source": "overture",
+        "id": "d05845d4-63f6-49a0-a438-a66fe03b7ba8",
+        "name": "Phở Gia Truyền - Bát Đàn",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.034,
+        "authorLon": 105.846
+      }
     },
     {
       "id": "pick-han-cafe-giang",
@@ -383,8 +575,18 @@
         "rain"
       ],
       "mapsQuery": "Cà phê Giảng, Hanoi",
-      "lat": 21.033,
-      "lon": 105.855
+      "lat": 21.03372,
+      "lon": 105.85448,
+      "verified": {
+        "source": "overture",
+        "id": "851a81f2-84f7-4361-8782-494a36044933",
+        "name": "Cafe Giảng",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.033,
+        "authorLon": 105.855
+      }
     },
     {
       "id": "pick-han-bat-trang",
@@ -400,8 +602,18 @@
         "families"
       ],
       "mapsQuery": "Làng gốm Bát Tràng, Hanoi",
-      "lat": 20.977,
-      "lon": 105.913
+      "lat": 20.97833,
+      "lon": 105.91447,
+      "verified": {
+        "source": "overture",
+        "id": "19063d93-1419-482b-ae3c-c8898d5500da",
+        "name": "Làng Gốm Bát Tràng",
+        "distanceM": 212,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.977,
+        "authorLon": 105.913
+      }
     },
     {
       "id": "pick-han-trang-an",
@@ -418,9 +630,19 @@
       ],
       "costCad": 14,
       "mapsQuery": "Tràng An, Ninh Bình",
-      "lat": 20.255,
-      "lon": 105.913,
-      "dayTrip": true
+      "lat": 20.2557,
+      "lon": 105.91559,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "406a6bfe-1f8f-4028-935e-75ae8c682d23",
+        "name": "Tràng An",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.255,
+        "authorLon": 105.913
+      }
     },
     {
       "id": "pick-han-perfume-pagoda",
@@ -436,9 +658,19 @@
         "views"
       ],
       "mapsQuery": "Chùa Hương, Mỹ Đức, Hà Nội",
-      "lat": 20.618,
-      "lon": 105.746,
-      "dayTrip": true
+      "lat": 20.61782,
+      "lon": 105.74758,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "24014c19-81db-4d79-a695-ece0a0a030f9",
+        "name": "Perfume Pagoda",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.618,
+        "authorLon": 105.746
+      }
     }
   ],
   "areas": [

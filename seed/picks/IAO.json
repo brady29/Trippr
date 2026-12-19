@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cloud 9, Siargao (General Luna)",
-      "lat": 9.812,
-      "lon": 126.168
+      "lat": 9.81226,
+      "lon": 126.16348,
+      "verified": {
+        "source": "overture",
+        "id": "8f82d908-f16b-4d03-9793-6b559a69eafc",
+        "name": "Cloud 9",
+        "distanceM": 497,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.812,
+        "authorLon": 126.168
+      }
     },
     {
       "id": "pick-iao-catangnan-bridge",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Catangnan Bridge, Siargao (General Luna)",
-      "lat": 9.805,
-      "lon": 126.157
+      "lat": 9.81065,
+      "lon": 126.1548,
+      "verified": {
+        "source": "overture",
+        "id": "23497142-b1e6-45d2-b070-5f3b6f7e18f8",
+        "name": "Catangnan Bridge",
+        "distanceM": 673,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.805,
+        "authorLon": 126.157
+      }
     },
     {
       "id": "pick-iao-naked-island",
@@ -50,7 +70,8 @@
       ],
       "mapsQuery": "Naked Island, Siargao (General Luna)",
       "lat": 9.758,
-      "lon": 126.168
+      "lon": 126.168,
+      "verified": null
     },
     {
       "id": "pick-iao-daku-island",
@@ -66,7 +87,8 @@
       ],
       "mapsQuery": "Daku Island, Siargao (General Luna)",
       "lat": 9.745,
-      "lon": 126.181
+      "lon": 126.181,
+      "verified": null
     },
     {
       "id": "pick-iao-guyam-island",
@@ -82,7 +104,8 @@
       ],
       "mapsQuery": "Guyam Island, Siargao (General Luna)",
       "lat": 9.772,
-      "lon": 126.172
+      "lon": 126.172,
+      "verified": null
     },
     {
       "id": "pick-iao-gl-market",
@@ -95,8 +118,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "General Luna Public Market, Siargao (General Luna)",
-      "lat": 9.786,
-      "lon": 126.157
+      "lat": 9.78103,
+      "lon": 126.15658,
+      "verified": {
+        "source": "overture",
+        "id": "d19fc900-050e-4bcf-867c-5881be8c167c",
+        "name": "General Luna Market",
+        "distanceM": 554,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 9.786,
+        "authorLon": 126.157
+      }
     },
     {
       "id": "pick-iao-kermit",
@@ -110,7 +143,8 @@
       "goodFor": [],
       "mapsQuery": "Kermit Siargao, Siargao (General Luna)",
       "lat": 9.796,
-      "lon": 126.16
+      "lon": 126.16,
+      "verified": null
     },
     {
       "id": "pick-iao-shaka",
@@ -125,8 +159,18 @@
         "views"
       ],
       "mapsQuery": "Shaka Siargao, Siargao (General Luna)",
-      "lat": 9.808,
-      "lon": 126.166
+      "lat": 9.81165,
+      "lon": 126.1643,
+      "verified": {
+        "source": "overture",
+        "id": "07478ffb-2c11-4e0a-b2e5-4b51124386c6",
+        "name": "SHAKA Siargao",
+        "distanceM": 446,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.808,
+        "authorLon": 126.166
+      }
     },
     {
       "id": "pick-iao-mamas-grill",
@@ -139,8 +183,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mama's Grill, Siargao (General Luna)",
-      "lat": 9.791,
-      "lon": 126.158
+      "lat": 9.79348,
+      "lon": 126.16108,
+      "verified": {
+        "source": "overture",
+        "id": "a699fad6-ace4-495d-8dc6-5acb6c42931f",
+        "name": "Mama's Grill",
+        "distanceM": 435,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.791,
+        "authorLon": 126.158
+      }
     },
     {
       "id": "pick-iao-maasin-river",
@@ -157,7 +211,8 @@
       "mapsQuery": "Maasin River, Siargao (General Luna)",
       "lat": 9.846,
       "lon": 126.082,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-iao-magpupungko",
@@ -175,7 +230,8 @@
       "mapsQuery": "Magpupungko Rock Pools, Siargao (General Luna)",
       "lat": 9.917,
       "lon": 126.135,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-iao-pacifico-beach",
@@ -191,7 +247,8 @@
       "mapsQuery": "Pacifico Beach, Siargao (General Luna)",
       "lat": 9.985,
       "lon": 126.1,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-iao-sugba-lagoon",
@@ -209,7 +266,8 @@
       "mapsQuery": "Sugba Lagoon, Siargao (General Luna)",
       "lat": 9.876,
       "lon": 125.987,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -16,7 +16,8 @@
       ],
       "mapsQuery": "Big Lagoon, El Nido",
       "lat": 11.135,
-      "lon": 119.327
+      "lon": 119.327,
+      "verified": null
     },
     {
       "id": "pick-eni-small-lagoon",
@@ -32,7 +33,8 @@
       ],
       "mapsQuery": "Small Lagoon, El Nido",
       "lat": 11.142,
-      "lon": 119.322
+      "lon": 119.322,
+      "verified": null
     },
     {
       "id": "pick-eni-snake-island",
@@ -48,7 +50,8 @@
       ],
       "mapsQuery": "Snake Island, El Nido",
       "lat": 11.153,
-      "lon": 119.343
+      "lon": 119.343,
+      "verified": null
     },
     {
       "id": "pick-eni-helicopter-island",
@@ -65,7 +68,8 @@
       ],
       "mapsQuery": "Helicopter Island, El Nido",
       "lat": 11.209,
-      "lon": 119.355
+      "lon": 119.355,
+      "verified": null
     },
     {
       "id": "pick-eni-cadlao-island",
@@ -81,7 +85,8 @@
       ],
       "mapsQuery": "Cadlao Island, El Nido",
       "lat": 11.21,
-      "lon": 119.345
+      "lon": 119.345,
+      "verified": null
     },
     {
       "id": "pick-eni-hidden-beach",
@@ -98,7 +103,8 @@
       "mapsQuery": "Hidden Beach, El Nido",
       "lat": 11.117,
       "lon": 119.287,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-eni-el-nido-beach",
@@ -114,8 +120,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "El Nido Town Beach, El Nido",
-      "lat": 11.18,
-      "lon": 119.391
+      "lat": 11.18122,
+      "lon": 119.39101,
+      "verified": {
+        "source": "overture",
+        "id": "3ecb4e9d-bdab-4718-954b-b693452c55b2",
+        "name": "The Beach House El Nido",
+        "distanceM": 135,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 11.18,
+        "authorLon": 119.391
+      }
     },
     {
       "id": "pick-eni-seven-commandos",
@@ -131,7 +147,8 @@
       ],
       "mapsQuery": "Seven Commandos Beach, El Nido",
       "lat": 11.218,
-      "lon": 119.387
+      "lon": 119.387,
+      "verified": null
     },
     {
       "id": "pick-eni-las-cabanas",
@@ -148,7 +165,8 @@
       "costCad": 0,
       "mapsQuery": "Las Cabañas Beach, El Nido",
       "lat": 11.15,
-      "lon": 119.382
+      "lon": 119.382,
+      "verified": null
     },
     {
       "id": "pick-eni-corong-corong",
@@ -165,7 +183,8 @@
       "costCad": 0,
       "mapsQuery": "Corong Corong, El Nido",
       "lat": 11.166,
-      "lon": 119.386
+      "lon": 119.386,
+      "verified": null
     },
     {
       "id": "pick-eni-lio-beach",
@@ -182,7 +201,8 @@
       "costCad": 0,
       "mapsQuery": "Lio Beach, El Nido",
       "lat": 11.208,
-      "lon": 119.405
+      "lon": 119.405,
+      "verified": null
     },
     {
       "id": "pick-eni-nacpan-beach",
@@ -199,9 +219,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nacpan Beach, El Nido",
-      "lat": 11.32,
-      "lon": 119.418,
-      "dayTrip": true
+      "lat": 11.31244,
+      "lon": 119.42099,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "eea3452e-d971-4a68-80a1-f92e17775032",
+        "name": "Nacpan Beach",
+        "distanceM": 902,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.32,
+        "authorLon": 119.418
+      }
     },
     {
       "id": "pick-eni-duli-beach",
@@ -215,9 +245,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Duli Beach, El Nido",
-      "lat": 11.36,
-      "lon": 119.452,
-      "dayTrip": true
+      "lat": 11.35057,
+      "lon": 119.46111,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "23dd2c3a-17e4-40da-b446-1c43612b73ea",
+        "name": "Duli Beach",
+        "distanceM": 1444,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.36,
+        "authorLon": 119.452
+      }
     },
     {
       "id": "pick-eni-art-cafe",
@@ -233,7 +273,8 @@
       ],
       "mapsQuery": "Art Café, El Nido",
       "lat": 11.179,
-      "lon": 119.391
+      "lon": 119.391,
+      "verified": null
     },
     {
       "id": "pick-eni-trattoria-altrove",
@@ -246,8 +287,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Trattoria Altrove, El Nido",
-      "lat": 11.18,
-      "lon": 119.39
+      "lat": 11.18143,
+      "lon": 119.3913,
+      "verified": {
+        "source": "overture",
+        "id": "c27ed80a-7984-4a9d-a1a3-6f3c015d06e0",
+        "name": "Trattoria Altrove",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.18,
+        "authorLon": 119.39
+      }
     }
   ],
   "areas": [

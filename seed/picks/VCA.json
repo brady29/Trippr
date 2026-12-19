@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Chợ nổi Cái Răng, Can Tho",
-      "lat": 10.001,
-      "lon": 105.747
+      "lat": 9.99776,
+      "lon": 105.74403,
+      "verified": {
+        "source": "overture",
+        "id": "d95ec837-3d6b-4b87-8d79-06175a71a333",
+        "name": "ChỢ NỔI CÁI RĂNg",
+        "distanceM": 486,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.001,
+        "authorLon": 105.747
+      }
     },
     {
       "id": "pick-vca-phong-dien-floating-market",
@@ -32,8 +42,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chợ nổi Phong Điền, Can Tho",
-      "lat": 9.998,
-      "lon": 105.675
+      "lat": 9.99737,
+      "lon": 105.66892,
+      "verified": {
+        "source": "overture",
+        "id": "fc09d2bc-22a9-4555-8f47-c1b1d0a70a1d",
+        "name": "Chợ Phong Điền",
+        "distanceM": 669,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 9.998,
+        "authorLon": 105.675
+      }
     },
     {
       "id": "pick-vca-ninh-kieu-wharf",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bến Ninh Kiều, Can Tho",
-      "lat": 10.034,
-      "lon": 105.788
+      "lat": 10.03336,
+      "lon": 105.78806,
+      "verified": {
+        "source": "overture",
+        "id": "f9b2523f-6b94-450f-ae82-0f7b88567d79",
+        "name": "Bến Ninh Kiều",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.034,
+        "authorLon": 105.788
+      }
     },
     {
       "id": "pick-vca-walking-bridge",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu đi bộ Ninh Kiều, Can Tho",
-      "lat": 10.032,
-      "lon": 105.79
+      "lat": 10.03417,
+      "lon": 105.78872,
+      "verified": {
+        "source": "overture",
+        "id": "f77c4c8b-ad4a-4c9a-8640-8fd63e45bb4f",
+        "name": "Cầu Đi Bộ Ninh Kiều - CT",
+        "distanceM": 279,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": 10.032,
+        "authorLon": 105.79
+      }
     },
     {
       "id": "pick-vca-night-market",
@@ -87,8 +127,18 @@
         "families"
       ],
       "mapsQuery": "Chợ đêm Ninh Kiều, Can Tho",
-      "lat": 10.032,
-      "lon": 105.787
+      "lat": 10.03185,
+      "lon": 105.78761,
+      "verified": {
+        "source": "overture",
+        "id": "9871fd7f-da86-4f64-9791-b01a0f136986",
+        "name": "Chợ đêm Ninh Kiều",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.032,
+        "authorLon": 105.787
+      }
     },
     {
       "id": "pick-vca-old-market",
@@ -104,8 +154,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ cổ Cần Thơ, Can Tho",
-      "lat": 10.034,
-      "lon": 105.788
+      "lat": 10.03343,
+      "lon": 105.78855,
+      "verified": {
+        "source": "overture",
+        "id": "c0a6490e-cd52-4b51-aa61-2b4ad17f7a8b",
+        "name": "Chợ Cần Thơ",
+        "distanceM": 88,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 10.034,
+        "authorLon": 105.788
+      }
     },
     {
       "id": "pick-vca-ong-pagoda",
@@ -120,8 +180,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Ông, Can Tho",
-      "lat": 10.034,
-      "lon": 105.787
+      "lat": 10.03421,
+      "lon": 105.7885,
+      "verified": {
+        "source": "overture",
+        "id": "6ccf90f8-13ab-49c7-87f6-792e18c485d9",
+        "name": "Chùa Ông",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.034,
+        "authorLon": 105.787
+      }
     },
     {
       "id": "pick-vca-munirangsyaram",
@@ -137,7 +207,8 @@
       "costCad": 0,
       "mapsQuery": "Chùa Munirangsyaram, Can Tho",
       "lat": 10.03,
-      "lon": 105.78
+      "lon": 105.78,
+      "verified": null
     },
     {
       "id": "pick-vca-binh-thuy-house",
@@ -154,8 +225,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Nhà cổ Bình Thủy, Can Tho",
-      "lat": 10.072,
-      "lon": 105.751
+      "lat": 10.06705,
+      "lon": 105.74957,
+      "verified": {
+        "source": "overture",
+        "id": "d4503860-14e7-4292-b7ba-3c93b842bb18",
+        "name": "Binh Thuy ancient house",
+        "distanceM": 572,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.072,
+        "authorLon": 105.751
+      }
     },
     {
       "id": "pick-vca-can-tho-museum",
@@ -172,8 +253,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bảo tàng Thành phố Cần Thơ, Can Tho",
-      "lat": 10.033,
-      "lon": 105.782
+      "lat": 10.03406,
+      "lon": 105.7811,
+      "verified": {
+        "source": "overture",
+        "id": "92b4f382-20b7-4871-aa0d-8a68de225079",
+        "name": "An food and coffee Cần Thơ",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.033,
+        "authorLon": 105.782
+      }
     },
     {
       "id": "pick-vca-truc-lam-phuong-nam",
@@ -189,7 +280,8 @@
       "costCad": 0,
       "mapsQuery": "Thiền viện Trúc Lâm Phương Nam, Can Tho",
       "lat": 10.0,
-      "lon": 105.68
+      "lon": 105.68,
+      "verified": null
     },
     {
       "id": "pick-vca-my-khanh",
@@ -206,7 +298,8 @@
       ],
       "mapsQuery": "Làng du lịch Mỹ Khánh, Can Tho",
       "lat": 10.023,
-      "lon": 105.717
+      "lon": 105.717,
+      "verified": null
     },
     {
       "id": "pick-vca-dinner-cruise",
@@ -223,8 +316,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bến tàu du lịch Ninh Kiều",
-      "lat": 10.034,
-      "lon": 105.789
+      "lat": 10.0327,
+      "lon": 105.78811,
+      "verified": {
+        "source": "overture",
+        "id": "a41d39d1-f5ae-40df-8dfb-728263758f51",
+        "name": "Bến Tàu Du Lịch Ninh Kiều 2",
+        "distanceM": 174,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": 10.034,
+        "authorLon": 105.789
+      }
     },
     {
       "id": "pick-vca-bang-lang-stork-garden",
@@ -242,7 +345,8 @@
       "mapsQuery": "Vườn cò Bằng Lăng, Thốt Nốt",
       "lat": 10.19,
       "lon": 105.57,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

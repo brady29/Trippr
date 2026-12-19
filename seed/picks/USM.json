@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Big Buddha (Wat Phra Yai), Koh Samui",
-      "lat": 9.57,
-      "lon": 100.06
+      "lat": 9.57078,
+      "lon": 100.05987,
+      "verified": {
+        "source": "overture",
+        "id": "8e561256-446e-47e9-996c-d8bfbb066959",
+        "name": "วัดพระใหญ่",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.57,
+        "authorLon": 100.06
+      }
     },
     {
       "id": "pick-usm-wat-plai-laem",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Plai Laem, Koh Samui",
-      "lat": 9.574,
-      "lon": 100.074
+      "lat": 9.57142,
+      "lon": 100.06647,
+      "verified": {
+        "source": "overture",
+        "id": "d3fabe1d-1a59-48b3-bd38-a0169b41a78f",
+        "name": "Wat Plai Laem",
+        "distanceM": 874,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.574,
+        "authorLon": 100.074
+      }
     },
     {
       "id": "pick-usm-wat-khunaram",
@@ -51,8 +71,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Khunaram, Koh Samui",
-      "lat": 9.457,
-      "lon": 100.02
+      "lat": 9.45,
+      "lon": 100.00051,
+      "verified": {
+        "source": "overture",
+        "id": "dda6cd8b-1fbc-43c8-81d2-ade16c1a7dad",
+        "name": "Wat Khunaram",
+        "distanceM": 2275,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.457,
+        "authorLon": 100.02
+      }
     },
     {
       "id": "pick-usm-hin-ta-hin-yai",
@@ -68,7 +98,8 @@
       "costCad": 0,
       "mapsQuery": "Hin Ta Hin Yai, Koh Samui",
       "lat": 9.452,
-      "lon": 100.048
+      "lon": 100.048,
+      "verified": null
     },
     {
       "id": "pick-usm-chaweng-beach",
@@ -85,8 +116,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chaweng Beach, Koh Samui",
-      "lat": 9.533,
-      "lon": 100.063
+      "lat": 9.52961,
+      "lon": 100.06277,
+      "verified": {
+        "source": "overture",
+        "id": "bd601fe0-0a9d-4c57-87f9-8580b376e25b",
+        "name": "Chaweng Beach",
+        "distanceM": 378,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.533,
+        "authorLon": 100.063
+      }
     },
     {
       "id": "pick-usm-lamai-beach",
@@ -103,8 +144,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lamai Beach, Koh Samui",
-      "lat": 9.468,
-      "lon": 100.047
+      "lat": 9.46437,
+      "lon": 100.04542,
+      "verified": {
+        "source": "overture",
+        "id": "dc9bb65c-6983-49c0-894a-8fc162dbb0e4",
+        "name": "Lamai Beach",
+        "distanceM": 440,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.468,
+        "authorLon": 100.047
+      }
     },
     {
       "id": "pick-usm-silver-beach",
@@ -120,7 +171,8 @@
       "costCad": 0,
       "mapsQuery": "Silver Beach (Crystal Bay), Koh Samui",
       "lat": 9.488,
-      "lon": 100.066
+      "lon": 100.066,
+      "verified": null
     },
     {
       "id": "pick-usm-maenam-beach",
@@ -137,8 +189,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Maenam Beach, Koh Samui",
-      "lat": 9.575,
-      "lon": 100.0
+      "lat": 9.5695,
+      "lon": 100.00423,
+      "verified": {
+        "source": "overture",
+        "id": "5ce655a0-b6b3-48d5-a9ea-25d93b3d467a",
+        "name": "หาดแม่น้ำ",
+        "distanceM": 767,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.575,
+        "authorLon": 100.0
+      }
     },
     {
       "id": "pick-usm-lad-koh-viewpoint",
@@ -156,7 +218,8 @@
       "costCad": 0,
       "mapsQuery": "Lad Koh Viewpoint, Koh Samui",
       "lat": 9.501,
-      "lon": 100.065
+      "lon": 100.065,
+      "verified": null
     },
     {
       "id": "pick-usm-na-muang-waterfall",
@@ -173,8 +236,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Na Muang Waterfall, Koh Samui",
-      "lat": 9.465,
-      "lon": 99.985
+      "lat": 9.46558,
+      "lon": 99.98421,
+      "verified": {
+        "source": "overture",
+        "id": "ba50ae8c-8bd2-43c5-b2da-ffc04d3bee22",
+        "name": "น้ำตกหน้าเมือง 1",
+        "distanceM": 108,
+        "score": 0.981,
+        "release": "2026-12-16.0",
+        "authorLat": 9.465,
+        "authorLon": 99.985
+      }
     },
     {
       "id": "pick-usm-secret-buddha-garden",
@@ -191,8 +264,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Secret Buddha Garden, Koh Samui",
-      "lat": 9.492,
-      "lon": 100.007
+      "lat": 9.48276,
+      "lon": 99.99461,
+      "verified": {
+        "source": "overture",
+        "id": "e105ab20-f3f4-46f3-b269-5abcfe20c999",
+        "name": "Secret Buddha Garden",
+        "distanceM": 1703,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.492,
+        "authorLon": 100.007
+      }
     },
     {
       "id": "pick-usm-fishermans-village",
@@ -209,8 +292,18 @@
         "nightlife"
       ],
       "mapsQuery": "Fisherman's Village Walking Street, Koh Samui",
-      "lat": 9.56,
-      "lon": 100.026
+      "lat": 9.55827,
+      "lon": 100.03131,
+      "verified": {
+        "source": "overture",
+        "id": "cd769bf8-f861-44aa-9d5b-da8c0f1fdf3a",
+        "name": "Fisherman's Village Walking Street",
+        "distanceM": 613,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.56,
+        "authorLon": 100.026
+      }
     },
     {
       "id": "pick-usm-coco-tams",
@@ -226,7 +319,8 @@
       ],
       "mapsQuery": "Coco Tam's, Koh Samui",
       "lat": 9.561,
-      "lon": 100.026
+      "lon": 100.026,
+      "verified": null
     },
     {
       "id": "pick-usm-ark-bar",
@@ -241,8 +335,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ark Bar, Koh Samui",
-      "lat": 9.537,
-      "lon": 100.063
+      "lat": 9.53225,
+      "lon": 100.06458,
+      "verified": {
+        "source": "overture",
+        "id": "dcb5b1ea-9deb-4dee-bf7b-398d1bed66c5",
+        "name": "Ark Store Bar",
+        "distanceM": 556,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.537,
+        "authorLon": 100.063
+      }
     },
     {
       "id": "pick-usm-ang-thong",
@@ -258,9 +362,19 @@
         "views"
       ],
       "mapsQuery": "Ang Thong National Marine Park, Koh Samui",
-      "lat": 9.63,
-      "lon": 99.68,
-      "dayTrip": true
+      "lat": 9.62278,
+      "lon": 99.67499,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "88e779d4-5597-4750-b7fd-656eb319fb3d",
+        "name": "อุทยานแห่งชาติหมู่เกาะอ่างทอง",
+        "distanceM": 973,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.63,
+        "authorLon": 99.68
+      }
     },
     {
       "id": "pick-usm-koh-nang-yuan",
@@ -276,9 +390,19 @@
         "views"
       ],
       "mapsQuery": "Koh Nang Yuan, Koh Samui",
-      "lat": 10.117,
-      "lon": 99.813,
-      "dayTrip": true
+      "lat": 10.11739,
+      "lon": 99.81429,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b14ba97e-ee8e-4624-8fd1-1f4b377b3e9e",
+        "name": "Bar@Koh Nang-Yuan",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.117,
+        "authorLon": 99.813
+      }
     }
   ],
   "areas": [

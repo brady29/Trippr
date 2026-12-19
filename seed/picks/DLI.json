@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hồ Xuân Hương, Da Lat",
-      "lat": 11.942,
-      "lon": 108.443
+      "lat": 11.94162,
+      "lon": 108.44556,
+      "verified": {
+        "source": "overture",
+        "id": "5d7ba455-d9d8-4ce7-bc23-0318c6cadeb6",
+        "name": "Xuân Hương Lake",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.443
+      }
     },
     {
       "id": "pick-dli-crazy-house",
@@ -36,8 +46,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Biệt thự Hằng Nga, Da Lat",
-      "lat": 11.935,
-      "lon": 108.431
+      "lat": 11.93473,
+      "lon": 108.43085,
+      "verified": {
+        "source": "overture",
+        "id": "4eeb5670-6626-4584-a349-3dd82aa9f48c",
+        "name": "The Crazy House",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.935,
+        "authorLon": 108.431
+      }
     },
     {
       "id": "pick-dli-railway-station",
@@ -54,8 +74,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ga Đà Lạt, Da Lat",
-      "lat": 11.942,
-      "lon": 108.455
+      "lat": 11.94163,
+      "lon": 108.45456,
+      "verified": {
+        "source": "overture",
+        "id": "32959149-e391-4eca-977e-d7ec398452d1",
+        "name": "Ga Đà Lạt",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.455
+      }
     },
     {
       "id": "pick-dli-linh-phuoc-pagoda",
@@ -70,8 +100,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Linh Phước, Da Lat",
-      "lat": 11.944,
-      "lon": 108.499
+      "lat": 11.94456,
+      "lon": 108.49931,
+      "verified": {
+        "source": "overture",
+        "id": "7fb7c119-1602-4345-b5bc-63881eabf282",
+        "name": "Linh Phuoc Pagoda",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.944,
+        "authorLon": 108.499
+      }
     },
     {
       "id": "pick-dli-truc-lam-monastery",
@@ -87,8 +127,18 @@
         "views"
       ],
       "mapsQuery": "Thiền viện Trúc Lâm, Da Lat",
-      "lat": 11.905,
-      "lon": 108.435
+      "lat": 11.90353,
+      "lon": 108.43541,
+      "verified": {
+        "source": "overture",
+        "id": "29057b96-3a8f-453e-b06f-81ba055a0c0a",
+        "name": "Thien Vien Truc Lam",
+        "distanceM": 170,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.905,
+        "authorLon": 108.435
+      }
     },
     {
       "id": "pick-dli-cathedral",
@@ -104,7 +154,8 @@
       "costCad": 0,
       "mapsQuery": "Nhà thờ Chánh tòa Đà Lạt, Da Lat",
       "lat": 11.937,
-      "lon": 108.437
+      "lon": 108.437,
+      "verified": null
     },
     {
       "id": "pick-dli-domaine-de-marie",
@@ -119,8 +170,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nhà thờ Domaine de Marie, Da Lat",
-      "lat": 11.949,
-      "lon": 108.431
+      "lat": 11.94956,
+      "lon": 108.43026,
+      "verified": {
+        "source": "overture",
+        "id": "9ecf81ef-13f8-4566-a7cc-1798d9f05801",
+        "name": "Domaine de Marie",
+        "distanceM": 102,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 11.949,
+        "authorLon": 108.431
+      }
     },
     {
       "id": "pick-dli-bao-dai-palace",
@@ -137,8 +198,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Dinh Bảo Đại, Da Lat",
-      "lat": 11.93,
-      "lon": 108.429
+      "lat": 11.93093,
+      "lon": 108.42994,
+      "verified": {
+        "source": "overture",
+        "id": "fe1ba7f6-6e60-487e-85d6-925e52bcca87",
+        "name": "Bao Dai Summer Palace",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.93,
+        "authorLon": 108.429
+      }
     },
     {
       "id": "pick-dli-flower-park",
@@ -155,8 +226,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Vườn hoa Thành phố Đà Lạt, Da Lat",
-      "lat": 11.95,
-      "lon": 108.448
+      "lat": 11.94961,
+      "lon": 108.45007,
+      "verified": {
+        "source": "overture",
+        "id": "8a6cf1b8-f7ef-4eb6-9a5a-42ae4ed78457",
+        "name": "Da Lat Flower Park",
+        "distanceM": 229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.95,
+        "authorLon": 108.448
+      }
     },
     {
       "id": "pick-dli-datanla-falls",
@@ -172,8 +253,18 @@
         "families"
       ],
       "mapsQuery": "Thác Datanla, Da Lat",
-      "lat": 11.902,
-      "lon": 108.449
+      "lat": 11.90158,
+      "lon": 108.44874,
+      "verified": {
+        "source": "overture",
+        "id": "acd2dcf4-72da-41a0-9e91-56e98196b7d5",
+        "name": "Thác Datanla",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.902,
+        "authorLon": 108.449
+      }
     },
     {
       "id": "pick-dli-tuyen-lam-lake",
@@ -191,7 +282,17 @@
       "costCad": 0,
       "mapsQuery": "Hồ Tuyền Lâm, Da Lat",
       "lat": 11.893,
-      "lon": 108.43
+      "lon": 108.42499,
+      "verified": {
+        "source": "overture",
+        "id": "5415d2a0-d421-4309-ad0d-fb45cb575cf8",
+        "name": "Hồ Tuyền Lâm",
+        "distanceM": 545,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.893,
+        "authorLon": 108.43
+      }
     },
     {
       "id": "pick-dli-langbiang",
@@ -207,8 +308,18 @@
         "views"
       ],
       "mapsQuery": "Núi Langbiang, Da Lat",
-      "lat": 12.047,
-      "lon": 108.44
+      "lat": 12.04728,
+      "lon": 108.44076,
+      "verified": {
+        "source": "overture",
+        "id": "24b6534b-3a6c-43d5-8d67-6df7db69711b",
+        "name": "Langbiang Mountain",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.047,
+        "authorLon": 108.44
+      }
     },
     {
       "id": "pick-dli-cau-dat-tea-hills",
@@ -226,7 +337,8 @@
       "costCad": 0,
       "mapsQuery": "Đồi chè Cầu Đất, Da Lat",
       "lat": 11.84,
-      "lon": 108.56
+      "lon": 108.56,
+      "verified": null
     },
     {
       "id": "pick-dli-elephant-falls",
@@ -240,8 +352,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Thác Voi, Da Lat",
-      "lat": 11.826,
-      "lon": 108.334
+      "lat": 11.82433,
+      "lon": 108.33502,
+      "verified": {
+        "source": "overture",
+        "id": "1d70c4e1-fdfa-48bf-a3a1-60550dff60be",
+        "name": "Elephant Falls",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.826,
+        "authorLon": 108.334
+      }
     },
     {
       "id": "pick-dli-da-lat-market",
@@ -258,8 +380,18 @@
         "families"
       ],
       "mapsQuery": "Chợ Đà Lạt, Da Lat",
-      "lat": 11.943,
-      "lon": 108.437
+      "lat": 11.94147,
+      "lon": 108.43732,
+      "verified": {
+        "source": "overture",
+        "id": "ea461f7d-83cb-4c84-9fa5-c19d0c4f668f",
+        "name": "Da Lat Night Market",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.943,
+        "authorLon": 108.437
+      }
     },
     {
       "id": "pick-dli-lien-hoa-bakery",
@@ -275,8 +407,18 @@
         "rain"
       ],
       "mapsQuery": "Tiệm bánh Liên Hoa, Da Lat",
-      "lat": 11.942,
-      "lon": 108.434
+      "lat": 11.94278,
+      "lon": 108.43508,
+      "verified": {
+        "source": "overture",
+        "id": "95741a48-1eae-40f5-b4e4-151d1c0690db",
+        "name": "Tiem Banh Lien Hoa",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.942,
+        "authorLon": 108.434
+      }
     },
     {
       "id": "pick-dli-cafe-tung",
@@ -292,8 +434,18 @@
         "rain"
       ],
       "mapsQuery": "Cà phê Tùng, Da Lat",
-      "lat": 11.943,
-      "lon": 108.437
+      "lat": 11.94419,
+      "lon": 108.43587,
+      "verified": {
+        "source": "overture",
+        "id": "35660dcc-5e1c-442e-a3da-53acefe5d78f",
+        "name": "Cafe Tùng",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.943,
+        "authorLon": 108.437
+      }
     },
     {
       "id": "pick-dli-pongour-falls",
@@ -309,9 +461,19 @@
         "views"
       ],
       "mapsQuery": "Thác Pongour, Đức Trọng",
-      "lat": 11.687,
-      "lon": 108.265,
-      "dayTrip": true
+      "lat": 11.68738,
+      "lon": 108.26537,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "92f1f0b5-cef8-40c0-bfd7-f9c07240b4ef",
+        "name": "Pongour Waterfall",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.687,
+        "authorLon": 108.265
+      }
     }
   ],
   "areas": [

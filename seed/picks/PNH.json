@@ -16,7 +16,8 @@
       "costCad": 14,
       "mapsQuery": "Royal Palace Phnom Penh",
       "lat": 11.564,
-      "lon": 104.931
+      "lon": 104.931,
+      "verified": null
     },
     {
       "id": "pick-pnh-national-museum",
@@ -33,8 +34,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "National Museum of Cambodia, Phnom Penh",
-      "lat": 11.566,
-      "lon": 104.929
+      "lat": 11.56555,
+      "lon": 104.92927,
+      "verified": {
+        "source": "overture",
+        "id": "fcf3987d-3e9b-444f-98ba-7f37155dac00",
+        "name": "National Museum of Cambodia",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.566,
+        "authorLon": 104.929
+      }
     },
     {
       "id": "pick-pnh-tuol-sleng",
@@ -51,8 +62,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Tuol Sleng Genocide Museum, Phnom Penh",
-      "lat": 11.549,
-      "lon": 104.918
+      "lat": 11.54914,
+      "lon": 104.91769,
+      "verified": {
+        "source": "overture",
+        "id": "7b0da815-8619-4559-ac81-eb80c278d04d",
+        "name": "Tuol Sleng Genocide Museum",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.549,
+        "authorLon": 104.918
+      }
     },
     {
       "id": "pick-pnh-choeung-ek",
@@ -68,7 +89,8 @@
       "costCad": 8,
       "mapsQuery": "Choeung Ek Genocidal Center, Phnom Penh",
       "lat": 11.484,
-      "lon": 104.902
+      "lon": 104.902,
+      "verified": null
     },
     {
       "id": "pick-pnh-wat-phnom",
@@ -83,8 +105,18 @@
       "goodFor": [],
       "costCad": 1,
       "mapsQuery": "Wat Phnom, Phnom Penh",
-      "lat": 11.576,
-      "lon": 104.923
+      "lat": 11.57617,
+      "lon": 104.92387,
+      "verified": {
+        "source": "overture",
+        "id": "8eb8dfb8-9a04-4758-b76c-244c5540ea50",
+        "name": "Wat Phnom",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.576,
+        "authorLon": 104.923
+      }
     },
     {
       "id": "pick-pnh-wat-ounalom",
@@ -99,8 +131,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Ounalom, Phnom Penh",
-      "lat": 11.571,
-      "lon": 104.93
+      "lat": 11.56789,
+      "lon": 104.92976,
+      "verified": {
+        "source": "overture",
+        "id": "29b25e16-fe7f-4c0e-b686-699530e8db9a",
+        "name": "Wat Ounalom",
+        "distanceM": 347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.571,
+        "authorLon": 104.93
+      }
     },
     {
       "id": "pick-pnh-wat-langka",
@@ -115,8 +157,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Langka, Phnom Penh",
-      "lat": 11.553,
-      "lon": 104.929
+      "lat": 11.55558,
+      "lon": 104.92709,
+      "verified": {
+        "source": "overture",
+        "id": "25a5990f-907e-428e-8938-88858f9bcde7",
+        "name": "វត្តលង្កា",
+        "distanceM": 355,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.553,
+        "authorLon": 104.929
+      }
     },
     {
       "id": "pick-pnh-independence-monument",
@@ -133,8 +185,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Independence Monument, Phnom Penh",
-      "lat": 11.556,
-      "lon": 104.928
+      "lat": 11.55627,
+      "lon": 104.92825,
+      "verified": {
+        "source": "overture",
+        "id": "7bdeee0b-5ffa-481d-a78a-2bafac3b17ae",
+        "name": "Independence Monument",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.556,
+        "authorLon": 104.928
+      }
     },
     {
       "id": "pick-pnh-sisowath-quay",
@@ -153,7 +215,8 @@
       "costCad": 0,
       "mapsQuery": "Sisowath Quay, Phnom Penh",
       "lat": 11.569,
-      "lon": 104.931
+      "lon": 104.931,
+      "verified": null
     },
     {
       "id": "pick-pnh-sunset-cruise",
@@ -170,7 +233,8 @@
       ],
       "mapsQuery": "Sisowath Quay boat dock, Phnom Penh",
       "lat": 11.574,
-      "lon": 104.928
+      "lon": 104.928,
+      "verified": null
     },
     {
       "id": "pick-pnh-bophana-center",
@@ -186,8 +250,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bophana Audiovisual Resource Center, Phnom Penh",
-      "lat": 11.57,
-      "lon": 104.926
+      "lat": 11.57552,
+      "lon": 104.92661,
+      "verified": {
+        "source": "overture",
+        "id": "e26d9360-04b0-4f2f-a694-d9de9d859976",
+        "name": "B",
+        "distanceM": 618,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 11.57,
+        "authorLon": 104.926
+      }
     },
     {
       "id": "pick-pnh-central-market",
@@ -203,8 +277,18 @@
         "rain"
       ],
       "mapsQuery": "Central Market, Phnom Penh",
-      "lat": 11.57,
-      "lon": 104.921
+      "lat": 11.56953,
+      "lon": 104.92077,
+      "verified": {
+        "source": "overture",
+        "id": "3702619e-a6b5-4363-957d-3b3b364a0f5a",
+        "name": "Central Market",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.57,
+        "authorLon": 104.921
+      }
     },
     {
       "id": "pick-pnh-russian-market",
@@ -220,8 +304,18 @@
         "rain"
       ],
       "mapsQuery": "Russian Market, Phnom Penh",
-      "lat": 11.54,
-      "lon": 104.918
+      "lat": 11.54068,
+      "lon": 104.91455,
+      "verified": {
+        "source": "overture",
+        "id": "62e3a062-314b-4fd2-9a19-dc1e82951447",
+        "name": "Russian Market",
+        "distanceM": 383,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.54,
+        "authorLon": 104.918
+      }
     },
     {
       "id": "pick-pnh-orussey-market",
@@ -237,8 +331,18 @@
         "rain"
       ],
       "mapsQuery": "Orussey Market, Phnom Penh",
-      "lat": 11.569,
-      "lon": 104.915
+      "lat": 11.56247,
+      "lon": 104.91705,
+      "verified": {
+        "source": "overture",
+        "id": "f4992d31-ca0d-4ccb-bb00-7f039fd689c9",
+        "name": "Orussey Market",
+        "distanceM": 760,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.569,
+        "authorLon": 104.915
+      }
     },
     {
       "id": "pick-pnh-night-market",
@@ -255,8 +359,18 @@
         "families"
       ],
       "mapsQuery": "Phnom Penh Night Market, Phnom Penh",
-      "lat": 11.575,
-      "lon": 104.926
+      "lat": 11.57404,
+      "lon": 104.92686,
+      "verified": {
+        "source": "overture",
+        "id": "817d7390-1188-46f4-adbd-c50255554122",
+        "name": "ផ្សារាត្រី",
+        "distanceM": 142,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 11.575,
+        "authorLon": 104.926
+      }
     },
     {
       "id": "pick-pnh-elephant-bar",
@@ -271,8 +385,18 @@
         "nightlife"
       ],
       "mapsQuery": "Elephant Bar, Phnom Penh",
-      "lat": 11.577,
-      "lon": 104.918
+      "lat": 11.57612,
+      "lon": 104.91872,
+      "verified": {
+        "source": "overture",
+        "id": "e4f36e28-19a5-4087-accb-e67209ec8aab",
+        "name": "Elephant Bar",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.577,
+        "authorLon": 104.918
+      }
     },
     {
       "id": "pick-pnh-aeon-mall",
@@ -288,8 +412,18 @@
         "families"
       ],
       "mapsQuery": "AEON Mall Phnom Penh, Phnom Penh",
-      "lat": 11.549,
-      "lon": 104.933
+      "lat": 11.54842,
+      "lon": 104.93255,
+      "verified": {
+        "source": "overture",
+        "id": "b8cf73bb-457a-46ee-8dc3-1513176c5fe4",
+        "name": "AEON MALL Phnom Penh",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.549,
+        "authorLon": 104.933
+      }
     },
     {
       "id": "pick-pnh-koh-dach",
@@ -304,7 +438,8 @@
       "goodFor": [],
       "mapsQuery": "Koh Dach silk island, Phnom Penh",
       "lat": 11.65,
-      "lon": 104.95
+      "lon": 104.95,
+      "verified": null
     },
     {
       "id": "pick-pnh-oudong",
@@ -321,9 +456,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Oudong Mountain",
-      "lat": 11.825,
-      "lon": 104.741,
-      "dayTrip": true
+      "lat": 11.79521,
+      "lon": 104.76969,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e272511c-5cd8-4170-9370-90bdf2bce24d",
+        "name": "Oudong",
+        "distanceM": 4553,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.825,
+        "authorLon": 104.741
+      }
     },
     {
       "id": "pick-pnh-phnom-tamao",
@@ -341,7 +486,8 @@
       "mapsQuery": "Phnom Tamao Wildlife Rescue Center",
       "lat": 11.278,
       "lon": 104.803,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

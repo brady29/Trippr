@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Cảng tàu khách quốc tế Hạ Long",
-      "lat": 20.952,
-      "lon": 107.04
+      "lat": 20.95083,
+      "lon": 107.03411,
+      "verified": {
+        "source": "overture",
+        "id": "3374062c-8028-4641-b9db-42423c64bc3c",
+        "name": "Ha Long Bay Cruise",
+        "distanceM": 625,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.952,
+        "authorLon": 107.04
+      }
     },
     {
       "id": "pick-vdo-sung-sot-cave",
@@ -34,8 +44,18 @@
         "families"
       ],
       "mapsQuery": "Hang Sửng Sốt, Ha Long",
-      "lat": 20.856,
-      "lon": 107.091
+      "lat": 20.84412,
+      "lon": 107.09142,
+      "verified": {
+        "source": "overture",
+        "id": "5877a9a1-501c-4327-9558-5bce5489a4f1",
+        "name": "Hang Sửng Sốt",
+        "distanceM": 1322,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.856,
+        "authorLon": 107.091
+      }
     },
     {
       "id": "pick-vdo-ti-top-island",
@@ -52,7 +72,8 @@
       ],
       "mapsQuery": "Đảo Ti Tốp, Ha Long",
       "lat": 20.867,
-      "lon": 107.081
+      "lon": 107.081,
+      "verified": null
     },
     {
       "id": "pick-vdo-thien-cung-cave",
@@ -70,7 +91,8 @@
       ],
       "mapsQuery": "Động Thiên Cung, Ha Long",
       "lat": 20.91,
-      "lon": 107.015
+      "lon": 107.015,
+      "verified": null
     },
     {
       "id": "pick-vdo-dau-go-cave",
@@ -87,7 +109,8 @@
       ],
       "mapsQuery": "Hang Đầu Gỗ, Ha Long",
       "lat": 20.911,
-      "lon": 107.013
+      "lon": 107.013,
+      "verified": null
     },
     {
       "id": "pick-vdo-luon-cave-kayak",
@@ -103,8 +126,18 @@
         "views"
       ],
       "mapsQuery": "Hang Luồn, Ha Long",
-      "lat": 20.857,
-      "lon": 107.073
+      "lat": 20.85368,
+      "lon": 107.0948,
+      "verified": {
+        "source": "overture",
+        "id": "f1f90f7d-fdb1-4d82-ab1f-7a7a36156cf8",
+        "name": "Hang Luồn",
+        "distanceM": 2295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.857,
+        "authorLon": 107.073
+      }
     },
     {
       "id": "pick-vdo-sun-world",
@@ -121,8 +154,18 @@
         "views"
       ],
       "mapsQuery": "Sun World Hạ Long, Ha Long",
-      "lat": 20.957,
-      "lon": 107.033
+      "lat": 20.95982,
+      "lon": 107.02179,
+      "verified": {
+        "source": "overture",
+        "id": "4f89d2bb-4d73-4c62-b05a-86b853710c4e",
+        "name": "Sun World Ha Long",
+        "distanceM": 1206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.957,
+        "authorLon": 107.033
+      }
     },
     {
       "id": "pick-vdo-bai-chay-beach",
@@ -139,8 +182,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Bãi Cháy, Ha Long",
-      "lat": 20.954,
-      "lon": 107.046
+      "lat": 20.95641,
+      "lon": 107.04916,
+      "verified": {
+        "source": "overture",
+        "id": "5720a8a5-6a07-4234-91dd-6fafda6f2cf8",
+        "name": "Halong Bãi Cháy Beach",
+        "distanceM": 424,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.954,
+        "authorLon": 107.046
+      }
     },
     {
       "id": "pick-vdo-bai-chay-bridge",
@@ -157,8 +210,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu Bãi Cháy, Ha Long",
-      "lat": 20.958,
-      "lon": 107.062
+      "lat": 20.95882,
+      "lon": 107.0596,
+      "verified": {
+        "source": "overture",
+        "id": "a4acab01-0b0b-4bad-9e85-8a7f679239b4",
+        "name": "Bai Chay Bridge",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.958,
+        "authorLon": 107.062
+      }
     },
     {
       "id": "pick-vdo-quang-ninh-museum",
@@ -176,8 +239,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bảo tàng Quảng Ninh, Ha Long",
-      "lat": 20.95,
-      "lon": 107.089
+      "lat": 20.95044,
+      "lon": 107.0904,
+      "verified": {
+        "source": "overture",
+        "id": "655fe25e-5759-464a-8ed8-51d329eb6af0",
+        "name": "Bảo tàng Quảng Ninh",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.95,
+        "authorLon": 107.089
+      }
     },
     {
       "id": "pick-vdo-long-tien-pagoda",
@@ -193,7 +266,8 @@
       "costCad": 0,
       "mapsQuery": "Chùa Long Tiên, Ha Long",
       "lat": 20.952,
-      "lon": 107.083
+      "lon": 107.083,
+      "verified": null
     },
     {
       "id": "pick-vdo-ha-long-market",
@@ -209,8 +283,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Hạ Long I, Ha Long",
-      "lat": 20.954,
-      "lon": 107.082
+      "lat": 20.95024,
+      "lon": 107.08208,
+      "verified": {
+        "source": "overture",
+        "id": "ca50e4e3-c162-4f40-95e8-ab5a1339fd89",
+        "name": "Chợ Hạ Long",
+        "distanceM": 418,
+        "score": 0.947,
+        "release": "2026-12-16.0",
+        "authorLat": 20.954,
+        "authorLon": 107.082
+      }
     },
     {
       "id": "pick-vdo-tuan-chau-island",
@@ -226,8 +310,18 @@
         "families"
       ],
       "mapsQuery": "Đảo Tuần Châu, Ha Long",
-      "lat": 20.927,
-      "lon": 106.99
+      "lat": 20.92761,
+      "lon": 106.98313,
+      "verified": {
+        "source": "overture",
+        "id": "8b737080-0cda-4cb4-912d-21c30040e879",
+        "name": "Đảo Tuần Châu",
+        "distanceM": 717,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.927,
+        "authorLon": 106.99
+      }
     },
     {
       "id": "pick-vdo-cat-ba-national-park",
@@ -245,7 +339,8 @@
       "mapsQuery": "Vườn quốc gia Cát Bà",
       "lat": 20.8,
       "lon": 107.005,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-vdo-yen-tu-mountain",
@@ -261,9 +356,19 @@
         "views"
       ],
       "mapsQuery": "Yên Tử, Quảng Ninh",
-      "lat": 21.157,
-      "lon": 106.72,
-      "dayTrip": true
+      "lat": 21.16058,
+      "lon": 106.7153,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5ad1d736-9662-4fab-8d45-0310ba5ed9a7",
+        "name": "Yen Tu Mountain",
+        "distanceM": 629,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.157,
+        "authorLon": 106.72
+      }
     }
   ],
   "areas": [

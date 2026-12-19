@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Intramuros, Manila",
-      "lat": 14.59,
-      "lon": 120.975
+      "lat": 14.58963,
+      "lon": 120.97504,
+      "verified": {
+        "source": "overture",
+        "id": "661c443d-750c-463f-a9f8-66f04f303a62",
+        "name": "Cafe Intramuros",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.59,
+        "authorLon": 120.975
+      }
     },
     {
       "id": "pick-mnl-fort-santiago",
@@ -34,8 +44,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Fort Santiago, Manila",
-      "lat": 14.595,
-      "lon": 120.97
+      "lat": 14.59237,
+      "lon": 120.9713,
+      "verified": {
+        "source": "overture",
+        "id": "e737a835-99bb-4f99-a5e8-6df7806c7678",
+        "name": "Fort Santiago",
+        "distanceM": 324,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.595,
+        "authorLon": 120.97
+      }
     },
     {
       "id": "pick-mnl-san-agustin-church",
@@ -52,8 +72,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "San Agustin Church, Manila",
-      "lat": 14.589,
-      "lon": 120.975
+      "lat": 14.58886,
+      "lon": 120.97535,
+      "verified": {
+        "source": "overture",
+        "id": "2f77bd87-fc5e-4fa0-ba26-b4eaab6d9cd6",
+        "name": "San Agustin Church",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.589,
+        "authorLon": 120.975
+      }
     },
     {
       "id": "pick-mnl-manila-cathedral",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Manila Cathedral, Manila",
-      "lat": 14.592,
-      "lon": 120.973
+      "lat": 14.59174,
+      "lon": 120.9734,
+      "verified": {
+        "source": "overture",
+        "id": "e16cc04c-ec3a-45f8-a2aa-4dedb5a67395",
+        "name": "The Manila Cathedral",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.592,
+        "authorLon": 120.973
+      }
     },
     {
       "id": "pick-mnl-casa-manila",
@@ -86,8 +126,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Casa Manila, Manila",
-      "lat": 14.59,
-      "lon": 120.975
+      "lat": 14.59308,
+      "lon": 120.97324,
+      "verified": {
+        "source": "overture",
+        "id": "9c154e71-ca3d-4299-aebf-1c29e83dbc21",
+        "name": "Casa Manila Museum",
+        "distanceM": 391,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.59,
+        "authorLon": 120.975
+      }
     },
     {
       "id": "pick-mnl-national-museum-fine-arts",
@@ -105,7 +155,8 @@
       "costCad": 0,
       "mapsQuery": "National Museum of Fine Arts, Manila",
       "lat": 14.587,
-      "lon": 120.981
+      "lon": 120.981,
+      "verified": null
     },
     {
       "id": "pick-mnl-national-museum-natural-history",
@@ -122,8 +173,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Museum of Natural History, Manila",
-      "lat": 14.583,
-      "lon": 120.982
+      "lat": 14.58254,
+      "lon": 120.98261,
+      "verified": {
+        "source": "overture",
+        "id": "aa78b9c0-0d2d-4f7e-b3bb-bb75416aeb0c",
+        "name": "National Museum of Natural History",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.583,
+        "authorLon": 120.982
+      }
     },
     {
       "id": "pick-mnl-binondo-church",
@@ -138,8 +199,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Binondo Church, Manila",
-      "lat": 14.6,
-      "lon": 120.974
+      "lat": 14.6001,
+      "lon": 120.97452,
+      "verified": {
+        "source": "overture",
+        "id": "e88042b2-f654-4906-bd61-9327ffd885b1",
+        "name": "Binondo Church",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.6,
+        "authorLon": 120.974
+      }
     },
     {
       "id": "pick-mnl-quiapo-church",
@@ -154,8 +225,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Quiapo Church, Manila",
-      "lat": 14.599,
-      "lon": 120.984
+      "lat": 14.59818,
+      "lon": 120.98354,
+      "verified": {
+        "source": "overture",
+        "id": "76684573-f61a-4cdc-bb85-e6fb6995e08d",
+        "name": "Basilica of the Black Nazarene",
+        "distanceM": 104,
+        "score": 0.894,
+        "release": "2026-12-16.0",
+        "authorLat": 14.599,
+        "authorLon": 120.984
+      }
     },
     {
       "id": "pick-mnl-san-sebastian-church",
@@ -170,8 +251,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "San Sebastian Church, Manila",
-      "lat": 14.6,
-      "lon": 120.99
+      "lat": 14.59946,
+      "lon": 120.98943,
+      "verified": {
+        "source": "overture",
+        "id": "6e0ef6ec-4691-4800-920c-5e731ee940b4",
+        "name": "San Sebastian Church",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.6,
+        "authorLon": 120.99
+      }
     },
     {
       "id": "pick-mnl-escolta-street",
@@ -186,7 +277,8 @@
       "costCad": 0,
       "mapsQuery": "Escolta Street, Manila",
       "lat": 14.597,
-      "lon": 120.978
+      "lon": 120.978,
+      "verified": null
     },
     {
       "id": "pick-mnl-ongpin-street",
@@ -200,7 +292,8 @@
       "goodFor": [],
       "mapsQuery": "Ongpin Street, Manila",
       "lat": 14.601,
-      "lon": 120.976
+      "lon": 120.976,
+      "verified": null
     },
     {
       "id": "pick-mnl-divisoria",
@@ -213,8 +306,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Divisoria, Manila",
-      "lat": 14.604,
-      "lon": 120.97
+      "lat": 14.60136,
+      "lon": 120.96976,
+      "verified": {
+        "source": "overture",
+        "id": "07cf48bd-d2d0-4423-ac29-7d235ecfe9af",
+        "name": "BPI Divisoria Branch",
+        "distanceM": 295,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 14.604,
+        "authorLon": 120.97
+      }
     },
     {
       "id": "pick-mnl-rizal-park",
@@ -231,8 +334,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Rizal Park, Manila",
-      "lat": 14.582,
-      "lon": 120.979
+      "lat": 14.58265,
+      "lon": 120.97868,
+      "verified": {
+        "source": "overture",
+        "id": "aabc1396-ce52-45af-831a-41c0edd6f23c",
+        "name": "Rizal Park",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.582,
+        "authorLon": 120.979
+      }
     },
     {
       "id": "pick-mnl-manila-baywalk",
@@ -248,8 +361,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Manila Baywalk, Manila",
-      "lat": 14.574,
-      "lon": 120.981
+      "lat": 14.56845,
+      "lon": 120.98294,
+      "verified": {
+        "source": "overture",
+        "id": "197bef30-039e-413e-9a0d-ee7c6bf284c6",
+        "name": "Manila Baywalk",
+        "distanceM": 652,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.574,
+        "authorLon": 120.981
+      }
     },
     {
       "id": "pick-mnl-manila-ocean-park",
@@ -266,8 +389,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Manila Ocean Park, Manila",
-      "lat": 14.579,
-      "lon": 120.973
+      "lat": 14.57936,
+      "lon": 120.97274,
+      "verified": {
+        "source": "overture",
+        "id": "b4f5a5f4-34ad-4748-9b95-7c70dd5daca1",
+        "name": "Manila Ocean Park Garden Cafe",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.579,
+        "authorLon": 120.973
+      }
     },
     {
       "id": "pick-mnl-la-mesa-ecopark",
@@ -283,8 +416,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "La Mesa Ecopark, Manila",
-      "lat": 14.712,
-      "lon": 121.074
+      "lat": 14.71637,
+      "lon": 121.07239,
+      "verified": {
+        "source": "overture",
+        "id": "1f757eaa-0104-48e7-9497-3d38935b77aa",
+        "name": "La Mesa Ecopark",
+        "distanceM": 516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.712,
+        "authorLon": 121.074
+      }
     },
     {
       "id": "pick-mnl-salcedo-saturday-market",
@@ -300,7 +443,8 @@
       ],
       "mapsQuery": "Salcedo Saturday Market, Manila",
       "lat": 14.56,
-      "lon": 121.023
+      "lon": 121.023,
+      "verified": null
     },
     {
       "id": "pick-mnl-seaside-dampa",
@@ -314,7 +458,8 @@
       "goodFor": [],
       "mapsQuery": "Seaside Dampa, Manila",
       "lat": 14.535,
-      "lon": 120.987
+      "lon": 120.987,
+      "verified": null
     },
     {
       "id": "pick-mnl-aristocrat-roxas",
@@ -329,8 +474,18 @@
         "families"
       ],
       "mapsQuery": "Aristocrat Restaurant, Manila",
-      "lat": 14.571,
-      "lon": 120.982
+      "lat": 14.56837,
+      "lon": 120.98383,
+      "verified": {
+        "source": "overture",
+        "id": "8a284996-a48e-4415-a334-abae773916cd",
+        "name": "The Aristocrat Restaurant",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.571,
+        "authorLon": 120.982
+      }
     },
     {
       "id": "pick-mnl-bgc-high-street",
@@ -345,8 +500,18 @@
         "families"
       ],
       "mapsQuery": "Bonifacio High Street, Manila",
-      "lat": 14.551,
-      "lon": 121.051
+      "lat": 14.55067,
+      "lon": 121.05038,
+      "verified": {
+        "source": "overture",
+        "id": "d575f4df-a0ff-4637-8692-d19af2c2c18f",
+        "name": "Bonifacio High Street",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.551,
+        "authorLon": 121.051
+      }
     },
     {
       "id": "pick-mnl-mind-museum",
@@ -363,8 +528,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "The Mind Museum, Manila",
-      "lat": 14.553,
-      "lon": 121.047
+      "lat": 14.5529,
+      "lon": 121.0461,
+      "verified": {
+        "source": "overture",
+        "id": "3447dced-c90c-4933-a008-afd062156bdc",
+        "name": "The Mind Museum",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.553,
+        "authorLon": 121.047
+      }
     },
     {
       "id": "pick-mnl-poblacion-makati",
@@ -379,8 +554,18 @@
         "nightlife"
       ],
       "mapsQuery": "Poblacion, Manila",
-      "lat": 14.565,
-      "lon": 121.031
+      "lat": 14.56502,
+      "lon": 121.0302,
+      "verified": {
+        "source": "overture",
+        "id": "f223fb2e-b928-4f1a-9af9-818206672379",
+        "name": "NC Poblacion",
+        "distanceM": 86,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 14.565,
+        "authorLon": 121.031
+      }
     },
     {
       "id": "pick-mnl-corregidor",
@@ -395,9 +580,19 @@
         "views"
       ],
       "mapsQuery": "Corregidor Island, Manila",
-      "lat": 14.385,
-      "lon": 120.575,
-      "dayTrip": true
+      "lat": 14.38832,
+      "lon": 120.58598,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2aeea835-95d6-4cfb-97e0-34a5685c771d",
+        "name": "Corregidor Island",
+        "distanceM": 1238,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.385,
+        "authorLon": 120.575
+      }
     },
     {
       "id": "pick-mnl-tagaytay-picnic-grove",
@@ -416,7 +611,8 @@
       "mapsQuery": "Picnic Grove, Tagaytay",
       "lat": 14.11,
       "lon": 121.01,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

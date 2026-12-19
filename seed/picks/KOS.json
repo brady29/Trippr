@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Otres Beach, Sihanoukville",
-      "lat": 10.565,
-      "lon": 103.549
+      "lat": 10.56939,
+      "lon": 103.55292,
+      "verified": {
+        "source": "overture",
+        "id": "2e5612d3-e63b-4ba7-be63-c05420b9eac2",
+        "name": "Otres Beach",
+        "distanceM": 649,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.565,
+        "authorLon": 103.549
+      }
     },
     {
       "id": "pick-kos-ochheuteal-beach",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ochheuteal Beach, Sihanoukville",
-      "lat": 10.597,
-      "lon": 103.537
+      "lat": 10.60742,
+      "lon": 103.52416,
+      "verified": {
+        "source": "overture",
+        "id": "991a202d-aa15-4cd5-852f-cc6520107bf2",
+        "name": "Ochheuteal Beach",
+        "distanceM": 1820,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.597,
+        "authorLon": 103.537
+      }
     },
     {
       "id": "pick-kos-serendipity-beach",
@@ -53,7 +73,8 @@
       ],
       "mapsQuery": "Serendipity Beach, Sihanoukville",
       "lat": 10.605,
-      "lon": 103.528
+      "lon": 103.528,
+      "verified": null
     },
     {
       "id": "pick-kos-independence-beach",
@@ -70,8 +91,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Independence Beach, Sihanoukville",
-      "lat": 10.626,
-      "lon": 103.5
+      "lat": 10.61499,
+      "lon": 103.4977,
+      "verified": {
+        "source": "overture",
+        "id": "a456e101-960e-4bf6-8065-a6f06427202a",
+        "name": "Independence Beach",
+        "distanceM": 1250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.626,
+        "authorLon": 103.5
+      }
     },
     {
       "id": "pick-kos-sokha-beach",
@@ -87,7 +118,8 @@
       "costCad": 0,
       "mapsQuery": "Sokha Beach, Sihanoukville",
       "lat": 10.616,
-      "lon": 103.508
+      "lon": 103.508,
+      "verified": null
     },
     {
       "id": "pick-kos-koh-rong",
@@ -105,7 +137,8 @@
       "mapsQuery": "Koh Rong",
       "lat": 10.7,
       "lon": 103.24,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kos-koh-rong-samloem",
@@ -121,9 +154,19 @@
         "views"
       ],
       "mapsQuery": "Koh Rong Samloem",
-      "lat": 10.58,
-      "lon": 103.3,
-      "dayTrip": true
+      "lat": 10.58139,
+      "lon": 103.30572,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8c58b7cb-c374-462f-9a12-ff49db9a5755",
+        "name": "កោះរុងសន្លឹម",
+        "distanceM": 644,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 10.58,
+        "authorLon": 103.3
+      }
     },
     {
       "id": "pick-kos-koh-ta-kiev",
@@ -138,7 +181,8 @@
       "goodFor": [],
       "mapsQuery": "Koh Ta Kiev, Sihanoukville",
       "lat": 10.51,
-      "lon": 103.59
+      "lon": 103.59,
+      "verified": null
     },
     {
       "id": "pick-kos-ream-national-park",
@@ -153,7 +197,8 @@
       "goodFor": [],
       "mapsQuery": "Ream National Park, Sihanoukville",
       "lat": 10.53,
-      "lon": 103.65
+      "lon": 103.65,
+      "verified": null
     },
     {
       "id": "pick-kos-kbal-chhay-falls",
@@ -170,7 +215,8 @@
       ],
       "mapsQuery": "Kbal Chhay Waterfall, Sihanoukville",
       "lat": 10.687,
-      "lon": 103.577
+      "lon": 103.577,
+      "verified": null
     },
     {
       "id": "pick-kos-wat-leu",
@@ -187,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Leu, Sihanoukville",
-      "lat": 10.629,
-      "lon": 103.526
+      "lat": 10.63502,
+      "lon": 103.52196,
+      "verified": {
+        "source": "overture",
+        "id": "814b2cbc-3743-4c89-9a96-98b62502eab1",
+        "name": "Wat Leu",
+        "distanceM": 802,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.629,
+        "authorLon": 103.526
+      }
     },
     {
       "id": "pick-kos-wat-krom",
@@ -205,8 +261,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wat Krom, Sihanoukville",
-      "lat": 10.62,
-      "lon": 103.512
+      "lat": 10.62238,
+      "lon": 103.50291,
+      "verified": {
+        "source": "overture",
+        "id": "91f63e70-1f89-4a3c-9368-9b5727e1e0ac",
+        "name": "Wat Krom",
+        "distanceM": 1028,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.62,
+        "authorLon": 103.512
+      }
     },
     {
       "id": "pick-kos-phsar-leu",
@@ -222,8 +288,18 @@
         "rain"
       ],
       "mapsQuery": "Phsar Leu Market, Sihanoukville",
-      "lat": 10.625,
-      "lon": 103.523
+      "lat": 10.62316,
+      "lon": 103.52927,
+      "verified": {
+        "source": "overture",
+        "id": "c2ce2c73-7df9-4d11-94af-70178e6958cf",
+        "name": "Phsar Leu Market",
+        "distanceM": 715,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.625,
+        "authorLon": 103.523
+      }
     },
     {
       "id": "pick-kos-golden-lions",
@@ -239,7 +315,8 @@
       "costCad": 0,
       "mapsQuery": "Golden Lions Monument, Sihanoukville",
       "lat": 10.61,
-      "lon": 103.526
+      "lon": 103.526,
+      "verified": null
     },
     {
       "id": "pick-kos-bokor-national-park",
@@ -255,9 +332,19 @@
         "views"
       ],
       "mapsQuery": "Bokor National Park",
-      "lat": 10.62,
-      "lon": 104.02,
-      "dayTrip": true
+      "lat": 10.64223,
+      "lon": 104.02734,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "bc04be8d-2dbd-474f-b28b-a01684d725e2",
+        "name": "Bokor National Park",
+        "distanceM": 2599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.62,
+        "authorLon": 104.02
+      }
     }
   ],
   "areas": [

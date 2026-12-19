@@ -18,7 +18,8 @@
       "costCad": 4,
       "mapsQuery": "Royal Palace Museum, Luang Prabang",
       "lat": 19.89,
-      "lon": 102.135
+      "lon": 102.135,
+      "verified": null
     },
     {
       "id": "pick-lpq-wat-xieng-thong",
@@ -34,7 +35,8 @@
       "costCad": 2,
       "mapsQuery": "Wat Xieng Thong, Luang Prabang",
       "lat": 19.897,
-      "lon": 102.143
+      "lon": 102.143,
+      "verified": null
     },
     {
       "id": "pick-lpq-mount-phousi",
@@ -51,8 +53,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Mount Phousi, Luang Prabang",
-      "lat": 19.889,
-      "lon": 102.138
+      "lat": 19.89018,
+      "lon": 102.13706,
+      "verified": {
+        "source": "overture",
+        "id": "f784f409-1656-435f-8285-f1996a3fc51f",
+        "name": "ພູສີ",
+        "distanceM": 164,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.889,
+        "authorLon": 102.138
+      }
     },
     {
       "id": "pick-lpq-wat-mai",
@@ -68,7 +80,8 @@
       "costCad": 2,
       "mapsQuery": "Wat Mai, Luang Prabang",
       "lat": 19.889,
-      "lon": 102.134
+      "lon": 102.134,
+      "verified": null
     },
     {
       "id": "pick-lpq-wat-visoun",
@@ -83,8 +96,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Wat Visoun, Luang Prabang",
-      "lat": 19.884,
-      "lon": 102.138
+      "lat": 19.886,
+      "lon": 102.1377,
+      "verified": {
+        "source": "overture",
+        "id": "0c7bbfd0-a601-4ad6-aaa1-cba959cd0184",
+        "name": "Visoun Restaurant",
+        "distanceM": 225,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 19.884,
+        "authorLon": 102.138
+      }
     },
     {
       "id": "pick-lpq-alms-giving",
@@ -100,7 +123,8 @@
       "costCad": 0,
       "mapsQuery": "Sakkaline Road, Luang Prabang",
       "lat": 19.893,
-      "lon": 102.139
+      "lon": 102.139,
+      "verified": null
     },
     {
       "id": "pick-lpq-taec",
@@ -117,8 +141,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "TAEC, Luang Prabang",
-      "lat": 19.887,
-      "lon": 102.133
+      "lat": 19.88852,
+      "lon": 102.13522,
+      "verified": {
+        "source": "overture",
+        "id": "dd92d278-d164-41ae-aaf7-f60b23790f5e",
+        "name": "Traditional Arts and Ethnology Centre",
+        "distanceM": 288,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.887,
+        "authorLon": 102.133
+      }
     },
     {
       "id": "pick-lpq-uxo-visitor-centre",
@@ -135,8 +169,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "UXO Lao, Luang Prabang",
-      "lat": 19.884,
-      "lon": 102.135
+      "lat": 19.88194,
+      "lon": 102.13644,
+      "verified": {
+        "source": "overture",
+        "id": "7d7bb7e5-98a7-4c54-8388-168970c3de9e",
+        "name": "UXO Lao Visitor Center",
+        "distanceM": 275,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 19.884,
+        "authorLon": 102.135
+      }
     },
     {
       "id": "pick-lpq-ock-pop-tok",
@@ -153,7 +197,8 @@
       ],
       "mapsQuery": "Ock Pop Tok, Luang Prabang",
       "lat": 19.896,
-      "lon": 102.117
+      "lon": 102.117,
+      "verified": null
     },
     {
       "id": "pick-lpq-night-market",
@@ -170,8 +215,18 @@
         "families"
       ],
       "mapsQuery": "Night Market, Luang Prabang",
-      "lat": 19.889,
-      "lon": 102.134
+      "lat": 19.88936,
+      "lon": 102.13376,
+      "verified": {
+        "source": "overture",
+        "id": "5640d66e-2650-46a6-b73f-da2486bd2534",
+        "name": "Night Market",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.889,
+        "authorLon": 102.134
+      }
     },
     {
       "id": "pick-lpq-food-alley",
@@ -185,8 +240,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Night Market food alley, Luang Prabang",
-      "lat": 19.888,
-      "lon": 102.133
+      "lat": 19.88936,
+      "lon": 102.13376,
+      "verified": {
+        "source": "overture",
+        "id": "5640d66e-2650-46a6-b73f-da2486bd2534",
+        "name": "Night Market",
+        "distanceM": 171,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 19.888,
+        "authorLon": 102.133
+      }
     },
     {
       "id": "pick-lpq-morning-market",
@@ -200,8 +265,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Morning Market, Luang Prabang",
-      "lat": 19.891,
-      "lon": 102.137
+      "lat": 19.89085,
+      "lon": 102.13408,
+      "verified": {
+        "source": "overture",
+        "id": "eebdfe9d-1b14-4c1e-9892-a1a4207148a9",
+        "name": "ຕະຫລາດເຊົ້າ",
+        "distanceM": 306,
+        "score": 0.859,
+        "release": "2026-12-16.0",
+        "authorLat": 19.891,
+        "authorLon": 102.137
+      }
     },
     {
       "id": "pick-lpq-utopia",
@@ -218,8 +293,18 @@
         "views"
       ],
       "mapsQuery": "Utopia, Luang Prabang",
-      "lat": 19.887,
-      "lon": 102.141
+      "lat": 19.88808,
+      "lon": 102.14005,
+      "verified": {
+        "source": "overture",
+        "id": "b7d59620-b000-4b75-b0fd-0b5d614d51a5",
+        "name": "Utopia",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.887,
+        "authorLon": 102.141
+      }
     },
     {
       "id": "pick-lpq-mekong-sunset-cruise",
@@ -237,7 +322,8 @@
       ],
       "mapsQuery": "Mekong sunset cruise, Luang Prabang",
       "lat": 19.892,
-      "lon": 102.137
+      "lon": 102.137,
+      "verified": null
     },
     {
       "id": "pick-lpq-kuang-si-falls",
@@ -257,7 +343,8 @@
       "mapsQuery": "Kuang Si Falls",
       "lat": 19.749,
       "lon": 101.991,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lpq-tat-sae-falls",
@@ -275,7 +362,8 @@
       "mapsQuery": "Tad Sae Waterfall",
       "lat": 19.76,
       "lon": 102.2,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lpq-pak-ou-caves",
@@ -291,9 +379,19 @@
         "views"
       ],
       "mapsQuery": "Pak Ou Caves",
-      "lat": 20.05,
-      "lon": 102.218,
-      "dayTrip": true
+      "lat": 20.04919,
+      "lon": 102.21098,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "68ae334a-f307-4a92-a293-ec840c9f669c",
+        "name": "Pak Ou Caves",
+        "distanceM": 739,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.05,
+        "authorLon": 102.218
+      }
     }
   ],
   "areas": [

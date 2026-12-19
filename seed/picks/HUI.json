@@ -17,8 +17,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Đại Nội Huế, Hue",
-      "lat": 16.47,
-      "lon": 107.579
+      "lat": 16.46983,
+      "lon": 107.57726,
+      "verified": {
+        "source": "overture",
+        "id": "386b0ff9-3b48-46fd-83f7-9fd71832901d",
+        "name": "Đại Nội Huế",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.47,
+        "authorLon": 107.579
+      }
     },
     {
       "id": "pick-hui-thien-mu-pagoda",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chùa Thiên Mụ, Hue",
-      "lat": 16.453,
-      "lon": 107.545
+      "lat": 16.45312,
+      "lon": 107.54475,
+      "verified": {
+        "source": "overture",
+        "id": "69a53088-d0a9-4a8e-91d0-453a309e2655",
+        "name": "Chùa Thiên Mụ",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.453,
+        "authorLon": 107.545
+      }
     },
     {
       "id": "pick-hui-tu-duc-tomb",
@@ -51,8 +71,18 @@
       "goodFor": [],
       "costCad": 8,
       "mapsQuery": "Lăng Tự Đức, Hue",
-      "lat": 16.433,
-      "lon": 107.566
+      "lat": 16.4332,
+      "lon": 107.56521,
+      "verified": {
+        "source": "overture",
+        "id": "dc5d335b-fb60-4395-aa84-300ff3041477",
+        "name": "Tomb of Tu Duc",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.433,
+        "authorLon": 107.566
+      }
     },
     {
       "id": "pick-hui-khai-dinh-tomb",
@@ -69,8 +99,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Lăng Khải Định, Hue",
-      "lat": 16.399,
-      "lon": 107.59
+      "lat": 16.39872,
+      "lon": 107.59004,
+      "verified": {
+        "source": "overture",
+        "id": "6bdb4ee5-c0b0-473b-9376-2072c81180a0",
+        "name": "Lăng Khải Định",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.399,
+        "authorLon": 107.59
+      }
     },
     {
       "id": "pick-hui-minh-mang-tomb",
@@ -85,8 +125,18 @@
       "goodFor": [],
       "costCad": 8,
       "mapsQuery": "Lăng Minh Mạng, Hue",
-      "lat": 16.387,
-      "lon": 107.571
+      "lat": 16.38758,
+      "lon": 107.57038,
+      "verified": {
+        "source": "overture",
+        "id": "61aaae15-b6f1-4fec-9caa-9b801cba1ab2",
+        "name": "Lăng Minh Mạng (Minh Mang Tomb)",
+        "distanceM": 93,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 16.387,
+        "authorLon": 107.571
+      }
     },
     {
       "id": "pick-hui-tu-hieu-pagoda",
@@ -101,8 +151,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Từ Hiếu, Hue",
-      "lat": 16.437,
-      "lon": 107.569
+      "lat": 16.4389,
+      "lon": 107.57207,
+      "verified": {
+        "source": "overture",
+        "id": "9ec55bf8-3aeb-40f2-9d33-f42900ef35a6",
+        "name": "Chùa Từ Hiếu",
+        "distanceM": 389,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.437,
+        "authorLon": 107.569
+      }
     },
     {
       "id": "pick-hui-royal-antiquities-museum",
@@ -119,8 +179,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bảo tàng Cổ vật Cung đình Huế, Hue",
-      "lat": 16.473,
-      "lon": 107.583
+      "lat": 16.47133,
+      "lon": 107.58191,
+      "verified": {
+        "source": "overture",
+        "id": "5e0e0501-a4fc-4dbc-948a-aa9448df6873",
+        "name": "Bảo tàng cổ vật cung đình Huế",
+        "distanceM": 219,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.473,
+        "authorLon": 107.583
+      }
     },
     {
       "id": "pick-hui-an-dinh-palace",
@@ -137,8 +207,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Cung An Định, Hue",
-      "lat": 16.463,
-      "lon": 107.596
+      "lat": 16.46841,
+      "lon": 107.5967,
+      "verified": {
+        "source": "overture",
+        "id": "11dc5d7e-2053-40a3-a947-950cd1a2daed",
+        "name": "Cung Đình Huế",
+        "distanceM": 607,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 16.463,
+        "authorLon": 107.596
+      }
     },
     {
       "id": "pick-hui-dong-ba-market",
@@ -154,8 +234,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Đông Ba, Hue",
-      "lat": 16.473,
-      "lon": 107.588
+      "lat": 16.47249,
+      "lon": 107.5886,
+      "verified": {
+        "source": "overture",
+        "id": "46208a8d-0b94-4e68-b861-19e1a2c645f8",
+        "name": "Chợ Đông Ba",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.473,
+        "authorLon": 107.588
+      }
     },
     {
       "id": "pick-hui-truong-tien-bridge",
@@ -172,8 +262,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu Trường Tiền, Hue",
-      "lat": 16.468,
-      "lon": 107.589
+      "lat": 16.46889,
+      "lon": 107.58861,
+      "verified": {
+        "source": "overture",
+        "id": "9d5218c4-0078-4961-9ce8-7433a8157048",
+        "name": "Cầu Trường Tiên",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.468,
+        "authorLon": 107.589
+      }
     },
     {
       "id": "pick-hui-perfume-river-boat",
@@ -190,8 +290,18 @@
         "families"
       ],
       "mapsQuery": "Bến thuyền Tòa Khâm, Huế",
-      "lat": 16.467,
-      "lon": 107.587
+      "lat": 16.46854,
+      "lon": 107.5912,
+      "verified": {
+        "source": "overture",
+        "id": "f7270a4a-204e-476f-8d8c-6613dc94acff",
+        "name": "Sông Hương",
+        "distanceM": 480,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.467,
+        "authorLon": 107.587
+      }
     },
     {
       "id": "pick-hui-vong-canh-hill",
@@ -208,8 +318,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Đồi Vọng Cảnh, Hue",
-      "lat": 16.43,
-      "lon": 107.562
+      "lat": 16.42827,
+      "lon": 107.56391,
+      "verified": {
+        "source": "overture",
+        "id": "b44bd9d3-2457-4bea-8f22-2dedab099540",
+        "name": "Vọng cảnh hill",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.43,
+        "authorLon": 107.562
+      }
     },
     {
       "id": "pick-hui-thanh-toan-bridge",
@@ -225,7 +345,8 @@
       "costCad": 0,
       "mapsQuery": "Cầu ngói Thanh Toàn, Hue",
       "lat": 16.485,
-      "lon": 107.692
+      "lon": 107.692,
+      "verified": null
     },
     {
       "id": "pick-hui-quan-hanh",
@@ -239,8 +360,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Quán Hạnh, Hue",
-      "lat": 16.465,
-      "lon": 107.596
+      "lat": 16.46631,
+      "lon": 107.59516,
+      "verified": {
+        "source": "overture",
+        "id": "6ca687c5-b9d9-4734-b7a4-ce6f00cc058f",
+        "name": "Quán Hạnh",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.465,
+        "authorLon": 107.596
+      }
     },
     {
       "id": "pick-hui-night-market",
@@ -258,7 +389,8 @@
       ],
       "mapsQuery": "Chợ đêm Huế, Hue",
       "lat": 16.467,
-      "lon": 107.588
+      "lon": 107.588,
+      "verified": null
     },
     {
       "id": "pick-hui-pham-ngu-lao-street",
@@ -274,8 +406,18 @@
         "nightlife"
       ],
       "mapsQuery": "Phố Phạm Ngũ Lão, Hue",
-      "lat": 16.47,
-      "lon": 107.595
+      "lat": 16.46976,
+      "lon": 107.59417,
+      "verified": {
+        "source": "overture",
+        "id": "9b28ac3d-b239-486d-81e5-cb860b55a5fc",
+        "name": "6 Phạm Ngũ Lão",
+        "distanceM": 93,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 16.47,
+        "authorLon": 107.595
+      }
     },
     {
       "id": "pick-hui-thuan-an-beach",
@@ -292,8 +434,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Thuận An, Hue",
-      "lat": 16.56,
-      "lon": 107.64
+      "lat": 16.5595,
+      "lon": 107.6543,
+      "verified": {
+        "source": "overture",
+        "id": "7d4cc7eb-4f9d-4c08-b756-cd3ab8394c5d",
+        "name": "Thuận An Beach",
+        "distanceM": 1526,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.56,
+        "authorLon": 107.64
+      }
     },
     {
       "id": "pick-hui-bach-ma-national-park",
@@ -309,9 +461,19 @@
         "views"
       ],
       "mapsQuery": "Vườn quốc gia Bạch Mã",
-      "lat": 16.195,
-      "lon": 107.855,
-      "dayTrip": true
+      "lat": 16.1951,
+      "lon": 107.84545,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "925b5e14-a95b-42b7-9670-736bf14319bc",
+        "name": "Vườn Quốc Gia Bạch Mã",
+        "distanceM": 1020,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.195,
+        "authorLon": 107.855
+      }
     },
     {
       "id": "pick-hui-vinh-moc-tunnels",
@@ -325,9 +487,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Địa đạo Vịnh Mốc, Quảng Trị",
-      "lat": 17.06,
-      "lon": 107.104,
-      "dayTrip": true
+      "lat": 17.07422,
+      "lon": 107.11016,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a50ffbb4-47b2-4a37-8cf1-45b7910429d6",
+        "name": "Vinh Moc Tunnels",
+        "distanceM": 1712,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.06,
+        "authorLon": 107.104
+      }
     }
   ],
   "areas": [

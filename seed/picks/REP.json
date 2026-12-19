@@ -17,8 +17,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "Angkor Wat",
-      "lat": 13.413,
-      "lon": 103.867
+      "lat": 13.41247,
+      "lon": 103.86698,
+      "verified": {
+        "source": "overture",
+        "id": "ef6a3124-362f-47dc-9d23-d6153f05f526",
+        "name": "Angkor Wat",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.413,
+        "authorLon": 103.867
+      }
     },
     {
       "id": "pick-rep-bayon",
@@ -32,8 +42,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Bayon Temple",
-      "lat": 13.441,
-      "lon": 103.859
+      "lat": 13.44128,
+      "lon": 103.85889,
+      "verified": {
+        "source": "overture",
+        "id": "da03a41c-57ed-4840-8b38-22ab6fa849f4",
+        "name": "Bayon Temple",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.441,
+        "authorLon": 103.859
+      }
     },
     {
       "id": "pick-rep-terrace-of-the-elephants",
@@ -47,8 +67,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Terrace of the Elephants, Siem Reap",
-      "lat": 13.445,
-      "lon": 103.859
+      "lat": 13.446,
+      "lon": 103.85883,
+      "verified": {
+        "source": "overture",
+        "id": "ab06b19b-bb22-44ae-9d9b-fb36c045df92",
+        "name": "Terrace of the Elephants",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.445,
+        "authorLon": 103.859
+      }
     },
     {
       "id": "pick-rep-ta-prohm",
@@ -62,8 +92,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Ta Prohm, Siem Reap",
-      "lat": 13.435,
-      "lon": 103.889
+      "lat": 13.43479,
+      "lon": 103.88929,
+      "verified": {
+        "source": "overture",
+        "id": "f9e509ed-a610-40f4-809b-528a0f9b8b2b",
+        "name": "Ta Prohm Temple",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.435,
+        "authorLon": 103.889
+      }
     },
     {
       "id": "pick-rep-preah-khan",
@@ -77,8 +117,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Preah Khan, Siem Reap",
-      "lat": 13.462,
-      "lon": 103.872
+      "lat": 13.46199,
+      "lon": 103.87167,
+      "verified": {
+        "source": "overture",
+        "id": "f5e2007b-cdd9-4985-be35-052352cceb65",
+        "name": "Preah Khan Temple-ប្រាសាទព្រះខ័ន",
+        "distanceM": 36,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 13.462,
+        "authorLon": 103.872
+      }
     },
     {
       "id": "pick-rep-neak-pean",
@@ -94,8 +144,18 @@
         "views"
       ],
       "mapsQuery": "Neak Pean, Siem Reap",
-      "lat": 13.463,
-      "lon": 103.896
+      "lat": 13.46305,
+      "lon": 103.89443,
+      "verified": {
+        "source": "overture",
+        "id": "e25af9b1-8b59-4f22-b953-1176dc3c0986",
+        "name": "Neak Pean Temple-ប្រាសាទនាគព័ន្ធ",
+        "distanceM": 170,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 13.463,
+        "authorLon": 103.896
+      }
     },
     {
       "id": "pick-rep-phnom-bakheng",
@@ -111,8 +171,18 @@
         "views"
       ],
       "mapsQuery": "Phnom Bakheng, Siem Reap",
-      "lat": 13.424,
-      "lon": 103.856
+      "lat": 13.42381,
+      "lon": 103.85599,
+      "verified": {
+        "source": "overture",
+        "id": "2faf3113-3451-4f23-a0ae-33af834ab7f1",
+        "name": "Phnom Bakheng",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.424,
+        "authorLon": 103.856
+      }
     },
     {
       "id": "pick-rep-srah-srang",
@@ -128,8 +198,18 @@
         "views"
       ],
       "mapsQuery": "Srah Srang, Siem Reap",
-      "lat": 13.43,
-      "lon": 103.899
+      "lat": 13.43027,
+      "lon": 103.90323,
+      "verified": {
+        "source": "overture",
+        "id": "8ac612e9-3cef-44c7-94ef-f7a212a7b85d",
+        "name": "Srah Srang",
+        "distanceM": 458,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.43,
+        "authorLon": 103.899
+      }
     },
     {
       "id": "pick-rep-banteay-srei",
@@ -143,9 +223,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Banteay Srei",
-      "lat": 13.599,
-      "lon": 103.963,
-      "dayTrip": true
+      "lat": 13.59882,
+      "lon": 103.96352,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d914b40f-29af-482a-b182-15cb6dacf8a6",
+        "name": "Banteay Srei Temple ប្រាសាទបន្ទាយស្រី",
+        "distanceM": 60,
+        "score": 0.845,
+        "release": "2026-12-16.0",
+        "authorLat": 13.599,
+        "authorLon": 103.963
+      }
     },
     {
       "id": "pick-rep-beng-mealea",
@@ -162,7 +252,8 @@
       "mapsQuery": "Beng Mealea",
       "lat": 13.476,
       "lon": 104.238,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-rep-phnom-kulen",
@@ -178,9 +269,19 @@
         "views"
       ],
       "mapsQuery": "Phnom Kulen National Park",
-      "lat": 13.57,
-      "lon": 104.115,
-      "dayTrip": true
+      "lat": 13.6062,
+      "lon": 104.09569,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "004a519a-69b7-4b2b-a9ad-aec687948e69",
+        "name": "Phnom Kulen National Park",
+        "distanceM": 4534,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.57,
+        "authorLon": 104.115
+      }
     },
     {
       "id": "pick-rep-kampong-phluk",
@@ -197,7 +298,8 @@
       ],
       "mapsQuery": "Kampong Phluk floating village, Siem Reap",
       "lat": 13.212,
-      "lon": 103.974
+      "lon": 103.974,
+      "verified": null
     },
     {
       "id": "pick-rep-angkor-national-museum",
@@ -214,8 +316,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Angkor National Museum, Siem Reap",
-      "lat": 13.366,
-      "lon": 103.859
+      "lat": 13.36647,
+      "lon": 103.86011,
+      "verified": {
+        "source": "overture",
+        "id": "59561e81-c49c-4f08-9c94-b77b99a6dd0e",
+        "name": "Angkor National Museum",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.366,
+        "authorLon": 103.859
+      }
     },
     {
       "id": "pick-rep-war-museum",
@@ -230,8 +342,18 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "War Museum Cambodia, Siem Reap",
-      "lat": 13.392,
-      "lon": 103.83
+      "lat": 13.38755,
+      "lon": 103.83127,
+      "verified": {
+        "source": "overture",
+        "id": "8efed88e-104f-4fb4-b8e9-2afbe15d5171",
+        "name": "War Museum Cambodia",
+        "distanceM": 514,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.392,
+        "authorLon": 103.83
+      }
     },
     {
       "id": "pick-rep-phare-circus",
@@ -248,7 +370,8 @@
       ],
       "mapsQuery": "Phare, The Cambodian Circus, Siem Reap",
       "lat": 13.351,
-      "lon": 103.865
+      "lon": 103.865,
+      "verified": null
     },
     {
       "id": "pick-rep-pub-street",
@@ -263,8 +386,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pub Street, Siem Reap",
-      "lat": 13.355,
-      "lon": 103.855
+      "lat": 13.36786,
+      "lon": 103.86296,
+      "verified": {
+        "source": "overture",
+        "id": "0f048059-b503-447e-9ee9-5d87a6b9b03b",
+        "name": "Street Coffee",
+        "distanceM": 1669,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.355,
+        "authorLon": 103.855
+      }
     },
     {
       "id": "pick-rep-old-market",
@@ -281,7 +414,8 @@
       ],
       "mapsQuery": "Old Market, Siem Reap",
       "lat": 13.353,
-      "lon": 103.856
+      "lon": 103.856,
+      "verified": null
     },
     {
       "id": "pick-rep-psar-leu",
@@ -298,7 +432,8 @@
       ],
       "mapsQuery": "Psar Leu Market, Siem Reap",
       "lat": 13.35,
-      "lon": 103.874
+      "lon": 103.874,
+      "verified": null
     },
     {
       "id": "pick-rep-artisans-angkor",
@@ -316,7 +451,8 @@
       "costCad": 0,
       "mapsQuery": "Artisans Angkor, Siem Reap",
       "lat": 13.353,
-      "lon": 103.853
+      "lon": 103.853,
+      "verified": null
     },
     {
       "id": "pick-rep-wat-preah-prom-rath",
@@ -331,8 +467,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Preah Prom Rath, Siem Reap",
-      "lat": 13.357,
-      "lon": 103.858
+      "lat": 13.35493,
+      "lon": 103.85676,
+      "verified": {
+        "source": "overture",
+        "id": "f4d21480-fd0e-4590-926c-7c6ae83a7c1b",
+        "name": "Wat Preah Prom Rath",
+        "distanceM": 267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.357,
+        "authorLon": 103.858
+      }
     },
     {
       "id": "pick-rep-royal-gardens",
@@ -349,8 +495,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Independence Gardens, Siem Reap",
-      "lat": 13.362,
-      "lon": 103.857
+      "lat": 13.36296,
+      "lon": 103.85961,
+      "verified": {
+        "source": "overture",
+        "id": "bf47af50-9ead-45d6-bd78-c0db211892cd",
+        "name": "Royal Independence Gardens",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.362,
+        "authorLon": 103.857
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Chợ đêm Phú Quốc, Phu Quoc",
-      "lat": 10.217,
-      "lon": 103.961
+      "lat": 10.21671,
+      "lon": 103.96099,
+      "verified": {
+        "source": "overture",
+        "id": "19e0aac8-de56-4ccc-932b-820ea5aefed8",
+        "name": "Phu Quoc Night Market",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.217,
+        "authorLon": 103.961
+      }
     },
     {
       "id": "pick-pqc-duong-dong-market",
@@ -34,8 +44,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Dương Đông, Phu Quoc",
-      "lat": 10.219,
-      "lon": 103.962
+      "lat": 10.21661,
+      "lon": 103.95975,
+      "verified": {
+        "source": "overture",
+        "id": "32175af7-5420-45f1-bf20-47512ecc31b0",
+        "name": "Duong Dong Market",
+        "distanceM": 363,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.219,
+        "authorLon": 103.962
+      }
     },
     {
       "id": "pick-pqc-dinh-cau",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dinh Cậu, Phu Quoc",
-      "lat": 10.216,
-      "lon": 103.956
+      "lat": 10.21724,
+      "lon": 103.95641,
+      "verified": {
+        "source": "overture",
+        "id": "d2ba66d8-5276-4f27-bb33-a5feb472ce6b",
+        "name": "Dinh Cậu",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.216,
+        "authorLon": 103.956
+      }
     },
     {
       "id": "pick-pqc-long-beach",
@@ -71,8 +101,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi Trường, Phu Quoc",
-      "lat": 10.18,
-      "lon": 103.966
+      "lat": 10.18387,
+      "lon": 103.96858,
+      "verified": {
+        "source": "overture",
+        "id": "9f91cf88-9b57-4d9f-8575-9327dcbcbf29",
+        "name": "Long beach garden",
+        "distanceM": 515,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.18,
+        "authorLon": 103.966
+      }
     },
     {
       "id": "pick-pqc-ong-lang-beach",
@@ -87,8 +127,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Bãi Ông Lang, Phu Quoc",
-      "lat": 10.268,
-      "lon": 103.917
+      "lat": 10.26632,
+      "lon": 103.93571,
+      "verified": {
+        "source": "overture",
+        "id": "777aed53-56fb-46ce-8809-f83fd81392ba",
+        "name": "Bãi ông Lang",
+        "distanceM": 2056,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.268,
+        "authorLon": 103.917
+      }
     },
     {
       "id": "pick-pqc-sao-beach",
@@ -105,8 +155,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi Sao, Phu Quoc",
-      "lat": 10.057,
-      "lon": 104.037
+      "lat": 10.05725,
+      "lon": 104.03638,
+      "verified": {
+        "source": "overture",
+        "id": "2b58bdcd-d3c8-4b2a-a2a8-44ab98e6abb5",
+        "name": "Sao Beach",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.057,
+        "authorLon": 104.037
+      }
     },
     {
       "id": "pick-pqc-hon-thom-cable-car",
@@ -124,7 +184,8 @@
       ],
       "mapsQuery": "Cáp treo Hòn Thơm, Phu Quoc",
       "lat": 10.025,
-      "lon": 104.012
+      "lon": 104.012,
+      "verified": null
     },
     {
       "id": "pick-pqc-coconut-tree-prison",
@@ -139,8 +200,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nhà tù Phú Quốc, Phu Quoc",
-      "lat": 10.059,
-      "lon": 104.016
+      "lat": 10.04321,
+      "lon": 104.01738,
+      "verified": {
+        "source": "overture",
+        "id": "33fa16a8-c4ff-4c9f-9463-8e9040619043",
+        "name": "Cafe nhà tù Phú Quốc",
+        "distanceM": 1762,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.059,
+        "authorLon": 104.016
+      }
     },
     {
       "id": "pick-pqc-ham-ninh",
@@ -154,8 +225,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Làng chài Hàm Ninh, Phu Quoc",
-      "lat": 10.18,
-      "lon": 104.05
+      "lat": 10.18101,
+      "lon": 104.04957,
+      "verified": {
+        "source": "overture",
+        "id": "2e148172-f717-4f35-bb36-cebd03ae46e7",
+        "name": "Làng Chài Hàm Ninh",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.18,
+        "authorLon": 104.05
+      }
     },
     {
       "id": "pick-pqc-ho-quoc-pagoda",
@@ -173,7 +254,8 @@
       "costCad": 0,
       "mapsQuery": "Thiền viện Trúc Lâm Hộ Quốc, Phu Quoc",
       "lat": 10.107,
-      "lon": 104.047
+      "lon": 104.047,
+      "verified": null
     },
     {
       "id": "pick-pqc-suoi-tranh",
@@ -187,8 +269,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Suối Tranh, Phu Quoc",
-      "lat": 10.172,
-      "lon": 104.01
+      "lat": 10.17869,
+      "lon": 104.01335,
+      "verified": {
+        "source": "overture",
+        "id": "a3afaf5c-0462-465c-a666-6e0dae72f555",
+        "name": "Suoi Tranh",
+        "distanceM": 829,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.172,
+        "authorLon": 104.01
+      }
     },
     {
       "id": "pick-pqc-national-park",
@@ -203,8 +295,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Vườn quốc gia Phú Quốc, Phu Quoc",
-      "lat": 10.33,
-      "lon": 103.99
+      "lat": 10.32736,
+      "lon": 103.97232,
+      "verified": {
+        "source": "overture",
+        "id": "25bc9662-1540-425b-b9bc-f3a294be9129",
+        "name": "Vườn quốc gia Phú Quốc",
+        "distanceM": 1956,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.33,
+        "authorLon": 103.99
+      }
     },
     {
       "id": "pick-pqc-ganh-dau",
@@ -221,8 +323,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mũi Gành Dầu, Phu Quoc",
-      "lat": 10.372,
-      "lon": 103.837
+      "lat": 10.37416,
+      "lon": 103.84048,
+      "verified": {
+        "source": "overture",
+        "id": "106a77e0-bbb2-4845-92c0-7069739b24d0",
+        "name": "mũi Gành Dầu",
+        "distanceM": 450,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.372,
+        "authorLon": 103.837
+      }
     },
     {
       "id": "pick-pqc-rach-vem",
@@ -240,7 +352,8 @@
       "costCad": 0,
       "mapsQuery": "Rạch Vẹm, Phu Quoc",
       "lat": 10.374,
-      "lon": 103.943
+      "lon": 103.943,
+      "verified": null
     },
     {
       "id": "pick-pqc-fish-sauce-factory",
@@ -258,7 +371,8 @@
       "costCad": 0,
       "mapsQuery": "Nhà thùng nước mắm Khải Hoàn, Phu Quoc",
       "lat": 10.22,
-      "lon": 103.966
+      "lon": 103.966,
+      "verified": null
     },
     {
       "id": "pick-pqc-vinpearl-safari",
@@ -274,8 +388,18 @@
         "families"
       ],
       "mapsQuery": "Vinpearl Safari Phú Quốc, Phu Quoc",
-      "lat": 10.337,
-      "lon": 103.892
+      "lat": 10.33708,
+      "lon": 103.89012,
+      "verified": {
+        "source": "overture",
+        "id": "63b50504-9438-4095-b072-c7cb94c898e5",
+        "name": "Vinpearl Safari Phú Quốc",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.337,
+        "authorLon": 103.892
+      }
     },
     {
       "id": "pick-pqc-vinwonders",
@@ -291,8 +415,18 @@
         "families"
       ],
       "mapsQuery": "VinWonders Phú Quốc, Phu Quoc",
-      "lat": 10.333,
-      "lon": 103.857
+      "lat": 10.34073,
+      "lon": 103.85403,
+      "verified": {
+        "source": "overture",
+        "id": "d692b8c7-50f8-4890-a233-3a7098276ffd",
+        "name": "VinWonders Phú Quốc",
+        "distanceM": 919,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.333,
+        "authorLon": 103.857
+      }
     }
   ],
   "areas": [

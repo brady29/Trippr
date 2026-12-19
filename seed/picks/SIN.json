@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gardens by the Bay, Singapore",
-      "lat": 1.282,
-      "lon": 103.864
+      "lat": 1.28332,
+      "lon": 103.86212,
+      "verified": {
+        "source": "overture",
+        "id": "357eaf60-830c-4e02-8af2-3ba708589fff",
+        "name": "Foura (Gardens By The Bay)",
+        "distanceM": 255,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 1.282,
+        "authorLon": 103.864
+      }
     },
     {
       "id": "pick-sin-marina-bay-sands-skypark",
@@ -35,7 +45,8 @@
       "costCad": 34,
       "mapsQuery": "Marina Bay Sands SkyPark Observation Deck, Singapore",
       "lat": 1.284,
-      "lon": 103.861
+      "lon": 103.861,
+      "verified": null
     },
     {
       "id": "pick-sin-merlion-park",
@@ -52,8 +63,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Merlion Park, Singapore",
-      "lat": 1.287,
-      "lon": 103.854
+      "lat": 1.28679,
+      "lon": 103.85449,
+      "verified": {
+        "source": "overture",
+        "id": "5407d9b6-3d30-4622-973f-6fdfd3150c90",
+        "name": "Merlion",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.287,
+        "authorLon": 103.854
+      }
     },
     {
       "id": "pick-sin-botanic-gardens",
@@ -69,8 +90,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Singapore Botanic Gardens, Singapore",
-      "lat": 1.315,
-      "lon": 103.816
+      "lat": 1.31376,
+      "lon": 103.81593,
+      "verified": {
+        "source": "overture",
+        "id": "e6cf9d1c-bed0-4e62-82db-acfaa835d5f0",
+        "name": "Singapore Botanic Gardens",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.315,
+        "authorLon": 103.816
+      }
     },
     {
       "id": "pick-sin-national-gallery",
@@ -86,8 +117,18 @@
       ],
       "costCad": 23,
       "mapsQuery": "National Gallery Singapore, Singapore",
-      "lat": 1.29,
-      "lon": 103.852
+      "lat": 1.29065,
+      "lon": 103.85167,
+      "verified": {
+        "source": "overture",
+        "id": "fc04d56f-fc15-472d-96ba-198fdf08877f",
+        "name": "National Gallery Singapore",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.29,
+        "authorLon": 103.852
+      }
     },
     {
       "id": "pick-sin-asian-civilisations-museum",
@@ -103,8 +144,18 @@
       ],
       "costCad": 23,
       "mapsQuery": "Asian Civilisations Museum, Singapore",
-      "lat": 1.288,
-      "lon": 103.851
+      "lat": 1.28751,
+      "lon": 103.85139,
+      "verified": {
+        "source": "overture",
+        "id": "dcfb407b-30a8-43b4-991c-0c6fdb15a063",
+        "name": "ACM (Asian Civilisations Museum)",
+        "distanceM": 70,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 1.288,
+        "authorLon": 103.851
+      }
     },
     {
       "id": "pick-sin-buddha-tooth-relic",
@@ -121,8 +172,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Buddha Tooth Relic Temple, Singapore",
-      "lat": 1.281,
-      "lon": 103.844
+      "lat": 1.28149,
+      "lon": 103.84422,
+      "verified": {
+        "source": "overture",
+        "id": "b2617eaa-b446-456b-9f90-f4511f362b8a",
+        "name": "Buddha Tooth Relic Temple and Museum 佛牙寺",
+        "distanceM": 60,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 1.281,
+        "authorLon": 103.844
+      }
     },
     {
       "id": "pick-sin-sri-mariamman",
@@ -136,8 +197,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sri Mariamman Temple, Singapore",
-      "lat": 1.283,
-      "lon": 103.845
+      "lat": 1.28267,
+      "lon": 103.84522,
+      "verified": {
+        "source": "overture",
+        "id": "4f3aa30a-9976-4e06-8b48-618c3775c34f",
+        "name": "Sri Mariamman Temple",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.283,
+        "authorLon": 103.845
+      }
     },
     {
       "id": "pick-sin-sultan-mosque",
@@ -153,7 +224,8 @@
       "costCad": 0,
       "mapsQuery": "Sultan Mosque, Singapore",
       "lat": 1.302,
-      "lon": 103.859
+      "lon": 103.859,
+      "verified": null
     },
     {
       "id": "pick-sin-haji-lane",
@@ -168,8 +240,18 @@
         "nightlife"
       ],
       "mapsQuery": "Haji Lane, Singapore",
-      "lat": 1.301,
-      "lon": 103.859
+      "lat": 1.30195,
+      "lon": 103.85845,
+      "verified": {
+        "source": "overture",
+        "id": "f7b1f067-f2a9-4965-9309-e3ab6e380d8c",
+        "name": "50 Haji Lane",
+        "distanceM": 122,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 1.301,
+        "authorLon": 103.859
+      }
     },
     {
       "id": "pick-sin-maxwell-food-centre",
@@ -185,7 +267,8 @@
       ],
       "mapsQuery": "Maxwell Food Centre, Singapore",
       "lat": 1.28,
-      "lon": 103.845
+      "lon": 103.845,
+      "verified": null
     },
     {
       "id": "pick-sin-lau-pa-sat",
@@ -201,8 +284,18 @@
         "nightlife"
       ],
       "mapsQuery": "Lau Pa Sat, Singapore",
-      "lat": 1.281,
-      "lon": 103.85
+      "lat": 1.28046,
+      "lon": 103.85033,
+      "verified": {
+        "source": "overture",
+        "id": "679d3118-9b80-4c2b-bb6f-bbc28da232be",
+        "name": "Lau Pa Sat",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.281,
+        "authorLon": 103.85
+      }
     },
     {
       "id": "pick-sin-chinatown-complex",
@@ -215,8 +308,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chinatown Complex Food Centre, Singapore",
-      "lat": 1.282,
-      "lon": 103.843
+      "lat": 1.28263,
+      "lon": 103.84322,
+      "verified": {
+        "source": "overture",
+        "id": "9076df90-3a92-4887-90a9-7781dfba2687",
+        "name": "Chinatown Complex Market and Food Centre",
+        "distanceM": 74,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 1.282,
+        "authorLon": 103.843
+      }
     },
     {
       "id": "pick-sin-tiong-bahru-market",
@@ -229,8 +332,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tiong Bahru Market, Singapore",
-      "lat": 1.285,
-      "lon": 103.832
+      "lat": 1.28513,
+      "lon": 103.83263,
+      "verified": {
+        "source": "overture",
+        "id": "feb07dba-8b03-4175-97a4-d7828dc916cc",
+        "name": "Tiong Bahru Market",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.285,
+        "authorLon": 103.832
+      }
     },
     {
       "id": "pick-sin-old-airport-road",
@@ -243,8 +356,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Old Airport Road Food Centre, Singapore",
-      "lat": 1.308,
-      "lon": 103.886
+      "lat": 1.30818,
+      "lon": 103.88587,
+      "verified": {
+        "source": "overture",
+        "id": "7c2a2057-03a5-4e82-99e9-64393f28c6cb",
+        "name": "Old Airport Road Food Centre",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.308,
+        "authorLon": 103.886
+      }
     },
     {
       "id": "pick-sin-tekka-centre",
@@ -257,8 +380,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tekka Centre, Singapore",
-      "lat": 1.306,
-      "lon": 103.851
+      "lat": 1.30631,
+      "lon": 103.85068,
+      "verified": {
+        "source": "overture",
+        "id": "8915c26a-acdf-4afc-8f0f-3cdcf2bcb004",
+        "name": "Tekka Centre",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.306,
+        "authorLon": 103.851
+      }
     },
     {
       "id": "pick-sin-singapore-zoo",
@@ -274,8 +407,18 @@
       ],
       "costCad": 65,
       "mapsQuery": "Singapore Zoo, Singapore",
-      "lat": 1.404,
-      "lon": 103.793
+      "lat": 1.40434,
+      "lon": 103.79302,
+      "verified": {
+        "source": "overture",
+        "id": "08f4c5c1-591b-4c96-b11c-68bb9bd8697e",
+        "name": "Singapore Zoo",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.404,
+        "authorLon": 103.793
+      }
     },
     {
       "id": "pick-sin-night-safari",
@@ -291,8 +434,18 @@
       ],
       "costCad": 70,
       "mapsQuery": "Night Safari, Singapore",
-      "lat": 1.402,
-      "lon": 103.788
+      "lat": 1.40226,
+      "lon": 103.78789,
+      "verified": {
+        "source": "overture",
+        "id": "8f0b7def-a4c8-45d2-a02e-9d5a56adce98",
+        "name": "Night Safari",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.402,
+        "authorLon": 103.788
+      }
     },
     {
       "id": "pick-sin-macritchie-treetop-walk",
@@ -309,7 +462,8 @@
       "costCad": 0,
       "mapsQuery": "MacRitchie TreeTop Walk, Singapore",
       "lat": 1.348,
-      "lon": 103.812
+      "lon": 103.812,
+      "verified": null
     },
     {
       "id": "pick-sin-henderson-waves",
@@ -325,8 +479,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Henderson Waves, Singapore",
-      "lat": 1.276,
-      "lon": 103.815
+      "lat": 1.27596,
+      "lon": 103.81565,
+      "verified": {
+        "source": "overture",
+        "id": "706a2167-72b5-4709-920e-bc7726599df9",
+        "name": "Henderson Waves",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.276,
+        "authorLon": 103.815
+      }
     },
     {
       "id": "pick-sin-siloso-beach",
@@ -343,7 +507,8 @@
       "costCad": 0,
       "mapsQuery": "Siloso Beach, Singapore",
       "lat": 1.255,
-      "lon": 103.811
+      "lon": 103.811,
+      "verified": null
     },
     {
       "id": "pick-sin-universal-studios",
@@ -359,7 +524,17 @@
       ],
       "mapsQuery": "Universal Studios Singapore, Singapore",
       "lat": 1.254,
-      "lon": 103.824
+      "lon": 103.824,
+      "verified": {
+        "source": "overture",
+        "id": "1e0f4f96-111e-4585-9370-9679e7015005",
+        "name": "Universal Studios Singapore",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.254,
+        "authorLon": 103.824
+      }
     },
     {
       "id": "pick-sin-clarke-quay",
@@ -374,8 +549,18 @@
         "nightlife"
       ],
       "mapsQuery": "Clarke Quay, Singapore",
-      "lat": 1.289,
-      "lon": 103.846
+      "lat": 1.2904,
+      "lon": 103.84624,
+      "verified": {
+        "source": "overture",
+        "id": "352b17de-7911-426e-87d9-040313070573",
+        "name": "Clarke Quay",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.289,
+        "authorLon": 103.846
+      }
     },
     {
       "id": "pick-sin-jewel-changi",
@@ -392,8 +577,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jewel Changi Airport, Singapore",
-      "lat": 1.36,
-      "lon": 103.989
+      "lat": 1.35409,
+      "lon": 103.98886,
+      "verified": {
+        "source": "overture",
+        "id": "19dd6230-57a7-4df6-91d0-a155e39f62da",
+        "name": "Jewel Changi Airport",
+        "distanceM": 657,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.36,
+        "authorLon": 103.989
+      }
     },
     {
       "id": "pick-sin-pulau-ubin",
@@ -408,9 +603,19 @@
         "families"
       ],
       "mapsQuery": "Pulau Ubin, Singapore",
-      "lat": 1.405,
+      "lat": 1.40944,
       "lon": 103.96,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4d60849b-dbed-4892-98b5-bf5df9c7bfc8",
+        "name": "Pulau Ubin",
+        "distanceM": 494,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 1.405,
+        "authorLon": 103.96
+      }
     }
   ],
   "areas": [

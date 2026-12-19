@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Concubine Lane, Ipoh",
-      "lat": 4.598,
-      "lon": 101.078
+      "lat": 4.59655,
+      "lon": 101.07738,
+      "verified": {
+        "source": "overture",
+        "id": "da6bbabf-4a8b-4535-8425-3b860452e6e8",
+        "name": "Lorong Panglima",
+        "distanceM": 176,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": 101.078
+      }
     },
     {
       "id": "pick-iph-railway-station",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ipoh Railway Station, Ipoh",
-      "lat": 4.598,
-      "lon": 101.074
+      "lat": 4.59707,
+      "lon": 101.07343,
+      "verified": {
+        "source": "overture",
+        "id": "6dee70f0-b826-47e3-873a-951cb81266df",
+        "name": "IPOH Railway Station",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.598,
+        "authorLon": 101.074
+      }
     },
     {
       "id": "pick-iph-han-chin-pet-soo",
@@ -49,8 +69,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Han Chin Pet Soo, Ipoh",
-      "lat": 4.597,
-      "lon": 101.078
+      "lat": 4.59631,
+      "lon": 101.07903,
+      "verified": {
+        "source": "overture",
+        "id": "6816eae5-9ac4-4109-a3dd-0d5660a2ca67",
+        "name": "Han Chin Pet Soo",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.597,
+        "authorLon": 101.078
+      }
     },
     {
       "id": "pick-iph-mural-arts-lane",
@@ -65,7 +95,8 @@
       "costCad": 0,
       "mapsQuery": "Mural Art's Lane, Ipoh",
       "lat": 4.594,
-      "lon": 101.081
+      "lon": 101.081,
+      "verified": null
     },
     {
       "id": "pick-iph-kek-lok-tong",
@@ -82,8 +113,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kek Lok Tong, Ipoh",
-      "lat": 4.57,
-      "lon": 101.135
+      "lat": 4.56744,
+      "lon": 101.12858,
+      "verified": {
+        "source": "overture",
+        "id": "8c7fd5a5-e3a4-452c-bce1-f53a3ed0d866",
+        "name": "Kek Lok Tong",
+        "distanceM": 766,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.57,
+        "authorLon": 101.135
+      }
     },
     {
       "id": "pick-iph-sam-poh-tong",
@@ -98,8 +139,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sam Poh Tong, Ipoh",
-      "lat": 4.562,
-      "lon": 101.108
+      "lat": 4.5638,
+      "lon": 101.1153,
+      "verified": {
+        "source": "overture",
+        "id": "bb462f2f-da0a-4904-a424-e15654b78b7d",
+        "name": "Sam Poh Tong Temple",
+        "distanceM": 833,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.562,
+        "authorLon": 101.108
+      }
     },
     {
       "id": "pick-iph-perak-tong",
@@ -116,8 +167,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Perak Tong, Ipoh",
-      "lat": 4.632,
-      "lon": 101.095
+      "lat": 4.64424,
+      "lon": 101.09928,
+      "verified": {
+        "source": "overture",
+        "id": "c7b584f1-b33d-4e5c-a9e2-49cca3a3da3d",
+        "name": "Perak Tong Temple",
+        "distanceM": 1442,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.632,
+        "authorLon": 101.095
+      }
     },
     {
       "id": "pick-iph-gunung-lang",
@@ -135,7 +196,8 @@
       ],
       "mapsQuery": "Gunung Lang Recreational Park, Ipoh",
       "lat": 4.627,
-      "lon": 101.078
+      "lon": 101.078,
+      "verified": null
     },
     {
       "id": "pick-iph-dr-seenivasagam-park",
@@ -152,8 +214,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "D.R. Seenivasagam Park, Ipoh",
-      "lat": 4.606,
-      "lon": 101.086
+      "lat": 4.6042,
+      "lon": 101.08486,
+      "verified": {
+        "source": "overture",
+        "id": "d1e15934-aa8a-4aa5-8d04-cdfd0225524b",
+        "name": "Taman D.R Seenivasagam",
+        "distanceM": 236,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.606,
+        "authorLon": 101.086
+      }
     },
     {
       "id": "pick-iph-tambun",
@@ -168,8 +240,18 @@
         "families"
       ],
       "mapsQuery": "Lost World of Tambun, Ipoh",
-      "lat": 4.627,
-      "lon": 101.155
+      "lat": 4.62491,
+      "lon": 101.15401,
+      "verified": {
+        "source": "overture",
+        "id": "ddd0ad45-e69e-4186-baea-48526d892ea4",
+        "name": "Doma House at Lost World of Tambun",
+        "distanceM": 257,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": 4.627,
+        "authorLon": 101.155
+      }
     },
     {
       "id": "pick-iph-kellies-castle",
@@ -183,8 +265,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Kellie's Castle, Ipoh",
-      "lat": 4.474,
-      "lon": 101.087
+      "lat": 4.47517,
+      "lon": 101.08733,
+      "verified": {
+        "source": "overture",
+        "id": "a04940ee-0716-4353-a476-ee0e6b5704cd",
+        "name": "Kellie's Castle",
+        "distanceM": 135,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.474,
+        "authorLon": 101.087
+      }
     },
     {
       "id": "pick-iph-gua-tempurung",
@@ -201,7 +293,8 @@
       "mapsQuery": "Gua Tempurung, Ipoh",
       "lat": 4.416,
       "lon": 101.188,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-iph-sin-yoon-loong",
@@ -215,8 +308,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Sin Yoon Loong, Ipoh",
-      "lat": 4.597,
-      "lon": 101.077
+      "lat": 4.59319,
+      "lon": 101.077,
+      "verified": {
+        "source": "overture",
+        "id": "0a3987a6-9967-471b-b3d9-d1f36f772b98",
+        "name": "Sin Yoon Loong White Coffee",
+        "distanceM": 424,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 4.597,
+        "authorLon": 101.077
+      }
     },
     {
       "id": "pick-iph-kong-heng",
@@ -230,8 +333,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kong Heng, Ipoh",
-      "lat": 4.596,
-      "lon": 101.079
+      "lat": 4.59644,
+      "lon": 101.07789,
+      "verified": {
+        "source": "overture",
+        "id": "27bfc5f5-5219-45a7-bfa3-17ed818c7829",
+        "name": "Kong Heng coffee shop",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.596,
+        "authorLon": 101.079
+      }
     },
     {
       "id": "pick-iph-lou-wong",
@@ -245,8 +358,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Lou Wong, Ipoh",
-      "lat": 4.593,
-      "lon": 101.083
+      "lat": 4.59621,
+      "lon": 101.07791,
+      "verified": {
+        "source": "overture",
+        "id": "ada06b1c-9625-4e94-a5b8-f7d16d1fdb35",
+        "name": "Lou Wong",
+        "distanceM": 667,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.593,
+        "authorLon": 101.083
+      }
     },
     {
       "id": "pick-iph-funny-mountain",
@@ -262,8 +385,18 @@
         "families"
       ],
       "mapsQuery": "Funny Mountain Soya Bean, Ipoh",
-      "lat": 4.592,
-      "lon": 101.083
+      "lat": 4.59486,
+      "lon": 101.08442,
+      "verified": {
+        "source": "overture",
+        "id": "b49378b0-e8f4-436f-96ba-ea6ae2985136",
+        "name": "Funny Mountain Soya Beancurd",
+        "distanceM": 355,
+        "score": 0.905,
+        "release": "2026-12-16.0",
+        "authorLat": 4.592,
+        "authorLon": 101.083
+      }
     }
   ],
   "areas": [

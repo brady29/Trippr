@@ -15,8 +15,18 @@
         "views"
       ],
       "mapsQuery": "Kayangan Lake, Coron",
-      "lat": 11.952,
-      "lon": 120.226
+      "lat": 11.95341,
+      "lon": 120.22349,
+      "verified": {
+        "source": "overture",
+        "id": "5343133c-0285-420a-99ff-6989080779af",
+        "name": "Kayangan Lake",
+        "distanceM": 315,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.952,
+        "authorLon": 120.226
+      }
     },
     {
       "id": "pick-usu-barracuda-lake",
@@ -29,8 +39,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Barracuda Lake, Coron",
-      "lat": 11.939,
-      "lon": 120.219
+      "lat": 11.95506,
+      "lon": 120.2167,
+      "verified": {
+        "source": "overture",
+        "id": "cdc47572-d2a9-455f-8430-4334a80dc998",
+        "name": "Barracuda Lake",
+        "distanceM": 1803,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.939,
+        "authorLon": 120.219
+      }
     },
     {
       "id": "pick-usu-twin-lagoon",
@@ -45,8 +65,18 @@
         "views"
       ],
       "mapsQuery": "Twin Lagoon, Coron",
-      "lat": 11.928,
-      "lon": 120.207
+      "lat": 11.94761,
+      "lon": 120.20969,
+      "verified": {
+        "source": "overture",
+        "id": "210aa786-e8a4-453e-908c-51aa221d34e0",
+        "name": "Twin Lagoon",
+        "distanceM": 2200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.928,
+        "authorLon": 120.207
+      }
     },
     {
       "id": "pick-usu-banol-beach",
@@ -62,7 +92,8 @@
       ],
       "mapsQuery": "Banol Beach, Coron",
       "lat": 11.955,
-      "lon": 120.213
+      "lon": 120.213,
+      "verified": null
     },
     {
       "id": "pick-usu-siete-pecados",
@@ -77,8 +108,18 @@
         "families"
       ],
       "mapsQuery": "Siete Pecados Marine Park, Coron",
-      "lat": 11.99,
-      "lon": 120.222
+      "lat": 11.98493,
+      "lon": 120.23159,
+      "verified": {
+        "source": "overture",
+        "id": "f85320e2-88f9-4977-994a-59fb1ddb7456",
+        "name": "Siete Pecados Marine Park",
+        "distanceM": 1186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.99,
+        "authorLon": 120.222
+      }
     },
     {
       "id": "pick-usu-cyc-beach",
@@ -94,7 +135,8 @@
       ],
       "mapsQuery": "CYC Beach, Coron",
       "lat": 11.981,
-      "lon": 120.191
+      "lon": 120.191,
+      "verified": null
     },
     {
       "id": "pick-usu-mount-tapyas",
@@ -110,8 +152,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Tapyas, Coron",
-      "lat": 12.004,
-      "lon": 120.208
+      "lat": 12.00463,
+      "lon": 120.20466,
+      "verified": {
+        "source": "overture",
+        "id": "f54b5d44-b4ea-49d3-8d9e-75c0323b2850",
+        "name": "Mount Tapyas Cross",
+        "distanceM": 370,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 12.004,
+        "authorLon": 120.208
+      }
     },
     {
       "id": "pick-usu-maquinit",
@@ -126,7 +178,8 @@
       "costCad": 4,
       "mapsQuery": "Maquinit Hot Spring, Coron",
       "lat": 12.016,
-      "lon": 120.254
+      "lon": 120.254,
+      "verified": null
     },
     {
       "id": "pick-usu-lualhati-park",
@@ -142,8 +195,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lualhati Park, Coron",
-      "lat": 11.998,
-      "lon": 120.202
+      "lat": 11.99594,
+      "lon": 120.20176,
+      "verified": {
+        "source": "overture",
+        "id": "983d7629-06af-401a-9dd3-49cf29040471",
+        "name": "Lualhati Park",
+        "distanceM": 231,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.998,
+        "authorLon": 120.202
+      }
     },
     {
       "id": "pick-usu-public-market",
@@ -156,8 +219,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Coron Public Market, Coron",
-      "lat": 11.999,
-      "lon": 120.204
+      "lat": 11.99754,
+      "lon": 120.20268,
+      "verified": {
+        "source": "overture",
+        "id": "5236178f-9cba-4749-b34b-18f82c49b88b",
+        "name": "Coron Public Market",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.999,
+        "authorLon": 120.204
+      }
     },
     {
       "id": "pick-usu-st-augustine-church",
@@ -172,7 +245,8 @@
       "costCad": 0,
       "mapsQuery": "St. Augustine Parish Church, Coron",
       "lat": 11.999,
-      "lon": 120.205
+      "lon": 120.205,
+      "verified": null
     },
     {
       "id": "pick-usu-malcapuya",
@@ -187,7 +261,8 @@
       "mapsQuery": "Malcapuya Island, Coron",
       "lat": 11.838,
       "lon": 120.258,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-usu-banana-island",
@@ -204,7 +279,8 @@
       "mapsQuery": "Banana Island, Coron",
       "lat": 11.86,
       "lon": 120.275,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-usu-calauit-safari",
@@ -220,8 +296,18 @@
       ],
       "mapsQuery": "Calauit Safari Park, Coron",
       "lat": 12.3,
-      "lon": 119.88,
-      "dayTrip": true
+      "lon": 119.89999,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c4e42c47-30ab-4c4b-b9d2-f0222a9640c0",
+        "name": "Calauit Safari Park",
+        "distanceM": 2171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.3,
+        "authorLon": 119.88
+      }
     }
   ],
   "areas": [

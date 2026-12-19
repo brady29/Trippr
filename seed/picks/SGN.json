@@ -17,8 +17,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bảo tàng Chứng tích Chiến tranh, Ho Chi Minh City",
-      "lat": 10.779,
-      "lon": 106.692
+      "lat": 10.7795,
+      "lon": 106.69211,
+      "verified": {
+        "source": "overture",
+        "id": "d24d67f4-961b-4489-b09d-9349b4539f8c",
+        "name": "Bảo tàng Chứng tích Chiến tranh",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.779,
+        "authorLon": 106.692
+      }
     },
     {
       "id": "pick-sgn-independence-palace",
@@ -36,8 +46,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Dinh Độc Lập, Ho Chi Minh City",
-      "lat": 10.777,
-      "lon": 106.695
+      "lat": 10.78233,
+      "lon": 106.69205,
+      "verified": {
+        "source": "overture",
+        "id": "37c3d677-ebf0-402a-ab03-02fc8da2a1fb",
+        "name": "Dinh Độc Lập",
+        "distanceM": 675,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.777,
+        "authorLon": 106.695
+      }
     },
     {
       "id": "pick-sgn-central-post-office",
@@ -54,8 +74,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bưu điện Trung tâm Sài Gòn, Ho Chi Minh City",
-      "lat": 10.78,
-      "lon": 106.7
+      "lat": 10.77968,
+      "lon": 106.69987,
+      "verified": {
+        "source": "overture",
+        "id": "878969ef-f31a-46fa-ab72-0d39d007bbcd",
+        "name": "Bưu Điện Trung Tâm Sài Gòn",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.78,
+        "authorLon": 106.7
+      }
     },
     {
       "id": "pick-sgn-city-museum",
@@ -72,8 +102,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Bảo tàng Thành phố Hồ Chí Minh, Ho Chi Minh City",
-      "lat": 10.776,
-      "lon": 106.7
+      "lat": 10.77592,
+      "lon": 106.69955,
+      "verified": {
+        "source": "overture",
+        "id": "89f4fc75-c7a4-40fd-8377-476dd911a2c2",
+        "name": "Museum of Ho Chi Minh City",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.776,
+        "authorLon": 106.7
+      }
     },
     {
       "id": "pick-sgn-fine-arts-museum",
@@ -90,8 +130,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh, Ho Chi Minh City",
-      "lat": 10.77,
-      "lon": 106.699
+      "lat": 10.76995,
+      "lon": 106.6992,
+      "verified": {
+        "source": "overture",
+        "id": "43c5de08-174e-441e-a82f-2b0e05725fa8",
+        "name": "Ho Chi Minh City Fine Arts Museum",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.77,
+        "authorLon": 106.699
+      }
     },
     {
       "id": "pick-sgn-jade-emperor-pagoda",
@@ -107,7 +157,17 @@
       "costCad": 0,
       "mapsQuery": "Chùa Ngọc Hoàng, Ho Chi Minh City",
       "lat": 10.792,
-      "lon": 106.698
+      "lon": 106.69817,
+      "verified": {
+        "source": "overture",
+        "id": "7aa39c07-f5a3-4ba5-ac7f-479bc3f73d41",
+        "name": "Jade Emperor Pagoda",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.792,
+        "authorLon": 106.698
+      }
     },
     {
       "id": "pick-sgn-thien-hau-temple",
@@ -122,8 +182,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Bà Thiên Hậu, Ho Chi Minh City",
-      "lat": 10.753,
-      "lon": 106.661
+      "lat": 10.75314,
+      "lon": 106.66121,
+      "verified": {
+        "source": "overture",
+        "id": "79851f2c-002d-4e91-9c12-b6f7b7df0b31",
+        "name": "Chùa Bà Thiên Hậu",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.753,
+        "authorLon": 106.661
+      }
     },
     {
       "id": "pick-sgn-vinh-nghiem-pagoda",
@@ -138,8 +208,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Chùa Vĩnh Nghiêm, Ho Chi Minh City",
-      "lat": 10.791,
-      "lon": 106.684
+      "lat": 10.79046,
+      "lon": 106.68272,
+      "verified": {
+        "source": "overture",
+        "id": "8e6e78c4-6a76-4f1e-9841-04c64eb55ea1",
+        "name": "Chua Vinh Nghiem HCM",
+        "distanceM": 152,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 10.791,
+        "authorLon": 106.684
+      }
     },
     {
       "id": "pick-sgn-cu-chi-tunnels",
@@ -154,9 +234,19 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Địa đạo Củ Chi Bến Dình",
-      "lat": 11.062,
-      "lon": 106.499,
-      "dayTrip": true
+      "lat": 11.06262,
+      "lon": 106.52914,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "af52c352-2d1b-4350-a870-c0d496836fd6",
+        "name": "Địa Đạo Củ Chi",
+        "distanceM": 3290,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.062,
+        "authorLon": 106.499
+      }
     },
     {
       "id": "pick-sgn-can-gio-mangroves",
@@ -174,7 +264,8 @@
       "mapsQuery": "Khu du lịch Rừng Sác Cần Giờ",
       "lat": 10.45,
       "lon": 106.885,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-sgn-saigon-skydeck",
@@ -192,8 +283,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Bitexco Financial Tower, Ho Chi Minh City",
-      "lat": 10.772,
-      "lon": 106.704
+      "lat": 10.77167,
+      "lon": 106.70439,
+      "verified": {
+        "source": "overture",
+        "id": "cfa8473b-bde2-4e34-aed2-121ab8444e2d",
+        "name": "Bitexco Financial Tower",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.772,
+        "authorLon": 106.704
+      }
     },
     {
       "id": "pick-sgn-tao-dan-park",
@@ -208,8 +309,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Công viên Tao Đàn, Ho Chi Minh City",
-      "lat": 10.775,
-      "lon": 106.692
+      "lat": 10.77577,
+      "lon": 106.69209,
+      "verified": {
+        "source": "overture",
+        "id": "da3151f3-f674-4b84-9b5b-c2a691d70732",
+        "name": "Tao Dan Park",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.775,
+        "authorLon": 106.692
+      }
     },
     {
       "id": "pick-sgn-saigon-zoo",
@@ -226,8 +337,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Thảo Cầm Viên Sài Gòn, Ho Chi Minh City",
-      "lat": 10.788,
-      "lon": 106.705
+      "lat": 10.78743,
+      "lon": 106.70504,
+      "verified": {
+        "source": "overture",
+        "id": "b32e2e4a-a922-46e0-be62-98c845cdc983",
+        "name": "Saigon Zoo and Botanical Garden",
+        "distanceM": 63,
+        "score": 0.979,
+        "release": "2026-12-16.0",
+        "authorLat": 10.788,
+        "authorLon": 106.705
+      }
     },
     {
       "id": "pick-sgn-waterbus",
@@ -244,8 +365,18 @@
         "families"
       ],
       "mapsQuery": "Ga tàu buýt Bạch Đằng",
-      "lat": 10.775,
-      "lon": 106.707
+      "lat": 10.77522,
+      "lon": 106.70689,
+      "verified": {
+        "source": "overture",
+        "id": "73444be3-da9f-4b52-bbd5-044bc350a372",
+        "name": "Saigon Waterbus",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.775,
+        "authorLon": 106.707
+      }
     },
     {
       "id": "pick-sgn-nguyen-hue-walking-street",
@@ -263,8 +394,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Phố đi bộ Nguyễn Huệ, Ho Chi Minh City",
-      "lat": 10.774,
-      "lon": 106.704
+      "lat": 10.77405,
+      "lon": 106.70372,
+      "verified": {
+        "source": "overture",
+        "id": "b3a85070-ecb2-4b2d-a195-5f18cae0d8a4",
+        "name": "Nguyen Hue Walking Street",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.774,
+        "authorLon": 106.704
+      }
     },
     {
       "id": "pick-sgn-cafe-apartments",
@@ -280,8 +421,18 @@
         "rain"
       ],
       "mapsQuery": "42 Nguyễn Huệ, Quận 1",
-      "lat": 10.774,
-      "lon": 106.704
+      "lat": 10.77417,
+      "lon": 106.70425,
+      "verified": {
+        "source": "overture",
+        "id": "add22be1-1a5d-493e-ab85-65c6e62152e9",
+        "name": "Chung Cư 42 Nguyễn Huệ",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.774,
+        "authorLon": 106.704
+      }
     },
     {
       "id": "pick-sgn-saigon-opera-house",
@@ -297,8 +448,18 @@
         "rain"
       ],
       "mapsQuery": "Nhà hát Thành phố Hồ Chí Minh, Ho Chi Minh City",
-      "lat": 10.777,
-      "lon": 106.703
+      "lat": 10.7766,
+      "lon": 106.70313,
+      "verified": {
+        "source": "overture",
+        "id": "9ef377f1-2cf9-4446-b33b-35388072e7ce",
+        "name": "Saigon Opera House",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.777,
+        "authorLon": 106.703
+      }
     },
     {
       "id": "pick-sgn-ben-thanh-market",
@@ -314,8 +475,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Bến Thành, Ho Chi Minh City",
-      "lat": 10.772,
-      "lon": 106.698
+      "lat": 10.7725,
+      "lon": 106.69802,
+      "verified": {
+        "source": "overture",
+        "id": "29459053-fcb2-4068-9ca1-8bede46f6980",
+        "name": "Ben Thanh Market",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.772,
+        "authorLon": 106.698
+      }
     },
     {
       "id": "pick-sgn-binh-tay-market",
@@ -331,8 +502,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Bình Tây, Ho Chi Minh City",
-      "lat": 10.75,
-      "lon": 106.651
+      "lat": 10.74903,
+      "lon": 106.65094,
+      "verified": {
+        "source": "overture",
+        "id": "b7acb6c1-5c12-4aaf-b323-fc4d42ab2639",
+        "name": "Chợ Bình Tây",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.75,
+        "authorLon": 106.651
+      }
     },
     {
       "id": "pick-sgn-ho-thi-ky",
@@ -348,8 +529,18 @@
         "nightlife"
       ],
       "mapsQuery": "Chợ hoa Hồ Thị Kỷ, Ho Chi Minh City",
-      "lat": 10.765,
-      "lon": 106.68
+      "lat": 10.76496,
+      "lon": 106.67645,
+      "verified": {
+        "source": "overture",
+        "id": "46b7b78b-a3fc-4ff1-870c-d7add7ab5f8c",
+        "name": "Ho Thi Ky Market",
+        "distanceM": 388,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.765,
+        "authorLon": 106.68
+      }
     },
     {
       "id": "pick-sgn-turtle-lake",
@@ -363,8 +554,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Hồ Con Rùa, Ho Chi Minh City",
-      "lat": 10.783,
-      "lon": 106.696
+      "lat": 10.78272,
+      "lon": 106.69601,
+      "verified": {
+        "source": "overture",
+        "id": "d4a322ac-f03c-4222-9fcd-aa693b5d348a",
+        "name": "Turtle Lake",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.783,
+        "authorLon": 106.696
+      }
     },
     {
       "id": "pick-sgn-pho-hoa-pasteur",
@@ -380,8 +581,18 @@
         "rain"
       ],
       "mapsQuery": "Phở Hòa Pasteur, Ho Chi Minh City",
-      "lat": 10.789,
-      "lon": 106.689
+      "lat": 10.78665,
+      "lon": 106.68922,
+      "verified": {
+        "source": "overture",
+        "id": "83d7c47b-6a06-4e96-8adb-23f9fd5d3df7",
+        "name": "Phở Hòa Pasteur",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.789,
+        "authorLon": 106.689
+      }
     },
     {
       "id": "pick-sgn-banh-mi-huynh-hoa",
@@ -395,8 +606,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bánh mì Huỳnh Hoa, Ho Chi Minh City",
-      "lat": 10.771,
-      "lon": 106.693
+      "lat": 10.77147,
+      "lon": 106.69238,
+      "verified": {
+        "source": "overture",
+        "id": "b0a6d95b-68af-448f-b786-f2f4867d5e80",
+        "name": "Bánh Mì Huynh Hoa",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.771,
+        "authorLon": 106.693
+      }
     },
     {
       "id": "pick-sgn-bui-vien",
@@ -412,8 +633,18 @@
         "nightlife"
       ],
       "mapsQuery": "Phố đi bộ Bùi Viện, Ho Chi Minh City",
-      "lat": 10.767,
-      "lon": 106.693
+      "lat": 10.76739,
+      "lon": 106.6939,
+      "verified": {
+        "source": "overture",
+        "id": "8bf2f393-09b1-4e3f-a2e0-9bce93953274",
+        "name": "Bui Vien Walking Street",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.767,
+        "authorLon": 106.693
+      }
     }
   ],
   "areas": [

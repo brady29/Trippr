@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "White Beach, Boracay",
-      "lat": 11.962,
-      "lon": 121.924
+      "lat": 11.96308,
+      "lon": 121.92351,
+      "verified": {
+        "source": "overture",
+        "id": "ee63abd1-8dc8-4cd6-8ea3-dde25bc962ac",
+        "name": "White Sand Beach",
+        "distanceM": 132,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 11.962,
+        "authorLon": 121.924
+      }
     },
     {
       "id": "pick-mph-willys-rock",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Willy's Rock, Boracay",
-      "lat": 11.966,
-      "lon": 121.923
+      "lat": 11.96825,
+      "lon": 121.91872,
+      "verified": {
+        "source": "overture",
+        "id": "c77dfeca-c8b0-4d0f-9425-bae74f7d4ee2",
+        "name": "Willy's Rock",
+        "distanceM": 528,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.966,
+        "authorLon": 121.923
+      }
     },
     {
       "id": "pick-mph-puka-beach",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Puka Shell Beach, Boracay",
-      "lat": 11.999,
-      "lon": 121.913
+      "lat": 11.99466,
+      "lon": 121.91219,
+      "verified": {
+        "source": "overture",
+        "id": "3ef25913-9856-42de-a31e-b091baa59bf4",
+        "name": "Puka Shell Beach",
+        "distanceM": 490,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.999,
+        "authorLon": 121.913
+      }
     },
     {
       "id": "pick-mph-diniwid",
@@ -67,7 +97,8 @@
       "costCad": 0,
       "mapsQuery": "Diniwid Beach, Boracay",
       "lat": 11.977,
-      "lon": 121.913
+      "lon": 121.913,
+      "verified": null
     },
     {
       "id": "pick-mph-ilig-iligan",
@@ -81,8 +112,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ilig-Iligan Beach, Boracay",
-      "lat": 11.99,
-      "lon": 121.932
+      "lat": 11.99368,
+      "lon": 121.92514,
+      "verified": {
+        "source": "overture",
+        "id": "9d0fdb72-dedd-465c-818b-ebfddad045e9",
+        "name": "Ilig Iligan Beach",
+        "distanceM": 851,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.99,
+        "authorLon": 121.932
+      }
     },
     {
       "id": "pick-mph-tambisaan",
@@ -96,8 +137,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tambisaan Beach, Boracay",
-      "lat": 11.951,
-      "lon": 121.94
+      "lat": 11.94994,
+      "lon": 121.94695,
+      "verified": {
+        "source": "overture",
+        "id": "5573ea3c-4d78-4159-87eb-d1fa68fb1e8b",
+        "name": "Tambisaan Beach",
+        "distanceM": 765,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.951,
+        "authorLon": 121.94
+      }
     },
     {
       "id": "pick-mph-bulabog",
@@ -110,8 +161,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Bulabog Beach, Boracay",
-      "lat": 11.959,
-      "lon": 121.934
+      "lat": 11.96565,
+      "lon": 121.92894,
+      "verified": {
+        "source": "overture",
+        "id": "916267d4-8a97-406d-9a39-4197e35a8e97",
+        "name": "Bulabog Beach",
+        "distanceM": 922,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.959,
+        "authorLon": 121.934
+      }
     },
     {
       "id": "pick-mph-crocodile-island",
@@ -127,7 +188,8 @@
       ],
       "mapsQuery": "Crocodile Island, Boracay",
       "lat": 11.929,
-      "lon": 121.946
+      "lon": 121.946,
+      "verified": null
     },
     {
       "id": "pick-mph-ariels-point",
@@ -143,7 +205,8 @@
       ],
       "mapsQuery": "Ariel's Point, Boracay",
       "lat": 11.91,
-      "lon": 121.868
+      "lon": 121.868,
+      "verified": null
     },
     {
       "id": "pick-mph-mount-luho",
@@ -160,7 +223,8 @@
       "costCad": 2,
       "mapsQuery": "Mount Luho View Deck, Boracay",
       "lat": 11.972,
-      "lon": 121.937
+      "lon": 121.937,
+      "verified": null
     },
     {
       "id": "pick-mph-dmall",
@@ -175,8 +239,18 @@
         "families"
       ],
       "mapsQuery": "D'Mall, Boracay",
-      "lat": 11.963,
-      "lon": 121.925
+      "lat": 11.96227,
+      "lon": 121.92529,
+      "verified": {
+        "source": "overture",
+        "id": "294f077e-16bf-4ff1-b5ba-9b390b379d5d",
+        "name": "D*Mall",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.963,
+        "authorLon": 121.925
+      }
     },
     {
       "id": "pick-mph-dtalipapa",
@@ -189,8 +263,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "D'Talipapa, Boracay",
-      "lat": 11.958,
-      "lon": 121.929
+      "lat": 11.9585,
+      "lon": 121.92831,
+      "verified": {
+        "source": "overture",
+        "id": "5ba869f1-6a20-431e-b9b4-21ee4614e657",
+        "name": "D'Talipapa",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.958,
+        "authorLon": 121.929
+      }
     },
     {
       "id": "pick-mph-real-coffee",
@@ -205,8 +289,18 @@
         "rain"
       ],
       "mapsQuery": "Real Coffee and Tea Café, Boracay",
-      "lat": 11.97,
-      "lon": 121.921
+      "lat": 11.96016,
+      "lon": 121.92532,
+      "verified": {
+        "source": "overture",
+        "id": "87be7f5c-07de-4982-a754-a61cca897a96",
+        "name": "Real Coffee & Tea Cafe",
+        "distanceM": 1191,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.97,
+        "authorLon": 121.921
+      }
     },
     {
       "id": "pick-mph-jonahs",
@@ -221,8 +315,18 @@
         "families"
       ],
       "mapsQuery": "Jonah's Fruit Shake and Snack Bar, Boracay",
-      "lat": 11.974,
-      "lon": 121.919
+      "lat": 11.96791,
+      "lon": 121.91974,
+      "verified": {
+        "source": "overture",
+        "id": "894ed5c9-cc78-46c8-9a42-907d027a75b6",
+        "name": "Jonah's Fruit Shake and Snack Bar",
+        "distanceM": 682,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.974,
+        "authorLon": 121.919
+      }
     },
     {
       "id": "pick-mph-mandala-spa",
@@ -238,7 +342,8 @@
       ],
       "mapsQuery": "Mandala Spa, Boracay",
       "lat": 11.957,
-      "lon": 121.928
+      "lon": 121.928,
+      "verified": null
     }
   ],
   "areas": [

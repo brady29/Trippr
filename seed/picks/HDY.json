@@ -16,8 +16,18 @@
         "rain"
       ],
       "mapsQuery": "Kim Yong Market, Hat Yai",
-      "lat": 7.007,
-      "lon": 100.471
+      "lat": 7.00851,
+      "lon": 100.47107,
+      "verified": {
+        "source": "overture",
+        "id": "7bfaa765-3aa5-4ff1-af7d-1943fe8d0af4",
+        "name": "Kim Yong Market",
+        "distanceM": 168,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.007,
+        "authorLon": 100.471
+      }
     },
     {
       "id": "pick-hdy-khlong-hae-floating-market",
@@ -33,8 +43,18 @@
         "families"
       ],
       "mapsQuery": "Khlong Hae Floating Market, Hat Yai",
-      "lat": 7.039,
-      "lon": 100.488
+      "lat": 7.04641,
+      "lon": 100.47419,
+      "verified": {
+        "source": "overture",
+        "id": "f0418582-6e6c-4966-b819-b5cdd58ef167",
+        "name": "Khlong Hae Floating Market",
+        "distanceM": 1732,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.039,
+        "authorLon": 100.488
+      }
     },
     {
       "id": "pick-hdy-decha-fried-chicken",
@@ -49,7 +69,8 @@
       "goodFor": [],
       "mapsQuery": "Kai Thot Decha, Hat Yai",
       "lat": 7.004,
-      "lon": 100.469
+      "lon": 100.469,
+      "verified": null
     },
     {
       "id": "pick-hdy-chokdee-dim-sum",
@@ -63,8 +84,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chokdee Dim Sum, Hat Yai",
-      "lat": 7.009,
-      "lon": 100.471
+      "lat": 7.002,
+      "lon": 100.47565,
+      "verified": {
+        "source": "overture",
+        "id": "0c1f18de-d4a2-477b-a3d5-7a8a04e7c2a6",
+        "name": "Chokdee Dim Sum",
+        "distanceM": 932,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.009,
+        "authorLon": 100.471
+      }
     },
     {
       "id": "pick-hdy-municipal-park",
@@ -83,7 +114,8 @@
       "costCad": 0,
       "mapsQuery": "Hat Yai Municipal Park, Hat Yai",
       "lat": 6.996,
-      "lon": 100.5
+      "lon": 100.5,
+      "verified": null
     },
     {
       "id": "pick-hdy-wat-hat-yai-nai",
@@ -99,7 +131,8 @@
       "costCad": 0,
       "mapsQuery": "Wat Hat Yai Nai, Hat Yai",
       "lat": 7.012,
-      "lon": 100.455
+      "lon": 100.455,
+      "verified": null
     },
     {
       "id": "pick-hdy-central-festival",
@@ -116,8 +149,18 @@
         "families"
       ],
       "mapsQuery": "Central Festival Hat Yai, Hat Yai",
-      "lat": 6.989,
-      "lon": 100.486
+      "lat": 6.99107,
+      "lon": 100.48384,
+      "verified": {
+        "source": "overture",
+        "id": "ccffc6de-08b4-4e15-b843-f126d3c9d2be",
+        "name": "3bb เซ็นทรัลเฟสติวัล หาดใหญ่",
+        "distanceM": 331,
+        "score": 0.964,
+        "release": "2026-12-16.0",
+        "authorLat": 6.989,
+        "authorLon": 100.486
+      }
     },
     {
       "id": "pick-hdy-lee-gardens",
@@ -133,8 +176,18 @@
         "rain"
       ],
       "mapsQuery": "Lee Gardens Plaza, Hat Yai",
-      "lat": 7.004,
-      "lon": 100.469
+      "lat": 7.00574,
+      "lon": 100.4715,
+      "verified": {
+        "source": "overture",
+        "id": "fd1ba508-2b5d-4a54-8414-e6e8440ed9b4",
+        "name": "Lee Gardens Plaza Hotel",
+        "distanceM": 337,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.004,
+        "authorLon": 100.469
+      }
     },
     {
       "id": "pick-hdy-ko-yo",
@@ -150,8 +203,18 @@
         "views"
       ],
       "mapsQuery": "Ko Yo, Hat Yai",
-      "lat": 7.162,
-      "lon": 100.545
+      "lat": 7.16477,
+      "lon": 100.54707,
+      "verified": {
+        "source": "overture",
+        "id": "9ae27cc2-8b9c-4dcd-b3fa-c149f1f515b7",
+        "name": "Koh-yo",
+        "distanceM": 383,
+        "score": 0.852,
+        "release": "2026-12-16.0",
+        "authorLat": 7.162,
+        "authorLon": 100.545
+      }
     },
     {
       "id": "pick-hdy-samila-beach",
@@ -168,9 +231,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Samila Beach, Hat Yai",
-      "lat": 7.212,
-      "lon": 100.596,
-      "dayTrip": true
+      "lat": 7.20781,
+      "lon": 100.59556,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "26f3c4a3-c15c-462c-93cf-8100ec442e3c",
+        "name": "หาดสมิหลา",
+        "distanceM": 468,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.212,
+        "authorLon": 100.596
+      }
     },
     {
       "id": "pick-hdy-nakhon-nai-road",
@@ -187,7 +260,8 @@
       "mapsQuery": "Songkhla Old Town (Nakhon Nai Road), Hat Yai",
       "lat": 7.205,
       "lon": 100.587,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-hdy-khao-tang-kuan",
@@ -203,9 +277,19 @@
         "views"
       ],
       "mapsQuery": "Khao Tang Kuan, Hat Yai",
-      "lat": 7.212,
-      "lon": 100.589,
-      "dayTrip": true
+      "lat": 7.21046,
+      "lon": 100.59097,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "140ce181-6cf5-4fc0-a0ee-8921dcffe2fd",
+        "name": "เขาตังกวน",
+        "distanceM": 276,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.212,
+        "authorLon": 100.589
+      }
     },
     {
       "id": "pick-hdy-songkhla-aquarium",
@@ -222,9 +306,19 @@
         "families"
       ],
       "mapsQuery": "Songkhla Aquarium, Hat Yai",
-      "lat": 7.22,
-      "lon": 100.597,
-      "dayTrip": true
+      "lat": 7.22532,
+      "lon": 100.57979,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "57a7c997-9491-4b2b-8dfa-94615173a63d",
+        "name": "Songkhla Aquarium",
+        "distanceM": 1989,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.22,
+        "authorLon": 100.597
+      }
     },
     {
       "id": "pick-hdy-songkhla-zoo",
@@ -242,7 +336,8 @@
       ],
       "mapsQuery": "Songkhla Zoo, Hat Yai",
       "lat": 7.17,
-      "lon": 100.58
+      "lon": 100.58,
+      "verified": null
     },
     {
       "id": "pick-hdy-ton-nga-chang",
@@ -260,7 +355,8 @@
       "mapsQuery": "Ton Nga Chang Waterfall, Hat Yai",
       "lat": 6.95,
       "lon": 100.237,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

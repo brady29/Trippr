@@ -17,9 +17,19 @@
         "families"
       ],
       "mapsQuery": "Puerto Princesa Subterranean River National Park, Sabang",
-      "lat": 10.193,
-      "lon": 118.926,
-      "dayTrip": true
+      "lat": 10.1938,
+      "lon": 118.93147,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b9be8e9e-8561-41f9-98de-c9f2fe6b6800",
+        "name": "Puerto Princesa Subterranean River National Park",
+        "distanceM": 605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.193,
+        "authorLon": 118.926
+      }
     },
     {
       "id": "pick-pps-sabang-beach",
@@ -35,7 +45,8 @@
       "mapsQuery": "Sabang Beach, Puerto Princesa",
       "lat": 10.199,
       "lon": 118.91,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-pps-honda-bay",
@@ -51,7 +62,8 @@
       ],
       "mapsQuery": "Honda Bay, Puerto Princesa",
       "lat": 9.87,
-      "lon": 118.8
+      "lon": 118.8,
+      "verified": null
     },
     {
       "id": "pick-pps-nagtabon-beach",
@@ -67,9 +79,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nagtabon Beach, Puerto Princesa",
-      "lat": 9.935,
-      "lon": 118.62,
-      "dayTrip": true
+      "lat": 9.93487,
+      "lon": 118.64523,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ccc30cda-d370-4024-9b41-6205df4fef80",
+        "name": "Nagtabon Beach",
+        "distanceM": 2763,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.935,
+        "authorLon": 118.62
+      }
     },
     {
       "id": "pick-pps-mitras-ranch",
@@ -86,7 +108,8 @@
       ],
       "mapsQuery": "Mitra's Ranch, Puerto Princesa",
       "lat": 9.79,
-      "lon": 118.715
+      "lon": 118.715,
+      "verified": null
     },
     {
       "id": "pick-pps-bakers-hill",
@@ -102,7 +125,8 @@
       ],
       "mapsQuery": "Baker's Hill, Puerto Princesa",
       "lat": 9.786,
-      "lon": 118.718
+      "lon": 118.718,
+      "verified": null
     },
     {
       "id": "pick-pps-baywalk",
@@ -119,8 +143,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Puerto Princesa Baywalk, Puerto Princesa",
-      "lat": 9.745,
-      "lon": 118.729
+      "lat": 9.74375,
+      "lon": 118.73202,
+      "verified": {
+        "source": "overture",
+        "id": "920bd1c5-b5a9-4069-8a4d-3907d0b87811",
+        "name": "Puerto Princessa Baywalk Park",
+        "distanceM": 359,
+        "score": 0.862,
+        "release": "2026-12-16.0",
+        "authorLat": 9.745,
+        "authorLon": 118.729
+      }
     },
     {
       "id": "pick-pps-crocodile-farm",
@@ -137,7 +171,8 @@
       "costCad": 3,
       "mapsQuery": "Palawan Wildlife Rescue and Conservation Center, Puerto Princesa",
       "lat": 9.706,
-      "lon": 118.668
+      "lon": 118.668,
+      "verified": null
     },
     {
       "id": "pick-pps-iwahig",
@@ -151,8 +186,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Iwahig Prison and Penal Farm, Puerto Princesa",
-      "lat": 9.735,
-      "lon": 118.645
+      "lat": 9.7395,
+      "lon": 118.65666,
+      "verified": {
+        "source": "overture",
+        "id": "c77ed918-e6b7-43b8-8915-64ad3ef61586",
+        "name": "Iwahig Prison & Penal Farm",
+        "distanceM": 1372,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.735,
+        "authorLon": 118.645
+      }
     },
     {
       "id": "pick-pps-plaza-cuartel",
@@ -166,8 +211,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Cuartel, Puerto Princesa",
-      "lat": 9.7395,
-      "lon": 118.7325
+      "lat": 9.74011,
+      "lon": 118.72954,
+      "verified": {
+        "source": "overture",
+        "id": "7fcce658-e2bc-4d1a-8d14-d8482d35bc5c",
+        "name": "Plaza Cuartel",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.7395,
+        "authorLon": 118.7325
+      }
     },
     {
       "id": "pick-pps-cathedral",
@@ -181,8 +236,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Immaculate Conception Cathedral, Puerto Princesa",
-      "lat": 9.7405,
-      "lon": 118.7335
+      "lat": 9.74039,
+      "lon": 118.73013,
+      "verified": {
+        "source": "overture",
+        "id": "fcab3a0d-c72e-4569-b93a-9365abeff475",
+        "name": "Immaculate Conception Cathedral",
+        "distanceM": 370,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.7405,
+        "authorLon": 118.7335
+      }
     },
     {
       "id": "pick-pps-palawan-museum",
@@ -198,8 +263,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Palawan Museum, Puerto Princesa",
-      "lat": 9.741,
-      "lon": 118.735
+      "lat": 9.73965,
+      "lon": 118.73694,
+      "verified": {
+        "source": "overture",
+        "id": "4d090a57-1732-4669-96f2-f9d57bbf6da4",
+        "name": "Palawan Museum",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.741,
+        "authorLon": 118.735
+      }
     },
     {
       "id": "pick-pps-palawan-heritage-center",
@@ -217,7 +292,8 @@
       "costCad": 2,
       "mapsQuery": "Palawan Heritage Center, Puerto Princesa",
       "lat": 9.7445,
-      "lon": 118.7365
+      "lon": 118.7365,
+      "verified": null
     },
     {
       "id": "pick-pps-kalui",
@@ -230,8 +306,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Kalui Restaurant, Puerto Princesa",
-      "lat": 9.7425,
-      "lon": 118.7385
+      "lat": 9.74029,
+      "lon": 118.74113,
+      "verified": {
+        "source": "overture",
+        "id": "c6817370-3141-4be3-b296-2fc5ed59f156",
+        "name": "Kalui Restaurant",
+        "distanceM": 379,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.7425,
+        "authorLon": 118.7385
+      }
     },
     {
       "id": "pick-pps-kinabuchs",
@@ -246,8 +332,18 @@
         "nightlife"
       ],
       "mapsQuery": "Kinabuchs Grill and Bar, Puerto Princesa",
-      "lat": 9.745,
-      "lon": 118.744
+      "lat": 9.73976,
+      "lon": 118.74604,
+      "verified": {
+        "source": "overture",
+        "id": "75e91f07-4e82-4b0a-8842-0cac4d930865",
+        "name": "Kinabuchs Grill and Bar",
+        "distanceM": 624,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.745,
+        "authorLon": 118.744
+      }
     }
   ],
   "areas": [

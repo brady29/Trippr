@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Mỹ Khê, Da Nang",
-      "lat": 16.061,
-      "lon": 108.247
+      "lat": 16.0606,
+      "lon": 108.24586,
+      "verified": {
+        "source": "overture",
+        "id": "c6b54f8e-aee0-4278-abb2-00608c93e351",
+        "name": "My Khe Beach Hotel",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.061,
+        "authorLon": 108.247
+      }
     },
     {
       "id": "pick-dad-dragon-bridge",
@@ -37,8 +47,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu Rồng, Da Nang",
-      "lat": 16.061,
-      "lon": 108.227
+      "lat": 16.06111,
+      "lon": 108.22665,
+      "verified": {
+        "source": "overture",
+        "id": "e4cbd36b-44ce-4ad0-871e-ae53dac6a64b",
+        "name": "Cầu Rồng",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.061,
+        "authorLon": 108.227
+      }
     },
     {
       "id": "pick-dad-han-river-bridge",
@@ -55,8 +75,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cầu Sông Hàn, Da Nang",
-      "lat": 16.072,
-      "lon": 108.227
+      "lat": 16.07208,
+      "lon": 108.22668,
+      "verified": {
+        "source": "overture",
+        "id": "c50ccee5-e551-4c62-b971-2aa5d19eb04d",
+        "name": "Cầu Sông Hàn",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.072,
+        "authorLon": 108.227
+      }
     },
     {
       "id": "pick-dad-cham-museum",
@@ -73,8 +103,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Bảo tàng Điêu khắc Chăm, Da Nang",
-      "lat": 16.06,
-      "lon": 108.223
+      "lat": 16.06038,
+      "lon": 108.22337,
+      "verified": {
+        "source": "overture",
+        "id": "532dffad-1301-42bf-810b-40749b4025cd",
+        "name": "Da Nang Museum of Cham Sculpture",
+        "distanceM": 58,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 16.06,
+        "authorLon": 108.223
+      }
     },
     {
       "id": "pick-dad-da-nang-cathedral",
@@ -89,8 +129,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nhà thờ Chính tòa Đà Nẵng, Da Nang",
-      "lat": 16.067,
-      "lon": 108.223
+      "lat": 16.06667,
+      "lon": 108.22316,
+      "verified": {
+        "source": "overture",
+        "id": "0a5d93bc-c175-42fd-b92a-0f34936c2367",
+        "name": "Nhà thờ Chính Tòa Đà Nẵng",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.067,
+        "authorLon": 108.223
+      }
     },
     {
       "id": "pick-dad-marble-mountains",
@@ -108,8 +158,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Ngũ Hành Sơn, Da Nang",
-      "lat": 16.004,
-      "lon": 108.263
+      "lat": 16.00292,
+      "lon": 108.26381,
+      "verified": {
+        "source": "overture",
+        "id": "b6aaa228-5e0a-4642-b3a7-0a082afcac57",
+        "name": "Marble Mountains",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.004,
+        "authorLon": 108.263
+      }
     },
     {
       "id": "pick-dad-linh-ung-pagoda",
@@ -127,7 +187,8 @@
       "costCad": 0,
       "mapsQuery": "Chùa Linh Ứng Sơn Trà, Da Nang",
       "lat": 16.1,
-      "lon": 108.278
+      "lon": 108.278,
+      "verified": null
     },
     {
       "id": "pick-dad-son-tra-peninsula",
@@ -144,8 +205,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bán đảo Sơn Trà, Da Nang",
-      "lat": 16.12,
-      "lon": 108.27
+      "lat": 16.10922,
+      "lon": 108.25546,
+      "verified": {
+        "source": "overture",
+        "id": "705b5428-6ecb-4074-a16b-713ba483256a",
+        "name": "Son Tra Peninsula",
+        "distanceM": 1962,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.12,
+        "authorLon": 108.27
+      }
     },
     {
       "id": "pick-dad-hai-van-pass",
@@ -162,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Đèo Hải Vân",
-      "lat": 16.196,
-      "lon": 108.132
+      "lat": 16.1874,
+      "lon": 108.13092,
+      "verified": {
+        "source": "overture",
+        "id": "ea33924b-74d9-4805-8f6c-179004c526d6",
+        "name": "Đèo Hải Vân",
+        "distanceM": 964,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.196,
+        "authorLon": 108.132
+      }
     },
     {
       "id": "pick-dad-non-nuoc-beach",
@@ -181,7 +262,8 @@
       "costCad": 0,
       "mapsQuery": "Bãi biển Non Nước, Da Nang",
       "lat": 16.003,
-      "lon": 108.268
+      "lon": 108.268,
+      "verified": null
     },
     {
       "id": "pick-dad-han-market",
@@ -197,8 +279,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Hàn, Da Nang",
-      "lat": 16.068,
-      "lon": 108.224
+      "lat": 16.06808,
+      "lon": 108.22407,
+      "verified": {
+        "source": "overture",
+        "id": "c5c0a9b6-6035-44fa-aff1-e235dbd3e969",
+        "name": "Han Market",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.068,
+        "authorLon": 108.224
+      }
     },
     {
       "id": "pick-dad-con-market",
@@ -214,8 +306,18 @@
         "rain"
       ],
       "mapsQuery": "Chợ Cồn, Da Nang",
-      "lat": 16.068,
-      "lon": 108.214
+      "lat": 16.06789,
+      "lon": 108.21437,
+      "verified": {
+        "source": "overture",
+        "id": "3a3652fe-9893-482f-8604-50e06b94ea4c",
+        "name": "Con Market",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.068,
+        "authorLon": 108.214
+      }
     },
     {
       "id": "pick-dad-helio-night-market",
@@ -232,8 +334,18 @@
         "families"
       ],
       "mapsQuery": "Chợ đêm Helio, Da Nang",
-      "lat": 16.037,
-      "lon": 108.224
+      "lat": 16.03723,
+      "lon": 108.22437,
+      "verified": {
+        "source": "overture",
+        "id": "0cad3661-3e16-422a-9245-e52e21c24d0b",
+        "name": "Helio Night Market",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.037,
+        "authorLon": 108.224
+      }
     },
     {
       "id": "pick-dad-an-thuong",
@@ -250,7 +362,8 @@
       ],
       "mapsQuery": "Phố ẩm thực An Thượng, Da Nang",
       "lat": 16.048,
-      "lon": 108.246
+      "lon": 108.246,
+      "verified": null
     },
     {
       "id": "pick-dad-banh-xeo-ba-duong",
@@ -264,8 +377,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bánh xèo Bà Dưỡng, Da Nang",
-      "lat": 16.055,
-      "lon": 108.214
+      "lat": 16.05886,
+      "lon": 108.21622,
+      "verified": {
+        "source": "overture",
+        "id": "c732f0d5-911d-4d9f-93b2-51c886f4fe0b",
+        "name": "Bánh Xèo Bà Dưỡng",
+        "distanceM": 490,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.055,
+        "authorLon": 108.214
+      }
     },
     {
       "id": "pick-dad-sky36",
@@ -283,7 +406,8 @@
       ],
       "mapsQuery": "Sky36 Bar, Da Nang",
       "lat": 16.076,
-      "lon": 108.224
+      "lon": 108.224,
+      "verified": null
     },
     {
       "id": "pick-dad-ba-na-hills",
@@ -301,9 +425,19 @@
       ],
       "costCad": 50,
       "mapsQuery": "Sun World Bà Nà Hills",
-      "lat": 15.995,
-      "lon": 107.996,
-      "dayTrip": true
+      "lat": 15.99534,
+      "lon": 107.99487,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b489453e-115e-4c4d-88db-481c56749626",
+        "name": "Sun World Bà Nà Hills",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.995,
+        "authorLon": 107.996
+      }
     },
     {
       "id": "pick-dad-than-tai-hot-springs",
@@ -320,7 +454,8 @@
       ],
       "mapsQuery": "Công viên Suối khoáng nóng Núi Thần Tài, Da Nang",
       "lat": 15.97,
-      "lon": 108.057
+      "lon": 108.057,
+      "verified": null
     },
     {
       "id": "pick-dad-hoi-an-ancient-town",
@@ -336,9 +471,19 @@
         "nightlife"
       ],
       "mapsQuery": "Phố cổ Hội An",
-      "lat": 15.877,
-      "lon": 108.328,
-      "dayTrip": true
+      "lat": 15.87722,
+      "lon": 108.32916,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a48cafd1-0cff-4224-91a3-e4ca2a9e8d57",
+        "name": "Hoi An Ancient Town",
+        "distanceM": 127,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.877,
+        "authorLon": 108.328
+      }
     },
     {
       "id": "pick-dad-my-son",
@@ -352,9 +497,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Thánh địa Mỹ Sơn",
-      "lat": 15.764,
-      "lon": 108.124,
-      "dayTrip": true
+      "lat": 15.76364,
+      "lon": 108.12385,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "529fc5ec-ea94-4641-8d2e-644fb7b343d2",
+        "name": "Thánh địa Mỹ Sơn",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 15.764,
+        "authorLon": 108.124
+      }
     }
   ],
   "areas": [
