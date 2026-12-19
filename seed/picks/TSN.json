@@ -118,9 +118,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dabeiyuan Temple, Tianjin",
-      "lat": 39.153,
-      "lon": 117.186,
-      "verified": null
+      "lat": 39.15448,
+      "lon": 117.18361,
+      "verified": {
+        "source": "overture",
+        "id": "c5c66219-07f0-4b28-a365-4090b64418cc",
+        "name": "大悲禪院",
+        "distanceM": 264,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 39.153,
+        "authorLon": 117.186,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tsn-wanghailou-church",
@@ -208,9 +218,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Porcelain House, Tianjin",
-      "lat": 39.118,
-      "lon": 117.2,
-      "verified": null
+      "lat": 39.1238,
+      "lon": 117.19608,
+      "verified": {
+        "source": "overture",
+        "id": "5a92a777-f675-48db-bd99-47e5730d2231",
+        "name": "天津瓷房子",
+        "distanceM": 729,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 39.118,
+        "authorLon": 117.2,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tsn-xikai-church",
@@ -473,9 +493,19 @@
       ],
       "mapsQuery": "Huangyaguan Great Wall, Tianjin",
       "dayTrip": true,
-      "lat": 40.248,
-      "lon": 117.452,
-      "verified": null
+      "lat": 40.23918,
+      "lon": 117.43788,
+      "verified": {
+        "source": "overture",
+        "id": "ee0c3679-ed0a-49b7-8261-c96a6c2596a2",
+        "name": "Great Wall of China, Huangyaguan Section, Tianjin",
+        "distanceM": 1549,
+        "score": 0.678,
+        "release": "2026-12-16.0",
+        "authorLat": 40.248,
+        "authorLon": 117.452,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

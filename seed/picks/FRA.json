@@ -119,9 +119,19 @@
       ],
       "costCad": 20,
       "mapsQuery": "Senckenberg Natural History Museum, Frankfurt",
-      "lat": 50.118,
-      "lon": 8.652,
-      "verified": null
+      "lat": 50.11749,
+      "lon": 8.65207,
+      "verified": {
+        "source": "overture",
+        "id": "62d3ad34-e27a-46c0-ae34-9f44f1fe7f7e",
+        "name": "Senckenberg Forschungsinstitut und Naturmuseum",
+        "distanceM": 57,
+        "score": 0.677,
+        "release": "2026-12-16.0",
+        "authorLat": 50.118,
+        "authorLon": 8.652,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-fra-goethe-house",
@@ -380,9 +390,19 @@
         "rain"
       ],
       "mapsQuery": "Kleinmarkthalle, Frankfurt",
-      "lat": 50.113,
-      "lon": 8.684,
-      "verified": null
+      "lat": 50.11261,
+      "lon": 8.68286,
+      "verified": {
+        "source": "overture",
+        "id": "b22a7e50-1fcf-4614-9dd1-b0e579500cc2",
+        "name": "Kleinmarkthalle Frankfurt",
+        "distanceM": 92,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 50.113,
+        "authorLon": 8.684,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-fra-adolf-wagner",

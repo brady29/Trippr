@@ -132,9 +132,19 @@
         "families"
       ],
       "mapsQuery": "Muslim Quarter, Xi'an",
-      "lat": 34.264,
-      "lon": 108.94,
-      "verified": null
+      "lat": 34.26181,
+      "lon": 108.94052,
+      "verified": {
+        "source": "overture",
+        "id": "1e793ef7-f577-4812-9ed7-a68d42b62ba2",
+        "name": "西安回民街",
+        "distanceM": 249,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 34.264,
+        "authorLon": 108.94,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sia-great-mosque",
@@ -262,9 +272,19 @@
       ],
       "costCad": 13,
       "mapsQuery": "Forest of Stone Steles Museum, Xi'an",
-      "lat": 34.256,
-      "lon": 108.954,
-      "verified": null
+      "lat": 34.25389,
+      "lon": 108.9482,
+      "verified": {
+        "source": "overture",
+        "id": "2a8d3ef1-c31b-4ecb-a3dd-b15559eaeb1e",
+        "name": "西安碑林",
+        "distanceM": 582,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 34.256,
+        "authorLon": 108.954,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sia-datang-everbright-city",
@@ -525,9 +545,19 @@
         "families"
       ],
       "mapsQuery": "Yongxingfang, Xi'an",
-      "lat": 34.268,
-      "lon": 108.962,
-      "verified": null
+      "lat": 34.26623,
+      "lon": 108.96529,
+      "verified": {
+        "source": "overture",
+        "id": "722dacd1-5df8-4076-ba1c-18726c5d4c58",
+        "name": "Yongxingfang Night Food Court",
+        "distanceM": 361,
+        "score": 0.706,
+        "release": "2026-12-16.0",
+        "authorLat": 34.268,
+        "authorLon": 108.962,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sia-defachang",
@@ -605,9 +635,19 @@
         "nightlife"
       ],
       "mapsQuery": "Defu Lane, Xi'an",
-      "lat": 34.254,
-      "lon": 108.943,
-      "verified": null
+      "lat": 34.25513,
+      "lon": 108.93925,
+      "verified": {
+        "source": "overture",
+        "id": "114d66c2-5054-4c29-8544-9dfbbb0ec5e5",
+        "name": "西安德福巷",
+        "distanceM": 367,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 34.254,
+        "authorLon": 108.943,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

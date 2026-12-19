@@ -185,9 +185,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tianzifang, Shanghai",
-      "lat": 31.21,
-      "lon": 121.469,
-      "verified": null
+      "lat": 31.21012,
+      "lon": 121.46395,
+      "verified": {
+        "source": "overture",
+        "id": "f9aaad1a-5fa8-4668-afd1-e5997ae13bb1",
+        "name": "Tianzifang, Shanghai",
+        "distanceM": 480,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 31.21,
+        "authorLon": 121.469,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sha-xintiandi",
@@ -231,9 +241,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Memorial of the First National Congress of the CPC, Shanghai",
-      "lat": 31.221,
-      "lon": 121.475,
-      "verified": null
+      "lat": 31.22195,
+      "lon": 121.47066,
+      "verified": {
+        "source": "overture",
+        "id": "93356fe7-9d2e-4826-b6e6-2a6110d7c861",
+        "name": "Memorial Hall of the Site of the First National Congress of the Communist Party of China",
+        "distanceM": 426,
+        "score": 0.659,
+        "release": "2026-12-16.0",
+        "authorLat": 31.221,
+        "authorLon": 121.475,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sha-jingan-temple",

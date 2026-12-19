@@ -153,9 +153,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jesuit Church, Lucerne",
-      "lat": 47.05,
-      "lon": 8.305,
-      "verified": null
+      "lat": 47.05054,
+      "lon": 8.30514,
+      "verified": {
+        "source": "overture",
+        "id": "a25cd097-6972-4e64-be6b-31fc47f63759",
+        "name": "Jesuitenkirche Hl. Franz Xaver",
+        "distanceM": 61,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 47.05,
+        "authorLon": 8.305,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lzr-transport-museum",
@@ -291,9 +301,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Lucerne Weekly Market, Lucerne",
-      "lat": 47.052,
-      "lon": 8.306,
-      "verified": null
+      "lat": 47.05181,
+      "lon": 8.30643,
+      "verified": {
+        "source": "overture",
+        "id": "f68f4928-64a6-4eaa-9413-33d0182a34ea",
+        "name": "Luzerner Wochenmarkt",
+        "distanceM": 39,
+        "score": 0.611,
+        "release": "2026-12-16.0",
+        "authorLat": 47.052,
+        "authorLon": 8.306,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lzr-rathaus-brauerei",

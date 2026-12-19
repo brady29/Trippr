@@ -194,9 +194,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mirabell Gardens, Salzburg",
-      "lat": 47.806,
-      "lon": 13.042,
-      "verified": null
+      "lat": 47.80455,
+      "lon": 13.04253,
+      "verified": {
+        "source": "overture",
+        "id": "c0d04eb6-12c7-453e-84a2-3940aec10681",
+        "name": "Mirabellgarten Salzburg",
+        "distanceM": 166,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 47.806,
+        "authorLon": 13.042,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-szg-moenchsberg",
@@ -269,8 +279,8 @@
       ],
       "costCad": 45,
       "mapsQuery": "Untersberg Cable Car, Salzburg",
-      "lat": 47.721,
-      "lon": 13.004,
+      "lat": 47.723,
+      "lon": 13.043,
       "verified": null
     },
     {

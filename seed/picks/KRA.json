@@ -44,9 +44,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "St. Mary's Basilica, Kraków",
-      "lat": 50.062,
-      "lon": 19.939,
-      "verified": null
+      "lat": 50.06142,
+      "lon": 19.93883,
+      "verified": {
+        "source": "overture",
+        "id": "43bbdef4-329a-4750-90e5-04bf4b019135",
+        "name": "Bazylika Mariacka w Krakowie",
+        "distanceM": 66,
+        "score": 0.78,
+        "release": "2026-12-16.0",
+        "authorLat": 50.062,
+        "authorLon": 19.939,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kra-rynek-underground",
@@ -323,9 +333,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tyniec Abbey, Kraków",
-      "lat": 50.02,
-      "lon": 19.82,
-      "verified": null
+      "lat": 50.01884,
+      "lon": 19.80214,
+      "verified": {
+        "source": "overture",
+        "id": "47498d30-46ac-4f42-864e-8e5e3b3a65bb",
+        "name": "Benedictine Abbey in Tyniec",
+        "distanceM": 1282,
+        "score": 0.629,
+        "release": "2026-12-16.0",
+        "authorLat": 50.02,
+        "authorLon": 19.82,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kra-plac-nowy",
@@ -490,9 +510,19 @@
       "costCad": 0,
       "mapsQuery": "Auschwitz-Birkenau Memorial, Oświęcim",
       "dayTrip": true,
-      "lat": 50.027,
-      "lon": 19.204,
-      "verified": null
+      "lat": 50.02735,
+      "lon": 19.20197,
+      "verified": {
+        "source": "overture",
+        "id": "f6f9998a-5bdc-4b69-a117-94ef1f3a8c8a",
+        "name": "Miejsce Pamieci i Muzeum Auschwitz-Birkenau",
+        "distanceM": 150,
+        "score": 0.657,
+        "release": "2026-12-16.0",
+        "authorLat": 50.027,
+        "authorLon": 19.204,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

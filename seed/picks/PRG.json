@@ -309,9 +309,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wallenstein Garden, Prague",
-      "lat": 50.089,
-      "lon": 14.406,
-      "verified": null
+      "lat": 50.09023,
+      "lon": 14.40764,
+      "verified": {
+        "source": "overture",
+        "id": "9ebbd27b-895a-4512-89ab-33d5fd722546",
+        "name": "Valdštejnská zahrada | Wallenstein Garden",
+        "distanceM": 180,
+        "score": 0.776,
+        "release": "2026-12-16.0",
+        "authorLat": 50.089,
+        "authorLon": 14.406,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-prg-petrin",

@@ -65,9 +65,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yalong Bay, Sanya",
-      "lat": 18.229,
-      "lon": 109.635,
-      "verified": null
+      "lat": 18.23085,
+      "lon": 109.64006,
+      "verified": {
+        "source": "overture",
+        "id": "4e72e36d-22ed-45f1-89a3-56cadcef7325",
+        "name": "Yalong Bay Beach",
+        "distanceM": 573,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 18.229,
+        "authorLon": 109.635,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syx-yalong-forest-park",
@@ -84,9 +94,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Yalong Bay Tropical Paradise Forest Park, Sanya",
-      "lat": 18.247,
-      "lon": 109.62,
-      "verified": null
+      "lat": 18.25529,
+      "lon": 109.63909,
+      "verified": {
+        "source": "overture",
+        "id": "8d88f781-4f1d-4fb1-9bbf-1014b032a92e",
+        "name": "热带天堂森林公园",
+        "distanceM": 2217,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 18.247,
+        "authorLon": 109.62,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syx-luhuitou",
@@ -214,9 +234,19 @@
         "nightlife"
       ],
       "mapsQuery": "Chunyuan Seafood Square, Sanya",
-      "lat": 18.256,
-      "lon": 109.508,
-      "verified": null
+      "lat": 18.26077,
+      "lon": 109.50074,
+      "verified": {
+        "source": "overture",
+        "id": "57e0e86d-136a-4bc3-8138-bc60da214e9e",
+        "name": "Chunyuan Seafood Square 春园海鲜广场",
+        "distanceM": 932,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 18.256,
+        "authorLon": 109.508,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syx-wuzhizhou-island",
@@ -271,8 +301,8 @@
       ],
       "mapsQuery": "Atlantis Sanya Aquaventure, Sanya",
       "dayTrip": true,
-      "lat": 18.315,
-      "lon": 109.745,
+      "lat": 18.358,
+      "lon": 109.741,
       "verified": null
     },
     {
@@ -290,9 +320,19 @@
       ],
       "mapsQuery": "Sanya International Duty Free Shopping Complex, Sanya",
       "dayTrip": true,
-      "lat": 18.303,
-      "lon": 109.718,
-      "verified": null
+      "lat": 18.34585,
+      "lon": 109.73766,
+      "verified": {
+        "source": "overture",
+        "id": "1575126c-7a91-4cf8-ad50-cc8daac60de4",
+        "name": "Sanya International Duty Free",
+        "distanceM": 5197,
+        "score": 0.776,
+        "release": "2026-12-16.0",
+        "authorLat": 18.303,
+        "authorLon": 109.718,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syx-yanoda",
@@ -309,9 +349,19 @@
       ],
       "mapsQuery": "Yanoda Rainforest, Sanya",
       "dayTrip": true,
-      "lat": 18.405,
-      "lon": 109.62,
-      "verified": null
+      "lat": 18.45952,
+      "lon": 109.6496,
+      "verified": {
+        "source": "overture",
+        "id": "72a2cdba-103c-4d78-acb4-88c8b4d88c73",
+        "name": "呀诺达雨林   Yanoda Rainforest",
+        "distanceM": 6819,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 18.405,
+        "authorLon": 109.62,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-syx-binglang-valley",

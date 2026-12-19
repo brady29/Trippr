@@ -396,9 +396,19 @@
         "families"
       ],
       "mapsQuery": "Olde Hansa, Tallinn",
-      "lat": 59.436,
-      "lon": 24.746,
-      "verified": null
+      "lat": 59.43673,
+      "lon": 24.74609,
+      "verified": {
+        "source": "overture",
+        "id": "466f6f55-2827-4641-b642-cc1ff59b78de",
+        "name": "Restoran Olde Hansa",
+        "distanceM": 82,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.746,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tll-pohjala",

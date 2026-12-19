@@ -170,9 +170,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "Tvrđava Klis, Split",
-      "lat": 43.56,
-      "lon": 16.524,
-      "verified": null
+      "lat": 43.55987,
+      "lon": 16.52327,
+      "verified": {
+        "source": "overture",
+        "id": "fe8e98c0-0602-45ac-9d77-c7a623203963",
+        "name": "Tvrđava Klis | Klis Fortress",
+        "distanceM": 61,
+        "score": 0.774,
+        "release": "2026-12-16.0",
+        "authorLat": 43.56,
+        "authorLon": 16.524,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-spu-trogir",

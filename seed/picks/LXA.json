@@ -193,9 +193,19 @@
         "rain"
       ],
       "mapsQuery": "Tromsikhang Market, Lhasa",
-      "lat": 29.657,
-      "lon": 91.133,
-      "verified": null
+      "lat": 29.6537,
+      "lon": 91.1329,
+      "verified": {
+        "source": "overture",
+        "id": "dfe6d18c-069f-4a76-9cd4-4a9ea84c7acf",
+        "name": "Tromzikhang",
+        "distanceM": 367,
+        "score": 0.643,
+        "release": "2026-12-16.0",
+        "authorLat": 29.657,
+        "authorLon": 91.133,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lxa-gangqiong-tea-house",
@@ -229,9 +239,19 @@
         "views"
       ],
       "mapsQuery": "Makye Ame, Lhasa",
-      "lat": 29.653,
-      "lon": 91.135,
-      "verified": null
+      "lat": 29.65172,
+      "lon": 91.13348,
+      "verified": {
+        "source": "overture",
+        "id": "65fb5268-494a-472f-b352-1a95bd37415d",
+        "name": "Makye Ame Tibetan Restaurant",
+        "distanceM": 205,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 29.653,
+        "authorLon": 91.135,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lxa-norbulingka",
@@ -387,9 +407,19 @@
       ],
       "mapsQuery": "Kamba La, Yamdrok Lake",
       "dayTrip": true,
-      "lat": 29.12,
-      "lon": 90.67,
-      "verified": null
+      "lat": 29.17944,
+      "lon": 90.57953,
+      "verified": {
+        "source": "overture",
+        "id": "91e42ec8-6a86-43ce-81c6-9adf120e0dc1",
+        "name": "羊卓雍措",
+        "distanceM": 10994,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.12,
+        "authorLon": 90.67,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lxa-namtso",

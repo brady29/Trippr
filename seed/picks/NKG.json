@@ -233,9 +233,19 @@
         "nightlife"
       ],
       "mapsQuery": "Laomendong, Nanjing",
-      "lat": 32.013,
-      "lon": 118.79,
-      "verified": null
+      "lat": 32.01389,
+      "lon": 118.78231,
+      "verified": {
+        "source": "overture",
+        "id": "a17b32bb-1ab5-4734-aec2-901eac116faf",
+        "name": "Laomendong, Nanjing, China",
+        "distanceM": 732,
+        "score": 0.625,
+        "release": "2026-12-16.0",
+        "authorLat": 32.013,
+        "authorLon": 118.79,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nkg-zhonghua-gate",
@@ -279,9 +289,19 @@
         "rain"
       ],
       "mapsQuery": "Grand Bao'en Temple Ruins, Nanjing",
-      "lat": 32.01,
-      "lon": 118.785,
-      "verified": null
+      "lat": 32.01119,
+      "lon": 118.77903,
+      "verified": {
+        "source": "overture",
+        "id": "3c42c6df-f09f-46c3-9272-29ad010b7522",
+        "name": "大报恩寺",
+        "distanceM": 578,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 32.01,
+        "authorLon": 118.785,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nkg-zhanyuan-garden",
@@ -296,9 +316,19 @@
       "goodFor": [],
       "costCad": 6,
       "mapsQuery": "Zhanyuan Garden, Nanjing",
-      "lat": 32.017,
-      "lon": 118.786,
-      "verified": null
+      "lat": 32.02221,
+      "lon": 118.78008,
+      "verified": {
+        "source": "overture",
+        "id": "8d7be8cf-a88a-43af-a34a-8481fdc373f8",
+        "name": "Zhan Garden",
+        "distanceM": 804,
+        "score": 0.61,
+        "release": "2026-12-16.0",
+        "authorLat": 32.017,
+        "authorLon": 118.786,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nkg-ganxi-mansion",

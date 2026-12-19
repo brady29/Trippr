@@ -370,9 +370,19 @@
       ],
       "costCad": 25,
       "mapsQuery": "Salève Cable Car, Geneva",
-      "lat": 46.18,
-      "lon": 6.214,
-      "verified": null
+      "lat": 46.16261,
+      "lon": 6.18913,
+      "verified": {
+        "source": "overture",
+        "id": "712d608e-3931-4632-9e6e-05f5053fce13",
+        "name": "Téléphérique du Salève",
+        "distanceM": 2722,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.18,
+        "authorLon": 6.214,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gva-carouge",

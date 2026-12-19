@@ -76,9 +76,19 @@
       ],
       "costCad": 11,
       "mapsQuery": "Three Pools Mirroring the Moon, Hangzhou",
-      "lat": 30.238,
-      "lon": 120.144,
-      "verified": null
+      "lat": 30.24061,
+      "lon": 120.14021,
+      "verified": {
+        "source": "overture",
+        "id": "3c5c24e1-beb2-4d97-b2aa-b339d283c291",
+        "name": "西湖三潭印月",
+        "distanceM": 465,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 30.238,
+        "authorLon": 120.144,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hgh-lingyin-temple",
@@ -380,9 +390,19 @@
         "families"
       ],
       "mapsQuery": "Hefang Street, Hangzhou",
-      "lat": 30.243,
-      "lon": 120.167,
-      "verified": null
+      "lat": 30.24235,
+      "lon": 120.16225,
+      "verified": {
+        "source": "overture",
+        "id": "0324c46a-ff57-4122-83bf-69c33e1b5856",
+        "name": "杭州河坊街",
+        "distanceM": 462,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 30.243,
+        "authorLon": 120.167,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hgh-hu-qing-yu-tang",

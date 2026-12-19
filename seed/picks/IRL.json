@@ -255,9 +255,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Archanes, Heraklion",
-      "lat": 35.238,
-      "lon": 25.161,
-      "verified": null
+      "lat": 35.23406,
+      "lon": 25.15896,
+      "verified": {
+        "source": "overture",
+        "id": "35e9ddf7-1d69-430d-85eb-944618830100",
+        "name": "Αρχανες",
+        "distanceM": 476,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 35.238,
+        "authorLon": 25.161,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-irl-psychro-cave",
@@ -303,10 +313,20 @@
       ],
       "costCad": 15,
       "mapsQuery": "Phaistos, Heraklion",
-      "lat": 35.051,
-      "lon": 24.814,
+      "lat": 35.05129,
+      "lon": 24.81433,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "155db52f-ce69-4b1d-a29b-fac06f4e7979",
+        "name": "Φαιστός (Phaistos)",
+        "distanceM": 44,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 35.051,
+        "authorLon": 24.814,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-irl-spinalonga",

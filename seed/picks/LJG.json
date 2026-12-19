@@ -303,9 +303,19 @@
       ],
       "mapsQuery": "Blue Moon Valley, Lijiang",
       "dayTrip": true,
-      "lat": 27.075,
-      "lon": 100.235,
-      "verified": null
+      "lat": 27.12806,
+      "lon": 100.25071,
+      "verified": {
+        "source": "overture",
+        "id": "3842fa38-5cf9-41ab-bcd7-a4951bfeee23",
+        "name": "Blue moon Valley",
+        "distanceM": 6102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.075,
+        "authorLon": 100.235,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ljg-lashi-lake",

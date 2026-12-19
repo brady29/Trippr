@@ -46,9 +46,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yunnan Provincial Museum, Kunming",
-      "lat": 24.96,
-      "lon": 102.757,
-      "verified": null
+      "lat": 24.95223,
+      "lon": 102.75236,
+      "verified": {
+        "source": "overture",
+        "id": "148f5020-1823-4c40-9faf-7b6e62627f1b",
+        "name": "雲南省博物館",
+        "distanceM": 982,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": 24.96,
+        "authorLon": 102.757,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmg-yuantong-temple",
@@ -197,9 +207,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Golden Temple, Kunming",
-      "lat": 25.083,
-      "lon": 102.784,
-      "verified": null
+      "lat": 25.09032,
+      "lon": 102.7698,
+      "verified": {
+        "source": "overture",
+        "id": "ed344e0a-bbde-41dd-9624-457aa7fd920e",
+        "name": "Golden Temple Park 金殿",
+        "distanceM": 1646,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.083,
+        "authorLon": 102.784,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmg-bamboo-temple",
@@ -337,9 +357,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Daguan Park, Kunming",
-      "lat": 24.998,
-      "lon": 102.668,
-      "verified": null
+      "lat": 25.02621,
+      "lon": 102.67225,
+      "verified": {
+        "source": "overture",
+        "id": "08054b08-ca66-4813-a78a-c2691fd39f88",
+        "name": "Kunming Daguan Park",
+        "distanceM": 3165,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 24.998,
+        "authorLon": 102.668,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmg-black-dragon-pool",
@@ -403,9 +433,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Guandu Ancient Town, Kunming",
-      "lat": 24.958,
-      "lon": 102.752,
-      "verified": null
+      "lat": 24.95808,
+      "lon": 102.75368,
+      "verified": {
+        "source": "overture",
+        "id": "4c0e5265-db81-4e96-91c9-1dbc80fce37c",
+        "name": "昆明官渡古镇",
+        "distanceM": 169,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 24.958,
+        "authorLon": 102.752,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kmg-dounan-flower-market",

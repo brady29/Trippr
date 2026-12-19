@@ -111,9 +111,19 @@
         "families"
       ],
       "mapsQuery": "Songhua River Cableway, Harbin",
-      "lat": 45.781,
-      "lon": 126.623,
-      "verified": null
+      "lat": 45.77588,
+      "lon": 126.60504,
+      "verified": {
+        "source": "overture",
+        "id": "833b0e56-9859-41b1-880d-57bd2121eca8",
+        "name": "松花江觀光索道",
+        "distanceM": 1505,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 45.781,
+        "authorLon": 126.623,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hrb-binzhou-railway-bridge",
@@ -176,9 +186,19 @@
       ],
       "costCad": 65,
       "mapsQuery": "Harbin Ice and Snow World, Harbin",
-      "lat": 45.785,
-      "lon": 126.56,
-      "verified": null
+      "lat": 45.77787,
+      "lon": 126.55769,
+      "verified": {
+        "source": "overture",
+        "id": "bdfe3d75-2144-4920-8aa8-d28cc0dc7231",
+        "name": "冰雪大世界   Ice & Snow World",
+        "distanceM": 812,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 45.785,
+        "authorLon": 126.56,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hrb-zhaolin-park",
@@ -306,9 +326,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Unit 731 Museum, Harbin",
-      "lat": 45.608,
-      "lon": 126.633,
-      "verified": null
+      "lat": 45.60677,
+      "lon": 126.63387,
+      "verified": {
+        "source": "overture",
+        "id": "8111d1cd-6923-4a56-8f9c-44f15e16a970",
+        "name": "731 Museum",
+        "distanceM": 152,
+        "score": 0.6,
+        "release": "2026-12-16.0",
+        "authorLat": 45.608,
+        "authorLon": 126.633,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hrb-laodaowai",

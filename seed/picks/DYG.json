@@ -43,9 +43,19 @@
         "families"
       ],
       "mapsQuery": "Tujia Folk Customs Park, Zhangjiajie",
-      "lat": 29.137,
-      "lon": 110.493,
-      "verified": null
+      "lat": 29.11045,
+      "lon": 110.47575,
+      "verified": {
+        "source": "overture",
+        "id": "3da802f9-ee7e-45a4-b833-ec08e1d2bba1",
+        "name": "tujia folk custom park",
+        "distanceM": 3395,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 29.137,
+        "authorLon": 110.493,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dyg-forest-park",
@@ -140,9 +150,19 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Yuanjiajie, Zhangjiajie",
-      "lat": 29.35,
-      "lon": 110.44,
-      "verified": null
+      "lat": 29.35109,
+      "lon": 110.46075,
+      "verified": {
+        "source": "overture",
+        "id": "f69dbe7a-4773-42b3-8ac2-0cce21cca795",
+        "name": "Yuanjiajie Scenic Area",
+        "distanceM": 2014,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.35,
+        "authorLon": 110.44,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dyg-bailong-elevator",
@@ -188,9 +208,19 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Tianzi Mountain, Zhangjiajie",
-      "lat": 29.39,
-      "lon": 110.46,
-      "verified": null
+      "lat": 29.37169,
+      "lon": 110.42898,
+      "verified": {
+        "source": "overture",
+        "id": "41dd4026-1c96-41d9-97f7-70bdffa3bb7f",
+        "name": "天子山 Tianzi Mountain",
+        "distanceM": 3631,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 29.39,
+        "authorLon": 110.46,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dyg-yangjiajie",
@@ -276,9 +306,19 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Baofeng Lake, Zhangjiajie",
-      "lat": 29.325,
-      "lon": 110.56,
-      "verified": null
+      "lat": 29.32073,
+      "lon": 110.54552,
+      "verified": {
+        "source": "overture",
+        "id": "66bc4943-2b19-45a2-80c2-619ef868e6ea",
+        "name": "Baofeng Lake, Zhangjiajie",
+        "distanceM": 1482,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 29.325,
+        "authorLon": 110.56,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dyg-xibu-street",

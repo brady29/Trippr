@@ -212,9 +212,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "No. 1 Bathing Beach, Qingdao",
-      "lat": 36.055,
-      "lon": 120.344,
-      "verified": null
+      "lat": 36.05663,
+      "lon": 120.33597,
+      "verified": {
+        "source": "overture",
+        "id": "9cd3b52f-8dfd-4c97-b4ea-0afdfe6b71f1",
+        "name": "青島第一海水浴場",
+        "distanceM": 744,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.055,
+        "authorLon": 120.344,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tao-lu-xun-park",
@@ -231,9 +241,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lu Xun Park, Qingdao",
-      "lat": 36.057,
-      "lon": 120.33,
-      "verified": null
+      "lat": 36.05472,
+      "lon": 120.32726,
+      "verified": {
+        "source": "overture",
+        "id": "6b677437-d592-40a6-99bd-3455cc021ecd",
+        "name": "Lu Xun Park (Qingdao)",
+        "distanceM": 353,
+        "score": 0.719,
+        "release": "2026-12-16.0",
+        "authorLat": 36.057,
+        "authorLon": 120.33,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tao-underwater-world",
@@ -250,9 +270,19 @@
         "rain"
       ],
       "mapsQuery": "Qingdao Underwater World, Qingdao",
-      "lat": 36.056,
-      "lon": 120.334,
-      "verified": null
+      "lat": 36.05657,
+      "lon": 120.33062,
+      "verified": {
+        "source": "overture",
+        "id": "ac7ac750-2777-4a81-97e5-b87d67d3b464",
+        "name": "青島海底世界",
+        "distanceM": 310,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 36.056,
+        "authorLon": 120.334,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tao-navy-museum",

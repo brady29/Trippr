@@ -414,9 +414,19 @@
         "rain"
       ],
       "mapsQuery": "Is-Suq tal-Belt, Valletta",
-      "lat": 35.897,
-      "lon": 14.511,
-      "verified": null
+      "lat": 35.89803,
+      "lon": 14.51431,
+      "verified": {
+        "source": "overture",
+        "id": "c0f9c2ce-ecf5-4e8e-a981-d923d1f79d83",
+        "name": "Is-Suq Tal-Belt Valletta Food Market",
+        "distanceM": 320,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 35.897,
+        "authorLon": 14.511,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mla-caffe-cordina",

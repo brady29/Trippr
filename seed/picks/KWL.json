@@ -157,9 +157,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sun and Moon Pagodas, Guilin",
-      "lat": 25.275,
-      "lon": 110.293,
-      "verified": null
+      "lat": 25.27446,
+      "lon": 110.29058,
+      "verified": {
+        "source": "overture",
+        "id": "d62f4520-5679-4206-b83d-747c1e20a8c0",
+        "name": "日月塔",
+        "distanceM": 251,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 25.275,
+        "authorLon": 110.293,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kwl-jingjiang-princes-city",
@@ -176,9 +186,19 @@
       ],
       "costCad": 20,
       "mapsQuery": "Jingjiang Princes' City and Solitary Beauty Peak, Guilin",
-      "lat": 25.284,
-      "lon": 110.296,
-      "verified": null
+      "lat": 25.28465,
+      "lon": 110.29457,
+      "verified": {
+        "source": "overture",
+        "id": "d37e5864-e88e-4abd-8fb0-fe336f640ff6",
+        "name": "靖江王府",
+        "distanceM": 161,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 25.284,
+        "authorLon": 110.296,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kwl-two-rivers-four-lakes",
@@ -385,9 +405,19 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Impression Liu Sanjie, Guilin",
-      "lat": 24.775,
-      "lon": 110.497,
-      "verified": null
+      "lat": 24.77097,
+      "lon": 110.50556,
+      "verified": {
+        "source": "overture",
+        "id": "d70612f2-a0d6-4485-825e-dc54c757b070",
+        "name": "Impression San Jie Liu",
+        "distanceM": 974,
+        "score": 0.843,
+        "release": "2026-12-16.0",
+        "authorLat": 24.775,
+        "authorLon": 110.497,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kwl-longji-rice-terraces",
