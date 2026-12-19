@@ -118,10 +118,24 @@ export function ChecksBadge({ level }: { level: CheckLevel }) {
   );
 }
 
+/**
+ * The app's one loading icon: a faint ring with an orange arc, turning once every 0.9 s (`.spinner` in globals.css).
+ * It turns the <svg> itself, an ordinary CSS box, so it pivots on its centre with no transform-box quirks. The gap
+ * in the ring is what shows it moving. With reduced motion asked for it stops turning and breathes instead.
+ */
+export function SpinnerIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden className={`spinner shrink-0 ${className}`}>
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="2" opacity="0.25" />
+      <path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" stroke="var(--color-accent)" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
     <div role="status" className="flex items-center gap-2 text-sm text-ink-soft">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-accent" />
+      <SpinnerIcon />
       {label}
     </div>
   );
