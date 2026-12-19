@@ -85,6 +85,15 @@ describe("the welcome page", () => {
     expect(screen.getByTestId("welcome-returning").textContent).toMatch(/Been here before\? Sign in/);
   });
 
+  it("opens the sample trip's page from the first screen, before any question", () => {
+    page();
+    const sample = screen.getByTestId("welcome-sample");
+    expect(sample.getAttribute("href")).toBe("/sample");
+    expect(sample.textContent).toMatch(/Look around a sample trip/);
+    // Above the first question, so it is on the first screen.
+    expect(sample.compareDocumentPosition(screen.getByTestId("welcome-sign-up")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("asks one thing a step, and ends at the account card", () => {
     page();
     expect(screen.getByRole("region", { name: "Set up your first trip" })).toBeTruthy();

@@ -8,6 +8,7 @@
  * ("styleimagemissing"), one image per shape and colour.
  */
 import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { ICON_PATHS } from "@/lib/graph-palette";

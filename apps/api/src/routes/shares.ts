@@ -155,6 +155,17 @@ export function shareRoutes(app: FastifyInstance, ctx: AppContext) {
   });
 
   /**
+   * The demo's listed share (no sign-in), so the welcome page's "Look around a sample trip" can open its server-drawn
+   * page instead of signing in to the demo. 404 when sharing is off or the demo share wasn't made.
+   */
+  app.get("/shares/demo", async (_req, reply): Promise<{ slug: string }> => {
+    const demo = enabled ? await repos.shares.demo() : null;
+    if (!demo) throw notFound("Demo share");
+    reply.header("cache-control", "public, max-age=300");
+    return { slug: demo.slug };
+  });
+
+  /**
    * A shared trip's public page (no sign-in). Built from its own allow-listed model, never the members' route view.
    * Each fetch counts as a view, except ?count=0 (the link preview image).
    */
