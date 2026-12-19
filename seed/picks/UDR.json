@@ -1,0 +1,300 @@
+{
+  "city": "UDR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-udr-city-palace",
+      "title": "City Palace",
+      "category": "castle_palace",
+      "summary": "A sprawling palace of courtyards, mirror rooms and balconies on the east shore of Lake Pichola, built over four centuries.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "City Palace, Udaipur",
+      "lat": 24.576,
+      "lon": 73.684
+    },
+    {
+      "id": "pick-udr-lake-pichola",
+      "title": "Lake Pichola",
+      "category": "nature_spot",
+      "summary": "The lake at the heart of Udaipur, with the Lake Palace hotel on an island; take a boat from the City Palace jetty at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Pichola, Udaipur",
+      "lat": 24.572,
+      "lon": 73.68
+    },
+    {
+      "id": "pick-udr-jag-mandir",
+      "title": "Jag Mandir",
+      "category": "castle_palace",
+      "summary": "An island palace on Lake Pichola with marble elephants at the water's edge, reached by boat for a stroll or a drink.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Jag Mandir, Udaipur",
+      "lat": 24.568,
+      "lon": 73.68
+    },
+    {
+      "id": "pick-udr-jagdish-temple",
+      "title": "Jagdish Temple",
+      "category": "temple_shrine",
+      "summary": "A 1651 Vishnu temple near the City Palace, its steps and walls covered in carved dancers, elephants and musicians.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jagdish Temple, Udaipur",
+      "lat": 24.58,
+      "lon": 73.684
+    },
+    {
+      "id": "pick-udr-bagore-ki-haveli",
+      "title": "Bagore ki Haveli",
+      "category": "performance",
+      "summary": "An 18th-century mansion on Gangaur Ghat holding a museum and the evening Dharohar show of Rajasthani folk dance.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Bagore ki Haveli, Udaipur",
+      "lat": 24.58,
+      "lon": 73.682
+    },
+    {
+      "id": "pick-udr-gangaur-ghat",
+      "title": "Gangaur Ghat",
+      "category": "landmark",
+      "summary": "A stepped ghat with a triple-arched gateway on the lakefront, where locals bathe and gather in the evening.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gangaur Ghat, Udaipur",
+      "lat": 24.58,
+      "lon": 73.682
+    },
+    {
+      "id": "pick-udr-ambrai-ghat",
+      "title": "Ambrai Ghat",
+      "category": "viewpoint",
+      "summary": "A ghat across the water from the City Palace, with the classic view of the palace and Lake Palace lit up at night.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ambrai Ghat, Udaipur",
+      "lat": 24.577,
+      "lon": 73.679
+    },
+    {
+      "id": "pick-udr-karni-mata-ropeway",
+      "title": "Karni Mata Ropeway",
+      "category": "viewpoint",
+      "summary": "A short cable car up Machla Magra hill to a small temple and terraces looking over Lake Pichola and the old city.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Mansapurna Karni Mata Ropeway, Udaipur",
+      "lat": 24.574,
+      "lon": 73.688
+    },
+    {
+      "id": "pick-udr-monsoon-palace",
+      "title": "Monsoon Palace",
+      "nameLocal": "सज्जनगढ़",
+      "category": "viewpoint",
+      "summary": "Sajjangarh, a hilltop palace inside a wildlife sanctuary west of the city, famous for its sunset views over the lakes.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Monsoon Palace, Udaipur",
+      "lat": 24.594,
+      "lon": 73.638
+    },
+    {
+      "id": "pick-udr-fateh-sagar",
+      "title": "Fateh Sagar Lake",
+      "category": "nature_spot",
+      "summary": "A large lake north of the old city with a busy promenade, snack stalls and boats to Nehru Garden island.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fateh Sagar Lake, Udaipur",
+      "lat": 24.6,
+      "lon": 73.675
+    },
+    {
+      "id": "pick-udr-saheliyon-ki-bari",
+      "title": "Saheliyon ki Bari",
+      "category": "park_garden",
+      "summary": "An 18th-century garden of the maidens with fountains, lotus pools and marble elephants near Fateh Sagar.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Saheliyon ki Bari, Udaipur",
+      "lat": 24.604,
+      "lon": 73.689
+    },
+    {
+      "id": "pick-udr-shilpgram",
+      "title": "Shilpgram",
+      "category": "cultural_centre",
+      "summary": "A rural arts village of traditional houses from western India with craft stalls and folk performances; busiest in the December fair.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Shilpgram, Udaipur",
+      "lat": 24.602,
+      "lon": 73.646
+    },
+    {
+      "id": "pick-udr-bada-bazaar",
+      "title": "Bada Bazaar",
+      "category": "market",
+      "summary": "The old city's main market, selling silver, textiles and spices, with sweet shops and snack stalls tucked between.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bada Bazaar, Udaipur",
+      "lat": 24.581,
+      "lon": 73.686
+    },
+    {
+      "id": "pick-udr-hathi-pol-bazaar",
+      "title": "Hathi Pol Bazaar",
+      "category": "shopping",
+      "summary": "A shopping street by the elephant gate known for miniature painting studios, puppets and block-printed textiles.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hathi Pol Bazaar, Udaipur",
+      "lat": 24.585,
+      "lon": 73.688
+    },
+    {
+      "id": "pick-udr-kumbhalgarh-fort",
+      "title": "Kumbhalgarh Fort",
+      "category": "castle_palace",
+      "summary": "A Mewar hill fort whose 36-km walls are among the world's longest, ringing hundreds of temples in the Aravallis.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Kumbhalgarh Fort, Udaipur",
+      "dayTrip": true,
+      "lat": 25.148,
+      "lon": 73.586
+    },
+    {
+      "id": "pick-udr-ranakpur-temple",
+      "title": "Ranakpur Jain Temple",
+      "category": "temple_shrine",
+      "summary": "A 15th-century marble Jain temple with 1,444 individually carved pillars, in a forested valley; often combined with Kumbhalgarh.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Ranakpur Jain Temple, Udaipur",
+      "dayTrip": true,
+      "lat": 25.116,
+      "lon": 73.473
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-udr-lal-ghat",
+      "name": "Lal Ghat and Old City",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 24.579,
+      "lon": 73.683
+    },
+    {
+      "id": "area-udr-hanuman-ghat",
+      "name": "Hanuman Ghat",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 24.581,
+      "lon": 73.679
+    },
+    {
+      "id": "area-udr-fateh-sagar",
+      "name": "Fateh Sagar",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 24.598,
+      "lon": 73.68
+    }
+  ]
+}

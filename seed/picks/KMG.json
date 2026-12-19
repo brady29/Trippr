@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Green Lake Park, Kunming",
-      "lat": 25.047,
-      "lon": 102.705
+      "lat": 25.04873,
+      "lon": 102.70333,
+      "verified": {
+        "source": "overture",
+        "id": "8389e457-a51f-4eb5-afe2-e9f57f2ae85a",
+        "name": "翠湖公园",
+        "distanceM": 255,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.047,
+        "authorLon": 102.705
+      }
     },
     {
       "id": "pick-kmg-yunnan-provincial-museum",
@@ -37,7 +47,8 @@
       "costCad": 0,
       "mapsQuery": "Yunnan Provincial Museum, Kunming",
       "lat": 24.96,
-      "lon": 102.757
+      "lon": 102.757,
+      "verified": null
     },
     {
       "id": "pick-kmg-yuantong-temple",
@@ -54,8 +65,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Yuantong Temple, Kunming",
-      "lat": 25.052,
-      "lon": 102.712
+      "lat": 25.05504,
+      "lon": 102.71033,
+      "verified": {
+        "source": "overture",
+        "id": "bcab9ffe-c885-4d2b-b9d0-56ee3941098e",
+        "name": "Yuantong Temple",
+        "distanceM": 377,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.052,
+        "authorLon": 102.712
+      }
     },
     {
       "id": "pick-kmg-western-hills-dragon-gate",
@@ -72,8 +93,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Western Hills and Dragon Gate, Kunming",
-      "lat": 24.955,
-      "lon": 102.627
+      "lat": 24.95979,
+      "lon": 102.64101,
+      "verified": {
+        "source": "overture",
+        "id": "0834682f-b36f-4af7-81de-959bef4b7fb5",
+        "name": "西山龙门",
+        "distanceM": 1510,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.955,
+        "authorLon": 102.627
+      }
     },
     {
       "id": "pick-kmg-haigeng-dam",
@@ -92,7 +123,8 @@
       "costCad": 0,
       "mapsQuery": "Haigeng Dam, Kunming",
       "lat": 24.962,
-      "lon": 102.66
+      "lon": 102.66,
+      "verified": null
     },
     {
       "id": "pick-kmg-yunnan-nationalities-village",
@@ -109,8 +141,18 @@
       ],
       "costCad": 17,
       "mapsQuery": "Yunnan Nationalities Village, Kunming",
-      "lat": 24.968,
-      "lon": 102.663
+      "lat": 24.96637,
+      "lon": 102.66051,
+      "verified": {
+        "source": "overture",
+        "id": "6c2f5570-b8b4-42e5-9416-def8ac86f5e8",
+        "name": "云南民族村",
+        "distanceM": 309,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.968,
+        "authorLon": 102.663
+      }
     },
     {
       "id": "pick-kmg-yunnan-nationalities-museum",
@@ -127,8 +169,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yunnan Nationalities Museum, Kunming",
-      "lat": 24.96,
-      "lon": 102.668
+      "lat": 24.96855,
+      "lon": 102.66748,
+      "verified": {
+        "source": "overture",
+        "id": "770db114-4284-4218-bbfc-d2a27173c93c",
+        "name": "云南民族博物馆",
+        "distanceM": 952,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.96,
+        "authorLon": 102.668
+      }
     },
     {
       "id": "pick-kmg-golden-temple",
@@ -146,7 +198,8 @@
       "costCad": 6,
       "mapsQuery": "Golden Temple, Kunming",
       "lat": 25.083,
-      "lon": 102.784
+      "lon": 102.784,
+      "verified": null
     },
     {
       "id": "pick-kmg-bamboo-temple",
@@ -161,8 +214,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Bamboo Temple, Kunming",
-      "lat": 25.064,
-      "lon": 102.622
+      "lat": 25.06889,
+      "lon": 102.62887,
+      "verified": {
+        "source": "overture",
+        "id": "24158d1a-1111-4fac-b253-8c118d812220",
+        "name": "筇竹寺",
+        "distanceM": 880,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.064,
+        "authorLon": 102.622
+      }
     },
     {
       "id": "pick-kmg-stone-forest",
@@ -181,8 +244,18 @@
       "costCad": 35,
       "mapsQuery": "Stone Forest, Kunming",
       "dayTrip": true,
-      "lat": 24.817,
-      "lon": 103.327
+      "lat": 24.8178,
+      "lon": 103.325,
+      "verified": {
+        "source": "overture",
+        "id": "c2f2e37d-bfc4-4da3-87a8-f62da011120d",
+        "name": "Stone Forest",
+        "distanceM": 221,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.817,
+        "authorLon": 103.327
+      }
     },
     {
       "id": "pick-kmg-jinma-biji-archways",
@@ -198,7 +271,8 @@
       "costCad": 0,
       "mapsQuery": "Jinma Biji Archways, Kunming",
       "lat": 25.035,
-      "lon": 102.709
+      "lon": 102.709,
+      "verified": null
     },
     {
       "id": "pick-kmg-army-academy",
@@ -215,8 +289,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Yunnan Military Academy, Kunming",
-      "lat": 25.049,
-      "lon": 102.707
+      "lat": 25.05083,
+      "lon": 102.69943,
+      "verified": {
+        "source": "overture",
+        "id": "a3fe9fb6-4d76-4d14-aaab-4e050e85de7d",
+        "name": "Yunnan Military Academy",
+        "distanceM": 789,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.049,
+        "authorLon": 102.707
+      }
     },
     {
       "id": "pick-kmg-yunnan-railway-museum",
@@ -235,7 +319,8 @@
       "costCad": 0,
       "mapsQuery": "Yunnan Railway Museum, Kunming",
       "lat": 25.064,
-      "lon": 102.725
+      "lon": 102.725,
+      "verified": null
     },
     {
       "id": "pick-kmg-daguan-park",
@@ -253,7 +338,8 @@
       "costCad": 1,
       "mapsQuery": "Daguan Park, Kunming",
       "lat": 24.998,
-      "lon": 102.668
+      "lon": 102.668,
+      "verified": null
     },
     {
       "id": "pick-kmg-black-dragon-pool",
@@ -271,7 +357,8 @@
       "costCad": 4,
       "mapsQuery": "Black Dragon Pool, Kunming",
       "lat": 25.142,
-      "lon": 102.75
+      "lon": 102.75,
+      "verified": null
     },
     {
       "id": "pick-kmg-kunming-zoo",
@@ -288,8 +375,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Kunming Zoo, Kunming",
-      "lat": 25.054,
-      "lon": 102.715
+      "lat": 25.05297,
+      "lon": 102.71278,
+      "verified": {
+        "source": "overture",
+        "id": "ea4cc399-5e2b-4d91-9417-b9e3279aab7d",
+        "name": "昆明动物园",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.054,
+        "authorLon": 102.715
+      }
     },
     {
       "id": "pick-kmg-guandu-ancient-town",
@@ -307,7 +404,8 @@
       "costCad": 0,
       "mapsQuery": "Guandu Ancient Town, Kunming",
       "lat": 24.958,
-      "lon": 102.752
+      "lon": 102.752,
+      "verified": null
     },
     {
       "id": "pick-kmg-dounan-flower-market",
@@ -324,8 +422,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dounan Flower Market, Kunming",
-      "lat": 24.898,
-      "lon": 102.783
+      "lat": 24.90569,
+      "lon": 102.78758,
+      "verified": {
+        "source": "overture",
+        "id": "b0a7c377-9e85-401c-b54c-7dff2871db71",
+        "name": "斗南花卉市场",
+        "distanceM": 972,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.898,
+        "authorLon": 102.783
+      }
     },
     {
       "id": "pick-kmg-zhuanxin-market",
@@ -340,7 +448,8 @@
       "goodFor": [],
       "mapsQuery": "Zhuanxin Farmers Market, Kunming",
       "lat": 25.043,
-      "lon": 102.687
+      "lon": 102.687,
+      "verified": null
     },
     {
       "id": "pick-kmg-jianxin-yuan",
@@ -356,8 +465,18 @@
         "rain"
       ],
       "mapsQuery": "Jianxin Yuan, Kunming",
-      "lat": 25.039,
-      "lon": 102.713
+      "lat": 25.03884,
+      "lon": 102.71193,
+      "verified": {
+        "source": "overture",
+        "id": "6d8568bc-fe5e-4d50-bb0d-efca7ea49617",
+        "name": "建新园",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.039,
+        "authorLon": 102.713
+      }
     },
     {
       "id": "pick-kmg-wenlin-street",
@@ -372,7 +491,8 @@
       "goodFor": [],
       "mapsQuery": "Wenlin Street and Wenhua Lane, Kunming",
       "lat": 25.051,
-      "lon": 102.703
+      "lon": 102.703,
+      "verified": null
     },
     {
       "id": "pick-kmg-nanping-pedestrian-street",
@@ -387,7 +507,8 @@
       "goodFor": [],
       "mapsQuery": "Nanping Pedestrian Street, Kunming",
       "lat": 25.04,
-      "lon": 102.711
+      "lon": 102.711,
+      "verified": null
     },
     {
       "id": "pick-kmg-kundu-night-market",
@@ -403,8 +524,18 @@
         "nightlife"
       ],
       "mapsQuery": "Kundu, Kunming",
-      "lat": 25.036,
-      "lon": 102.695
+      "lat": 25.04068,
+      "lon": 102.69857,
+      "verified": {
+        "source": "overture",
+        "id": "412690c5-e75d-4297-990d-406c08bf9323",
+        "name": "昆都歌舞厅",
+        "distanceM": 633,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.036,
+        "authorLon": 102.695
+      }
     }
   ],
   "areas": [

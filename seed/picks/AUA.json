@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Eagle Beach, Oranjestad",
-      "lat": 12.551,
-      "lon": -70.058
+      "lat": 12.54968,
+      "lon": -70.0556,
+      "verified": {
+        "source": "overture",
+        "id": "8dffc302-c11e-46e6-b0e4-534bafc5b6cf",
+        "name": "Eagel Beach",
+        "distanceM": 299,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": 12.551,
+        "authorLon": -70.058
+      }
     },
     {
       "id": "pick-aua-palm-beach",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Palm Beach, Oranjestad",
-      "lat": 12.573,
-      "lon": -70.046
+      "lat": 12.57501,
+      "lon": -70.04565,
+      "verified": {
+        "source": "overture",
+        "id": "93abcefc-5c8e-4da2-be6c-1ce3602b898c",
+        "name": "Palm Beach",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.573,
+        "authorLon": -70.046
+      }
     },
     {
       "id": "pick-aua-arashi-beach",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arashi Beach, Oranjestad",
-      "lat": 12.609,
-      "lon": -70.051
+      "lat": 12.61053,
+      "lon": -70.05339,
+      "verified": {
+        "source": "overture",
+        "id": "f3b181de-5e15-4ba2-b551-4ee1a89e1efc",
+        "name": "Arashi Beach",
+        "distanceM": 310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.609,
+        "authorLon": -70.051
+      }
     },
     {
       "id": "pick-aua-baby-beach",
@@ -68,8 +98,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Baby Beach, Oranjestad",
-      "lat": 12.42,
-      "lon": -69.887
+      "lat": 12.41432,
+      "lon": -69.88078,
+      "verified": {
+        "source": "overture",
+        "id": "71d8e5b6-cf1e-4b2c-b647-c1ed62d67a98",
+        "name": "Baby Beach",
+        "distanceM": 925,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.42,
+        "authorLon": -69.887
+      }
     },
     {
       "id": "pick-aua-mangel-halto",
@@ -83,8 +123,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mangel Halto, Oranjestad",
-      "lat": 12.462,
-      "lon": -69.966
+      "lat": 12.46473,
+      "lon": -69.96904,
+      "verified": {
+        "source": "overture",
+        "id": "c960bbbf-17d9-46e0-86a8-43f0d11e3b0f",
+        "name": "Mangel Halto Bar & Restaurant",
+        "distanceM": 448,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.462,
+        "authorLon": -69.966
+      }
     },
     {
       "id": "pick-aua-california-lighthouse",
@@ -100,8 +150,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "California Lighthouse, Oranjestad",
-      "lat": 12.614,
-      "lon": -70.051
+      "lat": 12.61371,
+      "lon": -70.05134,
+      "verified": {
+        "source": "overture",
+        "id": "1732ef8b-aea2-445a-af7b-5a1528109f04",
+        "name": "California Lighthouse",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.614,
+        "authorLon": -70.051
+      }
     },
     {
       "id": "pick-aua-arikok",
@@ -118,8 +178,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Parke Nacional Arikok, Oranjestad",
-      "lat": 12.495,
-      "lon": -69.95
+      "lat": 12.49885,
+      "lon": -69.94646,
+      "verified": {
+        "source": "overture",
+        "id": "c3422a62-d1f0-4794-b484-178ef46ed203",
+        "name": "Arikok National Park",
+        "distanceM": 576,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.495,
+        "authorLon": -69.95
+      }
     },
     {
       "id": "pick-aua-natural-pool",
@@ -136,7 +206,8 @@
       ],
       "mapsQuery": "Conchi, Oranjestad",
       "lat": 12.538,
-      "lon": -69.936
+      "lon": -69.936,
+      "verified": null
     },
     {
       "id": "pick-aua-casibari",
@@ -153,8 +224,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Casibari Rock Formations, Oranjestad",
-      "lat": 12.531,
-      "lon": -69.992
+      "lat": 12.53084,
+      "lon": -69.99639,
+      "verified": {
+        "source": "overture",
+        "id": "3f676600-5bde-483f-8fb6-149502cdc694",
+        "name": "Casibari Rock Formations",
+        "distanceM": 477,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.531,
+        "authorLon": -69.992
+      }
     },
     {
       "id": "pick-aua-alto-vista",
@@ -171,7 +252,8 @@
       "costCad": 0,
       "mapsQuery": "Alto Vista Chapel, Oranjestad",
       "lat": 12.574,
-      "lon": -69.995
+      "lon": -69.995,
+      "verified": null
     },
     {
       "id": "pick-aua-fort-zoutman",
@@ -187,8 +269,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Fort Zoutman, Oranjestad",
-      "lat": 12.519,
-      "lon": -70.035
+      "lat": 12.5178,
+      "lon": -70.03571,
+      "verified": {
+        "source": "overture",
+        "id": "2eec94c7-b5a8-41ff-a3c9-4724f61026a5",
+        "name": "Fort Zoutman",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.519,
+        "authorLon": -70.035
+      }
     },
     {
       "id": "pick-aua-archaeological-museum",
@@ -205,8 +297,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "National Archaeological Museum Aruba, Oranjestad",
-      "lat": 12.521,
-      "lon": -70.034
+      "lat": 12.52093,
+      "lon": -70.03825,
+      "verified": {
+        "source": "overture",
+        "id": "fb5a8664-a5f8-4bee-bbde-09b8bea16d58",
+        "name": "National Archaeological Museum Aruba",
+        "distanceM": 462,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.521,
+        "authorLon": -70.034
+      }
     },
     {
       "id": "pick-aua-main-street",
@@ -223,8 +325,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Caya Betico Croes, Oranjestad",
-      "lat": 12.521,
-      "lon": -70.034
+      "lat": 12.51985,
+      "lon": -70.03551,
+      "verified": {
+        "source": "overture",
+        "id": "e1aa7b0e-dc5b-499f-beef-a5b8b143b889",
+        "name": "Caya G F Betico Croes",
+        "distanceM": 208,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.521,
+        "authorLon": -70.034
+      }
     },
     {
       "id": "pick-aua-san-nicolas-murals",
@@ -238,8 +350,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "San Nicolas, Aruba",
-      "lat": 12.433,
-      "lon": -69.908
+      "lat": 12.43802,
+      "lon": -69.90953,
+      "verified": {
+        "source": "overture",
+        "id": "fa2ca72a-894f-4053-9462-84967cf7b97f",
+        "name": "YMCA San Nicolas",
+        "distanceM": 582,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 12.433,
+        "authorLon": -69.908
+      }
     },
     {
       "id": "pick-aua-zeerovers",
@@ -254,8 +376,18 @@
         "families"
       ],
       "mapsQuery": "Zeerovers, Oranjestad",
-      "lat": 12.451,
-      "lon": -69.955
+      "lat": 12.44619,
+      "lon": -69.94659,
+      "verified": {
+        "source": "overture",
+        "id": "d566609f-2d51-49f2-b2c6-32929b009d79",
+        "name": "Zeerover",
+        "distanceM": 1058,
+        "score": 0.926,
+        "release": "2026-12-16.0",
+        "authorLat": 12.451,
+        "authorLon": -69.955
+      }
     },
     {
       "id": "pick-aua-charlies-bar",
@@ -270,8 +402,18 @@
         "rain"
       ],
       "mapsQuery": "Charlie's Bar, Oranjestad",
-      "lat": 12.434,
-      "lon": -69.909
+      "lat": 12.43271,
+      "lon": -69.90664,
+      "verified": {
+        "source": "overture",
+        "id": "f89d0305-a85f-4c81-9f70-f7f8c7cf68a4",
+        "name": "Charlie's Bar and Restaurant",
+        "distanceM": 294,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.434,
+        "authorLon": -69.909
+      }
     },
     {
       "id": "pick-aua-moomba",
@@ -286,8 +428,18 @@
         "nightlife"
       ],
       "mapsQuery": "Moomba Beach Bar, Oranjestad",
-      "lat": 12.576,
-      "lon": -70.046
+      "lat": 12.5776,
+      "lon": -70.04481,
+      "verified": {
+        "source": "overture",
+        "id": "49302388-783c-4ce9-972f-524863d37d97",
+        "name": "MooMba Beach Bar & Restaurant",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.576,
+        "authorLon": -70.046
+      }
     },
     {
       "id": "pick-aua-antilla",
@@ -301,7 +453,8 @@
       "goodFor": [],
       "mapsQuery": "Antilla Shipwreck, Oranjestad",
       "lat": 12.62,
-      "lon": -70.054
+      "lon": -70.054,
+      "verified": null
     }
   ],
   "areas": [

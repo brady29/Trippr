@@ -17,8 +17,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Puncak Waringin, Labuan Bajo",
-      "lat": -8.497,
-      "lon": 119.885
+      "lat": -8.49491,
+      "lon": 119.87955,
+      "verified": {
+        "source": "overture",
+        "id": "8f545cea-538f-470f-b0bf-8f3b64c4e900",
+        "name": "Puncak Waringin",
+        "distanceM": 642,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.497,
+        "authorLon": 119.885
+      }
     },
     {
       "id": "pick-lbj-bukit-sylvia",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bukit Sylvia, Labuan Bajo",
-      "lat": -8.477,
-      "lon": 119.871
+      "lat": -8.45768,
+      "lon": 119.8744,
+      "verified": {
+        "source": "overture",
+        "id": "343edc7c-fdb5-49fc-bbb4-7a24c69c314d",
+        "name": "Bukit Sylvia",
+        "distanceM": 2180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.477,
+        "authorLon": 119.871
+      }
     },
     {
       "id": "pick-lbj-amelia-sea-view",
@@ -51,8 +71,18 @@
         "views"
       ],
       "mapsQuery": "Amelia Sea View, Labuan Bajo",
-      "lat": -8.484,
-      "lon": 119.877
+      "lat": -8.46469,
+      "lon": 119.8761,
+      "verified": {
+        "source": "overture",
+        "id": "14b5411e-f486-4e1e-a79e-7bbcbfdc94cc",
+        "name": "Bukit Amelia",
+        "distanceM": 2150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.484,
+        "authorLon": 119.877
+      }
     },
     {
       "id": "pick-lbj-marina-waterfront",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marina Waterfront, Labuan Bajo",
-      "lat": -8.496,
-      "lon": 119.878
+      "lat": -8.49056,
+      "lon": 119.87589,
+      "verified": {
+        "source": "overture",
+        "id": "15fc2fcd-9e8e-4dd8-9ce5-e22a5242e3fc",
+        "name": "Proyek Marina Labuan Bajo",
+        "distanceM": 648,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": -8.496,
+        "authorLon": 119.878
+      }
     },
     {
       "id": "pick-lbj-kampung-ujung",
@@ -87,8 +127,18 @@
         "families"
       ],
       "mapsQuery": "Kampung Ujung, Labuan Bajo",
-      "lat": -8.493,
-      "lon": 119.88
+      "lat": -8.48899,
+      "lon": 119.87537,
+      "verified": {
+        "source": "overture",
+        "id": "4c7fdc5f-54d4-44e1-a4ca-a8118398d670",
+        "name": "Kampung ujung",
+        "distanceM": 676,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.493,
+        "authorLon": 119.88
+      }
     },
     {
       "id": "pick-lbj-batu-cermin",
@@ -106,7 +156,8 @@
       "costCad": 3,
       "mapsQuery": "Goa Batu Cermin, Labuan Bajo",
       "lat": -8.481,
-      "lon": 119.903
+      "lon": 119.903,
+      "verified": null
     },
     {
       "id": "pick-lbj-waecicu-beach",
@@ -124,7 +175,8 @@
       "costCad": 0,
       "mapsQuery": "Pantai Waecicu, Labuan Bajo",
       "lat": -8.473,
-      "lon": 119.866
+      "lon": 119.866,
+      "verified": null
     },
     {
       "id": "pick-lbj-pede-beach",
@@ -141,8 +193,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pantai Pede, Labuan Bajo",
-      "lat": -8.512,
-      "lon": 119.872
+      "lat": -8.50633,
+      "lon": 119.87783,
+      "verified": {
+        "source": "overture",
+        "id": "6bc5c49d-77e6-4e08-b091-69d8e7474f75",
+        "name": "Pantai Pede",
+        "distanceM": 899,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.512,
+        "authorLon": 119.872
+      }
     },
     {
       "id": "pick-lbj-paradise-bar",
@@ -158,8 +220,18 @@
         "views"
       ],
       "mapsQuery": "Paradise Bar, Labuan Bajo",
-      "lat": -8.488,
-      "lon": 119.879
+      "lat": -8.48499,
+      "lon": 119.87921,
+      "verified": {
+        "source": "overture",
+        "id": "412f5dba-15e1-4e9c-976b-bdec335174eb",
+        "name": "Paradise BAR",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.488,
+        "authorLon": 119.879
+      }
     },
     {
       "id": "pick-lbj-rangko-cave",
@@ -173,9 +245,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Goa Rangko, Labuan Bajo",
-      "lat": -8.444,
-      "lon": 119.958,
-      "dayTrip": true
+      "lat": -8.43267,
+      "lon": 119.96397,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "44250911-58cd-4976-9b0f-41f1f4d82387",
+        "name": "Rangko Cave",
+        "distanceM": 1420,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.444,
+        "authorLon": 119.958
+      }
     },
     {
       "id": "pick-lbj-cunca-wulang",
@@ -191,7 +273,8 @@
       "mapsQuery": "Cunca Wulang, Manggarai Barat",
       "lat": -8.548,
       "lon": 120.051,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lbj-kelor-island",
@@ -209,7 +292,8 @@
       "mapsQuery": "Pulau Kelor, Labuan Bajo",
       "lat": -8.529,
       "lon": 119.834,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lbj-kanawa-island",
@@ -227,7 +311,8 @@
       "mapsQuery": "Pulau Kanawa, Labuan Bajo",
       "lat": -8.495,
       "lon": 119.76,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lbj-padar-island",
@@ -243,9 +328,19 @@
         "views"
       ],
       "mapsQuery": "Pulau Padar, Komodo National Park",
-      "lat": -8.652,
-      "lon": 119.587,
-      "dayTrip": true
+      "lat": -8.6465,
+      "lon": 119.58112,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd4c7b01-01bc-42eb-938f-1f35586571db",
+        "name": "Pulau Padar",
+        "distanceM": 890,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.652,
+        "authorLon": 119.587
+      }
     },
     {
       "id": "pick-lbj-komodo-island",
@@ -261,9 +356,19 @@
         "families"
       ],
       "mapsQuery": "Loh Liang, Pulau Komodo",
-      "lat": -8.567,
-      "lon": 119.501,
-      "dayTrip": true
+      "lat": -8.57042,
+      "lon": 119.4976,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "30fdbf83-05f6-4275-a521-8cee3fb25f98",
+        "name": "Komodo Island",
+        "distanceM": 534,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.567,
+        "authorLon": 119.501
+      }
     },
     {
       "id": "pick-lbj-rinca-island",
@@ -281,7 +386,8 @@
       "mapsQuery": "Loh Buaya, Pulau Rinca",
       "lat": -8.651,
       "lon": 119.716,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lbj-manta-point",
@@ -297,7 +403,8 @@
       "mapsQuery": "Manta Point, Komodo National Park",
       "lat": -8.54,
       "lon": 119.6,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

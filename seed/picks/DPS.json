@@ -17,8 +17,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Pura Luhur Uluwatu, Bali",
-      "lat": -8.829,
-      "lon": 115.085
+      "lat": -8.82915,
+      "lon": 115.08496,
+      "verified": {
+        "source": "overture",
+        "id": "fc6787df-0762-43fb-b31f-877abd1d1647",
+        "name": "Uluwatu Temple",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.829,
+        "authorLon": 115.085
+      }
     },
     {
       "id": "pick-dps-tanah-lot",
@@ -36,8 +46,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Pura Tanah Lot, Bali",
-      "lat": -8.621,
-      "lon": 115.087
+      "lat": -8.62122,
+      "lon": 115.0868,
+      "verified": {
+        "source": "overture",
+        "id": "4e3434e3-df15-4602-b663-d5b9fa66cb10",
+        "name": "Tanah Lot",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.621,
+        "authorLon": 115.087
+      }
     },
     {
       "id": "pick-dps-tirta-empul",
@@ -52,9 +72,19 @@
       "goodFor": [],
       "costCad": 6,
       "mapsQuery": "Pura Tirta Empul, Tampaksiring, Bali",
-      "lat": -8.415,
+      "lat": -8.41448,
       "lon": 115.316,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8b1e1caf-aac9-4c52-be46-c246615fb545",
+        "name": "Pura Tirta Empul",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.415,
+        "authorLon": 115.316
+      }
     },
     {
       "id": "pick-dps-besakih",
@@ -71,9 +101,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Pura Besakih, Bali",
-      "lat": -8.374,
-      "lon": 115.452,
-      "dayTrip": true
+      "lat": -8.36667,
+      "lon": 115.45,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "61568e12-1803-4c62-bcdb-ee958d82ffda",
+        "name": "Pura Besakih",
+        "distanceM": 844,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.374,
+        "authorLon": 115.452
+      }
     },
     {
       "id": "pick-dps-ulun-danu-beratan",
@@ -91,9 +131,19 @@
       ],
       "costCad": 7,
       "mapsQuery": "Pura Ulun Danu Beratan, Bedugul, Bali",
-      "lat": -8.275,
-      "lon": 115.167,
-      "dayTrip": true
+      "lat": -8.27524,
+      "lon": 115.16662,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "607b191d-9ee0-4137-8918-96414a736d8b",
+        "name": "Pura Ulun Danu Beratan Temple",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.275,
+        "authorLon": 115.167
+      }
     },
     {
       "id": "pick-dps-ubud-palace",
@@ -108,8 +158,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Puri Saren Agung, Ubud, Bali",
-      "lat": -8.507,
-      "lon": 115.263
+      "lat": -8.50669,
+      "lon": 115.26263,
+      "verified": {
+        "source": "overture",
+        "id": "b3e5d5db-7839-4a51-801b-430a527022fe",
+        "name": "Ubud Palace",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.507,
+        "authorLon": 115.263
+      }
     },
     {
       "id": "pick-dps-monkey-forest",
@@ -126,8 +186,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Sacred Monkey Forest Sanctuary, Ubud, Bali",
-      "lat": -8.519,
-      "lon": 115.259
+      "lat": -8.51762,
+      "lon": 115.25932,
+      "verified": {
+        "source": "overture",
+        "id": "1b0abd6b-42c8-433c-82fe-3d900779aaee",
+        "name": "Sacred Monkey Forest Sanctuary",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.519,
+        "authorLon": 115.259
+      }
     },
     {
       "id": "pick-dps-goa-gajah",
@@ -142,8 +212,18 @@
       "goodFor": [],
       "costCad": 6,
       "mapsQuery": "Goa Gajah, Bali",
-      "lat": -8.523,
-      "lon": 115.287
+      "lat": -8.52344,
+      "lon": 115.28716,
+      "verified": {
+        "source": "overture",
+        "id": "cc649299-a3b3-4a2d-a5a0-de27ed729d65",
+        "name": "Goa Gajah",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.523,
+        "authorLon": 115.287
+      }
     },
     {
       "id": "pick-dps-arma-museum",
@@ -160,8 +240,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "ARMA Museum, Ubud, Bali",
-      "lat": -8.52,
-      "lon": 115.263
+      "lat": -8.51835,
+      "lon": 115.26207,
+      "verified": {
+        "source": "overture",
+        "id": "5d44d151-6ef2-4cdc-8142-1353d3a1b61d",
+        "name": "Agung Rai Museum of Art",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.52,
+        "authorLon": 115.263
+      }
     },
     {
       "id": "pick-dps-bali-museum",
@@ -178,8 +268,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museum Bali, Denpasar",
-      "lat": -8.657,
-      "lon": 115.218
+      "lat": -8.65742,
+      "lon": 115.2187,
+      "verified": {
+        "source": "overture",
+        "id": "48582868-b4ed-4e09-88f5-5462b4ca7245",
+        "name": "Bali Museum",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.657,
+        "authorLon": 115.218
+      }
     },
     {
       "id": "pick-dps-campuhan-ridge",
@@ -196,8 +296,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Campuhan Ridge Walk, Ubud, Bali",
-      "lat": -8.503,
-      "lon": 115.254
+      "lat": -8.50359,
+      "lon": 115.25473,
+      "verified": {
+        "source": "overture",
+        "id": "444e0467-922d-41eb-a3b6-6ab54cb096a8",
+        "name": "Campuhan Ridge Walk",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.503,
+        "authorLon": 115.254
+      }
     },
     {
       "id": "pick-dps-tegallalang",
@@ -214,9 +324,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Tegallalang Rice Terrace, Bali",
-      "lat": -8.434,
-      "lon": 115.279,
-      "dayTrip": true
+      "lat": -8.43258,
+      "lon": 115.2786,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b2d23eb5-22cf-4a7b-8180-38432156b407",
+        "name": "Tegallalang Rice Field Terrace",
+        "distanceM": 164,
+        "score": 0.898,
+        "release": "2026-12-16.0",
+        "authorLat": -8.434,
+        "authorLon": 115.279
+      }
     },
     {
       "id": "pick-dps-mount-batur",
@@ -232,9 +352,19 @@
         "views"
       ],
       "mapsQuery": "Gunung Batur, Bali",
-      "lat": -8.242,
-      "lon": 115.375,
-      "dayTrip": true
+      "lat": -8.23904,
+      "lon": 115.37763,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d20af687-66d7-4360-b658-5069662eb0d9",
+        "name": "Mount Batur Sunrise Trekking",
+        "distanceM": 439,
+        "score": 0.905,
+        "release": "2026-12-16.0",
+        "authorLat": -8.242,
+        "authorLon": 115.375
+      }
     },
     {
       "id": "pick-dps-kelingking",
@@ -250,9 +380,19 @@
         "views"
       ],
       "mapsQuery": "Kelingking Beach, Nusa Penida",
-      "lat": -8.751,
-      "lon": 115.474,
-      "dayTrip": true
+      "lat": -8.75088,
+      "lon": 115.47473,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9b3c2631-08c2-4f37-8604-50e074f9310f",
+        "name": "Kelingking Beach",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.751,
+        "authorLon": 115.474
+      }
     },
     {
       "id": "pick-dps-padang-padang",
@@ -267,8 +407,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Pantai Padang Padang, Bali",
-      "lat": -8.811,
-      "lon": 115.103
+      "lat": -8.81088,
+      "lon": 115.10384,
+      "verified": {
+        "source": "overture",
+        "id": "f6e38cfa-4b83-457b-ac50-9a5ba2903e94",
+        "name": "Padang Padang Beach",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.811,
+        "authorLon": 115.103
+      }
     },
     {
       "id": "pick-dps-sanur-beach",
@@ -285,8 +435,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pantai Sanur, Bali",
-      "lat": -8.68,
-      "lon": 115.264
+      "lat": -8.67381,
+      "lon": 115.2635,
+      "verified": {
+        "source": "overture",
+        "id": "db3812e9-d89a-4207-a956-c8d15dedd59e",
+        "name": "Sanur Beach",
+        "distanceM": 690,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.68,
+        "authorLon": 115.264
+      }
     },
     {
       "id": "pick-dps-kuta-beach",
@@ -302,8 +462,18 @@
         "families"
       ],
       "mapsQuery": "Pantai Kuta, Bali",
-      "lat": -8.718,
-      "lon": 115.169
+      "lat": -8.71833,
+      "lon": 115.16907,
+      "verified": {
+        "source": "overture",
+        "id": "7741d7f3-498f-456c-8ebf-23532373f786",
+        "name": "Kuta Beach",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.718,
+        "authorLon": 115.169
+      }
     },
     {
       "id": "pick-dps-pasar-badung",
@@ -318,8 +488,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Badung, Denpasar",
-      "lat": -8.655,
-      "lon": 115.212
+      "lat": -8.65589,
+      "lon": 115.21253,
+      "verified": {
+        "source": "overture",
+        "id": "d671ea7c-2c63-43fb-a059-f2a7662bfaab",
+        "name": "Pasar Badung",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.655,
+        "authorLon": 115.212
+      }
     },
     {
       "id": "pick-dps-kedonganan-fish-market",
@@ -333,8 +513,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Ikan Kedonganan, Bali",
-      "lat": -8.758,
-      "lon": 115.172
+      "lat": -8.75735,
+      "lon": 115.1684,
+      "verified": {
+        "source": "overture",
+        "id": "0893aa20-ae1e-4b25-bab0-613ac77f790e",
+        "name": "Pasar Ikan Kedonganan",
+        "distanceM": 402,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.758,
+        "authorLon": 115.172
+      }
     },
     {
       "id": "pick-dps-jimbaran-bay",
@@ -352,7 +542,8 @@
       ],
       "mapsQuery": "Pantai Jimbaran, Bali",
       "lat": -8.776,
-      "lon": 115.165
+      "lon": 115.165,
+      "verified": null
     },
     {
       "id": "pick-dps-gianyar-night-market",
@@ -366,8 +557,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Senggol Gianyar, Bali",
-      "lat": -8.539,
-      "lon": 115.326
+      "lat": -8.54156,
+      "lon": 115.32647,
+      "verified": {
+        "source": "overture",
+        "id": "cfe04f4f-d778-4195-8f8b-2b5fec7cd062",
+        "name": "Pasar Senggol Gianyar",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.539,
+        "authorLon": 115.326
+      }
     },
     {
       "id": "pick-dps-ubud-art-market",
@@ -381,8 +582,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Seni Ubud, Bali",
-      "lat": -8.507,
-      "lon": 115.263
+      "lat": -8.50677,
+      "lon": 115.26253,
+      "verified": {
+        "source": "overture",
+        "id": "656f8f8a-6992-4e05-8b64-44b7801c61e8",
+        "name": "Pasar Seni Ubud",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.507,
+        "authorLon": 115.263
+      }
     },
     {
       "id": "pick-dps-potato-head",
@@ -399,7 +610,8 @@
       ],
       "mapsQuery": "Potato Head Beach Club, Seminyak, Bali",
       "lat": -8.679,
-      "lon": 115.153
+      "lon": 115.153,
+      "verified": null
     },
     {
       "id": "pick-dps-single-fin",
@@ -415,8 +627,18 @@
         "views"
       ],
       "mapsQuery": "Single Fin, Uluwatu, Bali",
-      "lat": -8.815,
-      "lon": 115.088
+      "lat": -8.81485,
+      "lon": 115.08904,
+      "verified": {
+        "source": "overture",
+        "id": "abff2e3a-e73f-4a82-bad6-4350f2797711",
+        "name": "Single Fin",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.815,
+        "authorLon": 115.088
+      }
     },
     {
       "id": "pick-dps-waterbom",
@@ -432,8 +654,18 @@
       ],
       "costCad": 55,
       "mapsQuery": "Waterbom Bali, Kuta",
-      "lat": -8.728,
-      "lon": 115.169
+      "lat": -8.72857,
+      "lon": 115.1693,
+      "verified": {
+        "source": "overture",
+        "id": "ce7b865b-c8d4-45c1-8126-78961ef9124c",
+        "name": "Waterbom Bali",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.728,
+        "authorLon": 115.169
+      }
     }
   ]
 }

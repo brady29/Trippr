@@ -1,0 +1,301 @@
+{
+  "city": "VNS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vns-dashashwamedh-ghat",
+      "title": "Dashashwamedh Ghat",
+      "category": "temple_shrine",
+      "summary": "The main ghat on the Ganges, where priests perform the fire-and-bell Ganga Aarti every evening; arrive early or watch from a boat.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Dashashwamedh Ghat, Varanasi",
+      "lat": 25.307,
+      "lon": 83.011
+    },
+    {
+      "id": "pick-vns-sunrise-boat-ride",
+      "title": "Sunrise Boat Ride on the Ganges",
+      "category": "tour",
+      "summary": "A rowing boat along the ghats at dawn, past bathers, pilgrims and cremation fires; boats leave from Dashashwamedh and Assi.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Dashashwamedh Ghat, Varanasi",
+      "lat": 25.306,
+      "lon": 83.011
+    },
+    {
+      "id": "pick-vns-assi-ghat",
+      "title": "Assi Ghat",
+      "category": "temple_shrine",
+      "summary": "The southernmost main ghat, with a dawn aarti and music programme and a relaxed café scene in the lanes behind.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Assi Ghat, Varanasi",
+      "lat": 25.289,
+      "lon": 83.007
+    },
+    {
+      "id": "pick-vns-manikarnika-ghat",
+      "title": "Manikarnika Ghat",
+      "category": "historic_site",
+      "summary": "The principal cremation ghat, where pyres burn day and night; watch respectfully from a distance and don't take photos.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Manikarnika Ghat, Varanasi",
+      "lat": 25.311,
+      "lon": 83.014
+    },
+    {
+      "id": "pick-vns-kashi-vishwanath",
+      "title": "Kashi Vishwanath Temple",
+      "category": "temple_shrine",
+      "summary": "The gold-spired Shiva temple at the heart of Varanasi, now reached through a wide corridor from the river; phones go in lockers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kashi Vishwanath Temple, Varanasi",
+      "lat": 25.311,
+      "lon": 83.011
+    },
+    {
+      "id": "pick-vns-vishwanath-gali",
+      "title": "Vishwanath Gali",
+      "category": "shopping",
+      "summary": "A narrow lane leading to the Kashi Vishwanath temple, crowded with stalls selling silk, brassware, bangles and offerings.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Vishwanath Gali, Varanasi",
+      "lat": 25.31,
+      "lon": 83.01
+    },
+    {
+      "id": "pick-vns-godowlia",
+      "title": "Godowlia Market",
+      "category": "market",
+      "summary": "The busy crossroads market above the ghats, with fabric shops, sweet sellers and street food in every direction.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Godowlia Market, Varanasi",
+      "lat": 25.309,
+      "lon": 83.006
+    },
+    {
+      "id": "pick-vns-kashi-chat-bhandar",
+      "title": "Kashi Chat Bhandar",
+      "category": "street_food",
+      "summary": "A long-running chaat shop near Godowlia, known for tamatar chaat cooked in an iron pan and for its palak patta chaat.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kashi Chat Bhandar, Varanasi",
+      "lat": 25.31,
+      "lon": 83.005
+    },
+    {
+      "id": "pick-vns-blue-lassi",
+      "title": "Blue Lassi",
+      "category": "cafe",
+      "summary": "A tiny shop in the lanes near Manikarnika serving thick lassi topped with fruit in clay cups, its walls papered with notes.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Blue Lassi, Varanasi",
+      "lat": 25.311,
+      "lon": 83.013
+    },
+    {
+      "id": "pick-vns-sankat-mochan",
+      "title": "Sankat Mochan Hanuman Temple",
+      "category": "temple_shrine",
+      "summary": "A revered Hanuman temple founded by the poet Tulsidas, set in a grove full of monkeys; famous for its laddoos.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sankat Mochan Hanuman Temple, Varanasi",
+      "lat": 25.283,
+      "lon": 82.999
+    },
+    {
+      "id": "pick-vns-durga-temple",
+      "title": "Durga Kund Temple",
+      "category": "temple_shrine",
+      "summary": "An 18th-century red temple to Durga beside a stepped tank, one of the city's busiest shrines on Tuesdays.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Durga Kund Temple, Varanasi",
+      "lat": 25.289,
+      "lon": 83.002
+    },
+    {
+      "id": "pick-vns-bharat-kala-bhavan",
+      "title": "Bharat Kala Bhavan",
+      "category": "museum",
+      "summary": "The Banaras Hindu University museum, with miniature paintings, Banarasi textiles and sculpture from around the region.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Bharat Kala Bhavan, Varanasi",
+      "lat": 25.269,
+      "lon": 82.991
+    },
+    {
+      "id": "pick-vns-new-vishwanath-temple",
+      "title": "New Vishwanath Temple",
+      "category": "temple_shrine",
+      "summary": "A tall white marble Shiva temple on the leafy Banaras Hindu University campus, open to people of all faiths.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shri Vishwanath Mandir, BHU, Varanasi",
+      "lat": 25.266,
+      "lon": 82.988
+    },
+    {
+      "id": "pick-vns-ramnagar-fort",
+      "title": "Ramnagar Fort",
+      "category": "castle_palace",
+      "summary": "The Maharaja of Benares' 18th-century sandstone fort on the east bank, with a museum of vintage cars, palanquins and arms.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ramnagar Fort, Varanasi",
+      "lat": 25.27,
+      "lon": 83.026
+    },
+    {
+      "id": "pick-vns-dhamek-stupa",
+      "title": "Dhamek Stupa",
+      "category": "historic_site",
+      "summary": "A 5th-century brick stupa at Sarnath marking the deer park where the Buddha gave his first sermon.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Dhamek Stupa, Varanasi",
+      "lat": 25.381,
+      "lon": 83.024
+    },
+    {
+      "id": "pick-vns-sarnath-museum",
+      "title": "Sarnath Museum",
+      "category": "museum",
+      "summary": "The archaeological museum holding the Lion Capital of Ashoka, India's national emblem, and fine Gupta-era Buddhas.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sarnath Museum, Varanasi",
+      "lat": 25.377,
+      "lon": 83.023
+    },
+    {
+      "id": "pick-vns-chunar-fort",
+      "title": "Chunar Fort",
+      "category": "castle_palace",
+      "summary": "A sandstone fort on a bend of the Ganges held by Mughals, Afghans and the British, with sweeping river views.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chunar Fort, Varanasi",
+      "dayTrip": true,
+      "lat": 25.126,
+      "lon": 82.874
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vns-assi",
+      "name": "Assi Ghat",
+      "vibes": [
+        "quiet",
+        "culture",
+        "budget"
+      ],
+      "lat": 25.289,
+      "lon": 83.006
+    },
+    {
+      "id": "area-vns-dashashwamedh",
+      "name": "Dashashwamedh and Godowlia",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 25.308,
+      "lon": 83.008
+    },
+    {
+      "id": "area-vns-cantonment",
+      "name": "Cantonment",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 25.335,
+      "lon": 82.98
+    }
+  ]
+}

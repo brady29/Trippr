@@ -18,8 +18,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Istana Maimun, Medan",
-      "lat": 3.5752,
-      "lon": 98.6837
+      "lat": 3.57524,
+      "lon": 98.68385,
+      "verified": {
+        "source": "overture",
+        "id": "885ec178-a53e-472d-9758-135b90a86f6a",
+        "name": "Istana Maimun",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5752,
+        "authorLon": 98.6837
+      }
     },
     {
       "id": "pick-kno-masjid-raya",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Masjid Raya Al-Mashun, Medan",
-      "lat": 3.5752,
-      "lon": 98.6875
+      "lat": 3.57569,
+      "lon": 98.68753,
+      "verified": {
+        "source": "overture",
+        "id": "4e6c47a4-6096-4050-aec6-5db20ee28e8a",
+        "name": "Masjid Raya Al-Mashun",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5752,
+        "authorLon": 98.6875
+      }
     },
     {
       "id": "pick-kno-tjong-a-fie",
@@ -51,8 +71,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Tjong A Fie Mansion, Medan",
-      "lat": 3.5853,
-      "lon": 98.6793
+      "lat": 3.58549,
+      "lon": 98.68049,
+      "verified": {
+        "source": "overture",
+        "id": "b92a7d60-7879-44a1-9acc-8f0dc5a746e7",
+        "name": "Tjong A Fie Mansion",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5853,
+        "authorLon": 98.6793
+      }
     },
     {
       "id": "pick-kno-kesawan",
@@ -67,8 +97,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kesawan, Medan",
-      "lat": 3.588,
-      "lon": 98.679
+      "lat": 3.58601,
+      "lon": 98.68008,
+      "verified": {
+        "source": "overture",
+        "id": "4a6dbbe5-dea0-4475-9c9a-6476e00dc6c7",
+        "name": "Kesawan",
+        "distanceM": 251,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.588,
+        "authorLon": 98.679
+      }
     },
     {
       "id": "pick-kno-sri-mariamman",
@@ -83,8 +123,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kuil Shri Mariamman, Medan",
-      "lat": 3.5873,
-      "lon": 98.6735
+      "lat": 3.58496,
+      "lon": 98.66346,
+      "verified": {
+        "source": "overture",
+        "id": "cd361651-74f6-4644-9766-b99ab6e2b47f",
+        "name": "Kuil Shri Mariamman",
+        "distanceM": 1144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5873,
+        "authorLon": 98.6735
+      }
     },
     {
       "id": "pick-kno-annai-velangkanni",
@@ -99,7 +149,8 @@
       "costCad": 0,
       "mapsQuery": "Graha Maria Annai Velangkanni, Medan",
       "lat": 3.5615,
-      "lon": 98.6185
+      "lon": 98.6185,
+      "verified": null
     },
     {
       "id": "pick-kno-museum-sumut",
@@ -116,8 +167,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Museum Negeri Sumatera Utara, Medan",
-      "lat": 3.5615,
-      "lon": 98.699
+      "lat": 3.56821,
+      "lon": 98.69994,
+      "verified": {
+        "source": "overture",
+        "id": "9c589d19-e237-4006-8748-368d78c575f0",
+        "name": "Museum Negeri Sumatera Utara",
+        "distanceM": 753,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5615,
+        "authorLon": 98.699
+      }
     },
     {
       "id": "pick-kno-rahmat-wildlife-museum",
@@ -134,8 +195,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Rahmat International Wildlife Museum, Medan",
-      "lat": 3.5778,
-      "lon": 98.6625
+      "lat": 3.57922,
+      "lon": 98.66756,
+      "verified": {
+        "source": "overture",
+        "id": "10b77bfa-e39e-45c7-b91c-e2c059f280f4",
+        "name": "Rahmat International Wildlife Museum and Gallery",
+        "distanceM": 584,
+        "score": 0.885,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5778,
+        "authorLon": 98.6625
+      }
     },
     {
       "id": "pick-kno-medan-post-office",
@@ -150,8 +221,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kantor Pos Medan",
-      "lat": 3.5905,
-      "lon": 98.6782
+      "lat": 3.59175,
+      "lon": 98.67743,
+      "verified": {
+        "source": "overture",
+        "id": "cf44758b-2e82-477f-808a-fc5ab38d800b",
+        "name": "Kantor Pos Medan",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5905,
+        "authorLon": 98.6782
+      }
     },
     {
       "id": "pick-kno-merdeka-walk",
@@ -167,8 +248,18 @@
         "nightlife"
       ],
       "mapsQuery": "Merdeka Walk, Medan",
-      "lat": 3.59,
-      "lon": 98.6775
+      "lat": 3.59016,
+      "lon": 98.67794,
+      "verified": {
+        "source": "overture",
+        "id": "723af0c6-f03e-4130-b5e5-1adcd8796acf",
+        "name": "Merdeka Walk",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.59,
+        "authorLon": 98.6775
+      }
     },
     {
       "id": "pick-kno-selat-panjang",
@@ -183,8 +274,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jalan Selat Panjang, Medan",
-      "lat": 3.5885,
-      "lon": 98.6805
+      "lat": 3.58402,
+      "lon": 98.68457,
+      "verified": {
+        "source": "overture",
+        "id": "ff24f5c7-23ca-40bb-a119-e507b41bfd34",
+        "name": "Selat Panjang",
+        "distanceM": 673,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5885,
+        "authorLon": 98.6805
+      }
     },
     {
       "id": "pick-kno-tip-top",
@@ -200,8 +301,18 @@
         "families"
       ],
       "mapsQuery": "Tip Top Restaurant, Medan",
-      "lat": 3.5865,
-      "lon": 98.6795
+      "lat": 3.58593,
+      "lon": 98.67973,
+      "verified": {
+        "source": "overture",
+        "id": "82276cf4-86bd-4685-ac8b-0c21bc1bffc1",
+        "name": "Tip Top Restaurant",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.5865,
+        "authorLon": 98.6795
+      }
     },
     {
       "id": "pick-kno-ucok-durian",
@@ -216,8 +327,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ucok Durian, Medan",
-      "lat": 3.58,
-      "lon": 98.6625
+      "lat": 3.58277,
+      "lon": 98.65739,
+      "verified": {
+        "source": "overture",
+        "id": "3a4ef684-51e6-4fa5-a1ef-dbe61c40b876",
+        "name": "Ucok Durian",
+        "distanceM": 645,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.58,
+        "authorLon": 98.6625
+      }
     },
     {
       "id": "pick-kno-bika-ambon-zulaikha",
@@ -230,8 +351,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bika Ambon Zulaikha, Medan",
-      "lat": 3.588,
-      "lon": 98.662
+      "lat": 3.58429,
+      "lon": 98.66609,
+      "verified": {
+        "source": "overture",
+        "id": "5c16e9fd-e362-4126-951f-e1ac0cddf361",
+        "name": "Zulaikha Bika Ambon",
+        "distanceM": 614,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.588,
+        "authorLon": 98.662
+      }
     },
     {
       "id": "pick-kno-pasar-petisah",
@@ -246,8 +377,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Petisah, Medan",
-      "lat": 3.59,
-      "lon": 98.664
+      "lat": 3.59175,
+      "lon": 98.66735,
+      "verified": {
+        "source": "overture",
+        "id": "dd5770b8-28c3-4c59-ba6d-e3b79fb6c83f",
+        "name": "BNI Pasar Petisah",
+        "distanceM": 420,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 3.59,
+        "authorLon": 98.664
+      }
     },
     {
       "id": "pick-kno-sun-plaza",
@@ -263,8 +404,18 @@
         "families"
       ],
       "mapsQuery": "Sun Plaza, Medan",
-      "lat": 3.583,
-      "lon": 98.672
+      "lat": 3.58222,
+      "lon": 98.67158,
+      "verified": {
+        "source": "overture",
+        "id": "f4c25204-29f3-4745-953d-adafe59d6ad2",
+        "name": "Sun Plaza",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.583,
+        "authorLon": 98.672
+      }
     },
     {
       "id": "pick-kno-berastagi",
@@ -280,9 +431,19 @@
         "views"
       ],
       "mapsQuery": "Gunung Sibayak, Berastagi",
-      "lat": 3.193,
-      "lon": 98.51,
-      "dayTrip": true
+      "lat": 3.16766,
+      "lon": 98.51037,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "729a3f39-ec78-484e-a2ab-967d45f4b9d3",
+        "name": "Gunung Sibayak",
+        "distanceM": 2817,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.193,
+        "authorLon": 98.51
+      }
     },
     {
       "id": "pick-kno-bukit-lawang",
@@ -295,9 +456,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Bukit Lawang, Langkat",
-      "lat": 3.552,
-      "lon": 98.12,
-      "dayTrip": true
+      "lat": 3.55126,
+      "lon": 98.12442,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c949ac4e-4730-45b8-b4de-a0e1cd673d52",
+        "name": "Bukit Lawang",
+        "distanceM": 497,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 3.552,
+        "authorLon": 98.12
+      }
     },
     {
       "id": "pick-kno-sipiso-piso",
@@ -313,9 +484,19 @@
         "views"
       ],
       "mapsQuery": "Air Terjun Sipiso-piso, Karo",
-      "lat": 2.917,
-      "lon": 98.52,
-      "dayTrip": true
+      "lat": 2.9162,
+      "lon": 98.5196,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "200f6436-1af1-42dd-9045-a2d925718262",
+        "name": "Air Terjun Sipiso Piso",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 2.917,
+        "authorLon": 98.52
+      }
     },
     {
       "id": "pick-kno-lake-toba",
@@ -332,9 +513,19 @@
         "families"
       ],
       "mapsQuery": "Parapat, Danau Toba",
-      "lat": 2.665,
-      "lon": 98.935,
-      "dayTrip": true
+      "lat": 2.65955,
+      "lon": 98.93096,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "beaa50e5-ebff-4c52-b566-7bb2fbcbe565",
+        "name": "Danau Toba",
+        "distanceM": 754,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 2.665,
+        "authorLon": 98.935
+      }
     }
   ],
   "areas": [

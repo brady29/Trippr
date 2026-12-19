@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Tembok Berlin, Sorong",
-      "lat": -0.879,
-      "lon": 131.247
+      "lat": -0.87237,
+      "lon": 131.24571,
+      "verified": {
+        "source": "overture",
+        "id": "8d716dca-3ddd-466c-9933-ab44cea15dd5",
+        "name": "Pantai Tembok Berlin",
+        "distanceM": 751,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.879,
+        "authorLon": 131.247
+      }
     },
     {
       "id": "pick-soq-pasar-remu",
@@ -31,8 +41,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Remu, Sorong",
-      "lat": -0.874,
-      "lon": 131.293
+      "lat": -0.8757,
+      "lon": 131.2719,
+      "verified": {
+        "source": "overture",
+        "id": "626c9f4f-1621-4514-824a-e666ef2bc077",
+        "name": "PASAR REMU",
+        "distanceM": 2354,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.874,
+        "authorLon": 131.293
+      }
     },
     {
       "id": "pick-soq-tanjung-kasuari",
@@ -48,8 +68,18 @@
         "families"
       ],
       "mapsQuery": "Pantai Tanjung Kasuari, Sorong",
-      "lat": -0.835,
-      "lon": 131.235
+      "lat": -0.82031,
+      "lon": 131.24391,
+      "verified": {
+        "source": "overture",
+        "id": "61180cfc-0d46-4f86-af30-2aa27143270b",
+        "name": "Pantai Tanjung Kasuari",
+        "distanceM": 1910,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.835,
+        "authorLon": 131.235
+      }
     },
     {
       "id": "pick-soq-waisai-torang-cinta",
@@ -69,7 +99,8 @@
       "mapsQuery": "Pantai WTC Waisai, Raja Ampat",
       "lat": -0.426,
       "lon": 130.816,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-piaynemo",
@@ -86,7 +117,8 @@
       "mapsQuery": "Piaynemo, Raja Ampat",
       "lat": -0.567,
       "lon": 130.27,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-arborek",
@@ -104,7 +136,8 @@
       "mapsQuery": "Arborek, Raja Ampat",
       "lat": -0.566,
       "lon": 130.524,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-cape-kri",
@@ -119,7 +152,8 @@
       "mapsQuery": "Cape Kri, Raja Ampat",
       "lat": -0.556,
       "lon": 130.688,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-manta-sandy",
@@ -134,7 +168,8 @@
       "mapsQuery": "Manta Sandy, Raja Ampat",
       "lat": -0.572,
       "lon": 130.552,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-telaga-bintang",
@@ -151,7 +186,8 @@
       "mapsQuery": "Telaga Bintang, Raja Ampat",
       "lat": -0.58,
       "lon": 130.283,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-sawinggrai",
@@ -167,7 +203,8 @@
       "mapsQuery": "Kampung Sawinggrai, Raja Ampat",
       "lat": -0.516,
       "lon": 130.59,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-soq-kabui-bay",
@@ -185,7 +222,8 @@
       "mapsQuery": "Teluk Kabui, Raja Ampat",
       "lat": -0.47,
       "lon": 130.62,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

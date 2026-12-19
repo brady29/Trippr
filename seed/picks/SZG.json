@@ -18,8 +18,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Hohensalzburg Fortress, Salzburg",
-      "lat": 47.795,
-      "lon": 13.048
+      "lat": 47.79522,
+      "lon": 13.04737,
+      "verified": {
+        "source": "overture",
+        "id": "4bcbf4a0-0bf4-4658-a3c8-b712b40a7d24",
+        "name": "Festung Hohensalzburg",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.795,
+        "authorLon": 13.048
+      }
     },
     {
       "id": "pick-szg-salzburg-cathedral",
@@ -36,8 +46,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Salzburg Cathedral, Salzburg",
-      "lat": 47.798,
-      "lon": 13.047
+      "lat": 47.79648,
+      "lon": 13.04936,
+      "verified": {
+        "source": "overture",
+        "id": "08ec5f0c-21e5-4964-8a09-154f4ae73d06",
+        "name": "Salzburger",
+        "distanceM": 244,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 47.798,
+        "authorLon": 13.047
+      }
     },
     {
       "id": "pick-szg-mozart-birthplace",
@@ -54,8 +74,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Mozart's Birthplace, Salzburg",
-      "lat": 47.8,
-      "lon": 13.043
+      "lat": 47.80002,
+      "lon": 13.04355,
+      "verified": {
+        "source": "overture",
+        "id": "466c9ff3-3052-4013-9fd4-1c979007ad3d",
+        "name": "Mozart's Birthplace",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.8,
+        "authorLon": 13.043
+      }
     },
     {
       "id": "pick-szg-st-peter",
@@ -71,7 +101,8 @@
       "costCad": 0,
       "mapsQuery": "St. Peter's Abbey and Cemetery, Salzburg",
       "lat": 47.797,
-      "lon": 13.046
+      "lon": 13.046,
+      "verified": null
     },
     {
       "id": "pick-szg-festspielhaus",
@@ -88,7 +119,8 @@
       ],
       "mapsQuery": "Salzburg Festival Halls, Salzburg",
       "lat": 47.798,
-      "lon": 13.04
+      "lon": 13.04,
+      "verified": null
     },
     {
       "id": "pick-szg-hangar-7",
@@ -106,8 +138,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hangar-7, Salzburg",
-      "lat": 47.794,
-      "lon": 13.001
+      "lat": 47.79365,
+      "lon": 13.00756,
+      "verified": {
+        "source": "overture",
+        "id": "afb4ca0e-a272-4dc0-b899-f1f7dd8ac70c",
+        "name": "HANGAR-7",
+        "distanceM": 491,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.794,
+        "authorLon": 13.001
+      }
     },
     {
       "id": "pick-szg-hellbrunn",
@@ -124,8 +166,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Hellbrunn Palace and Trick Fountains, Salzburg",
-      "lat": 47.763,
-      "lon": 13.061
+      "lat": 47.76328,
+      "lon": 13.06438,
+      "verified": {
+        "source": "overture",
+        "id": "33e69db6-0d33-49ee-9545-79ccf0e0607f",
+        "name": "Gazebo At Schloss Hellbrunn",
+        "distanceM": 254,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 47.763,
+        "authorLon": 13.061
+      }
     },
     {
       "id": "pick-szg-mirabell-gardens",
@@ -143,7 +195,8 @@
       "costCad": 0,
       "mapsQuery": "Mirabell Gardens, Salzburg",
       "lat": 47.806,
-      "lon": 13.042
+      "lon": 13.042,
+      "verified": null
     },
     {
       "id": "pick-szg-moenchsberg",
@@ -160,8 +213,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Mönchsberg, Salzburg",
-      "lat": 47.8,
-      "lon": 13.038
+      "lat": 47.8008,
+      "lon": 13.03893,
+      "verified": {
+        "source": "overture",
+        "id": "28a65b16-2219-4df0-869f-f8b1c1bb0e3b",
+        "name": "Mönchsberg",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.8,
+        "authorLon": 13.038
+      }
     },
     {
       "id": "pick-szg-kapuzinerberg",
@@ -178,8 +241,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kapuzinerberg, Salzburg",
-      "lat": 47.803,
-      "lon": 13.051
+      "lat": 47.80444,
+      "lon": 13.05722,
+      "verified": {
+        "source": "overture",
+        "id": "765905b5-2768-4ce9-adf5-af1eb92f95bd",
+        "name": "Kapuzinerberg",
+        "distanceM": 492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.803,
+        "authorLon": 13.051
+      }
     },
     {
       "id": "pick-szg-untersberg",
@@ -197,7 +270,8 @@
       "costCad": 45,
       "mapsQuery": "Untersberg Cable Car, Salzburg",
       "lat": 47.721,
-      "lon": 13.004
+      "lon": 13.004,
+      "verified": null
     },
     {
       "id": "pick-szg-getreidegasse",
@@ -211,8 +285,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Getreidegasse, Salzburg",
-      "lat": 47.8,
-      "lon": 13.042
+      "lat": 47.79995,
+      "lon": 13.04186,
+      "verified": {
+        "source": "overture",
+        "id": "7bbe5fc5-e609-4755-92f6-b19b10d8c759",
+        "name": "Cafe Getreidegasse",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.8,
+        "authorLon": 13.042
+      }
     },
     {
       "id": "pick-szg-augustiner-braeu",
@@ -228,8 +312,18 @@
         "nightlife"
       ],
       "mapsQuery": "Augustiner Bräu Mülln, Salzburg",
-      "lat": 47.806,
-      "lon": 13.035
+      "lat": 47.80547,
+      "lon": 13.03323,
+      "verified": {
+        "source": "overture",
+        "id": "92d1515d-44f0-44a5-a0c1-caa9cb21bf34",
+        "name": "Augustiner Bräu Mülln",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.806,
+        "authorLon": 13.035
+      }
     },
     {
       "id": "pick-szg-cafe-tomaselli",
@@ -245,8 +339,18 @@
         "rain"
       ],
       "mapsQuery": "Café Tomaselli, Salzburg",
-      "lat": 47.799,
-      "lon": 13.044
+      "lat": 47.79919,
+      "lon": 13.0449,
+      "verified": {
+        "source": "overture",
+        "id": "1ddd0499-6581-42c4-8c4e-1a921eae8abc",
+        "name": "Cafe Tomaselli",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.799,
+        "authorLon": 13.044
+      }
     },
     {
       "id": "pick-szg-gruenmarkt",
@@ -260,8 +364,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Grünmarkt, Salzburg",
-      "lat": 47.799,
-      "lon": 13.042
+      "lat": 47.79947,
+      "lon": 13.04203,
+      "verified": {
+        "source": "overture",
+        "id": "297a9989-1c06-401d-b6d2-41c084c95ffe",
+        "name": "Grunmarkt",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.799,
+        "authorLon": 13.042
+      }
     },
     {
       "id": "pick-szg-hallstatt",
@@ -278,8 +392,18 @@
       ],
       "mapsQuery": "Hallstatt, Hallstatt",
       "dayTrip": true,
-      "lat": 47.562,
-      "lon": 13.649
+      "lat": 47.56191,
+      "lon": 13.64891,
+      "verified": {
+        "source": "overture",
+        "id": "b43d1113-ae93-44cc-96ee-60ad80291796",
+        "name": "Museum Hallstatt",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.562,
+        "authorLon": 13.649
+      }
     },
     {
       "id": "pick-szg-eagles-nest",
@@ -297,8 +421,18 @@
       "costCad": 45,
       "mapsQuery": "Eagle's Nest, Berchtesgaden",
       "dayTrip": true,
-      "lat": 47.611,
-      "lon": 13.041
+      "lat": 47.61142,
+      "lon": 13.04208,
+      "verified": {
+        "source": "overture",
+        "id": "f37a74cc-ff23-4fe3-a3a9-167f2aa4da68",
+        "name": "The Eagle's Nest",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.611,
+        "authorLon": 13.041
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza Grande, Mérida",
-      "lat": 20.967,
-      "lon": -89.624
+      "lat": 20.96703,
+      "lon": -89.62374,
+      "verified": {
+        "source": "overture",
+        "id": "9bc93ea8-7220-4cee-b3b7-5503f8b6b40d",
+        "name": "Plaza Grande",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.967,
+        "authorLon": -89.624
+      }
     },
     {
       "id": "pick-mid-catedral-san-ildefonso",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mérida Cathedral, Mérida",
-      "lat": 20.966,
-      "lon": -89.623
+      "lat": 20.96719,
+      "lon": -89.62289,
+      "verified": {
+        "source": "overture",
+        "id": "4b6c49c6-9a78-4b5a-856c-607077f1c1f9",
+        "name": "Catedral de San Ildefonso",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.966,
+        "authorLon": -89.623
+      }
     },
     {
       "id": "pick-mid-palacio-de-gobierno",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Palacio de Gobierno, Mérida",
-      "lat": 20.968,
-      "lon": -89.623
+      "lat": 20.9677,
+      "lon": -89.62315,
+      "verified": {
+        "source": "overture",
+        "id": "146af3f7-d139-44dd-891e-bf781e6b0390",
+        "name": "Palacio de Gobierno",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.968,
+        "authorLon": -89.623
+      }
     },
     {
       "id": "pick-mid-casa-de-montejo",
@@ -68,8 +98,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Casa de Montejo, Mérida",
-      "lat": 20.966,
-      "lon": -89.624
+      "lat": 20.96635,
+      "lon": -89.62404,
+      "verified": {
+        "source": "overture",
+        "id": "533c6716-a33a-4e04-b944-f57490d88c82",
+        "name": "Museo Casa Montejo",
+        "distanceM": 40,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 20.966,
+        "authorLon": -89.624
+      }
     },
     {
       "id": "pick-mid-paseo-de-montejo",
@@ -85,8 +125,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Paseo de Montejo, Mérida",
-      "lat": 20.99,
-      "lon": -89.618
+      "lat": 20.9813,
+      "lon": -89.61855,
+      "verified": {
+        "source": "overture",
+        "id": "d5ec6fcb-40b0-48f2-891e-1a887c571ef8",
+        "name": "Paseo de Montejo",
+        "distanceM": 969,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.99,
+        "authorLon": -89.618
+      }
     },
     {
       "id": "pick-mid-palacio-canton",
@@ -103,7 +153,8 @@
       "costCad": 5,
       "mapsQuery": "Palacio Cantón, Mérida",
       "lat": 20.984,
-      "lon": -89.619
+      "lon": -89.619,
+      "verified": null
     },
     {
       "id": "pick-mid-gran-museo-mundo-maya",
@@ -120,8 +171,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Gran Museo del Mundo Maya, Mérida",
-      "lat": 21.031,
-      "lon": -89.627
+      "lat": 21.03487,
+      "lon": -89.62826,
+      "verified": {
+        "source": "overture",
+        "id": "ca555f91-a071-4461-a961-06a6b79b45f8",
+        "name": "Gran Museo del Mundo Maya",
+        "distanceM": 450,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.031,
+        "authorLon": -89.627
+      }
     },
     {
       "id": "pick-mid-parque-santa-lucia",
@@ -138,7 +199,8 @@
       "costCad": 0,
       "mapsQuery": "Parque Santa Lucía, Mérida",
       "lat": 20.97,
-      "lon": -89.623
+      "lon": -89.623,
+      "verified": null
     },
     {
       "id": "pick-mid-mercado-lucas-de-galvez",
@@ -153,8 +215,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Lucas de Gálvez, Mérida",
-      "lat": 20.962,
-      "lon": -89.621
+      "lat": 20.96379,
+      "lon": -89.62113,
+      "verified": {
+        "source": "overture",
+        "id": "cb2c2db5-6c89-4011-915e-07f3e7810dad",
+        "name": "Mercado Municipal Lucas de Galvez",
+        "distanceM": 200,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.962,
+        "authorLon": -89.621
+      }
     },
     {
       "id": "pick-mid-mercado-de-santiago",
@@ -167,8 +239,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado de Santiago, Mérida",
-      "lat": 20.97,
-      "lon": -89.63
+      "lat": 20.97055,
+      "lon": -89.62906,
+      "verified": {
+        "source": "overture",
+        "id": "ce8e1de3-fe9a-4cf9-8afa-a0aa47678b0b",
+        "name": "Mercado de Santiago",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.97,
+        "authorLon": -89.63
+      }
     },
     {
       "id": "pick-mid-la-chaya-maya",
@@ -183,8 +265,18 @@
         "rain"
       ],
       "mapsQuery": "La Chaya Maya, Mérida",
-      "lat": 20.969,
-      "lon": -89.622
+      "lat": 20.96991,
+      "lon": -89.62386,
+      "verified": {
+        "source": "overture",
+        "id": "a20f6f3b-4fdd-47e1-ac96-2289d61065d3",
+        "name": "La Chaya Maya",
+        "distanceM": 219,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.969,
+        "authorLon": -89.622
+      }
     },
     {
       "id": "pick-mid-la-negrita",
@@ -199,8 +291,18 @@
         "nightlife"
       ],
       "mapsQuery": "La Negrita Cantina, Mérida",
-      "lat": 20.973,
-      "lon": -89.624
+      "lat": 20.97442,
+      "lon": -89.62318,
+      "verified": {
+        "source": "overture",
+        "id": "3f5725bd-ca2f-4ee0-87cc-22a32df9302c",
+        "name": "La Negrita Cantina",
+        "distanceM": 179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.973,
+        "authorLon": -89.624
+      }
     },
     {
       "id": "pick-mid-dzibilchaltun",
@@ -216,8 +318,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Dzibilchaltún, Mérida",
-      "lat": 21.092,
-      "lon": -89.592
+      "lat": 21.09142,
+      "lon": -89.59766,
+      "verified": {
+        "source": "overture",
+        "id": "50610b55-ccdb-421e-a8a0-2119dedfc426",
+        "name": "Dzibilchaltún",
+        "distanceM": 591,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.092,
+        "authorLon": -89.592
+      }
     },
     {
       "id": "pick-mid-progreso",
@@ -233,8 +345,18 @@
       ],
       "mapsQuery": "Progreso, Mérida",
       "dayTrip": true,
-      "lat": 21.284,
-      "lon": -89.665
+      "lat": 21.28414,
+      "lon": -89.66211,
+      "verified": {
+        "source": "overture",
+        "id": "ab02c024-115a-430a-8e4e-9fb3e7bcb36c",
+        "name": "Hotel Progreso",
+        "distanceM": 300,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 21.284,
+        "authorLon": -89.665
+      }
     },
     {
       "id": "pick-mid-uxmal",
@@ -251,8 +373,18 @@
       "costCad": 35,
       "mapsQuery": "Uxmal, Mérida",
       "dayTrip": true,
-      "lat": 20.36,
-      "lon": -89.771
+      "lat": 20.35847,
+      "lon": -89.77063,
+      "verified": {
+        "source": "overture",
+        "id": "6ca342c7-ca6d-4b1c-a62b-7539c503b220",
+        "name": "Uxmal",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.36,
+        "authorLon": -89.771
+      }
     },
     {
       "id": "pick-mid-chichen-itza",
@@ -269,8 +401,18 @@
       "costCad": 45,
       "mapsQuery": "Chichén Itzá, Mérida",
       "dayTrip": true,
-      "lat": 20.684,
-      "lon": -88.569
+      "lat": 20.68299,
+      "lon": -88.56865,
+      "verified": {
+        "source": "overture",
+        "id": "ea00a504-9caa-44be-b027-6410cb9c2e57",
+        "name": "Chichén Itzá",
+        "distanceM": 118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.684,
+        "authorLon": -88.569
+      }
     },
     {
       "id": "pick-mid-izamal",
@@ -287,8 +429,18 @@
       "costCad": 0,
       "mapsQuery": "Izamal, Mérida",
       "dayTrip": true,
-      "lat": 20.932,
-      "lon": -89.018
+      "lat": 20.93325,
+      "lon": -89.01922,
+      "verified": {
+        "source": "overture",
+        "id": "1078755f-e2d7-4232-a4dc-fdc397fd0588",
+        "name": "La 30 Izamal",
+        "distanceM": 188,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 20.932,
+        "authorLon": -89.018
+      }
     },
     {
       "id": "pick-mid-celestun",
@@ -307,7 +459,8 @@
       "mapsQuery": "Celestún Biosphere Reserve, Mérida",
       "dayTrip": true,
       "lat": 20.859,
-      "lon": -90.384
+      "lon": -90.384,
+      "verified": null
     },
     {
       "id": "pick-mid-cuzama-cenotes",
@@ -323,7 +476,8 @@
       "mapsQuery": "Cenotes of Cuzamá, Mérida",
       "dayTrip": true,
       "lat": 20.742,
-      "lon": -89.317
+      "lon": -89.317,
+      "verified": null
     }
   ],
   "areas": [

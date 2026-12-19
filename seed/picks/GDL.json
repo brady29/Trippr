@@ -17,8 +17,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Hospicio Cabañas, Guadalajara",
-      "lat": 20.677,
-      "lon": -103.338
+      "lat": 20.67688,
+      "lon": -103.33772,
+      "verified": {
+        "source": "overture",
+        "id": "55a774eb-7958-4ba0-ae12-27a56e1bdef0",
+        "name": "Instituto Cultural Cabañas",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.677,
+        "authorLon": -103.338
+      }
     },
     {
       "id": "pick-gdl-guadalajara-cathedral",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Guadalajara Cathedral, Guadalajara",
-      "lat": 20.677,
-      "lon": -103.347
+      "lat": 20.67694,
+      "lon": -103.34724,
+      "verified": {
+        "source": "overture",
+        "id": "1c6c48ff-4286-40be-8c24-091e21ca29a2",
+        "name": "Catedral de Guadalajara",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.677,
+        "authorLon": -103.347
+      }
     },
     {
       "id": "pick-gdl-palacio-de-gobierno",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Palacio de Gobierno, Guadalajara",
-      "lat": 20.676,
-      "lon": -103.346
+      "lat": 20.67615,
+      "lon": -103.34644,
+      "verified": {
+        "source": "overture",
+        "id": "eda3a320-8585-47f7-9786-3f3dc2971164",
+        "name": "Palacio de Gobierno",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.676,
+        "authorLon": -103.346
+      }
     },
     {
       "id": "pick-gdl-teatro-degollado",
@@ -68,8 +98,18 @@
         "rain"
       ],
       "mapsQuery": "Teatro Degollado, Guadalajara",
-      "lat": 20.677,
-      "lon": -103.344
+      "lat": 20.67699,
+      "lon": -103.34483,
+      "verified": {
+        "source": "overture",
+        "id": "081cfee1-7d89-4b08-9fa4-ee0fd526723f",
+        "name": "Teatro Degollado",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.677,
+        "authorLon": -103.344
+      }
     },
     {
       "id": "pick-gdl-museo-regional",
@@ -86,8 +126,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museo Regional de Guadalajara, Guadalajara",
-      "lat": 20.678,
-      "lon": -103.346
+      "lat": 20.67755,
+      "lon": -103.34649,
+      "verified": {
+        "source": "overture",
+        "id": "bd92f12d-7de4-4e09-b7fa-9f240ca0ec44",
+        "name": "Museo Regional de Guadalajara",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.678,
+        "authorLon": -103.346
+      }
     },
     {
       "id": "pick-gdl-rotonda",
@@ -102,7 +152,8 @@
       "costCad": 0,
       "mapsQuery": "Rotonda de los Jaliscienses Ilustres, Guadalajara",
       "lat": 20.678,
-      "lon": -103.347
+      "lon": -103.347,
+      "verified": null
     },
     {
       "id": "pick-gdl-templo-expiatorio",
@@ -118,8 +169,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Templo Expiatorio, Guadalajara",
-      "lat": 20.673,
-      "lon": -103.36
+      "lat": 20.67304,
+      "lon": -103.35852,
+      "verified": {
+        "source": "overture",
+        "id": "f5f708ad-fb91-483c-8812-967af61527eb",
+        "name": "Templo expiatorio",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.673,
+        "authorLon": -103.36
+      }
     },
     {
       "id": "pick-gdl-mercado-libertad",
@@ -135,8 +196,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Libertad, Guadalajara",
-      "lat": 20.674,
-      "lon": -103.339
+      "lat": 20.67215,
+      "lon": -103.33439,
+      "verified": {
+        "source": "overture",
+        "id": "74c87038-0f60-412e-b52d-05e4d0a9494a",
+        "name": "San Juan De Dios (Mercado)",
+        "distanceM": 522,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.674,
+        "authorLon": -103.339
+      }
     },
     {
       "id": "pick-gdl-nueve-esquinas",
@@ -149,8 +220,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Plaza de las Nueve Esquinas, Guadalajara",
-      "lat": 20.67,
-      "lon": -103.351
+      "lat": 20.66946,
+      "lon": -103.34861,
+      "verified": {
+        "source": "overture",
+        "id": "519274b8-1df2-4834-8da2-4c1cf7711bcb",
+        "name": "La Casa de Las Nueve Esquinas",
+        "distanceM": 256,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 20.67,
+        "authorLon": -103.351
+      }
     },
     {
       "id": "pick-gdl-cantina-la-fuente",
@@ -166,7 +247,8 @@
       ],
       "mapsQuery": "Cantina La Fuente, Guadalajara",
       "lat": 20.676,
-      "lon": -103.345
+      "lon": -103.345,
+      "verified": null
     },
     {
       "id": "pick-gdl-avenida-chapultepec",
@@ -181,8 +263,18 @@
         "nightlife"
       ],
       "mapsQuery": "Avenida Chapultepec and Avenida Vallarta, Guadalajara",
-      "lat": 20.672,
-      "lon": -103.369
+      "lat": 20.66884,
+      "lon": -103.36848,
+      "verified": {
+        "source": "overture",
+        "id": "80461eff-322d-457c-b488-abb8e44466a7",
+        "name": "Avenida chapultepec",
+        "distanceM": 355,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.672,
+        "authorLon": -103.369
+      }
     },
     {
       "id": "pick-gdl-tlaquepaque",
@@ -198,8 +290,18 @@
         "families"
       ],
       "mapsQuery": "Calle Independencia, San Pedro Tlaquepaque",
-      "lat": 20.64,
-      "lon": -103.312
+      "lat": 20.63928,
+      "lon": -103.31151,
+      "verified": {
+        "source": "overture",
+        "id": "d177609f-482c-4ded-93fd-400a26494c95",
+        "name": "San Pedro Tlaquepaque",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.64,
+        "authorLon": -103.312
+      }
     },
     {
       "id": "pick-gdl-el-parian",
@@ -215,8 +317,18 @@
         "families"
       ],
       "mapsQuery": "El Parián, Guadalajara",
-      "lat": 20.64,
-      "lon": -103.311
+      "lat": 20.63881,
+      "lon": -103.31115,
+      "verified": {
+        "source": "overture",
+        "id": "1911458c-5f00-4697-8864-39e8eac7047d",
+        "name": "El Parian",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.64,
+        "authorLon": -103.311
+      }
     },
     {
       "id": "pick-gdl-tonala-market",
@@ -230,8 +342,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tonalá Street Market, Guadalajara",
-      "lat": 20.624,
-      "lon": -103.243
+      "lat": 20.62615,
+      "lon": -103.24574,
+      "verified": {
+        "source": "overture",
+        "id": "bbe3d74d-84b4-4041-a25e-541a17f71c3f",
+        "name": "Tianguis Tonala",
+        "distanceM": 372,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.624,
+        "authorLon": -103.243
+      }
     },
     {
       "id": "pick-gdl-barranca-de-huentitan",
@@ -248,7 +370,8 @@
       "costCad": 0,
       "mapsQuery": "Barranca de Huentitán, Guadalajara",
       "lat": 20.74,
-      "lon": -103.315
+      "lon": -103.315,
+      "verified": null
     },
     {
       "id": "pick-gdl-bosque-los-colomos",
@@ -264,8 +387,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bosque Los Colomos, Guadalajara",
-      "lat": 20.706,
-      "lon": -103.394
+      "lat": 20.70759,
+      "lon": -103.39244,
+      "verified": {
+        "source": "overture",
+        "id": "a7815e20-814a-4c48-8c2e-e754855685bc",
+        "name": "Bosque Los Colomos",
+        "distanceM": 240,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.706,
+        "authorLon": -103.394
+      }
     },
     {
       "id": "pick-gdl-zoologico-guadalajara",
@@ -282,8 +415,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Guadalajara Zoo, Guadalajara",
-      "lat": 20.727,
-      "lon": -103.307
+      "lat": 20.72881,
+      "lon": -103.30696,
+      "verified": {
+        "source": "overture",
+        "id": "ff62eac7-fb01-49cb-84fe-141dab510fa0",
+        "name": "Zoologico Guadalajara",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.727,
+        "authorLon": -103.307
+      }
     },
     {
       "id": "pick-gdl-estadio-akron",
@@ -299,8 +442,18 @@
         "nightlife"
       ],
       "mapsQuery": "Estadio Akron, Guadalajara",
-      "lat": 20.682,
-      "lon": -103.463
+      "lat": 20.6818,
+      "lon": -103.46239,
+      "verified": {
+        "source": "overture",
+        "id": "dec54fdd-4292-4db3-bd98-381705c326e5",
+        "name": "Estadio Akron",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.682,
+        "authorLon": -103.463
+      }
     },
     {
       "id": "pick-gdl-tequila",
@@ -314,8 +467,18 @@
       "goodFor": [],
       "mapsQuery": "La Rojeña, Tequila, Jalisco",
       "dayTrip": true,
-      "lat": 20.882,
-      "lon": -103.836
+      "lat": 20.88362,
+      "lon": -103.83745,
+      "verified": {
+        "source": "overture",
+        "id": "b016a9c7-b3ff-4c05-abcb-56ac157501f4",
+        "name": "Bar Tequila",
+        "distanceM": 235,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.882,
+        "authorLon": -103.836
+      }
     },
     {
       "id": "pick-gdl-guachimontones",
@@ -333,8 +496,18 @@
       "costCad": 5,
       "mapsQuery": "Guachimontones, Guadalajara",
       "dayTrip": true,
-      "lat": 20.694,
-      "lon": -103.834
+      "lat": 20.69548,
+      "lon": -103.83608,
+      "verified": {
+        "source": "overture",
+        "id": "a3ce7720-d0ec-4635-a9c9-3d06cab814bc",
+        "name": "Guachimontones",
+        "distanceM": 272,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.694,
+        "authorLon": -103.834
+      }
     },
     {
       "id": "pick-gdl-chapala",
@@ -352,8 +525,18 @@
       ],
       "mapsQuery": "Malecón de Chapala, Chapala",
       "dayTrip": true,
-      "lat": 20.293,
-      "lon": -103.193
+      "lat": 20.29505,
+      "lon": -103.19033,
+      "verified": {
+        "source": "overture",
+        "id": "e5a73b10-58fe-4460-a186-2626f8121a58",
+        "name": "Malecón de Chapala",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.293,
+        "authorLon": -103.193
+      }
     }
   ],
   "areas": [

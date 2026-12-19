@@ -1,0 +1,277 @@
+{
+  "city": "AGR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-agr-taj-mahal",
+      "title": "Taj Mahal",
+      "nameLocal": "ताज महल",
+      "category": "monument",
+      "summary": "Shah Jahan's white marble mausoleum for Mumtaz Mahal, best at sunrise when the light is soft; closed on Fridays.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Taj Mahal, Agra",
+      "lat": 27.175,
+      "lon": 78.042
+    },
+    {
+      "id": "pick-agr-agra-fort",
+      "title": "Agra Fort",
+      "category": "castle_palace",
+      "summary": "A red sandstone Mughal fortress with marble palaces, including the tower where Shah Jahan was held looking out at the Taj.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Agra Fort, Agra",
+      "lat": 27.18,
+      "lon": 78.021
+    },
+    {
+      "id": "pick-agr-mehtab-bagh",
+      "title": "Mehtab Bagh",
+      "category": "park_garden",
+      "summary": "A Mughal garden across the Yamuna aligned with the Taj Mahal, giving a calm sunset view of the tomb.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Mehtab Bagh, Agra",
+      "lat": 27.18,
+      "lon": 78.043
+    },
+    {
+      "id": "pick-agr-itimad-ud-daulah",
+      "title": "Itimad-ud-Daulah's Tomb",
+      "category": "historic_site",
+      "summary": "Known as the Baby Taj, a riverside tomb of 1628 inlaid with intricate pietra dura that came before the Taj Mahal.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Itimad-ud-Daulah's Tomb, Agra",
+      "lat": 27.193,
+      "lon": 78.031
+    },
+    {
+      "id": "pick-agr-chini-ka-rauza",
+      "title": "Chini ka Rauza",
+      "category": "historic_site",
+      "summary": "The riverside tomb of a Persian poet-official, still showing fragments of glazed blue tilework on its façade.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chini ka Rauza, Agra",
+      "lat": 27.196,
+      "lon": 78.033
+    },
+    {
+      "id": "pick-agr-akbars-tomb",
+      "title": "Akbar's Tomb",
+      "category": "historic_site",
+      "summary": "Emperor Akbar's mausoleum at Sikandra, with a grand inlaid gateway and gardens where deer and langurs roam.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Akbar's Tomb, Agra",
+      "lat": 27.22,
+      "lon": 77.951
+    },
+    {
+      "id": "pick-agr-jama-masjid",
+      "title": "Jama Masjid",
+      "category": "place_of_worship",
+      "summary": "A large 1648 mosque of red sandstone with zig-zag domes, set among the old bazaars near Agra Fort station.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Jama Masjid, Agra",
+      "lat": 27.183,
+      "lon": 78.015
+    },
+    {
+      "id": "pick-agr-kinari-bazaar",
+      "title": "Kinari Bazaar",
+      "category": "market",
+      "summary": "The old city's crowded market lanes behind Jama Masjid, selling wedding trims, spices, sweets and street snacks.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kinari Bazaar, Agra",
+      "lat": 27.185,
+      "lon": 78.015
+    },
+    {
+      "id": "pick-agr-sadar-bazaar",
+      "title": "Sadar Bazaar",
+      "category": "street_food",
+      "summary": "A cantonment market of chaat stalls, sweet shops and leather goods, livelier and cooler in the evening.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sadar Bazaar, Agra",
+      "lat": 27.16,
+      "lon": 78.012
+    },
+    {
+      "id": "pick-agr-panchhi-petha",
+      "title": "Panchhi Petha",
+      "category": "dessert_bakery",
+      "summary": "Agra's best-known maker of petha, translucent sweets of candied ash gourd sold in dozens of flavours.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Panchhi Petha, Agra",
+      "lat": 27.199,
+      "lon": 78.006
+    },
+    {
+      "id": "pick-agr-taj-nature-walk",
+      "title": "Taj Nature Walk",
+      "category": "park_garden",
+      "summary": "A wooded park near the Taj's east gate with trails and watchtowers offering framed views of the dome.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Taj Nature Walk, Agra",
+      "lat": 27.17,
+      "lon": 78.049
+    },
+    {
+      "id": "pick-agr-mohabbat-the-taj",
+      "title": "Mohabbat the Taj",
+      "category": "performance",
+      "summary": "A Broadway-style evening show about the building of the Taj Mahal at the Kalakriti Cultural and Convention Centre.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Kalakriti Cultural and Convention Centre, Agra",
+      "lat": 27.164,
+      "lon": 78.053
+    },
+    {
+      "id": "pick-agr-sur-sarovar",
+      "title": "Sur Sarovar Bird Sanctuary",
+      "category": "nature_spot",
+      "summary": "Keetham Lake and its wetlands west of Agra, home to migratory birds in winter and a bear rescue centre nearby.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sur Sarovar Bird Sanctuary, Agra",
+      "lat": 27.238,
+      "lon": 77.853
+    },
+    {
+      "id": "pick-agr-fatehpur-sikri",
+      "title": "Fatehpur Sikri",
+      "category": "historic_site",
+      "summary": "Akbar's abandoned red sandstone capital, with palaces, the vast Buland Darwaza and the white tomb of Salim Chishti.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Fatehpur Sikri, Agra",
+      "dayTrip": true,
+      "lat": 27.095,
+      "lon": 77.668
+    },
+    {
+      "id": "pick-agr-keoladeo-national-park",
+      "title": "Keoladeo National Park",
+      "category": "nature_spot",
+      "summary": "A wetland reserve at Bharatpur with over 350 bird species, explored by cycle rickshaw or bicycle; best November to February.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Keoladeo National Park, Agra",
+      "dayTrip": true,
+      "lat": 27.16,
+      "lon": 77.523
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-agr-taj-ganj",
+      "name": "Taj Ganj",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 27.17,
+      "lon": 78.042
+    },
+    {
+      "id": "area-agr-fatehabad-road",
+      "name": "Fatehabad Road",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 27.162,
+      "lon": 78.046
+    },
+    {
+      "id": "area-agr-sadar-bazaar",
+      "name": "Sadar Bazaar and Cantonment",
+      "vibes": [
+        "food",
+        "transit"
+      ],
+      "lat": 27.159,
+      "lon": 78.01
+    }
+  ]
+}

@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Papeete Market, Papeete",
-      "lat": -17.536,
-      "lon": -149.567
+      "lat": -17.53871,
+      "lon": -149.56769,
+      "verified": {
+        "source": "overture",
+        "id": "65f11526-4d3d-4ac8-a727-5667f6781f39",
+        "name": "Papeete Market",
+        "distanceM": 310,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.536,
+        "authorLon": -149.567
+      }
     },
     {
       "id": "pick-ppt-roulottes",
@@ -35,8 +45,18 @@
         "nightlife"
       ],
       "mapsQuery": "Roulottes at Place Vaiete, Papeete",
-      "lat": -17.534,
-      "lon": -149.568
+      "lat": -17.53763,
+      "lon": -149.56876,
+      "verified": {
+        "source": "overture",
+        "id": "9eb7a7c4-23c2-4163-a983-adf33189f7a1",
+        "name": "Place Vaiete",
+        "distanceM": 412,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.534,
+        "authorLon": -149.568
+      }
     },
     {
       "id": "pick-ppt-cathedral",
@@ -54,7 +74,8 @@
       "costCad": 0,
       "mapsQuery": "Notre-Dame Cathedral of Papeete, Papeete",
       "lat": -17.537,
-      "lon": -149.566
+      "lon": -149.566,
+      "verified": null
     },
     {
       "id": "pick-ppt-bougainville-park",
@@ -71,8 +92,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bougainville Park, Papeete",
-      "lat": -17.538,
-      "lon": -149.569
+      "lat": -17.54112,
+      "lon": -149.57027,
+      "verified": {
+        "source": "overture",
+        "id": "fca7c5e4-5ddd-41f8-813d-dff7b331dca6",
+        "name": "Bougainville Park",
+        "distanceM": 372,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.538,
+        "authorLon": -149.569
+      }
     },
     {
       "id": "pick-ppt-paofai-gardens",
@@ -90,8 +121,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Paofai Gardens, Papeete",
-      "lat": -17.54,
-      "lon": -149.574
+      "lat": -17.54358,
+      "lon": -149.57507,
+      "verified": {
+        "source": "overture",
+        "id": "ca340f0c-b959-4745-a788-192a084cf061",
+        "name": "Les Jardins de Paofai",
+        "distanceM": 414,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": -17.54,
+        "authorLon": -149.574
+      }
     },
     {
       "id": "pick-ppt-toata",
@@ -108,7 +149,8 @@
       ],
       "mapsQuery": "Place To'ata, Papeete",
       "lat": -17.541,
-      "lon": -149.576
+      "lon": -149.576,
+      "verified": null
     },
     {
       "id": "pick-ppt-musee-de-tahiti",
@@ -125,7 +167,8 @@
       ],
       "mapsQuery": "Museum of Tahiti and the Islands, Papeete",
       "lat": -17.588,
-      "lon": -149.62
+      "lon": -149.62,
+      "verified": null
     },
     {
       "id": "pick-ppt-marae-arahurahu",
@@ -140,8 +183,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Marae Arahurahu, Papeete",
-      "lat": -17.692,
-      "lon": -149.576
+      "lat": -17.69686,
+      "lon": -149.57877,
+      "verified": {
+        "source": "overture",
+        "id": "bedf855d-fa2d-466d-ac79-3712a489a46b",
+        "name": "Marae ARAHURAHU",
+        "distanceM": 614,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.692,
+        "authorLon": -149.576
+      }
     },
     {
       "id": "pick-ppt-maraa-grotto",
@@ -160,7 +213,8 @@
       "mapsQuery": "Maraa Grotto, Papeete",
       "lat": -17.75,
       "lon": -149.575,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-ppt-vaiava-beach",
@@ -179,7 +233,8 @@
       "costCad": 0,
       "mapsQuery": "Vaiava Beach, Papeete",
       "lat": -17.633,
-      "lon": -149.609
+      "lon": -149.609,
+      "verified": null
     },
     {
       "id": "pick-ppt-point-venus",
@@ -197,8 +252,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Point Venus, Papeete",
-      "lat": -17.495,
-      "lon": -149.494
+      "lat": -17.49506,
+      "lon": -149.49446,
+      "verified": {
+        "source": "overture",
+        "id": "e3b9b1fe-b734-41b3-9a4e-8ad753137ce2",
+        "name": "Phare de la Pointe Vénus",
+        "distanceM": 49,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": -17.495,
+        "authorLon": -149.494
+      }
     },
     {
       "id": "pick-ppt-arahoho-blowhole",
@@ -216,7 +281,8 @@
       "costCad": 0,
       "mapsQuery": "Arahoho Blowhole, Papeete",
       "lat": -17.517,
-      "lon": -149.394
+      "lon": -149.394,
+      "verified": null
     },
     {
       "id": "pick-ppt-faarumai-falls",
@@ -234,7 +300,8 @@
       "costCad": 0,
       "mapsQuery": "Faarumai Waterfalls, Papeete",
       "lat": -17.534,
-      "lon": -149.398
+      "lon": -149.398,
+      "verified": null
     },
     {
       "id": "pick-ppt-taharuu-beach",
@@ -252,7 +319,8 @@
       "mapsQuery": "Taharuu Beach, Papeete",
       "lat": -17.773,
       "lon": -149.517,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-ppt-teahupoo",
@@ -268,9 +336,19 @@
         "views"
       ],
       "mapsQuery": "Teahupo'o, Papeete",
-      "lat": -17.847,
-      "lon": -149.267,
-      "dayTrip": true
+      "lat": -17.84723,
+      "lon": -149.26723,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "80ec6ed9-ed4f-422e-84d3-e1117ebe20ec",
+        "name": "Teahupo'o",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.847,
+        "authorLon": -149.267
+      }
     },
     {
       "id": "pick-ppt-vaipahi",
@@ -289,7 +367,8 @@
       "mapsQuery": "Vaipahi Water Gardens, Papeete",
       "lat": -17.736,
       "lon": -149.327,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-ppt-moorea",
@@ -308,7 +387,8 @@
       "mapsQuery": "Belvedere Lookout Moorea, Papeete",
       "lat": -17.54,
       "lon": -149.827,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -15,8 +15,18 @@
         "rain"
       ],
       "mapsQuery": "National Museum of Ethiopia, Addis Ababa",
-      "lat": 9.039,
-      "lon": 38.761
+      "lat": 9.03807,
+      "lon": 38.76181,
+      "verified": {
+        "source": "overture",
+        "id": "fa64492c-517e-47d3-b55f-fd83e32297fb",
+        "name": "National Museum of Ethiopia",
+        "distanceM": 136,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.039,
+        "authorLon": 38.761
+      }
     },
     {
       "id": "pick-add-holy-trinity-cathedral",
@@ -29,8 +39,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Holy Trinity Cathedral, Addis Ababa",
-      "lat": 9.03,
-      "lon": 38.766
+      "lat": 9.03088,
+      "lon": 38.76634,
+      "verified": {
+        "source": "overture",
+        "id": "5b966596-ce11-4f8e-bf56-0da8a1f8346b",
+        "name": "Holy Trinity Cathedral",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.03,
+        "authorLon": 38.766
+      }
     },
     {
       "id": "pick-add-st-georges-cathedral",
@@ -43,8 +63,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "St George's Cathedral, Addis Ababa",
-      "lat": 9.037,
-      "lon": 38.75
+      "lat": 9.03658,
+      "lon": 38.75138,
+      "verified": {
+        "source": "overture",
+        "id": "adbdd74a-62e9-4f5e-8020-46930cc02e14",
+        "name": "St. George's Cathedral",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.037,
+        "authorLon": 38.75
+      }
     },
     {
       "id": "pick-add-ethnological-museum",
@@ -59,8 +89,18 @@
         "rain"
       ],
       "mapsQuery": "Ethnological Museum, Addis Ababa University",
-      "lat": 9.047,
-      "lon": 38.761
+      "lat": 9.0469,
+      "lon": 38.75774,
+      "verified": {
+        "source": "overture",
+        "id": "eda37ee8-4cd2-46fd-a99e-297d32a40f42",
+        "name": "Ethnological Museum",
+        "distanceM": 359,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.047,
+        "authorLon": 38.761
+      }
     },
     {
       "id": "pick-add-red-terror-museum",
@@ -76,8 +116,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Red Terror Martyrs' Memorial Museum, Addis Ababa",
-      "lat": 9.012,
-      "lon": 38.76
+      "lat": 9.01006,
+      "lon": 38.76319,
+      "verified": {
+        "source": "overture",
+        "id": "babec8c1-b7aa-4d1a-b97e-a8b43a173be0",
+        "name": "Red Terror Martyrs' Memorial Museum",
+        "distanceM": 411,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.012,
+        "authorLon": 38.76
+      }
     },
     {
       "id": "pick-add-unity-park",
@@ -92,8 +142,18 @@
         "families"
       ],
       "mapsQuery": "Unity Park, Addis Ababa",
-      "lat": 9.02,
-      "lon": 38.763
+      "lat": 9.02292,
+      "lon": 38.76384,
+      "verified": {
+        "source": "overture",
+        "id": "2b727aa1-9cc8-47bf-9ff4-3bbe4975b069",
+        "name": "Unity Park",
+        "distanceM": 337,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.02,
+        "authorLon": 38.763
+      }
     },
     {
       "id": "pick-add-friendship-park",
@@ -108,8 +168,18 @@
         "families"
       ],
       "mapsQuery": "Friendship Square Park, Addis Ababa",
-      "lat": 9.016,
-      "lon": 38.761
+      "lat": 9.02422,
+      "lon": 38.7589,
+      "verified": {
+        "source": "overture",
+        "id": "b33ca84f-4a51-4c73-a40c-4506fc352925",
+        "name": "Friendship Park",
+        "distanceM": 943,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.016,
+        "authorLon": 38.761
+      }
     },
     {
       "id": "pick-add-meskel-square",
@@ -123,8 +193,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Meskel Square, Addis Ababa",
-      "lat": 9.01,
-      "lon": 38.761
+      "lat": 9.01043,
+      "lon": 38.76146,
+      "verified": {
+        "source": "overture",
+        "id": "e2551196-af34-4043-81db-2d5a2aee03c7",
+        "name": "Meskel Square",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.01,
+        "authorLon": 38.761
+      }
     },
     {
       "id": "pick-add-entoto-park",
@@ -141,7 +221,8 @@
       ],
       "mapsQuery": "Entoto Park, Addis Ababa",
       "lat": 9.085,
-      "lon": 38.762
+      "lon": 38.762,
+      "verified": null
     },
     {
       "id": "pick-add-entoto-maryam",
@@ -157,7 +238,8 @@
       ],
       "mapsQuery": "Entoto Maryam Church, Addis Ababa",
       "lat": 9.097,
-      "lon": 38.758
+      "lon": 38.758,
+      "verified": null
     },
     {
       "id": "pick-add-merkato",
@@ -171,7 +253,8 @@
       "goodFor": [],
       "mapsQuery": "Merkato, Addis Ababa",
       "lat": 9.035,
-      "lon": 38.737
+      "lon": 38.737,
+      "verified": null
     },
     {
       "id": "pick-add-shola-market",
@@ -185,7 +268,8 @@
       "goodFor": [],
       "mapsQuery": "Shola Market, Addis Ababa",
       "lat": 9.019,
-      "lon": 38.792
+      "lon": 38.792,
+      "verified": null
     },
     {
       "id": "pick-add-shiro-meda",
@@ -199,7 +283,8 @@
       "goodFor": [],
       "mapsQuery": "Shiro Meda Market, Addis Ababa",
       "lat": 9.068,
-      "lon": 38.762
+      "lon": 38.762,
+      "verified": null
     },
     {
       "id": "pick-add-tomoca",
@@ -214,8 +299,18 @@
         "rain"
       ],
       "mapsQuery": "Tomoca Coffee, Addis Ababa",
-      "lat": 9.035,
-      "lon": 38.752
+      "lat": 9.03081,
+      "lon": 38.74915,
+      "verified": {
+        "source": "overture",
+        "id": "a25f7e6f-b8e8-4447-bc8b-8d30c25ac973",
+        "name": "Tomoca P L C",
+        "distanceM": 561,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 9.035,
+        "authorLon": 38.752
+      }
     },
     {
       "id": "pick-add-yod-abyssinia",
@@ -231,8 +326,18 @@
         "families"
       ],
       "mapsQuery": "Yod Abyssinia, Addis Ababa",
-      "lat": 8.995,
-      "lon": 38.785
+      "lat": 8.99472,
+      "lon": 38.79037,
+      "verified": {
+        "source": "overture",
+        "id": "83b2d186-1df6-4b86-a06e-64cf81e231a0",
+        "name": "Coffee Abyssinia",
+        "distanceM": 590,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 8.995,
+        "authorLon": 38.785
+      }
     },
     {
       "id": "pick-add-fendika",
@@ -247,8 +352,18 @@
         "nightlife"
       ],
       "mapsQuery": "Fendika Cultural Center, Addis Ababa",
-      "lat": 9.018,
-      "lon": 38.767
+      "lat": 9.01767,
+      "lon": 38.77038,
+      "verified": {
+        "source": "overture",
+        "id": "380e951a-ea43-423f-9391-ac5499b253f5",
+        "name": "Fendika Culture Center",
+        "distanceM": 373,
+        "score": 0.816,
+        "release": "2026-12-16.0",
+        "authorLat": 9.018,
+        "authorLon": 38.767
+      }
     },
     {
       "id": "pick-add-bole-road",
@@ -264,7 +379,8 @@
       ],
       "mapsQuery": "Bole Road, Addis Ababa",
       "lat": 8.996,
-      "lon": 38.787
+      "lon": 38.787,
+      "verified": null
     },
     {
       "id": "pick-add-lake-hora",
@@ -280,9 +396,19 @@
         "families"
       ],
       "mapsQuery": "Lake Hora, Bishoftu",
-      "lat": 8.77,
-      "lon": 38.993,
-      "dayTrip": true
+      "lat": 8.76241,
+      "lon": 38.99158,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "363798cf-4b98-4bbc-8571-e6afe378c928",
+        "name": "Hora Lake",
+        "distanceM": 858,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.77,
+        "authorLon": 38.993
+      }
     },
     {
       "id": "pick-add-debre-libanos",
@@ -299,7 +425,8 @@
       "mapsQuery": "Debre Libanos, Addis Ababa",
       "lat": 9.708,
       "lon": 38.852,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-add-wenchi-crater-lake",
@@ -314,9 +441,19 @@
         "views"
       ],
       "mapsQuery": "Wenchi Crater Lake, Addis Ababa",
-      "lat": 8.783,
-      "lon": 37.913,
-      "dayTrip": true
+      "lat": 8.78737,
+      "lon": 37.88498,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8a38de74-66f3-4d93-a514-46367d27b0f4",
+        "name": "Wenchi Crater Lake",
+        "distanceM": 3118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.783,
+        "authorLon": 37.913
+      }
     }
   ],
   "areas": [

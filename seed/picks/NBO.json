@@ -17,7 +17,8 @@
       ],
       "mapsQuery": "Nairobi National Park, Nairobi",
       "lat": -1.355,
-      "lon": 36.83
+      "lon": 36.83,
+      "verified": null
     },
     {
       "id": "pick-nbo-sheldrick-elephant-orphanage",
@@ -33,8 +34,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Sheldrick Wildlife Trust Elephant Orphanage, Nairobi",
-      "lat": -1.376,
-      "lon": 36.773
+      "lat": -1.37685,
+      "lon": 36.77388,
+      "verified": {
+        "source": "overture",
+        "id": "9dfbe0cb-9d7c-44b2-bcd2-54da6e11b0f8",
+        "name": "The David Sheldrick Wildlife Trust",
+        "distanceM": 136,
+        "score": 0.898,
+        "release": "2026-12-16.0",
+        "authorLat": -1.376,
+        "authorLon": 36.773
+      }
     },
     {
       "id": "pick-nbo-giraffe-centre",
@@ -50,8 +61,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Giraffe Centre, Nairobi",
-      "lat": -1.376,
-      "lon": 36.744
+      "lat": -1.37447,
+      "lon": 36.74232,
+      "verified": {
+        "source": "overture",
+        "id": "8c8a478e-f160-47a5-96e2-3466d1594bca",
+        "name": "Giraffe Centre",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.376,
+        "authorLon": 36.744
+      }
     },
     {
       "id": "pick-nbo-karen-blixen-museum",
@@ -67,8 +88,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Karen Blixen Museum, Nairobi",
-      "lat": -1.353,
-      "lon": 36.712
+      "lat": -1.35198,
+      "lon": 36.71255,
+      "verified": {
+        "source": "overture",
+        "id": "2dbed79d-01d9-406a-b627-43f8f13e3631",
+        "name": "Karen Blixen Museum",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.353,
+        "authorLon": 36.712
+      }
     },
     {
       "id": "pick-nbo-nairobi-national-museum",
@@ -85,8 +116,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Nairobi National Museum, Nairobi",
-      "lat": -1.274,
-      "lon": 36.814
+      "lat": -1.28724,
+      "lon": 36.81459,
+      "verified": {
+        "source": "overture",
+        "id": "317326b8-7ecd-43e1-984a-3e2380f0ff7a",
+        "name": "Nairobi National Park",
+        "distanceM": 1474,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.274,
+        "authorLon": 36.814
+      }
     },
     {
       "id": "pick-nbo-nairobi-gallery",
@@ -101,8 +142,18 @@
         "rain"
       ],
       "mapsQuery": "Nairobi Gallery, Nairobi",
-      "lat": -1.286,
-      "lon": 36.82
+      "lat": -1.28667,
+      "lon": 36.81777,
+      "verified": {
+        "source": "overture",
+        "id": "fb0e639b-8d51-4f02-ad87-5c5bab23498a",
+        "name": "Nairobi Gallery",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.286,
+        "authorLon": 36.82
+      }
     },
     {
       "id": "pick-nbo-nairobi-railway-museum",
@@ -117,8 +168,18 @@
         "families"
       ],
       "mapsQuery": "Nairobi Railway Museum, Nairobi",
-      "lat": -1.291,
-      "lon": 36.826
+      "lat": -1.28855,
+      "lon": 36.8186,
+      "verified": {
+        "source": "overture",
+        "id": "a9d6009f-13ff-4917-a37a-e867bf7cca09",
+        "name": "Nairobi Railway Museum",
+        "distanceM": 867,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.291,
+        "authorLon": 36.826
+      }
     },
     {
       "id": "pick-nbo-bomas-of-kenya",
@@ -133,8 +194,18 @@
         "families"
       ],
       "mapsQuery": "Bomas of Kenya, Nairobi",
-      "lat": -1.344,
-      "lon": 36.768
+      "lat": -1.33684,
+      "lon": 36.76921,
+      "verified": {
+        "source": "overture",
+        "id": "c3c5d98e-f25c-4866-afc4-dc7d1628f6f0",
+        "name": "Bomas Of Kenya",
+        "distanceM": 808,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.344,
+        "authorLon": 36.768
+      }
     },
     {
       "id": "pick-nbo-kazuri-beads",
@@ -151,7 +222,8 @@
       "costCad": 0,
       "mapsQuery": "Kazuri Beads, Nairobi",
       "lat": -1.336,
-      "lon": 36.719
+      "lon": 36.719,
+      "verified": null
     },
     {
       "id": "pick-nbo-kicc-helipad",
@@ -167,7 +239,8 @@
       ],
       "mapsQuery": "Kenyatta International Convention Centre, Nairobi",
       "lat": -1.288,
-      "lon": 36.823
+      "lon": 36.823,
+      "verified": null
     },
     {
       "id": "pick-nbo-karura-forest",
@@ -182,8 +255,18 @@
         "families"
       ],
       "mapsQuery": "Karura Forest, Nairobi",
-      "lat": -1.244,
-      "lon": 36.835
+      "lat": -1.24028,
+      "lon": 36.82361,
+      "verified": {
+        "source": "overture",
+        "id": "524665ad-4de0-42b9-8987-ff1e6e1e199d",
+        "name": "Karura Forest",
+        "distanceM": 1332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.244,
+        "authorLon": 36.835
+      }
     },
     {
       "id": "pick-nbo-nairobi-arboretum",
@@ -198,8 +281,18 @@
         "families"
       ],
       "mapsQuery": "Nairobi Arboretum, Nairobi",
-      "lat": -1.274,
-      "lon": 36.806
+      "lat": -1.27662,
+      "lon": 36.80133,
+      "verified": {
+        "source": "overture",
+        "id": "69cc7bfb-dd2d-4ecd-adfd-b1f7995c9ed2",
+        "name": "Nairobi Arboretum",
+        "distanceM": 596,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.274,
+        "authorLon": 36.806
+      }
     },
     {
       "id": "pick-nbo-city-market",
@@ -214,8 +307,18 @@
         "rain"
       ],
       "mapsQuery": "City Market, Nairobi",
-      "lat": -1.283,
-      "lon": 36.822
+      "lat": -1.28351,
+      "lon": 36.81958,
+      "verified": {
+        "source": "overture",
+        "id": "90cd6019-a1a6-40b6-ab72-de69cc40683c",
+        "name": "City Market",
+        "distanceM": 275,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.283,
+        "authorLon": 36.822
+      }
     },
     {
       "id": "pick-nbo-carnivore",
@@ -230,8 +333,18 @@
         "families"
       ],
       "mapsQuery": "Carnivore, Nairobi",
-      "lat": -1.329,
-      "lon": 36.805
+      "lat": -1.32916,
+      "lon": 36.80054,
+      "verified": {
+        "source": "overture",
+        "id": "9bf9517f-fa7f-4cad-8b64-a3423aeaf223",
+        "name": "The Carnivore Restaurant",
+        "distanceM": 496,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.329,
+        "authorLon": 36.805
+      }
     },
     {
       "id": "pick-nbo-mama-oliech",
@@ -244,8 +357,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mama Oliech Restaurant, Nairobi",
-      "lat": -1.293,
-      "lon": 36.792
+      "lat": -1.29409,
+      "lon": 36.79118,
+      "verified": {
+        "source": "overture",
+        "id": "e5256b60-09ae-4d88-bcb6-1b3004e822ba",
+        "name": "Mama Oliech Restaurant",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.293,
+        "authorLon": 36.792
+      }
     },
     {
       "id": "pick-nbo-westlands",
@@ -260,8 +383,18 @@
         "nightlife"
       ],
       "mapsQuery": "Westlands, Nairobi",
-      "lat": -1.264,
-      "lon": 36.803
+      "lat": -1.26351,
+      "lon": 36.80373,
+      "verified": {
+        "source": "overture",
+        "id": "e6e4228a-07fc-4188-864a-93e7aa5ec96b",
+        "name": "Westlands Hotel",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.264,
+        "authorLon": 36.803
+      }
     },
     {
       "id": "pick-nbo-village-market",
@@ -276,8 +409,18 @@
         "families"
       ],
       "mapsQuery": "Village Market, Nairobi",
-      "lat": -1.229,
-      "lon": 36.805
+      "lat": -1.22901,
+      "lon": 36.80489,
+      "verified": {
+        "source": "overture",
+        "id": "dec848b1-4288-422a-b31a-8ce8601221de",
+        "name": "Village Market",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.229,
+        "authorLon": 36.805
+      }
     },
     {
       "id": "pick-nbo-ngong-hills",
@@ -292,9 +435,19 @@
         "views"
       ],
       "mapsQuery": "Ngong Hills Forest Reserve, Ngong",
-      "lat": -1.405,
-      "lon": 36.64,
-      "dayTrip": true
+      "lat": -1.40542,
+      "lon": 36.6382,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a129f057-c454-408b-9324-c96cad0b4038",
+        "name": "Ngong Hills",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.405,
+        "authorLon": 36.64
+      }
     },
     {
       "id": "pick-nbo-kiambethu-tea-farm",
@@ -307,9 +460,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Kiambethu Tea Farm, Limuru",
-      "lat": -1.103,
-      "lon": 36.651,
-      "dayTrip": true
+      "lat": -1.11698,
+      "lon": 36.6847,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c95cc292-8de0-4da0-92db-a582f10d1823",
+        "name": "Kiambethu Tea Farm",
+        "distanceM": 4056,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.103,
+        "authorLon": 36.651
+      }
     },
     {
       "id": "pick-nbo-hells-gate",
@@ -325,9 +488,19 @@
         "families"
       ],
       "mapsQuery": "Hell's Gate National Park, Naivasha",
-      "lat": -0.904,
-      "lon": 36.316,
-      "dayTrip": true
+      "lat": -0.91583,
+      "lon": 36.31333,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "59d0d731-ed5d-45bf-97b3-054e37a6bc03",
+        "name": "Hell's Gate National Park",
+        "distanceM": 1349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.904,
+        "authorLon": 36.316
+      }
     }
   ],
   "areas": [

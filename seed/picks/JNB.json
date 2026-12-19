@@ -16,8 +16,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Apartheid Museum, Johannesburg",
-      "lat": -26.237,
-      "lon": 28.009
+      "lat": -26.2377,
+      "lon": 28.00917,
+      "verified": {
+        "source": "overture",
+        "id": "d177a619-8b35-498c-83c2-f7a0c54b724a",
+        "name": "Apartheid Museum",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.237,
+        "authorLon": 28.009
+      }
     },
     {
       "id": "pick-jnb-constitution-hill",
@@ -34,7 +44,8 @@
       "costCad": 10,
       "mapsQuery": "Constitution Hill, Johannesburg",
       "lat": -26.189,
-      "lon": 28.042
+      "lon": 28.042,
+      "verified": null
     },
     {
       "id": "pick-jnb-vilakazi-street",
@@ -49,8 +60,18 @@
         "families"
       ],
       "mapsQuery": "Vilakazi Street, Soweto",
-      "lat": -26.238,
-      "lon": 27.908
+      "lat": -26.23897,
+      "lon": 27.90944,
+      "verified": {
+        "source": "overture",
+        "id": "41be80aa-8476-4ba3-a25d-de34d9f34dd0",
+        "name": "Vilakazi Street",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.238,
+        "authorLon": 27.908
+      }
     },
     {
       "id": "pick-jnb-hector-pieterson-memorial",
@@ -66,8 +87,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Hector Pieterson Museum, Soweto",
-      "lat": -26.235,
-      "lon": 27.908
+      "lat": -26.23489,
+      "lon": 27.90853,
+      "verified": {
+        "source": "overture",
+        "id": "05d34c9a-c0c6-469d-abb6-1d78d3a56f0f",
+        "name": "Hector Pieterson Museum",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.235,
+        "authorLon": 27.908
+      }
     },
     {
       "id": "pick-jnb-origins-centre",
@@ -83,8 +114,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Origins Centre, Johannesburg",
-      "lat": -26.193,
-      "lon": 28.03
+      "lat": -26.19269,
+      "lon": 28.02828,
+      "verified": {
+        "source": "overture",
+        "id": "11db548a-6bcc-4c65-9386-37840f9feb16",
+        "name": "Origins Centre Museum",
+        "distanceM": 175,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.193,
+        "authorLon": 28.03
+      }
     },
     {
       "id": "pick-jnb-maboneng",
@@ -99,8 +140,18 @@
         "nightlife"
       ],
       "mapsQuery": "Maboneng Precinct, Johannesburg",
-      "lat": -26.204,
-      "lon": 28.058
+      "lat": -26.20421,
+      "lon": 28.05915,
+      "verified": {
+        "source": "overture",
+        "id": "6bfa157d-f812-432e-8b03-815c430f40fa",
+        "name": "Maboneng Precinct",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.204,
+        "authorLon": 28.058
+      }
     },
     {
       "id": "pick-jnb-44-stanley",
@@ -113,8 +164,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "44 Stanley, Johannesburg",
-      "lat": -26.186,
-      "lon": 28.015
+      "lat": -26.18543,
+      "lon": 28.01889,
+      "verified": {
+        "source": "overture",
+        "id": "d567be1a-2267-4118-abde-2dd6c1ec507d",
+        "name": "44 Stanley Ave",
+        "distanceM": 393,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": -26.186,
+        "authorLon": 28.015
+      }
     },
     {
       "id": "pick-jnb-rosebank-sunday-market",
@@ -129,8 +190,18 @@
         "families"
       ],
       "mapsQuery": "Rosebank Sunday Market, Johannesburg",
-      "lat": -26.146,
-      "lon": 28.042
+      "lat": -26.14639,
+      "lon": 28.04107,
+      "verified": {
+        "source": "overture",
+        "id": "cd12b246-175b-4e5e-a23a-757871872a36",
+        "name": "Rosebank Sunday Market",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.146,
+        "authorLon": 28.042
+      }
     },
     {
       "id": "pick-jnb-cyrildene-chinatown",
@@ -144,7 +215,8 @@
       "goodFor": [],
       "mapsQuery": "Derrick Avenue, Cyrildene, Johannesburg",
       "lat": -26.18,
-      "lon": 28.093
+      "lon": 28.093,
+      "verified": null
     },
     {
       "id": "pick-jnb-oriental-plaza",
@@ -159,8 +231,18 @@
         "rain"
       ],
       "mapsQuery": "Oriental Plaza, Johannesburg",
-      "lat": -26.202,
-      "lon": 28.02
+      "lat": -26.20471,
+      "lon": 28.02487,
+      "verified": {
+        "source": "overture",
+        "id": "8bb5afe7-c02f-4f4b-b618-7e63257aecd9",
+        "name": "FNB Oriental Plaza",
+        "distanceM": 572,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": -26.202,
+        "authorLon": 28.02
+      }
     },
     {
       "id": "pick-jnb-sakhumzi",
@@ -173,8 +255,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Sakhumzi Restaurant, Vilakazi Street, Soweto",
-      "lat": -26.238,
-      "lon": 27.909
+      "lat": -26.23913,
+      "lon": 27.90972,
+      "verified": {
+        "source": "overture",
+        "id": "f4512a33-470b-49f5-81fd-a28ffcafc1c1",
+        "name": "Sakhumzi Restaurant",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.238,
+        "authorLon": 27.909
+      }
     },
     {
       "id": "pick-jnb-seventh-street-melville",
@@ -189,8 +281,18 @@
         "nightlife"
       ],
       "mapsQuery": "7th Street, Melville, Johannesburg",
-      "lat": -26.176,
-      "lon": 28.009
+      "lat": -26.17591,
+      "lon": 28.00897,
+      "verified": {
+        "source": "overture",
+        "id": "c3210375-092d-4e67-a6fe-617d23e3d79c",
+        "name": "Melville 7th Street",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.176,
+        "authorLon": 28.009
+      }
     },
     {
       "id": "pick-jnb-johannesburg-botanical-garden",
@@ -206,8 +308,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Johannesburg Botanical Garden, Johannesburg",
-      "lat": -26.158,
-      "lon": 27.999
+      "lat": -26.15891,
+      "lon": 27.99859,
+      "verified": {
+        "source": "overture",
+        "id": "c7e204da-502f-4aea-af0a-799c9d60c427",
+        "name": "Johannesburg Botanical Gardens",
+        "distanceM": 110,
+        "score": 0.978,
+        "release": "2026-12-16.0",
+        "authorLat": -26.158,
+        "authorLon": 27.999
+      }
     },
     {
       "id": "pick-jnb-melville-koppies",
@@ -222,8 +334,18 @@
         "views"
       ],
       "mapsQuery": "Melville Koppies, Johannesburg",
-      "lat": -26.17,
-      "lon": 28.003
+      "lat": -26.1721,
+      "lon": 28.00735,
+      "verified": {
+        "source": "overture",
+        "id": "89dd2b35-119e-42b3-b0b3-d0a6743a5189",
+        "name": "Melville Koppies EAST",
+        "distanceM": 493,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": -26.17,
+        "authorLon": 28.003
+      }
     },
     {
       "id": "pick-jnb-johannesburg-zoo",
@@ -239,8 +361,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Johannesburg Zoo, Johannesburg",
-      "lat": -26.166,
-      "lon": 28.038
+      "lat": -26.16638,
+      "lon": 28.03819,
+      "verified": {
+        "source": "overture",
+        "id": "0df2d86b-ed18-4266-96e9-bd26d70cf2f2",
+        "name": "Johannesburg Zoo",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.166,
+        "authorLon": 28.038
+      }
     },
     {
       "id": "pick-jnb-gold-reef-city",
@@ -255,8 +387,18 @@
         "families"
       ],
       "mapsQuery": "Gold Reef City, Johannesburg",
-      "lat": -26.236,
-      "lon": 28.012
+      "lat": -26.23621,
+      "lon": 28.01425,
+      "verified": {
+        "source": "overture",
+        "id": "15ea7a37-8451-4b60-9928-2bd8b5a6b6dd",
+        "name": "Gold Reef City",
+        "distanceM": 226,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.236,
+        "authorLon": 28.012
+      }
     },
     {
       "id": "pick-jnb-orlando-towers",
@@ -271,8 +413,18 @@
         "views"
       ],
       "mapsQuery": "Orlando Towers, Soweto",
-      "lat": -26.258,
-      "lon": 27.926
+      "lat": -26.25432,
+      "lon": 27.92654,
+      "verified": {
+        "source": "overture",
+        "id": "cc0476b3-e2b1-4940-b457-23f8ecfb43fc",
+        "name": "Orlando Towers",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.258,
+        "authorLon": 27.926
+      }
     },
     {
       "id": "pick-jnb-fnb-stadium",
@@ -285,8 +437,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "FNB Stadium, Johannesburg",
-      "lat": -26.235,
-      "lon": 27.982
+      "lat": -26.23475,
+      "lon": 27.98266,
+      "verified": {
+        "source": "overture",
+        "id": "a183bb70-6431-4dda-80a1-cedfb7e9f82f",
+        "name": "FNB Stadium",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.235,
+        "authorLon": 27.982
+      }
     },
     {
       "id": "pick-jnb-nelson-mandela-square",
@@ -301,8 +463,18 @@
         "rain"
       ],
       "mapsQuery": "Nelson Mandela Square, Johannesburg",
-      "lat": -26.107,
-      "lon": 28.054
+      "lat": -26.1071,
+      "lon": 28.05435,
+      "verified": {
+        "source": "overture",
+        "id": "318a3b80-a84a-410f-a6da-b926f577ef0b",
+        "name": "Vodacom Shop Nelson Mandela Square",
+        "distanceM": 37,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": -26.107,
+        "authorLon": 28.054
+      }
     },
     {
       "id": "pick-jnb-walter-sisulu-garden",
@@ -319,8 +491,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Walter Sisulu National Botanical Garden, Johannesburg",
-      "lat": -26.088,
-      "lon": 27.845
+      "lat": -26.08685,
+      "lon": 27.84492,
+      "verified": {
+        "source": "overture",
+        "id": "4f690564-7d12-474e-8487-ffa96302af13",
+        "name": "Walter Sisulu National Botanical Garden",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.088,
+        "authorLon": 27.845
+      }
     },
     {
       "id": "pick-jnb-sterkfontein-caves",
@@ -335,9 +517,19 @@
         "families"
       ],
       "mapsQuery": "Sterkfontein Caves, Cradle of Humankind",
-      "lat": -26.016,
-      "lon": 27.734,
-      "dayTrip": true
+      "lat": -26.01675,
+      "lon": 27.73357,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a907713a-6441-436a-8298-7e64fe280c4a",
+        "name": "Sterkfontein Caves",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -26.016,
+        "authorLon": 27.734
+      }
     },
     {
       "id": "pick-jnb-union-buildings",
@@ -353,9 +545,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Union Buildings, Pretoria",
-      "lat": -25.74,
-      "lon": 28.212,
-      "dayTrip": true
+      "lat": -25.74197,
+      "lon": 28.21148,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ddae86f9-4e50-4fbe-9641-be24d57070f8",
+        "name": "Union Buildings",
+        "distanceM": 225,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.74,
+        "authorLon": 28.212
+      }
     }
   ],
   "areas": [

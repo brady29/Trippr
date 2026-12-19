@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Queen's Staircase, Nassau",
-      "lat": 25.075,
-      "lon": -77.338
+      "lat": 25.0731,
+      "lon": -77.3377,
+      "verified": {
+        "source": "overture",
+        "id": "ff6f02d5-0a40-4660-8e42-0edc7ff204c5",
+        "name": "Queen's Staircase",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.075,
+        "authorLon": -77.338
+      }
     },
     {
       "id": "pick-nas-fort-charlotte",
@@ -34,8 +44,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Fort Charlotte, Nassau",
-      "lat": 25.077,
-      "lon": -77.356
+      "lat": 25.07656,
+      "lon": -77.35583,
+      "verified": {
+        "source": "overture",
+        "id": "8714dfb1-c6d0-470d-b0ba-f3f001d5ddd2",
+        "name": "The Fort Charlotte Store",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.356
+      }
     },
     {
       "id": "pick-nas-national-art-gallery",
@@ -51,8 +71,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "National Art Gallery of the Bahamas, Nassau",
-      "lat": 25.076,
-      "lon": -77.344
+      "lat": 25.07544,
+      "lon": -77.34732,
+      "verified": {
+        "source": "overture",
+        "id": "d4692c28-da7b-4360-b066-8be647bc131e",
+        "name": "The National Art Gallery of The Bahamas",
+        "distanceM": 340,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.076,
+        "authorLon": -77.344
+      }
     },
     {
       "id": "pick-nas-parliament-square",
@@ -66,8 +96,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Parliament Square, Nassau",
-      "lat": 25.078,
-      "lon": -77.341
+      "lat": 25.07781,
+      "lon": -77.3405,
+      "verified": {
+        "source": "overture",
+        "id": "6c0b7ce6-c43d-4330-a242-d6a86c51a0e2",
+        "name": "Parliament Square",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.341
+      }
     },
     {
       "id": "pick-nas-christ-church",
@@ -83,8 +123,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Christ Church Cathedral, Nassau",
-      "lat": 25.077,
-      "lon": -77.345
+      "lat": 25.0773,
+      "lon": -77.34178,
+      "verified": {
+        "source": "overture",
+        "id": "8e1a6ca1-c890-4dcf-8958-421a37e70386",
+        "name": "Christ Church Cathedral",
+        "distanceM": 326,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.345
+      }
     },
     {
       "id": "pick-nas-clifton-heritage",
@@ -100,8 +150,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Clifton Heritage National Park, Nassau",
-      "lat": 25.002,
-      "lon": -77.549
+      "lat": 25.00729,
+      "lon": -77.547,
+      "verified": {
+        "source": "overture",
+        "id": "f0208293-f789-4635-8f96-c8e0dd26f237",
+        "name": "Clifton Heritage National Park",
+        "distanceM": 622,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.002,
+        "authorLon": -77.549
+      }
     },
     {
       "id": "pick-nas-ardastra",
@@ -118,8 +178,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Ardastra Gardens, Zoo and Conservation Centre, Nassau",
-      "lat": 25.075,
-      "lon": -77.36
+      "lat": 25.07568,
+      "lon": -77.36176,
+      "verified": {
+        "source": "overture",
+        "id": "7804203a-0f91-4774-894b-bcee66135705",
+        "name": "Ardastra Gardens and Wildlife Conservation Centre",
+        "distanceM": 193,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.075,
+        "authorLon": -77.36
+      }
     },
     {
       "id": "pick-nas-junkanoo-beach",
@@ -133,8 +203,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Junkanoo Beach, Nassau",
-      "lat": 25.079,
-      "lon": -77.351
+      "lat": 25.07864,
+      "lon": -77.34939,
+      "verified": {
+        "source": "overture",
+        "id": "4a6b19ad-c95e-47e4-b2c6-cf0deb23e92b",
+        "name": "Junkanoo Beach Resort",
+        "distanceM": 167,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 25.079,
+        "authorLon": -77.351
+      }
     },
     {
       "id": "pick-nas-cable-beach",
@@ -150,8 +230,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cable Beach, Nassau",
-      "lat": 25.077,
-      "lon": -77.411
+      "lat": 25.07574,
+      "lon": -77.40414,
+      "verified": {
+        "source": "overture",
+        "id": "a421c181-7806-44a9-a814-70e82d7c7a4f",
+        "name": "One Cable Beach",
+        "distanceM": 705,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.411
+      }
     },
     {
       "id": "pick-nas-cabbage-beach",
@@ -167,8 +257,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cabbage Beach, Nassau",
-      "lat": 25.088,
-      "lon": -77.318
+      "lat": 25.0852,
+      "lon": -77.3153,
+      "verified": {
+        "source": "overture",
+        "id": "3fabef52-f974-4d5b-bc24-d6894b2e4397",
+        "name": "Cabbage Beach",
+        "distanceM": 413,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.088,
+        "authorLon": -77.318
+      }
     },
     {
       "id": "pick-nas-exuma-pigs",
@@ -185,7 +285,8 @@
       "mapsQuery": "Big Major Cay, Exuma",
       "dayTrip": true,
       "lat": 24.184,
-      "lon": -76.46
+      "lon": -76.46,
+      "verified": null
     },
     {
       "id": "pick-nas-fish-fry",
@@ -201,8 +302,18 @@
         "families"
       ],
       "mapsQuery": "Arawak Cay, Nassau",
-      "lat": 25.078,
-      "lon": -77.363
+      "lat": 25.08266,
+      "lon": -77.36044,
+      "verified": {
+        "source": "overture",
+        "id": "d4accf9f-4ed3-4cb4-bb9e-1a8539a234a6",
+        "name": "Arawak Cay",
+        "distanceM": 579,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.363
+      }
     },
     {
       "id": "pick-nas-potters-cay",
@@ -215,8 +326,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Potter's Cay Dock, Nassau",
-      "lat": 25.077,
-      "lon": -77.326
+      "lat": 25.07636,
+      "lon": -77.32171,
+      "verified": {
+        "source": "overture",
+        "id": "a2f95e12-6feb-4911-93f6-8d62f9f19c3b",
+        "name": "Potters cay dock",
+        "distanceM": 438,
+        "score": 0.836,
+        "release": "2026-12-16.0",
+        "authorLat": 25.077,
+        "authorLon": -77.326
+      }
     },
     {
       "id": "pick-nas-john-watlings",
@@ -232,8 +353,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "John Watling's Distillery, Nassau",
-      "lat": 25.074,
-      "lon": -77.344
+      "lat": 25.07458,
+      "lon": -77.34856,
+      "verified": {
+        "source": "overture",
+        "id": "997575a5-28b7-4c44-a487-daa155db656c",
+        "name": "John Watling's Distillery",
+        "distanceM": 464,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.074,
+        "authorLon": -77.344
+      }
     },
     {
       "id": "pick-nas-graycliff-chocolatier",
@@ -249,8 +380,18 @@
         "families"
       ],
       "mapsQuery": "Graycliff Chocolatier, Nassau",
-      "lat": 25.076,
-      "lon": -77.343
+      "lat": 25.07578,
+      "lon": -77.34626,
+      "verified": {
+        "source": "overture",
+        "id": "671e3aad-dc01-4b2a-88be-4eb5f1df8f7d",
+        "name": "Graycliff Chocolatier",
+        "distanceM": 329,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.076,
+        "authorLon": -77.343
+      }
     },
     {
       "id": "pick-nas-straw-market",
@@ -266,8 +407,18 @@
         "rain"
       ],
       "mapsQuery": "Nassau Straw Market, Nassau",
-      "lat": 25.078,
-      "lon": -77.344
+      "lat": 25.07863,
+      "lon": -77.3434,
+      "verified": {
+        "source": "overture",
+        "id": "adb27cb0-3431-4b97-878f-f80492563718",
+        "name": "Straw Market",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.078,
+        "authorLon": -77.344
+      }
     },
     {
       "id": "pick-nas-aquaventure",
@@ -283,7 +434,8 @@
       ],
       "mapsQuery": "Aquaventure, Atlantis, Paradise Island",
       "lat": 25.084,
-      "lon": -77.322
+      "lon": -77.322,
+      "verified": null
     },
     {
       "id": "pick-nas-baha-mar-casino",
@@ -300,7 +452,8 @@
       ],
       "mapsQuery": "Baha Mar Casino, Nassau",
       "lat": 25.072,
-      "lon": -77.405
+      "lon": -77.405,
+      "verified": null
     }
   ],
   "areas": [

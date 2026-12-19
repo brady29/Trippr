@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Raekoja plats, Tallinn",
-      "lat": 59.437,
-      "lon": 24.745
+      "lat": 59.43763,
+      "lon": 24.74504,
+      "verified": {
+        "source": "overture",
+        "id": "367183a6-d985-4733-984b-0a23ae446267",
+        "name": "Raekoja Plats",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.437,
+        "authorLon": 24.745
+      }
     },
     {
       "id": "pick-tll-alexander-nevsky",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Aleksander Nevski katedraal, Tallinn",
-      "lat": 59.436,
-      "lon": 24.739
+      "lat": 59.43576,
+      "lon": 24.73928,
+      "verified": {
+        "source": "overture",
+        "id": "ca2dd581-a1d6-437f-9dba-10472754b601",
+        "name": "Alexander Nevsky Cathedral",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.739
+      }
     },
     {
       "id": "pick-tll-st-olafs",
@@ -53,8 +73,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Oleviste kirik, Tallinn",
-      "lat": 59.442,
-      "lon": 24.748
+      "lat": 59.44132,
+      "lon": 24.74787,
+      "verified": {
+        "source": "overture",
+        "id": "b0a397e7-be8c-4945-9cd4-60ce36ac9e3f",
+        "name": "Oleviste kirik",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.442,
+        "authorLon": 24.748
+      }
     },
     {
       "id": "pick-tll-kiek-in-de-kok",
@@ -71,8 +101,18 @@
         "families"
       ],
       "mapsQuery": "Kiek in de Kök, Tallinn",
-      "lat": 59.434,
-      "lon": 24.741
+      "lat": 59.43465,
+      "lon": 24.74119,
+      "verified": {
+        "source": "overture",
+        "id": "96416228-1053-4a92-a611-fb70a09057c0",
+        "name": "Kiek in de Kok Museum and Bastion Tunnels",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.434,
+        "authorLon": 24.741
+      }
     },
     {
       "id": "pick-tll-kadriorg",
@@ -88,8 +128,18 @@
         "families"
       ],
       "mapsQuery": "Kadrioru loss, Tallinn",
-      "lat": 59.438,
-      "lon": 24.791
+      "lat": 59.44052,
+      "lon": 24.7947,
+      "verified": {
+        "source": "overture",
+        "id": "499e17c4-f6f0-4a17-97f2-02b783e51dc3",
+        "name": "Kadrioru park",
+        "distanceM": 350,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 59.438,
+        "authorLon": 24.791
+      }
     },
     {
       "id": "pick-tll-kumu",
@@ -106,7 +156,8 @@
       ],
       "mapsQuery": "Kumu kunstimuuseum, Tallinn",
       "lat": 59.436,
-      "lon": 24.796
+      "lon": 24.796,
+      "verified": null
     },
     {
       "id": "pick-tll-seaplane-harbour",
@@ -124,8 +175,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Lennusadam, Tallinn",
-      "lat": 59.452,
-      "lon": 24.738
+      "lat": 59.45154,
+      "lon": 24.73847,
+      "verified": {
+        "source": "overture",
+        "id": "06935ff8-4d9b-4fca-bd80-7d1e8f78008c",
+        "name": "Seaplane Harbour",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.452,
+        "authorLon": 24.738
+      }
     },
     {
       "id": "pick-tll-telliskivi",
@@ -140,8 +201,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Telliskivi Loomelinnak, Tallinn",
-      "lat": 59.44,
-      "lon": 24.729
+      "lat": 59.4398,
+      "lon": 24.72888,
+      "verified": {
+        "source": "overture",
+        "id": "2b080242-68c6-43bb-89f2-64dba73223a6",
+        "name": "Telliskivi Creative City",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.44,
+        "authorLon": 24.729
+      }
     },
     {
       "id": "pick-tll-open-air-museum",
@@ -157,8 +228,18 @@
         "families"
       ],
       "mapsQuery": "Eesti Vabaõhumuuseum, Tallinn",
-      "lat": 59.432,
-      "lon": 24.64
+      "lat": 59.43147,
+      "lon": 24.63805,
+      "verified": {
+        "source": "overture",
+        "id": "c8d94066-7820-4a89-9625-265af5631df4",
+        "name": "Estonian Open Air Museum",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.432,
+        "authorLon": 24.64
+      }
     },
     {
       "id": "pick-tll-kohtuotsa",
@@ -175,8 +256,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kohtuotsa vaateplatvorm, Tallinn",
-      "lat": 59.438,
-      "lon": 24.742
+      "lat": 59.43778,
+      "lon": 24.74199,
+      "verified": {
+        "source": "overture",
+        "id": "fc26106e-558a-46b0-a159-514c5defa683",
+        "name": "Kohtuotsa Viewing Platform",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.438,
+        "authorLon": 24.742
+      }
     },
     {
       "id": "pick-tll-pirita-beach",
@@ -193,8 +284,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pirita rand, Tallinn",
-      "lat": 59.467,
-      "lon": 24.821
+      "lat": 59.47018,
+      "lon": 24.82902,
+      "verified": {
+        "source": "overture",
+        "id": "0d050137-8cd1-4700-8a41-00a22e8a9f7c",
+        "name": "Pirita Beach",
+        "distanceM": 575,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.467,
+        "authorLon": 24.821
+      }
     },
     {
       "id": "pick-tll-tv-tower",
@@ -212,8 +313,18 @@
         "rain"
       ],
       "mapsQuery": "Tallinna Teletorn, Tallinn",
-      "lat": 59.471,
-      "lon": 24.887
+      "lat": 59.47119,
+      "lon": 24.88754,
+      "verified": {
+        "source": "overture",
+        "id": "f5c2777a-c69a-4577-af7e-e99f46713ae3",
+        "name": "Tallinn TV Tower",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.471,
+        "authorLon": 24.887
+      }
     },
     {
       "id": "pick-tll-viru-bog",
@@ -230,9 +341,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Viru raba, Tallinn",
-      "lat": 59.462,
-      "lon": 25.58,
-      "dayTrip": true
+      "lat": 59.47069,
+      "lon": 25.63672,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "54948522-4d35-40af-a496-e7da1f8e2350",
+        "name": "Viru Raba",
+        "distanceM": 3347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.462,
+        "authorLon": 25.58
+      }
     },
     {
       "id": "pick-tll-balti-jaama-turg",
@@ -248,8 +369,18 @@
         "rain"
       ],
       "mapsQuery": "Balti jaama turg, Tallinn",
-      "lat": 59.44,
-      "lon": 24.736
+      "lat": 59.44109,
+      "lon": 24.73546,
+      "verified": {
+        "source": "overture",
+        "id": "f5aaabc1-d581-4883-821a-5bdfd78b9f2b",
+        "name": "Balti Jaama Turg",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.44,
+        "authorLon": 24.736
+      }
     },
     {
       "id": "pick-tll-olde-hansa",
@@ -266,7 +397,8 @@
       ],
       "mapsQuery": "Olde Hansa, Tallinn",
       "lat": 59.436,
-      "lon": 24.746
+      "lon": 24.746,
+      "verified": null
     },
     {
       "id": "pick-tll-pohjala",
@@ -283,7 +415,8 @@
       ],
       "mapsQuery": "Põhjala, Tallinn",
       "lat": 59.452,
-      "lon": 24.719
+      "lon": 24.719,
+      "verified": null
     },
     {
       "id": "pick-tll-viru-street",
@@ -297,8 +430,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Viru tänav, Tallinn",
-      "lat": 59.436,
-      "lon": 24.75
+      "lat": 59.43584,
+      "lon": 24.75532,
+      "verified": {
+        "source": "overture",
+        "id": "f28db152-bd87-4024-8bc9-37091650dd37",
+        "name": "HAN’s Street Food VIRU",
+        "distanceM": 301,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 59.436,
+        "authorLon": 24.75
+      }
     }
   ],
   "areas": [

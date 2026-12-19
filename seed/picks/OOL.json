@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Surfers Paradise Beach, Gold Coast",
-      "lat": -28.003,
-      "lon": 153.432
+      "lat": -28.0014,
+      "lon": 153.43102,
+      "verified": {
+        "source": "overture",
+        "id": "c00cf17f-63f7-4448-9145-96debc7e76a0",
+        "name": "The Surfers Paradise Beach Cafe",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.003,
+        "authorLon": 153.432
+      }
     },
     {
       "id": "pick-ool-skypoint",
@@ -35,8 +45,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "SkyPoint Observation Deck, Gold Coast",
-      "lat": -28.006,
-      "lon": 153.43
+      "lat": -28.00624,
+      "lon": 153.42947,
+      "verified": {
+        "source": "overture",
+        "id": "2830e408-d86e-4f42-a781-3851e5200015",
+        "name": "SkyPoint Observation Deck",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.006,
+        "authorLon": 153.43
+      }
     },
     {
       "id": "pick-ool-burleigh-heads",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Burleigh Head National Park, Gold Coast",
-      "lat": -28.089,
-      "lon": 153.455
+      "lat": -28.09182,
+      "lon": 153.45915,
+      "verified": {
+        "source": "overture",
+        "id": "47ac726d-e193-47f8-8d36-191b95a117a6",
+        "name": "Burleigh Head National Park",
+        "distanceM": 514,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.089,
+        "authorLon": 153.455
+      }
     },
     {
       "id": "pick-ool-burleigh-beach",
@@ -71,8 +101,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Burleigh Heads Beach, Gold Coast",
-      "lat": -28.093,
-      "lon": 153.452
+      "lat": -28.07966,
+      "lon": 153.4485,
+      "verified": {
+        "source": "overture",
+        "id": "69500033-e67f-4178-8cc8-b10d9e8349ca",
+        "name": "Burliegh Heads Beach",
+        "distanceM": 1523,
+        "score": 0.967,
+        "release": "2026-12-16.0",
+        "authorLat": -28.093,
+        "authorLon": 153.452
+      }
     },
     {
       "id": "pick-ool-snapper-rocks",
@@ -87,8 +127,18 @@
         "views"
       ],
       "mapsQuery": "Snapper Rocks, Gold Coast",
-      "lat": -28.163,
-      "lon": 153.55
+      "lat": -28.16272,
+      "lon": 153.55003,
+      "verified": {
+        "source": "overture",
+        "id": "ac081546-865e-46e2-9967-e2006ed9da16",
+        "name": "Snapper Rocks",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.163,
+        "authorLon": 153.55
+      }
     },
     {
       "id": "pick-ool-the-spit",
@@ -105,8 +155,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Spit, Gold Coast",
-      "lat": -27.957,
-      "lon": 153.428
+      "lat": -27.94127,
+      "lon": 153.42435,
+      "verified": {
+        "source": "overture",
+        "id": "1b2f1df8-fe2d-4938-9cbe-c324508824fd",
+        "name": "The Spit",
+        "distanceM": 1785,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.957,
+        "authorLon": 153.428
+      }
     },
     {
       "id": "pick-ool-currumbin-wildlife",
@@ -121,8 +181,18 @@
         "families"
       ],
       "mapsQuery": "Currumbin Wildlife Sanctuary, Gold Coast",
-      "lat": -28.136,
-      "lon": 153.486
+      "lat": -28.13559,
+      "lon": 153.48868,
+      "verified": {
+        "source": "overture",
+        "id": "dae5eaf0-70a8-4bec-a581-ba3eb4b151d6",
+        "name": "Currumbin Wildlife Sanctuary",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.136,
+        "authorLon": 153.486
+      }
     },
     {
       "id": "pick-ool-sea-world",
@@ -137,8 +207,18 @@
         "families"
       ],
       "mapsQuery": "Sea World, Gold Coast",
-      "lat": -27.957,
-      "lon": 153.425
+      "lat": -27.96007,
+      "lon": 153.42526,
+      "verified": {
+        "source": "overture",
+        "id": "a08510a5-fe8b-479f-a267-2eea7b0017c5",
+        "name": "Sea World",
+        "distanceM": 342,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.957,
+        "authorLon": 153.425
+      }
     },
     {
       "id": "pick-ool-movie-world",
@@ -153,8 +233,18 @@
         "families"
       ],
       "mapsQuery": "Warner Bros. Movie World, Gold Coast",
-      "lat": -27.907,
-      "lon": 153.312
+      "lat": -27.90738,
+      "lon": 153.31271,
+      "verified": {
+        "source": "overture",
+        "id": "a8e1e8e3-1e36-4fe5-a1c3-2a8db3e8c99b",
+        "name": "Warner Bros. Movie World",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.907,
+        "authorLon": 153.312
+      }
     },
     {
       "id": "pick-ool-dreamworld",
@@ -169,8 +259,18 @@
         "families"
       ],
       "mapsQuery": "Dreamworld, Gold Coast",
-      "lat": -27.863,
-      "lon": 153.317
+      "lat": -27.87642,
+      "lon": 153.31502,
+      "verified": {
+        "source": "overture",
+        "id": "548ec630-1eb2-44c8-abe4-5be930df69ec",
+        "name": "Dreamworld",
+        "distanceM": 1505,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.863,
+        "authorLon": 153.317
+      }
     },
     {
       "id": "pick-ool-wet-n-wild",
@@ -185,8 +285,18 @@
         "families"
       ],
       "mapsQuery": "Wet'n'Wild Gold Coast, Gold Coast",
-      "lat": -27.913,
-      "lon": 153.316
+      "lat": -27.91465,
+      "lon": 153.3179,
+      "verified": {
+        "source": "overture",
+        "id": "f6635932-b1e1-4989-83f2-df8695d036b4",
+        "name": "Wet'n'Wild Gold Coast",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.913,
+        "authorLon": 153.316
+      }
     },
     {
       "id": "pick-ool-hota",
@@ -204,7 +314,8 @@
       "costCad": 0,
       "mapsQuery": "HOTA Home of the Arts, Gold Coast",
       "lat": -28.01,
-      "lon": 153.414
+      "lon": 153.414,
+      "verified": null
     },
     {
       "id": "pick-ool-miami-marketta",
@@ -221,7 +332,8 @@
       ],
       "mapsQuery": "Miami Marketta, Gold Coast",
       "lat": -28.071,
-      "lon": 153.441
+      "lon": 153.441,
+      "verified": null
     },
     {
       "id": "pick-ool-carrara-markets",
@@ -237,7 +349,8 @@
       ],
       "mapsQuery": "Carrara Markets, Gold Coast",
       "lat": -28.021,
-      "lon": 153.366
+      "lon": 153.366,
+      "verified": null
     },
     {
       "id": "pick-ool-cavill-avenue",
@@ -253,7 +366,8 @@
       ],
       "mapsQuery": "Cavill Avenue, Gold Coast",
       "lat": -28.0,
-      "lon": 153.43
+      "lon": 153.43,
+      "verified": null
     },
     {
       "id": "pick-ool-pacific-fair",
@@ -268,8 +382,18 @@
         "rain"
       ],
       "mapsQuery": "Pacific Fair, Gold Coast",
-      "lat": -28.036,
-      "lon": 153.431
+      "lat": -28.03692,
+      "lon": 153.42621,
+      "verified": {
+        "source": "overture",
+        "id": "bef509c7-b9bf-4114-8712-ee22ac39e91f",
+        "name": "Noodle Bar Pacific Fair",
+        "distanceM": 481,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.036,
+        "authorLon": 153.431
+      }
     },
     {
       "id": "pick-ool-springbrook",
@@ -286,9 +410,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Natural Bridge Springbrook, Gold Coast",
-      "lat": -28.229,
-      "lon": 153.271,
-      "dayTrip": true
+      "lat": -28.23049,
+      "lon": 153.24245,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "0c8566cc-9fba-417d-b86b-36734b2febf2",
+        "name": "Natural Bridge, Springbrook, QLD",
+        "distanceM": 2802,
+        "score": 0.941,
+        "release": "2026-12-16.0",
+        "authorLat": -28.229,
+        "authorLon": 153.271
+      }
     },
     {
       "id": "pick-ool-tamborine",
@@ -303,9 +437,19 @@
         "views"
       ],
       "mapsQuery": "Tamborine Mountain, Gold Coast",
-      "lat": -27.92,
-      "lon": 153.195,
-      "dayTrip": true
+      "lat": -27.92516,
+      "lon": 153.1852,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2da29451-fe22-4c0f-a6e9-50780f985c23",
+        "name": "Tamborine Mountain Bakery",
+        "distanceM": 1121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.92,
+        "authorLon": 153.195
+      }
     },
     {
       "id": "pick-ool-lamington",
@@ -321,9 +465,19 @@
         "views"
       ],
       "mapsQuery": "O'Reilly's Rainforest Retreat, Gold Coast",
-      "lat": -28.23,
-      "lon": 153.135,
-      "dayTrip": true
+      "lat": -28.23082,
+      "lon": 153.13599,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "15fa75b5-2a14-4c58-8cd5-94dea21251bb",
+        "name": "O'Reilly's Rainforest Retreat",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -28.23,
+        "authorLon": 153.135
+      }
     }
   ],
   "areas": [

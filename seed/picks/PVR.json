@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Malecón, Puerto Vallarta",
-      "lat": 20.61,
-      "lon": -105.235
+      "lat": 20.61433,
+      "lon": -105.23286,
+      "verified": {
+        "source": "overture",
+        "id": "b474a8d9-623d-48dc-87ce-d5499710023f",
+        "name": "Restaurant El Malecón",
+        "distanceM": 531,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 20.61,
+        "authorLon": -105.235
+      }
     },
     {
       "id": "pick-pvr-our-lady-of-guadalupe",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Church of Our Lady of Guadalupe, Puerto Vallarta",
-      "lat": 20.609,
-      "lon": -105.234
+      "lat": 20.60824,
+      "lon": -105.2347,
+      "verified": {
+        "source": "overture",
+        "id": "59378b22-4aae-47d5-8cb4-a1763485aba1",
+        "name": "Parroquia de Nuestra Senora de Guadalupe",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.609,
+        "authorLon": -105.234
+      }
     },
     {
       "id": "pick-pvr-el-mirador-de-la-cruz",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mirador de la Cruz, Puerto Vallarta",
-      "lat": 20.611,
-      "lon": -105.232
+      "lat": 20.60983,
+      "lon": -105.22977,
+      "verified": {
+        "source": "overture",
+        "id": "45407a81-b012-49ab-a4a3-a64eb9087bfa",
+        "name": "Mirador de la Cruz",
+        "distanceM": 266,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.611,
+        "authorLon": -105.232
+      }
     },
     {
       "id": "pick-pvr-isla-rio-cuale",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Isla Río Cuale, Puerto Vallarta",
-      "lat": 20.606,
-      "lon": -105.235
+      "lat": 20.60588,
+      "lon": -105.23354,
+      "verified": {
+        "source": "overture",
+        "id": "cd76a072-74fb-41fe-bae3-8a8cce7d6c47",
+        "name": "Rio Cuale",
+        "distanceM": 153,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.606,
+        "authorLon": -105.235
+      }
     },
     {
       "id": "pick-pvr-mercado-rio-cuale",
@@ -85,8 +125,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Municipal Río Cuale, Puerto Vallarta",
-      "lat": 20.607,
-      "lon": -105.234
+      "lat": 20.60625,
+      "lon": -105.23511,
+      "verified": {
+        "source": "overture",
+        "id": "32c0985d-ed96-4a01-b49e-c2c4654c1c68",
+        "name": "Mercado Municipal",
+        "distanceM": 142,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 20.607,
+        "authorLon": -105.234
+      }
     },
     {
       "id": "pick-pvr-playa-los-muertos",
@@ -103,8 +153,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Los Muertos, Puerto Vallarta",
-      "lat": 20.601,
-      "lon": -105.238
+      "lat": 20.60053,
+      "lon": -105.2393,
+      "verified": {
+        "source": "overture",
+        "id": "537c1b53-7edd-4fde-851f-0761f6811a5a",
+        "name": "Muelle De playa Los Muertos",
+        "distanceM": 145,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 20.601,
+        "authorLon": -105.238
+      }
     },
     {
       "id": "pick-pvr-playa-conchas-chinas",
@@ -118,8 +178,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Playa Conchas Chinas, Puerto Vallarta",
-      "lat": 20.592,
-      "lon": -105.242
+      "lat": 20.5972,
+      "lon": -105.23955,
+      "verified": {
+        "source": "overture",
+        "id": "df851f76-4362-410e-b69f-ba5db9981858",
+        "name": "Playa Conchas Chinas",
+        "distanceM": 632,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.592,
+        "authorLon": -105.242
+      }
     },
     {
       "id": "pick-pvr-playa-camarones",
@@ -135,8 +205,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Camarones, Puerto Vallarta",
-      "lat": 20.62,
-      "lon": -105.231
+      "lat": 20.61913,
+      "lon": -105.23222,
+      "verified": {
+        "source": "overture",
+        "id": "3432bfa7-c5b3-454a-8218-25e88a7fd94c",
+        "name": "Playa Camarones",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.62,
+        "authorLon": -105.231
+      }
     },
     {
       "id": "pick-pvr-basilio-badillo",
@@ -152,7 +232,8 @@
       ],
       "mapsQuery": "Calle Basilio Badillo, Puerto Vallarta",
       "lat": 20.602,
-      "lon": -105.236
+      "lon": -105.236,
+      "verified": null
     },
     {
       "id": "pick-pvr-panchos-takos",
@@ -167,8 +248,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pancho's Takos, Puerto Vallarta",
-      "lat": 20.602,
-      "lon": -105.236
+      "lat": 20.60198,
+      "lon": -105.23756,
+      "verified": {
+        "source": "overture",
+        "id": "527a1dd0-ccbc-4887-8b11-e5f155bdfe0e",
+        "name": "Pancho's Takos",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.602,
+        "authorLon": -105.236
+      }
     },
     {
       "id": "pick-pvr-marina-vallarta",
@@ -183,8 +274,18 @@
         "families"
       ],
       "mapsQuery": "Marina Vallarta, Puerto Vallarta",
-      "lat": 20.661,
-      "lon": -105.253
+      "lat": 20.66301,
+      "lon": -105.25256,
+      "verified": {
+        "source": "overture",
+        "id": "cd657363-7da9-4406-ad8f-4a47b254e432",
+        "name": "Marina Vallarta",
+        "distanceM": 228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.661,
+        "authorLon": -105.253
+      }
     },
     {
       "id": "pick-pvr-los-arcos",
@@ -201,7 +302,8 @@
       ],
       "mapsQuery": "Los Arcos Marine Park, Puerto Vallarta",
       "lat": 20.546,
-      "lon": -105.293
+      "lon": -105.293,
+      "verified": null
     },
     {
       "id": "pick-pvr-vallarta-botanical-garden",
@@ -218,7 +320,8 @@
       "costCad": 15,
       "mapsQuery": "Vallarta Botanical Gardens, Puerto Vallarta",
       "lat": 20.465,
-      "lon": -105.299
+      "lon": -105.299,
+      "verified": null
     },
     {
       "id": "pick-pvr-bucerias",
@@ -233,8 +336,18 @@
         "families"
       ],
       "mapsQuery": "Bucerías, Puerto Vallarta",
-      "lat": 20.757,
-      "lon": -105.333
+      "lat": 20.75358,
+      "lon": -105.33453,
+      "verified": {
+        "source": "overture",
+        "id": "f0943c36-292b-43c3-9ded-842e00378533",
+        "name": "Café de Bucerías",
+        "distanceM": 412,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.757,
+        "authorLon": -105.333
+      }
     },
     {
       "id": "pick-pvr-yelapa",
@@ -250,8 +363,18 @@
       ],
       "mapsQuery": "Yelapa, Puerto Vallarta",
       "dayTrip": true,
-      "lat": 20.488,
-      "lon": -105.447
+      "lat": 20.49267,
+      "lon": -105.44284,
+      "verified": {
+        "source": "overture",
+        "id": "599708bc-e6dd-4963-a96a-072f268415db",
+        "name": "Yelapa Hotel",
+        "distanceM": 676,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.488,
+        "authorLon": -105.447
+      }
     },
     {
       "id": "pick-pvr-sayulita",
@@ -265,8 +388,18 @@
       "goodFor": [],
       "mapsQuery": "Sayulita, Puerto Vallarta",
       "dayTrip": true,
-      "lat": 20.869,
-      "lon": -105.441
+      "lat": 20.86939,
+      "lon": -105.44006,
+      "verified": {
+        "source": "overture",
+        "id": "fc9c6a92-d47b-4612-9569-d67cdb62200a",
+        "name": "Sayulita Cafe",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.869,
+        "authorLon": -105.441
+      }
     },
     {
       "id": "pick-pvr-marietas-islands",
@@ -283,8 +416,18 @@
       ],
       "mapsQuery": "Marietas Islands, Puerto Vallarta",
       "dayTrip": true,
-      "lat": 20.7,
-      "lon": -105.578
+      "lat": 20.699,
+      "lon": -105.58501,
+      "verified": {
+        "source": "overture",
+        "id": "e075896c-0c7d-44bc-8cf3-5315d8c25327",
+        "name": "Islas Marietas",
+        "distanceM": 738,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.7,
+        "authorLon": -105.578
+      }
     }
   ],
   "areas": [

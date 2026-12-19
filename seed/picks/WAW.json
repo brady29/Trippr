@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Old Town Market Square, Warsaw",
-      "lat": 52.25,
-      "lon": 21.012
+      "lat": 52.24978,
+      "lon": 21.01217,
+      "verified": {
+        "source": "overture",
+        "id": "179c6970-0291-4096-a300-b25eb625a3cd",
+        "name": "Lodowisko Rynek Starego Miasta",
+        "distanceM": 27,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.25,
+        "authorLon": 21.012
+      }
     },
     {
       "id": "pick-waw-royal-castle",
@@ -33,8 +43,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Royal Castle, Warsaw",
-      "lat": 52.248,
-      "lon": 21.015
+      "lat": 52.25027,
+      "lon": 21.01131,
+      "verified": {
+        "source": "overture",
+        "id": "d2282a99-b2fe-4b70-843d-fef8c5c5bde3",
+        "name": "Zamek królewski w Warszawie",
+        "distanceM": 356,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.248,
+        "authorLon": 21.015
+      }
     },
     {
       "id": "pick-waw-warsaw-rising-museum",
@@ -52,7 +72,8 @@
       "costCad": 12,
       "mapsQuery": "Warsaw Rising Museum, Warsaw",
       "lat": 52.232,
-      "lon": 20.981
+      "lon": 20.981,
+      "verified": null
     },
     {
       "id": "pick-waw-polin",
@@ -69,8 +90,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "POLIN Museum of the History of Polish Jews, Warsaw",
-      "lat": 52.249,
-      "lon": 20.993
+      "lat": 52.24939,
+      "lon": 20.99353,
+      "verified": {
+        "source": "overture",
+        "id": "3cb27120-b61f-44eb-af2a-730f56a4e697",
+        "name": "POLIN Museum of the History of Polish Jews",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.249,
+        "authorLon": 20.993
+      }
     },
     {
       "id": "pick-waw-chopin-museum",
@@ -87,8 +118,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Fryderyk Chopin Museum, Warsaw",
-      "lat": 52.237,
-      "lon": 21.023
+      "lat": 52.23653,
+      "lon": 21.02275,
+      "verified": {
+        "source": "overture",
+        "id": "51fe54af-cd86-4319-b8d5-08789a87446f",
+        "name": "Muzeum Fryderyka Chopina",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.237,
+        "authorLon": 21.023
+      }
     },
     {
       "id": "pick-waw-palace-of-culture",
@@ -105,8 +146,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Palace of Culture and Science, Warsaw",
-      "lat": 52.232,
-      "lon": 21.006
+      "lat": 52.23199,
+      "lon": 21.00602,
+      "verified": {
+        "source": "overture",
+        "id": "edbc850e-96d5-4a89-abe0-673140cde668",
+        "name": "Palace of Culture and Science",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.232,
+        "authorLon": 21.006
+      }
     },
     {
       "id": "pick-waw-tomb-unknown-soldier",
@@ -122,7 +173,8 @@
       "costCad": 0,
       "mapsQuery": "Tomb of the Unknown Soldier, Warsaw",
       "lat": 52.241,
-      "lon": 21.011
+      "lon": 21.011,
+      "verified": null
     },
     {
       "id": "pick-waw-zacheta",
@@ -139,8 +191,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Zachęta National Gallery of Art, Warsaw",
-      "lat": 52.239,
-      "lon": 21.01
+      "lat": 52.23938,
+      "lon": 21.01142,
+      "verified": {
+        "source": "overture",
+        "id": "f9880069-284d-4945-88cc-91aec483422c",
+        "name": "Zachęta Narodowa Galeria Sztuki",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.239,
+        "authorLon": 21.01
+      }
     },
     {
       "id": "pick-waw-neon-museum",
@@ -158,8 +220,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Neon Museum, Warsaw",
-      "lat": 52.247,
-      "lon": 21.067
+      "lat": 52.2502,
+      "lon": 21.06226,
+      "verified": {
+        "source": "overture",
+        "id": "551f5607-76b9-4705-b7ec-6ce3022c4a03",
+        "name": "Muzeum Neonów",
+        "distanceM": 480,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.247,
+        "authorLon": 21.067
+      }
     },
     {
       "id": "pick-waw-vodka-museum",
@@ -175,8 +247,18 @@
         "rain"
       ],
       "mapsQuery": "Polish Vodka Museum, Warsaw",
-      "lat": 52.256,
-      "lon": 21.045
+      "lat": 52.25517,
+      "lon": 21.04597,
+      "verified": {
+        "source": "overture",
+        "id": "53d10a85-0c68-42b0-972a-91bff72919a4",
+        "name": "Muzeum Polskiej Wódki",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.256,
+        "authorLon": 21.045
+      }
     },
     {
       "id": "pick-waw-copernicus-science-centre",
@@ -194,8 +276,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Copernicus Science Centre, Warsaw",
-      "lat": 52.242,
-      "lon": 21.029
+      "lat": 52.2418,
+      "lon": 21.02849,
+      "verified": {
+        "source": "overture",
+        "id": "ff92199e-accf-4a43-9730-87f92c936be7",
+        "name": "Copernicus Science Centre",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.242,
+        "authorLon": 21.029
+      }
     },
     {
       "id": "pick-waw-wilanow",
@@ -212,8 +304,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Wilanów Palace, Warsaw",
-      "lat": 52.165,
-      "lon": 21.09
+      "lat": 52.16513,
+      "lon": 21.08961,
+      "verified": {
+        "source": "overture",
+        "id": "7a75e5ee-1df2-415d-bda8-52e27b0075af",
+        "name": "Pałac w Wilanowie",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.165,
+        "authorLon": 21.09
+      }
     },
     {
       "id": "pick-waw-lazienki",
@@ -230,8 +332,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Łazienki Park, Warsaw",
-      "lat": 52.215,
-      "lon": 21.035
+      "lat": 52.21511,
+      "lon": 21.03514,
+      "verified": {
+        "source": "overture",
+        "id": "94f9be03-80be-4376-bd30-1b67f5ea83e5",
+        "name": "Muzeum Łazienki Królewskie",
+        "distanceM": 16,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 52.215,
+        "authorLon": 21.035
+      }
     },
     {
       "id": "pick-waw-vistula-boulevards",
@@ -249,8 +361,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vistula Boulevards, Warsaw",
-      "lat": 52.243,
-      "lon": 21.026
+      "lat": 52.24467,
+      "lon": 21.02531,
+      "verified": {
+        "source": "overture",
+        "id": "7ec86b29-285e-41bb-8cf6-9f3e4c1518d1",
+        "name": "Vistula Boulevards",
+        "distanceM": 192,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.243,
+        "authorLon": 21.026
+      }
     },
     {
       "id": "pick-waw-buw-garden",
@@ -267,8 +389,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "University Library Roof Garden, Warsaw",
-      "lat": 52.243,
-      "lon": 21.025
+      "lat": 52.24169,
+      "lon": 21.02871,
+      "verified": {
+        "source": "overture",
+        "id": "4dcbc8ce-7cbc-49b5-8189-162db5601a1f",
+        "name": "Ogród na dachu CNK",
+        "distanceM": 291,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.243,
+        "authorLon": 21.025
+      }
     },
     {
       "id": "pick-waw-kampinos",
@@ -283,8 +415,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kampinos National Park, Warsaw",
-      "lat": 52.311,
-      "lon": 20.852
+      "lat": 52.30289,
+      "lon": 20.87278,
+      "verified": {
+        "source": "overture",
+        "id": "108fa5f0-b7df-4e60-b3ec-c2c71d3f7433",
+        "name": "Kampinowski Park Narodowy",
+        "distanceM": 1676,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": 52.311,
+        "authorLon": 20.852
+      }
     },
     {
       "id": "pick-waw-hala-koszyki",
@@ -301,8 +443,18 @@
         "nightlife"
       ],
       "mapsQuery": "Hala Koszyki, Warsaw",
-      "lat": 52.223,
-      "lon": 21.012
+      "lat": 52.22257,
+      "lon": 21.0107,
+      "verified": {
+        "source": "overture",
+        "id": "ddb0a2d8-0943-4183-813b-1cd9fa161989",
+        "name": "Hala Koszyki",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.223,
+        "authorLon": 21.012
+      }
     },
     {
       "id": "pick-waw-hala-gwardii",
@@ -318,8 +470,18 @@
         "rain"
       ],
       "mapsQuery": "Hala Gwardii, Warsaw",
-      "lat": 52.235,
-      "lon": 20.996
+      "lat": 52.23933,
+      "lon": 20.99963,
+      "verified": {
+        "source": "overture",
+        "id": "21293bb9-bbb1-4545-a910-b63de216ca75",
+        "name": "Hala Gwardii",
+        "distanceM": 541,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.235,
+        "authorLon": 20.996
+      }
     },
     {
       "id": "pick-waw-bar-bambino",
@@ -333,8 +495,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bar Mleczny Bambino, Warsaw",
-      "lat": 52.228,
-      "lon": 21.019
+      "lat": 52.22681,
+      "lon": 21.01766,
+      "verified": {
+        "source": "overture",
+        "id": "bce3219e-da6c-4750-8d87-640af0a54cb8",
+        "name": "Bar mleczny Bambino",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.228,
+        "authorLon": 21.019
+      }
     },
     {
       "id": "pick-waw-wedel",
@@ -351,8 +523,18 @@
         "families"
       ],
       "mapsQuery": "E. Wedel Chocolate Lounge, Warsaw",
-      "lat": 52.234,
-      "lon": 21.014
+      "lat": 52.23328,
+      "lon": 21.01481,
+      "verified": {
+        "source": "overture",
+        "id": "6649a47a-b182-4103-b8c6-603026ec1553",
+        "name": "Pijalnia Czekolady E.Wedel",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.234,
+        "authorLon": 21.014
+      }
     },
     {
       "id": "pick-waw-nowy-swiat",
@@ -366,8 +548,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Nowy Świat and Krakowskie Przedmieście, Warsaw",
-      "lat": 52.237,
-      "lon": 21.018
+      "lat": 52.23681,
+      "lon": 21.01781,
+      "verified": {
+        "source": "overture",
+        "id": "6c839d98-59b3-4d50-8d41-8b6f3a2b68ea",
+        "name": "Nowy Nowy Świat",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.237,
+        "authorLon": 21.018
+      }
     },
     {
       "id": "pick-waw-pawilony",
@@ -383,8 +575,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pawilony Nowy Świat, Warsaw",
-      "lat": 52.234,
-      "lon": 21.02
+      "lat": 52.23289,
+      "lon": 21.01998,
+      "verified": {
+        "source": "overture",
+        "id": "4949831e-5413-427f-8838-4b776ea24585",
+        "name": "Pawilony Nowy Świat",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.234,
+        "authorLon": 21.02
+      }
     },
     {
       "id": "pick-waw-pge-narodowy",
@@ -398,8 +600,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "PGE National Stadium, Warsaw",
-      "lat": 52.24,
-      "lon": 21.046
+      "lat": 52.23936,
+      "lon": 21.04552,
+      "verified": {
+        "source": "overture",
+        "id": "d0b62ab4-204d-479d-8673-5f0c55723168",
+        "name": "PGE Narodowy",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 52.24,
+        "authorLon": 21.046
+      }
     },
     {
       "id": "pick-waw-zelazowa-wola",
@@ -414,8 +626,18 @@
       "goodFor": [],
       "mapsQuery": "Żelazowa Wola, Sochaczew",
       "dayTrip": true,
-      "lat": 52.261,
-      "lon": 20.308
+      "lat": 52.25839,
+      "lon": 20.30912,
+      "verified": {
+        "source": "overture",
+        "id": "9010ac4b-e55f-4b85-9196-711477e23a48",
+        "name": "Sonata Restaurant at Żelazowa Wola",
+        "distanceM": 300,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 52.261,
+        "authorLon": 20.308
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Fortaleza San Felipe, Puerto Plata",
-      "lat": 19.807,
-      "lon": -70.695
+      "lat": 19.80425,
+      "lon": -70.69598,
+      "verified": {
+        "source": "overture",
+        "id": "260128e5-4a5a-4951-899b-509a7d406bbe",
+        "name": "Fortaleza de San Felipe",
+        "distanceM": 323,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.807,
+        "authorLon": -70.695
+      }
     },
     {
       "id": "pick-pop-teleferico",
@@ -35,8 +45,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Teleférico Puerto Plata, Puerto Plata",
-      "lat": 19.787,
-      "lon": -70.707
+      "lat": 19.78848,
+      "lon": -70.71027,
+      "verified": {
+        "source": "overture",
+        "id": "623089f1-1ccd-4b76-bcc4-8fa605cf4059",
+        "name": "Teleférico de Puerto Plata",
+        "distanceM": 380,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.787,
+        "authorLon": -70.707
+      }
     },
     {
       "id": "pick-pop-parque-central",
@@ -52,7 +72,8 @@
       "costCad": 0,
       "mapsQuery": "Parque Central Puerto Plata",
       "lat": 19.797,
-      "lon": -70.694
+      "lon": -70.694,
+      "verified": null
     },
     {
       "id": "pick-pop-catedral",
@@ -70,7 +91,8 @@
       "costCad": 0,
       "mapsQuery": "Catedral San Felipe Apóstol, Puerto Plata",
       "lat": 19.797,
-      "lon": -70.693
+      "lon": -70.693,
+      "verified": null
     },
     {
       "id": "pick-pop-calle-sombrillas",
@@ -87,8 +109,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Calle de las Sombrillas, Puerto Plata",
-      "lat": 19.798,
-      "lon": -70.694
+      "lat": 19.79834,
+      "lon": -70.69444,
+      "verified": {
+        "source": "overture",
+        "id": "a8ce287a-ecb5-4867-96c4-e351b8faace5",
+        "name": "Umbrella Street",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.798,
+        "authorLon": -70.694
+      }
     },
     {
       "id": "pick-pop-museo-ambar",
@@ -106,8 +138,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Museo del Ámbar Dominicano, Puerto Plata",
-      "lat": 19.797,
-      "lon": -70.692
+      "lat": 19.79644,
+      "lon": -70.69213,
+      "verified": {
+        "source": "overture",
+        "id": "27ec9283-5186-497c-9e6a-1400522e856e",
+        "name": "Museo del Ámbar Dominicano",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.797,
+        "authorLon": -70.692
+      }
     },
     {
       "id": "pick-pop-malecon",
@@ -123,8 +165,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Malecón de Puerto Plata",
-      "lat": 19.8,
-      "lon": -70.683
+      "lat": 19.80047,
+      "lon": -70.69156,
+      "verified": {
+        "source": "overture",
+        "id": "1fb20945-81d0-4f17-afa6-09e0f96a5cd2",
+        "name": "Malecón de Puerto Plata",
+        "distanceM": 897,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.8,
+        "authorLon": -70.683
+      }
     },
     {
       "id": "pick-pop-brugal",
@@ -141,7 +193,8 @@
       "costCad": 0,
       "mapsQuery": "Brugal Visitor Center, Puerto Plata",
       "lat": 19.781,
-      "lon": -70.66
+      "lon": -70.66,
+      "verified": null
     },
     {
       "id": "pick-pop-playa-dorada",
@@ -157,8 +210,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Dorada, Puerto Plata",
-      "lat": 19.776,
-      "lon": -70.645
+      "lat": 19.76958,
+      "lon": -70.64279,
+      "verified": {
+        "source": "overture",
+        "id": "f8aefc0b-0e0d-486d-b0a1-3bc125cfc27d",
+        "name": "Playa Dorada Mall",
+        "distanceM": 751,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": 19.776,
+        "authorLon": -70.645
+      }
     },
     {
       "id": "pick-pop-sosua-beach",
@@ -175,8 +238,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Sosúa, Puerto Plata",
-      "lat": 19.757,
-      "lon": -70.517
+      "lat": 19.75282,
+      "lon": -70.51884,
+      "verified": {
+        "source": "overture",
+        "id": "084cc1e3-4d08-4725-b987-a097980583e9",
+        "name": "Sosua Beach",
+        "distanceM": 504,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.757,
+        "authorLon": -70.517
+      }
     },
     {
       "id": "pick-pop-damajagua",
@@ -194,7 +267,8 @@
       "costCad": 40,
       "mapsQuery": "27 Charcos de Damajagua, Puerto Plata",
       "lat": 19.703,
-      "lon": -70.858
+      "lon": -70.858,
+      "verified": null
     },
     {
       "id": "pick-pop-ocean-world",
@@ -209,8 +283,18 @@
         "families"
       ],
       "mapsQuery": "Ocean World Adventure Park, Puerto Plata",
-      "lat": 19.829,
-      "lon": -70.725
+      "lat": 19.82623,
+      "lon": -70.73027,
+      "verified": {
+        "source": "overture",
+        "id": "7998a4b1-45e8-4266-9d9f-b0035efb77a0",
+        "name": "Ocean World Adventure Park",
+        "distanceM": 632,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.829,
+        "authorLon": -70.725
+      }
     },
     {
       "id": "pick-pop-cabarete",
@@ -228,8 +312,18 @@
       "costCad": 0,
       "mapsQuery": "Playa Cabarete",
       "dayTrip": true,
-      "lat": 19.751,
-      "lon": -70.411
+      "lat": 19.75224,
+      "lon": -70.41301,
+      "verified": {
+        "source": "overture",
+        "id": "5efedd86-92a0-46c4-8ba5-681c76fa6055",
+        "name": "Playa Cabarete",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.751,
+        "authorLon": -70.411
+      }
     },
     {
       "id": "pick-pop-kite-beach",
@@ -245,8 +339,18 @@
       ],
       "mapsQuery": "Kite Beach, Cabarete",
       "dayTrip": true,
-      "lat": 19.756,
-      "lon": -70.428
+      "lat": 19.76442,
+      "lon": -70.42413,
+      "verified": {
+        "source": "overture",
+        "id": "cc2b594b-6d2f-44f3-bf7c-bffe9e783998",
+        "name": "Kite Beach House",
+        "distanceM": 1020,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 19.756,
+        "authorLon": -70.428
+      }
     },
     {
       "id": "pick-pop-cayo-arena",
@@ -263,7 +367,8 @@
       "mapsQuery": "Cayo Arena, Punta Rucia",
       "dayTrip": true,
       "lat": 19.905,
-      "lon": -71.375
+      "lon": -71.375,
+      "verified": null
     }
   ],
   "areas": [

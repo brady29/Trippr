@@ -17,8 +17,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Grossmünster, Zürich",
-      "lat": 47.37,
-      "lon": 8.544
+      "lat": 47.37006,
+      "lon": 8.54405,
+      "verified": {
+        "source": "overture",
+        "id": "8a544e75-cd54-4af9-ad31-984ebb060fca",
+        "name": "Grossmünster",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.544
+      }
     },
     {
       "id": "pick-zrh-fraumuenster",
@@ -35,8 +45,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Fraumünster, Zürich",
-      "lat": 47.37,
-      "lon": 8.541
+      "lat": 47.36995,
+      "lon": 8.54131,
+      "verified": {
+        "source": "overture",
+        "id": "e2f41571-1732-4eb1-a7b7-f851135e5344",
+        "name": "Fraumünster",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.541
+      }
     },
     {
       "id": "pick-zrh-lindenhof",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lindenhof, Zürich",
-      "lat": 47.373,
-      "lon": 8.541
+      "lat": 47.37302,
+      "lon": 8.54089,
+      "verified": {
+        "source": "overture",
+        "id": "0a82d13f-260c-43c2-b780-15f486eaf37a",
+        "name": "Lindenhof",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.541
+      }
     },
     {
       "id": "pick-zrh-polyterrasse",
@@ -71,8 +101,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "ETH Polyterrasse, Zürich",
-      "lat": 47.377,
-      "lon": 8.548
+      "lat": 47.37621,
+      "lon": 8.54686,
+      "verified": {
+        "source": "overture",
+        "id": "dc46f133-ae9a-471b-a563-0db98ca9de04",
+        "name": "ETH Store Polyterrasse",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.377,
+        "authorLon": 8.548
+      }
     },
     {
       "id": "pick-zrh-kunsthaus",
@@ -89,8 +129,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Kunsthaus Zürich, Zürich",
-      "lat": 47.37,
-      "lon": 8.548
+      "lat": 47.37091,
+      "lon": 8.54895,
+      "verified": {
+        "source": "overture",
+        "id": "c3461c98-1c5c-499c-a688-28d199970d61",
+        "name": "Kunsthaus Zürich",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.548
+      }
     },
     {
       "id": "pick-zrh-landesmuseum",
@@ -108,8 +158,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Swiss National Museum, Zürich",
-      "lat": 47.379,
-      "lon": 8.54
+      "lat": 47.37906,
+      "lon": 8.54035,
+      "verified": {
+        "source": "overture",
+        "id": "f3723f82-152b-44cc-afc2-e0695db0c02d",
+        "name": "Swiss National Museum",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.379,
+        "authorLon": 8.54
+      }
     },
     {
       "id": "pick-zrh-rietberg",
@@ -126,8 +186,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Museum Rietberg, Zürich",
-      "lat": 47.359,
-      "lon": 8.53
+      "lat": 47.35896,
+      "lon": 8.53012,
+      "verified": {
+        "source": "overture",
+        "id": "2c0a2ea2-eb92-4bb6-8021-139e30ec997a",
+        "name": "Museum Rietberg",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.359,
+        "authorLon": 8.53
+      }
     },
     {
       "id": "pick-zrh-fifa-museum",
@@ -145,8 +215,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "FIFA Museum, Zürich",
-      "lat": 47.364,
-      "lon": 8.531
+      "lat": 47.36352,
+      "lon": 8.53163,
+      "verified": {
+        "source": "overture",
+        "id": "a83cdca6-3669-4e5a-9c0d-c96852c2d7f3",
+        "name": "FIFA Museum",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.364,
+        "authorLon": 8.531
+      }
     },
     {
       "id": "pick-zrh-uetliberg",
@@ -163,8 +243,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Uetliberg, Zürich",
-      "lat": 47.35,
-      "lon": 8.492
+      "lat": 47.3517,
+      "lon": 8.48758,
+      "verified": {
+        "source": "overture",
+        "id": "e7d03137-afb8-4e61-bc7a-1892ce51a937",
+        "name": "SZU Uetliberg",
+        "distanceM": 383,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 47.35,
+        "authorLon": 8.492
+      }
     },
     {
       "id": "pick-zrh-zuerichhorn",
@@ -182,8 +272,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zürichhorn, Zürich",
-      "lat": 47.354,
-      "lon": 8.552
+      "lat": 47.35353,
+      "lon": 8.55143,
+      "verified": {
+        "source": "overture",
+        "id": "945b5b8a-6ac7-4c3a-8031-b80df6faddaf",
+        "name": "Zürichhorn",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.354,
+        "authorLon": 8.552
+      }
     },
     {
       "id": "pick-zrh-oberer-letten",
@@ -198,8 +298,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Flussbad Oberer Letten, Zürich",
-      "lat": 47.386,
-      "lon": 8.534
+      "lat": 47.38568,
+      "lon": 8.5345,
+      "verified": {
+        "source": "overture",
+        "id": "a9bfdccb-ee2e-4b08-bbaf-fea979c75cee",
+        "name": "Flussbad Oberer Letten",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.386,
+        "authorLon": 8.534
+      }
     },
     {
       "id": "pick-zrh-zoo",
@@ -216,8 +326,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Zoo Zürich, Zürich",
-      "lat": 47.385,
-      "lon": 8.574
+      "lat": 47.38466,
+      "lon": 8.57456,
+      "verified": {
+        "source": "overture",
+        "id": "95df318c-3089-4cb1-85c3-371894e5332e",
+        "name": "Zoo Zürich",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.385,
+        "authorLon": 8.574
+      }
     },
     {
       "id": "pick-zrh-bahnhofstrasse",
@@ -231,8 +351,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Bahnhofstrasse, Zürich",
-      "lat": 47.372,
-      "lon": 8.539
+      "lat": 47.37437,
+      "lon": 8.53881,
+      "verified": {
+        "source": "overture",
+        "id": "65e7bf78-944a-48ea-925a-fcfb9cd47527",
+        "name": "Bahnhofstrasse",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.372,
+        "authorLon": 8.539
+      }
     },
     {
       "id": "pick-zrh-im-viadukt",
@@ -248,8 +378,18 @@
         "rain"
       ],
       "mapsQuery": "Im Viadukt, Zürich",
-      "lat": 47.388,
-      "lon": 8.528
+      "lat": 47.38757,
+      "lon": 8.5258,
+      "verified": {
+        "source": "overture",
+        "id": "b82ca0ad-dce6-421f-ae8e-b82f4a78d1a1",
+        "name": "Im Viadukt",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.388,
+        "authorLon": 8.528
+      }
     },
     {
       "id": "pick-zrh-niederdorf",
@@ -265,8 +405,18 @@
         "nightlife"
       ],
       "mapsQuery": "Niederdorf, Zürich",
-      "lat": 47.373,
-      "lon": 8.544
+      "lat": 47.37453,
+      "lon": 8.54388,
+      "verified": {
+        "source": "overture",
+        "id": "0f16b223-e4df-4a39-ba18-2aed81f79756",
+        "name": "Niederdorfstrasse",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.544
+      }
     },
     {
       "id": "pick-zrh-frau-gerolds-garten",
@@ -282,8 +432,18 @@
         "nightlife"
       ],
       "mapsQuery": "Frau Gerolds Garten, Zürich",
-      "lat": 47.385,
-      "lon": 8.53
+      "lat": 47.38512,
+      "lon": 8.5192,
+      "verified": {
+        "source": "overture",
+        "id": "88498328-2399-49c1-92e6-2f4e7073f5bf",
+        "name": "Frau Gerolds Garten",
+        "distanceM": 813,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.385,
+        "authorLon": 8.53
+      }
     },
     {
       "id": "pick-zrh-spruengli",
@@ -299,8 +459,18 @@
         "rain"
       ],
       "mapsQuery": "Confiserie Sprüngli, Zürich",
-      "lat": 47.37,
-      "lon": 8.539
+      "lat": 47.36942,
+      "lon": 8.53922,
+      "verified": {
+        "source": "overture",
+        "id": "bfb9a830-517c-4633-834c-986fa71c5efc",
+        "name": "Confiserie Sprüngli",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.37,
+        "authorLon": 8.539
+      }
     },
     {
       "id": "pick-zrh-zeughauskeller",
@@ -316,8 +486,18 @@
         "rain"
       ],
       "mapsQuery": "Zeughauskeller, Zürich",
-      "lat": 47.371,
-      "lon": 8.54
+      "lat": 47.3704,
+      "lon": 8.53991,
+      "verified": {
+        "source": "overture",
+        "id": "9cb36bf5-36bf-41fb-aa09-1073e00a6e20",
+        "name": "Zeughauskeller",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.371,
+        "authorLon": 8.54
+      }
     },
     {
       "id": "pick-zrh-hiltl",
@@ -333,8 +513,18 @@
         "rain"
       ],
       "mapsQuery": "Hiltl, Zürich",
-      "lat": 47.373,
-      "lon": 8.537
+      "lat": 47.3732,
+      "lon": 8.53665,
+      "verified": {
+        "source": "overture",
+        "id": "09e907f6-7fb0-4951-8995-73b512097dc2",
+        "name": "Hiltl",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.373,
+        "authorLon": 8.537
+      }
     },
     {
       "id": "pick-zrh-rhine-falls",
@@ -352,8 +542,18 @@
       ],
       "mapsQuery": "Rhine Falls, Neuhausen am Rheinfall",
       "dayTrip": true,
-      "lat": 47.678,
-      "lon": 8.615
+      "lat": 47.6782,
+      "lon": 8.61563,
+      "verified": {
+        "source": "overture",
+        "id": "cef0fbbc-8cbe-490e-8030-8317e1837cae",
+        "name": "Rhine Falls",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.678,
+        "authorLon": 8.615
+      }
     }
   ],
   "areas": [

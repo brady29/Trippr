@@ -17,8 +17,18 @@
       ],
       "costCad": 43,
       "mapsQuery": "Sydney Opera House, Sydney",
-      "lat": -33.857,
-      "lon": 151.215
+      "lat": -33.8591,
+      "lon": 151.21355,
+      "verified": {
+        "source": "overture",
+        "id": "df0dedfc-e3bb-480e-afba-c19eb74ebf5a",
+        "name": "Sydney Opera House Car Park",
+        "distanceM": 269,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": -33.857,
+        "authorLon": 151.215
+      }
     },
     {
       "id": "pick-syd-harbour-bridge",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sydney Harbour Bridge, Sydney",
-      "lat": -33.852,
-      "lon": 151.211
+      "lat": -33.85231,
+      "lon": 151.21077,
+      "verified": {
+        "source": "overture",
+        "id": "aefb1691-93f1-44e7-8894-8a48e22e1379",
+        "name": "Sydney Harbour Bridge",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.852,
+        "authorLon": 151.211
+      }
     },
     {
       "id": "pick-syd-royal-botanic-garden",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Botanic Garden Sydney, Sydney",
-      "lat": -33.864,
-      "lon": 151.217
+      "lat": -33.88166,
+      "lon": 151.20494,
+      "verified": {
+        "source": "overture",
+        "id": "2f8994fa-733d-4ef3-93e7-05d56478c73d",
+        "name": "Sydney Royal Botanic Garden",
+        "distanceM": 2258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.864,
+        "authorLon": 151.217
+      }
     },
     {
       "id": "pick-syd-art-gallery-nsw",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Art Gallery of New South Wales, Sydney",
-      "lat": -33.869,
-      "lon": 151.217
+      "lat": -33.86865,
+      "lon": 151.21722,
+      "verified": {
+        "source": "overture",
+        "id": "aceea0d7-904f-48b0-9cbb-bb1893d208db",
+        "name": "Art Gallery of New South Wales",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.869,
+        "authorLon": 151.217
+      }
     },
     {
       "id": "pick-syd-australian-museum",
@@ -88,8 +128,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Australian Museum, Sydney",
-      "lat": -33.874,
-      "lon": 151.213
+      "lat": -33.87404,
+      "lon": 151.21291,
+      "verified": {
+        "source": "overture",
+        "id": "a5fca39b-df04-44d7-b768-2279fae5a385",
+        "name": "Australian Museum",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.874,
+        "authorLon": 151.213
+      }
     },
     {
       "id": "pick-syd-the-rocks",
@@ -105,8 +155,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Rocks, Sydney",
-      "lat": -33.859,
-      "lon": 151.208
+      "lat": -33.8587,
+      "lon": 151.20786,
+      "verified": {
+        "source": "overture",
+        "id": "a8bbfca2-fdca-4882-8354-a8178e1b7b2a",
+        "name": "The Garden, The Rocks",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.859,
+        "authorLon": 151.208
+      }
     },
     {
       "id": "pick-syd-mca",
@@ -122,8 +182,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museum of Contemporary Art Australia, Sydney",
-      "lat": -33.86,
-      "lon": 151.209
+      "lat": -33.85982,
+      "lon": 151.20915,
+      "verified": {
+        "source": "overture",
+        "id": "1c63cd27-b454-48c6-a49d-4ad15b25ac4c",
+        "name": "Museum of Contemporary Art Australia",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.86,
+        "authorLon": 151.209
+      }
     },
     {
       "id": "pick-syd-hyde-park-barracks",
@@ -139,8 +209,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Hyde Park Barracks, Sydney",
-      "lat": -33.869,
-      "lon": 151.213
+      "lat": -33.86961,
+      "lon": 151.21257,
+      "verified": {
+        "source": "overture",
+        "id": "f7174c1a-95f4-4c7a-8764-faffc1c89507",
+        "name": "Hyde Park Barracks",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.869,
+        "authorLon": 151.213
+      }
     },
     {
       "id": "pick-syd-cockatoo-island",
@@ -157,8 +237,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cockatoo Island, Sydney",
-      "lat": -33.847,
-      "lon": 151.172
+      "lat": -33.84606,
+      "lon": 151.17223,
+      "verified": {
+        "source": "overture",
+        "id": "b35cc9dd-908f-4237-aa2e-1e19157440ba",
+        "name": "Cockatoo Island Camping",
+        "distanceM": 107,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -33.847,
+        "authorLon": 151.172
+      }
     },
     {
       "id": "pick-syd-bondi-coogee-walk",
@@ -174,8 +264,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bondi to Coogee Coastal Walk, Sydney",
-      "lat": -33.895,
-      "lon": 151.274
+      "lat": -33.89392,
+      "lon": 151.27371,
+      "verified": {
+        "source": "overture",
+        "id": "be1bd150-a512-4434-acdf-f21ee4bfdd3a",
+        "name": "Coastal Walk From Bondi to Coogee",
+        "distanceM": 123,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": -33.895,
+        "authorLon": 151.274
+      }
     },
     {
       "id": "pick-syd-bondi-beach",
@@ -192,8 +292,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bondi Beach, Sydney",
-      "lat": -33.891,
-      "lon": 151.277
+      "lat": -33.89124,
+      "lon": 151.27666,
+      "verified": {
+        "source": "overture",
+        "id": "9c319fc9-2e6f-4b89-9b22-ee2a9d2ff8ac",
+        "name": "Bondi Beach",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.891,
+        "authorLon": 151.277
+      }
     },
     {
       "id": "pick-syd-manly",
@@ -210,8 +320,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Manly Beach, Sydney",
-      "lat": -33.797,
-      "lon": 151.288
+      "lat": -33.79654,
+      "lon": 151.28831,
+      "verified": {
+        "source": "overture",
+        "id": "378c2ed6-e79b-4c94-94b3-fdcf0c111fad",
+        "name": "Manly Beach",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.797,
+        "authorLon": 151.288
+      }
     },
     {
       "id": "pick-syd-taronga-zoo",
@@ -228,8 +348,18 @@
       ],
       "costCad": 47,
       "mapsQuery": "Taronga Zoo, Sydney",
-      "lat": -33.843,
-      "lon": 151.241
+      "lat": -33.84624,
+      "lon": 151.23955,
+      "verified": {
+        "source": "overture",
+        "id": "6b11d623-039c-41db-b37d-4d6b0d9c49ee",
+        "name": "Taronga Zoo Wharf",
+        "distanceM": 385,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -33.843,
+        "authorLon": 151.241
+      }
     },
     {
       "id": "pick-syd-watsons-bay",
@@ -245,8 +375,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Watsons Bay, Sydney",
-      "lat": -33.843,
-      "lon": 151.283
+      "lat": -33.84341,
+      "lon": 151.28137,
+      "verified": {
+        "source": "overture",
+        "id": "ff7c6f5d-1dc5-4b17-ab2c-eb3e352ad903",
+        "name": "Watsons Bay",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.843,
+        "authorLon": 151.283
+      }
     },
     {
       "id": "pick-syd-barangaroo-reserve",
@@ -262,8 +402,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Barangaroo Reserve, Sydney",
-      "lat": -33.857,
-      "lon": 151.202
+      "lat": -33.85719,
+      "lon": 151.20126,
+      "verified": {
+        "source": "overture",
+        "id": "3cace333-d42f-4070-b363-74722d24de01",
+        "name": "Barangaroo Reserve",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.857,
+        "authorLon": 151.202
+      }
     },
     {
       "id": "pick-syd-fish-market",
@@ -278,8 +428,18 @@
         "rain"
       ],
       "mapsQuery": "Sydney Fish Market, Sydney",
-      "lat": -33.873,
-      "lon": 151.19
+      "lat": -33.87047,
+      "lon": 151.19022,
+      "verified": {
+        "source": "overture",
+        "id": "bdb1fadd-f3fb-42f9-82fd-5baa5566deb0",
+        "name": "Sydney Fish Market",
+        "distanceM": 282,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.873,
+        "authorLon": 151.19
+      }
     },
     {
       "id": "pick-syd-chinatown",
@@ -294,8 +454,18 @@
         "nightlife"
       ],
       "mapsQuery": "Chinatown Dixon Street, Sydney",
-      "lat": -33.879,
-      "lon": 151.204
+      "lat": -33.87788,
+      "lon": 151.2038,
+      "verified": {
+        "source": "overture",
+        "id": "b5bf4aab-4312-4619-b4e2-84e84e822749",
+        "name": "Dixon Street, Chinatown",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.879,
+        "authorLon": 151.204
+      }
     },
     {
       "id": "pick-syd-paddys-markets",
@@ -311,7 +481,8 @@
       ],
       "mapsQuery": "Paddy's Markets Haymarket, Sydney",
       "lat": -33.88,
-      "lon": 151.203
+      "lon": 151.203,
+      "verified": null
     },
     {
       "id": "pick-syd-carriageworks-market",
@@ -327,8 +498,18 @@
         "families"
       ],
       "mapsQuery": "Carriageworks Farmers Market, Sydney",
-      "lat": -33.894,
-      "lon": 151.19
+      "lat": -33.89415,
+      "lon": 151.19156,
+      "verified": {
+        "source": "overture",
+        "id": "6ed5657a-4d3b-4d09-927c-61d8a00a4786",
+        "name": "The Food Farm at Carriageworks Farmers Market",
+        "distanceM": 145,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": -33.894,
+        "authorLon": 151.19
+      }
     },
     {
       "id": "pick-syd-harrys-cafe-de-wheels",
@@ -343,8 +524,18 @@
         "nightlife"
       ],
       "mapsQuery": "Harry's Cafe de Wheels, Sydney",
-      "lat": -33.869,
-      "lon": 151.222
+      "lat": -33.86927,
+      "lon": 151.22119,
+      "verified": {
+        "source": "overture",
+        "id": "031083a8-70c1-499b-a885-174192b8de4a",
+        "name": "Harry's Cafe de Wheels",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.869,
+        "authorLon": 151.222
+      }
     },
     {
       "id": "pick-syd-qvb",
@@ -359,8 +550,18 @@
         "rain"
       ],
       "mapsQuery": "Queen Victoria Building, Sydney",
-      "lat": -33.872,
-      "lon": 151.207
+      "lat": -33.87172,
+      "lon": 151.2067,
+      "verified": {
+        "source": "overture",
+        "id": "3138f0f1-b944-4425-8a0c-74d429c4679c",
+        "name": "Queen Victoria Building",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.872,
+        "authorLon": 151.207
+      }
     },
     {
       "id": "pick-syd-newtown",
@@ -375,8 +576,18 @@
         "nightlife"
       ],
       "mapsQuery": "King Street Newtown, Sydney",
-      "lat": -33.897,
-      "lon": 151.179
+      "lat": -33.89664,
+      "lon": 151.18045,
+      "verified": {
+        "source": "overture",
+        "id": "f699f83b-ff42-4866-b532-b2a3075a406e",
+        "name": "King Street, Newtown",
+        "distanceM": 140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.897,
+        "authorLon": 151.179
+      }
     },
     {
       "id": "pick-syd-scg",
@@ -391,8 +602,18 @@
         "nightlife"
       ],
       "mapsQuery": "Sydney Cricket Ground, Sydney",
-      "lat": -33.892,
-      "lon": 151.225
+      "lat": -33.89151,
+      "lon": 151.22485,
+      "verified": {
+        "source": "overture",
+        "id": "3b333196-5e42-42fe-976f-5a67626e5d41",
+        "name": "Sydney Cricket Ground Museum",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.892,
+        "authorLon": 151.225
+      }
     },
     {
       "id": "pick-syd-blue-mountains",
@@ -410,7 +631,8 @@
       "mapsQuery": "Three Sisters Echo Point, Sydney",
       "lat": -33.732,
       "lon": 150.312,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-syd-hunter-valley",
@@ -425,9 +647,19 @@
         "views"
       ],
       "mapsQuery": "Hunter Valley Wine Country, Sydney",
-      "lat": -32.77,
-      "lon": 151.29,
-      "dayTrip": true
+      "lat": -32.75657,
+      "lon": 151.25429,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e5ec6af6-c872-4bb7-85e1-0c91c36a3148",
+        "name": "Hunter Valley Wine Country",
+        "distanceM": 3658,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.77,
+        "authorLon": 151.29
+      }
     }
   ],
   "areas": [

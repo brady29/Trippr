@@ -17,8 +17,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Potala Palace, Lhasa",
-      "lat": 29.658,
-      "lon": 91.117
+      "lat": 29.66176,
+      "lon": 91.13071,
+      "verified": {
+        "source": "overture",
+        "id": "faad229b-f212-4b6a-9e05-d229db07e5ab",
+        "name": "Potala Palace",
+        "distanceM": 1389,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.658,
+        "authorLon": 91.117
+      }
     },
     {
       "id": "pick-lxa-potala-square",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Potala Palace Square, Lhasa",
-      "lat": 29.655,
-      "lon": 91.117
+      "lat": 29.65514,
+      "lon": 91.11819,
+      "verified": {
+        "source": "overture",
+        "id": "9f867750-56ac-484d-bbb9-cdd3cf644db4",
+        "name": "布达拉宫广场",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.655,
+        "authorLon": 91.117
+      }
     },
     {
       "id": "pick-lxa-chakpori-viewpoint",
@@ -55,7 +75,8 @@
       "costCad": 0,
       "mapsQuery": "Chakpori Viewpoint, Lhasa",
       "lat": 29.653,
-      "lon": 91.112
+      "lon": 91.112,
+      "verified": null
     },
     {
       "id": "pick-lxa-lukhang-park",
@@ -72,8 +93,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zongjiao Lukang Park, Lhasa",
-      "lat": 29.66,
-      "lon": 91.117
+      "lat": 29.6588,
+      "lon": 91.12154,
+      "verified": {
+        "source": "overture",
+        "id": "d26b037f-eec6-4938-9239-c4aa88877bcd",
+        "name": "Zongjiao Lukang Park 宗角禄康公园",
+        "distanceM": 458,
+        "score": 0.827,
+        "release": "2026-12-16.0",
+        "authorLat": 29.66,
+        "authorLon": 91.117
+      }
     },
     {
       "id": "pick-lxa-jokhang-temple",
@@ -90,8 +121,18 @@
       ],
       "costCad": 17,
       "mapsQuery": "Jokhang Temple, Lhasa",
-      "lat": 29.653,
-      "lon": 91.132
+      "lat": 29.65306,
+      "lon": 91.13139,
+      "verified": {
+        "source": "overture",
+        "id": "ec9db00a-b0a6-4fd7-942c-603f7f1ef252",
+        "name": "大昭寺",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.653,
+        "authorLon": 91.132
+      }
     },
     {
       "id": "pick-lxa-barkhor-street",
@@ -109,7 +150,8 @@
       "costCad": 0,
       "mapsQuery": "Barkhor Street, Lhasa",
       "lat": 29.654,
-      "lon": 91.134
+      "lon": 91.134,
+      "verified": null
     },
     {
       "id": "pick-lxa-ramoche-temple",
@@ -124,8 +166,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Ramoche Temple, Lhasa",
-      "lat": 29.659,
-      "lon": 91.133
+      "lat": 29.65869,
+      "lon": 91.13132,
+      "verified": {
+        "source": "overture",
+        "id": "fcef8d61-6375-42f6-a8aa-4e58eca88d6f",
+        "name": "小昭寺",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.659,
+        "authorLon": 91.133
+      }
     },
     {
       "id": "pick-lxa-tromsikhang-market",
@@ -142,7 +194,8 @@
       ],
       "mapsQuery": "Tromsikhang Market, Lhasa",
       "lat": 29.657,
-      "lon": 91.133
+      "lon": 91.133,
+      "verified": null
     },
     {
       "id": "pick-lxa-gangqiong-tea-house",
@@ -159,7 +212,8 @@
       ],
       "mapsQuery": "Guangming Gangqiong Sweet Tea House, Lhasa",
       "lat": 29.654,
-      "lon": 91.131
+      "lon": 91.131,
+      "verified": null
     },
     {
       "id": "pick-lxa-makye-ame",
@@ -176,7 +230,8 @@
       ],
       "mapsQuery": "Makye Ame, Lhasa",
       "lat": 29.653,
-      "lon": 91.135
+      "lon": 91.135,
+      "verified": null
     },
     {
       "id": "pick-lxa-norbulingka",
@@ -193,8 +248,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Norbulingka, Lhasa",
-      "lat": 29.651,
-      "lon": 91.097
+      "lat": 29.65389,
+      "lon": 91.09166,
+      "verified": {
+        "source": "overture",
+        "id": "cbaee381-7b04-47a2-b357-a45250441c49",
+        "name": "Norbulingka",
+        "distanceM": 608,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.651,
+        "authorLon": 91.097
+      }
     },
     {
       "id": "pick-lxa-tibet-museum",
@@ -211,8 +276,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tibet Museum, Lhasa",
-      "lat": 29.652,
-      "lon": 91.101
+      "lat": 29.6514,
+      "lon": 91.09615,
+      "verified": {
+        "source": "overture",
+        "id": "864d20e8-b169-4625-b8d5-32454f7a72ca",
+        "name": "西藏博物馆",
+        "distanceM": 473,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.652,
+        "authorLon": 91.101
+      }
     },
     {
       "id": "pick-lxa-sera-monastery",
@@ -227,8 +302,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Sera Monastery, Lhasa",
-      "lat": 29.7,
-      "lon": 91.133
+      "lat": 29.69819,
+      "lon": 91.13313,
+      "verified": {
+        "source": "overture",
+        "id": "bacc9432-3939-4f6e-a154-6d8a6e52217a",
+        "name": "Sera Monastery",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.7,
+        "authorLon": 91.133
+      }
     },
     {
       "id": "pick-lxa-drepung-monastery",
@@ -245,8 +330,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Drepung Monastery, Lhasa",
-      "lat": 29.676,
-      "lon": 91.049
+      "lat": 29.67639,
+      "lon": 91.04749,
+      "verified": {
+        "source": "overture",
+        "id": "2a078a22-18c3-4c47-bf23-72ace52c9487",
+        "name": "哲蚌寺",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.676,
+        "authorLon": 91.049
+      }
     },
     {
       "id": "pick-lxa-ganden-monastery",
@@ -264,8 +359,18 @@
       "costCad": 10,
       "mapsQuery": "Ganden Monastery, Lhasa",
       "dayTrip": true,
-      "lat": 29.757,
-      "lon": 91.477
+      "lat": 29.758,
+      "lon": 91.475,
+      "verified": {
+        "source": "overture",
+        "id": "b312a9cc-d2e0-4d40-8dbf-ee89ca6a58e9",
+        "name": "甘丹寺",
+        "distanceM": 223,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.757,
+        "authorLon": 91.477
+      }
     },
     {
       "id": "pick-lxa-yamdrok-lake",
@@ -283,7 +388,8 @@
       "mapsQuery": "Kamba La, Yamdrok Lake",
       "dayTrip": true,
       "lat": 29.12,
-      "lon": 90.67
+      "lon": 90.67,
+      "verified": null
     },
     {
       "id": "pick-lxa-namtso",
@@ -301,7 +407,8 @@
       "mapsQuery": "Namtso Lake, Lhasa",
       "dayTrip": true,
       "lat": 30.72,
-      "lon": 90.63
+      "lon": 90.63,
+      "verified": null
     }
   ],
   "areas": [

@@ -17,7 +17,8 @@
       ],
       "mapsQuery": "Huaqiangbei Electronics Market, Shenzhen",
       "lat": 22.545,
-      "lon": 114.085
+      "lon": 114.085,
+      "verified": null
     },
     {
       "id": "pick-szx-oct-loft",
@@ -33,7 +34,8 @@
       "costCad": 0,
       "mapsQuery": "OCT Loft Creative Culture Park, Shenzhen",
       "lat": 22.54,
-      "lon": 113.996
+      "lon": 113.996,
+      "verified": null
     },
     {
       "id": "pick-szx-window-of-the-world",
@@ -50,8 +52,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Window of the World, Shenzhen",
-      "lat": 22.535,
-      "lon": 113.973
+      "lat": 22.53728,
+      "lon": 113.97545,
+      "verified": {
+        "source": "overture",
+        "id": "ddf3b94d-8507-482a-b956-91bd283db01f",
+        "name": "Window of the World Station",
+        "distanceM": 357,
+        "score": 0.802,
+        "release": "2026-12-16.0",
+        "authorLat": 22.535,
+        "authorLon": 113.973
+      }
     },
     {
       "id": "pick-szx-splendid-china",
@@ -69,7 +81,8 @@
       "costCad": 40,
       "mapsQuery": "Splendid China Folk Village, Shenzhen",
       "lat": 22.53,
-      "lon": 113.983
+      "lon": 113.983,
+      "verified": null
     },
     {
       "id": "pick-szx-lianhuashan-park",
@@ -87,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lianhuashan Park, Shenzhen",
-      "lat": 22.555,
-      "lon": 114.058
+      "lat": 22.55645,
+      "lon": 114.05331,
+      "verified": {
+        "source": "overture",
+        "id": "c72f1cc1-0239-4754-8b0c-14d839b69829",
+        "name": "Lianhuashan Park",
+        "distanceM": 508,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.555,
+        "authorLon": 114.058
+      }
     },
     {
       "id": "pick-szx-shenzhen-museum",
@@ -106,8 +129,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shenzhen Museum, Shenzhen",
-      "lat": 22.543,
-      "lon": 114.059
+      "lat": 22.54645,
+      "lon": 114.05681,
+      "verified": {
+        "source": "overture",
+        "id": "1115de61-f7fc-4c92-a952-f5bd69d57a67",
+        "name": "Shenzhen Museum",
+        "distanceM": 445,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.543,
+        "authorLon": 114.059
+      }
     },
     {
       "id": "pick-szx-moca-shenzhen",
@@ -123,8 +156,18 @@
         "rain"
       ],
       "mapsQuery": "Museum of Contemporary Art and Planning Exhibition, Shenzhen",
-      "lat": 22.541,
-      "lon": 114.062
+      "lat": 22.54895,
+      "lon": 114.05579,
+      "verified": {
+        "source": "overture",
+        "id": "cb715baa-7d4a-43d9-840b-e8a04eae51d7",
+        "name": "深圳市当代艺术与城市规划馆",
+        "distanceM": 1090,
+        "score": 0.932,
+        "release": "2026-12-16.0",
+        "authorLat": 22.541,
+        "authorLon": 114.062
+      }
     },
     {
       "id": "pick-szx-concert-hall",
@@ -140,8 +183,18 @@
         "rain"
       ],
       "mapsQuery": "Shenzhen Concert Hall, Shenzhen",
-      "lat": 22.546,
-      "lon": 114.058
+      "lat": 22.55003,
+      "lon": 114.05134,
+      "verified": {
+        "source": "overture",
+        "id": "a8f4b42d-998d-438d-9c0c-f83cf53dd8bb",
+        "name": "Shenzhen Concert Hall",
+        "distanceM": 818,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.546,
+        "authorLon": 114.058
+      }
     },
     {
       "id": "pick-szx-free-sky",
@@ -158,8 +211,18 @@
         "rain"
       ],
       "mapsQuery": "Ping An Finance Centre Free Sky, Shenzhen",
-      "lat": 22.534,
-      "lon": 114.055
+      "lat": 22.53396,
+      "lon": 114.05552,
+      "verified": {
+        "source": "overture",
+        "id": "d75e732d-38b1-4341-be61-a3736db2da25",
+        "name": "平安金融中心",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.534,
+        "authorLon": 114.055
+      }
     },
     {
       "id": "pick-szx-shenzhen-bay-park",
@@ -177,8 +240,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shenzhen Bay Park, Shenzhen",
-      "lat": 22.515,
-      "lon": 113.955
+      "lat": 22.52171,
+      "lon": 113.95812,
+      "verified": {
+        "source": "overture",
+        "id": "5ded4b68-4787-4059-b58d-8d5a4eb91283",
+        "name": "深圳湾公园",
+        "distanceM": 812,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.515,
+        "authorLon": 113.955
+      }
     },
     {
       "id": "pick-szx-talent-park",
@@ -197,7 +270,8 @@
       "costCad": 0,
       "mapsQuery": "Shenzhen Talent Park, Shenzhen",
       "lat": 22.511,
-      "lon": 113.943
+      "lon": 113.943,
+      "verified": null
     },
     {
       "id": "pick-szx-spring-cocoon",
@@ -211,8 +285,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Shenzhen Bay Sports Center, Shenzhen",
-      "lat": 22.513,
-      "lon": 113.946
+      "lat": 22.52171,
+      "lon": 113.94426,
+      "verified": {
+        "source": "overture",
+        "id": "9f5bd70b-05ba-4bed-83ad-8ade155af1d8",
+        "name": "Shenzhen Bay Sports Center",
+        "distanceM": 985,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.513,
+        "authorLon": 113.946
+      }
     },
     {
       "id": "pick-szx-sea-world-shekou",
@@ -229,8 +313,18 @@
         "families"
       ],
       "mapsQuery": "Sea World Shekou, Shenzhen",
-      "lat": 22.483,
-      "lon": 113.912
+      "lat": 22.48617,
+      "lon": 113.91183,
+      "verified": {
+        "source": "overture",
+        "id": "fd95055f-87d3-486b-b7f3-89d2590c3ec3",
+        "name": "海上世界",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.483,
+        "authorLon": 113.912
+      }
     },
     {
       "id": "pick-szx-design-society",
@@ -248,7 +342,8 @@
       ],
       "mapsQuery": "Design Society, Shenzhen",
       "lat": 22.482,
-      "lon": 113.913
+      "lon": 113.913,
+      "verified": null
     },
     {
       "id": "pick-szx-nantou-ancient-city",
@@ -263,8 +358,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nantou Ancient City, Shenzhen",
-      "lat": 22.543,
-      "lon": 113.92
+      "lat": 22.54363,
+      "lon": 113.91567,
+      "verified": {
+        "source": "overture",
+        "id": "8beb2f51-d57c-4491-a9bb-4808eca244af",
+        "name": "南头古城",
+        "distanceM": 450,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.543,
+        "authorLon": 113.92
+      }
     },
     {
       "id": "pick-szx-dafen-village",
@@ -279,8 +384,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dafen Oil Painting Village, Shenzhen",
-      "lat": 22.616,
-      "lon": 114.137
+      "lat": 22.61242,
+      "lon": 114.13155,
+      "verified": {
+        "source": "overture",
+        "id": "a44480dc-37b0-406c-a093-1dfc03e4879c",
+        "name": "Dafen oil painting village",
+        "distanceM": 686,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.616,
+        "authorLon": 114.137
+      }
     },
     {
       "id": "pick-szx-dongmen",
@@ -297,7 +412,8 @@
       ],
       "mapsQuery": "Dongmen Pedestrian Street, Shenzhen",
       "lat": 22.547,
-      "lon": 114.12
+      "lon": 114.12,
+      "verified": null
     },
     {
       "id": "pick-szx-shuiwei-1368",
@@ -314,7 +430,8 @@
       ],
       "mapsQuery": "Shuiwei 1368, Shenzhen",
       "lat": 22.523,
-      "lon": 114.068
+      "lon": 114.068,
+      "verified": null
     },
     {
       "id": "pick-szx-fairy-lake",
@@ -331,8 +448,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Fairy Lake Botanical Garden, Shenzhen",
-      "lat": 22.578,
-      "lon": 114.172
+      "lat": 22.57102,
+      "lon": 114.16441,
+      "verified": {
+        "source": "overture",
+        "id": "fce23b45-b911-46d8-9ba9-109df0ad44a8",
+        "name": "Fairy Lake Botanical Garden",
+        "distanceM": 1100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.578,
+        "authorLon": 114.172
+      }
     },
     {
       "id": "pick-szx-wutong-mountain",
@@ -349,8 +476,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wutong Mountain, Shenzhen",
-      "lat": 22.582,
-      "lon": 114.204
+      "lat": 22.58228,
+      "lon": 114.21464,
+      "verified": {
+        "source": "overture",
+        "id": "d01b8d24-0385-42cf-930e-a46d2f571d7e",
+        "name": "梧桐山",
+        "distanceM": 1093,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.582,
+        "authorLon": 114.204
+      }
     },
     {
       "id": "pick-szx-dameisha",
@@ -368,8 +505,18 @@
       "costCad": 0,
       "dayTrip": true,
       "mapsQuery": "Dameisha Beach, Shenzhen",
-      "lat": 22.594,
-      "lon": 114.304
+      "lat": 22.60423,
+      "lon": 114.29871,
+      "verified": {
+        "source": "overture",
+        "id": "c84446b2-a492-4db4-a107-ea3297f657a8",
+        "name": "Dameisha Beach",
+        "distanceM": 1261,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.594,
+        "authorLon": 114.304
+      }
     },
     {
       "id": "pick-szx-dapeng-fortress",
@@ -385,8 +532,18 @@
       "costCad": 0,
       "dayTrip": true,
       "mapsQuery": "Dapeng Fortress, Shenzhen",
-      "lat": 22.596,
-      "lon": 114.512
+      "lat": 22.59706,
+      "lon": 114.50832,
+      "verified": {
+        "source": "overture",
+        "id": "857eecf4-3c32-461e-ac6f-29076cd3822b",
+        "name": "大鹏所城 Dapeng Fortress",
+        "distanceM": 395,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 22.596,
+        "authorLon": 114.512
+      }
     },
     {
       "id": "pick-szx-xichong-beach",
@@ -403,8 +560,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Xichong Beach, Shenzhen",
-      "lat": 22.478,
-      "lon": 114.548
+      "lat": 22.47591,
+      "lon": 114.53047,
+      "verified": {
+        "source": "overture",
+        "id": "69736e15-f88f-4465-b1c9-3fbd248ddd19",
+        "name": "Xichong Beach",
+        "distanceM": 1816,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.478,
+        "authorLon": 114.548
+      }
     }
   ],
   "areas": [

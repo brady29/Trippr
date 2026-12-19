@@ -17,8 +17,18 @@
       ],
       "costCad": 38,
       "mapsQuery": "Ayasofya, Istanbul",
-      "lat": 41.008,
-      "lon": 28.98
+      "lat": 41.00805,
+      "lon": 28.97892,
+      "verified": {
+        "source": "overture",
+        "id": "b59b195d-0368-4337-8362-3fc2af239b7d",
+        "name": "Hagia Sophia",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.98
+      }
     },
     {
       "id": "pick-ist-blue-mosque",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sultan Ahmet Camii, Istanbul",
-      "lat": 41.005,
-      "lon": 28.977
+      "lat": 41.0061,
+      "lon": 28.97681,
+      "verified": {
+        "source": "overture",
+        "id": "88c2e611-f340-4072-9c43-6ea56b395d22",
+        "name": "Sultan Ahmet Camii",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.005,
+        "authorLon": 28.977
+      }
     },
     {
       "id": "pick-ist-topkapi",
@@ -52,8 +72,18 @@
         "views"
       ],
       "mapsQuery": "Topkapı Sarayı, Istanbul",
-      "lat": 41.011,
-      "lon": 28.983
+      "lat": 41.0107,
+      "lon": 28.98261,
+      "verified": {
+        "source": "overture",
+        "id": "b5035184-6386-4712-9e7d-ec7114ac8680",
+        "name": "Topkapı Sarayı",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.011,
+        "authorLon": 28.983
+      }
     },
     {
       "id": "pick-ist-basilica-cistern",
@@ -69,8 +99,18 @@
         "rain"
       ],
       "mapsQuery": "Yerebatan Sarnıcı, Istanbul",
-      "lat": 41.008,
-      "lon": 28.978
+      "lat": 41.00839,
+      "lon": 28.97795,
+      "verified": {
+        "source": "overture",
+        "id": "2ca6a272-ac23-4069-be36-03501a464ec8",
+        "name": "Yerebatan Sarnıcı",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.978
+      }
     },
     {
       "id": "pick-ist-suleymaniye",
@@ -87,8 +127,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Süleymaniye Camii, Istanbul",
-      "lat": 41.016,
-      "lon": 28.964
+      "lat": 41.01611,
+      "lon": 28.96373,
+      "verified": {
+        "source": "overture",
+        "id": "974e65d0-92f7-48dd-a32c-985149898d75",
+        "name": "İstanbul Süleymaniye Camii",
+        "distanceM": 25,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 41.016,
+        "authorLon": 28.964
+      }
     },
     {
       "id": "pick-ist-archaeology-museums",
@@ -104,8 +154,18 @@
         "rain"
       ],
       "mapsQuery": "İstanbul Arkeoloji Müzeleri, Istanbul",
-      "lat": 41.012,
-      "lon": 28.981
+      "lat": 41.01134,
+      "lon": 28.9803,
+      "verified": {
+        "source": "overture",
+        "id": "33649f5d-01fa-43bd-8ce7-7ecb085ba9ad",
+        "name": "İstanbul Arkeoloji Müzesi",
+        "distanceM": 94,
+        "score": 0.899,
+        "release": "2026-12-16.0",
+        "authorLat": 41.012,
+        "authorLon": 28.981
+      }
     },
     {
       "id": "pick-ist-chora",
@@ -122,7 +182,8 @@
       ],
       "mapsQuery": "Kariye Camii, Istanbul",
       "lat": 41.031,
-      "lon": 28.939
+      "lon": 28.939,
+      "verified": null
     },
     {
       "id": "pick-ist-dolmabahce",
@@ -138,8 +199,18 @@
         "rain"
       ],
       "mapsQuery": "Dolmabahçe Sarayı, Istanbul",
-      "lat": 41.039,
-      "lon": 29.0
+      "lat": 41.04044,
+      "lon": 29.00012,
+      "verified": {
+        "source": "overture",
+        "id": "7e8cdc6f-22d3-4502-817a-07cff765e097",
+        "name": "Dolmabahçe Palace",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.039,
+        "authorLon": 29.0
+      }
     },
     {
       "id": "pick-ist-istanbul-modern",
@@ -156,8 +227,18 @@
         "views"
       ],
       "mapsQuery": "İstanbul Modern, Istanbul",
-      "lat": 41.027,
-      "lon": 28.983
+      "lat": 41.02604,
+      "lon": 28.98274,
+      "verified": {
+        "source": "overture",
+        "id": "ada4e8a6-73d6-4bce-8daa-fd5b21bd05ea",
+        "name": "Istanbul Museum of Modern Art",
+        "distanceM": 109,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 41.027,
+        "authorLon": 28.983
+      }
     },
     {
       "id": "pick-ist-galata-tower",
@@ -173,8 +254,18 @@
         "views"
       ],
       "mapsQuery": "Galata Kulesi, Istanbul",
-      "lat": 41.026,
-      "lon": 28.974
+      "lat": 41.02559,
+      "lon": 28.97416,
+      "verified": {
+        "source": "overture",
+        "id": "226499eb-6604-489e-88f9-c2a372edf29f",
+        "name": "Galata Tower",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.026,
+        "authorLon": 28.974
+      }
     },
     {
       "id": "pick-ist-pierre-loti",
@@ -190,8 +281,18 @@
         "views"
       ],
       "mapsQuery": "Pierre Loti Tepesi, Istanbul",
-      "lat": 41.054,
-      "lon": 28.934
+      "lat": 41.05373,
+      "lon": 28.93315,
+      "verified": {
+        "source": "overture",
+        "id": "6cb58805-a275-4670-aff7-3d588a770112",
+        "name": "Pierre Loti Tepesi",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.054,
+        "authorLon": 28.934
+      }
     },
     {
       "id": "pick-ist-gulhane-park",
@@ -208,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gülhane Parkı, Istanbul",
-      "lat": 41.013,
-      "lon": 28.981
+      "lat": 41.01392,
+      "lon": 28.97914,
+      "verified": {
+        "source": "overture",
+        "id": "1b44942c-467f-44f6-899e-8e25efdbc2c2",
+        "name": "Gulhane cafe",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.013,
+        "authorLon": 28.981
+      }
     },
     {
       "id": "pick-ist-moda",
@@ -227,8 +338,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Moda Sahili, Istanbul",
-      "lat": 40.981,
-      "lon": 29.025
+      "lat": 40.98046,
+      "lon": 29.02421,
+      "verified": {
+        "source": "overture",
+        "id": "8d5251ac-196e-493d-8183-2db8d9330607",
+        "name": "Moda Sahili",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.981,
+        "authorLon": 29.025
+      }
     },
     {
       "id": "pick-ist-buyukada",
@@ -244,9 +365,19 @@
         "families"
       ],
       "mapsQuery": "Büyükada, Istanbul",
-      "lat": 40.857,
-      "lon": 29.12,
-      "dayTrip": true
+      "lat": 40.87446,
+      "lon": 29.12769,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dda49721-14ec-4c6d-a262-2a74b09aa36d",
+        "name": "Buyukada",
+        "distanceM": 2046,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.857,
+        "authorLon": 29.12
+      }
     },
     {
       "id": "pick-ist-spice-bazaar",
@@ -262,8 +393,18 @@
         "rain"
       ],
       "mapsQuery": "Mısır Çarşısı, Istanbul",
-      "lat": 41.017,
-      "lon": 28.971
+      "lat": 41.01653,
+      "lon": 28.97119,
+      "verified": {
+        "source": "overture",
+        "id": "db71211a-fb9f-4b95-aea8-7296fa1f2145",
+        "name": "Mısır Çarşısı",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.017,
+        "authorLon": 28.971
+      }
     },
     {
       "id": "pick-ist-kadikoy-market",
@@ -277,8 +418,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kadıköy Çarşısı, Istanbul",
-      "lat": 40.99,
-      "lon": 29.026
+      "lat": 40.98936,
+      "lon": 29.02639,
+      "verified": {
+        "source": "overture",
+        "id": "4e950d75-45a2-47dc-bcc0-ab4a43212356",
+        "name": "Kadıköy Art",
+        "distanceM": 78,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 40.99,
+        "authorLon": 29.026
+      }
     },
     {
       "id": "pick-ist-karakoy-gulluoglu",
@@ -293,8 +444,18 @@
         "rain"
       ],
       "mapsQuery": "Karaköy Güllüoğlu, Istanbul",
-      "lat": 41.023,
-      "lon": 28.977
+      "lat": 41.02485,
+      "lon": 28.981,
+      "verified": {
+        "source": "overture",
+        "id": "31473fd1-75f7-4308-b4c4-3d6dd119ace3",
+        "name": "Karakoy Gulluoglu",
+        "distanceM": 394,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.023,
+        "authorLon": 28.977
+      }
     },
     {
       "id": "pick-ist-vefa-bozacisi",
@@ -309,8 +470,18 @@
         "rain"
       ],
       "mapsQuery": "Vefa Bozacısı, Istanbul",
-      "lat": 41.014,
-      "lon": 28.958
+      "lat": 41.01526,
+      "lon": 28.9585,
+      "verified": {
+        "source": "overture",
+        "id": "40a6429b-6874-4e4f-b982-2b5b36a3a7ff",
+        "name": "Vefa Bozacısı",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.014,
+        "authorLon": 28.958
+      }
     },
     {
       "id": "pick-ist-balik-ekmek",
@@ -324,8 +495,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Eminönü Balık Ekmek, Istanbul",
-      "lat": 41.017,
-      "lon": 28.973
+      "lat": 41.0183,
+      "lon": 28.97126,
+      "verified": {
+        "source": "overture",
+        "id": "d06d62fb-a5d7-439b-bc64-c91ad9122be8",
+        "name": "Tarihi Eminönü Balık Ekmek",
+        "distanceM": 205,
+        "score": 0.85,
+        "release": "2026-12-16.0",
+        "authorLat": 41.017,
+        "authorLon": 28.973
+      }
     },
     {
       "id": "pick-ist-ciya",
@@ -338,8 +519,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Çiya Sofrası, Istanbul",
-      "lat": 40.989,
-      "lon": 29.026
+      "lat": 40.9893,
+      "lon": 29.0242,
+      "verified": {
+        "source": "overture",
+        "id": "130ce8ee-307c-4b00-a1e2-933c198c627d",
+        "name": "Çiya Sofrası",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 40.989,
+        "authorLon": 29.026
+      }
     },
     {
       "id": "pick-ist-grand-bazaar",
@@ -355,8 +546,18 @@
         "rain"
       ],
       "mapsQuery": "Kapalıçarşı, Istanbul",
-      "lat": 41.011,
-      "lon": 28.968
+      "lat": 41.00692,
+      "lon": 28.96621,
+      "verified": {
+        "source": "overture",
+        "id": "b565bf27-8270-4315-9956-a1d0cfd7e9b7",
+        "name": "Grand Bazaar Hotel",
+        "distanceM": 478,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.011,
+        "authorLon": 28.968
+      }
     },
     {
       "id": "pick-ist-istiklal",
@@ -372,8 +573,18 @@
         "nightlife"
       ],
       "mapsQuery": "İstiklal Caddesi, Istanbul",
-      "lat": 41.034,
-      "lon": 28.978
+      "lat": 41.03664,
+      "lon": 28.98559,
+      "verified": {
+        "source": "overture",
+        "id": "c4297c7a-06f2-41a6-b9de-253cd9616137",
+        "name": "İstiklal Caddesi",
+        "distanceM": 701,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 41.034,
+        "authorLon": 28.978
+      }
     },
     {
       "id": "pick-ist-bosphorus-ferry",
@@ -391,7 +602,8 @@
       ],
       "mapsQuery": "Boğaz Hattı, Istanbul",
       "lat": 41.017,
-      "lon": 28.976
+      "lon": 28.976,
+      "verified": null
     },
     {
       "id": "pick-ist-cemberlitas-hamam",
@@ -406,8 +618,18 @@
         "rain"
       ],
       "mapsQuery": "Çemberlitaş Hamamı, Istanbul",
-      "lat": 41.008,
-      "lon": 28.972
+      "lat": 41.00853,
+      "lon": 28.97158,
+      "verified": {
+        "source": "overture",
+        "id": "ad7cd038-91f3-4624-8655-34f6e1b315d9",
+        "name": "Cemberlitas Hammam",
+        "distanceM": 69,
+        "score": 0.887,
+        "release": "2026-12-16.0",
+        "authorLat": 41.008,
+        "authorLon": 28.972
+      }
     },
     {
       "id": "pick-ist-asmalimescit",
@@ -422,8 +644,18 @@
         "nightlife"
       ],
       "mapsQuery": "Asmalımescit, Istanbul",
-      "lat": 41.03,
-      "lon": 28.974
+      "lat": 41.0288,
+      "lon": 28.97416,
+      "verified": {
+        "source": "overture",
+        "id": "91526b09-cb22-4d2e-bfac-f99067ef9780",
+        "name": "Asmalımescit / Tünel",
+        "distanceM": 134,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 41.03,
+        "authorLon": 28.974
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Bávaro, Punta Cana",
-      "lat": 18.688,
-      "lon": -68.432
+      "lat": 18.6968,
+      "lon": -68.43019,
+      "verified": {
+        "source": "overture",
+        "id": "feabf4a7-5be5-49d8-b2ff-9179d22e7c85",
+        "name": "Bavaro Beach Bar",
+        "distanceM": 997,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.688,
+        "authorLon": -68.432
+      }
     },
     {
       "id": "pick-puj-los-corales",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Los Corales, Punta Cana",
-      "lat": 18.682,
-      "lon": -68.418
+      "lat": 18.68314,
+      "lon": -68.41389,
+      "verified": {
+        "source": "overture",
+        "id": "afa0b572-db8e-4b02-82d4-4e9520fa5168",
+        "name": "Playa de Los Corales (Bavaro)",
+        "distanceM": 451,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 18.682,
+        "authorLon": -68.418
+      }
     },
     {
       "id": "pick-puj-arena-gorda",
@@ -51,8 +71,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Playa Arena Gorda, Punta Cana",
-      "lat": 18.73,
-      "lon": -68.468
+      "lat": 18.72539,
+      "lon": -68.45863,
+      "verified": {
+        "source": "overture",
+        "id": "e651b158-71f3-4ce5-be7f-1ec9047de985",
+        "name": "Playa de Arena Gorda",
+        "distanceM": 1112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.73,
+        "authorLon": -68.468
+      }
     },
     {
       "id": "pick-puj-juanillo",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Juanillo, Punta Cana",
-      "lat": 18.469,
-      "lon": -68.398
+      "lat": 18.4757,
+      "lon": -68.39694,
+      "verified": {
+        "source": "overture",
+        "id": "99be85ff-a28c-40e3-ba67-32864b8afbce",
+        "name": "Playa Juanillo",
+        "distanceM": 753,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.469,
+        "authorLon": -68.398
+      }
     },
     {
       "id": "pick-puj-macao",
@@ -86,8 +126,18 @@
       "costCad": 0,
       "mapsQuery": "Playa Macao, Punta Cana",
       "dayTrip": true,
-      "lat": 18.763,
-      "lon": -68.549
+      "lat": 18.77508,
+      "lon": -68.53368,
+      "verified": {
+        "source": "overture",
+        "id": "8568097c-fb3c-49bc-8745-e5f1c74e493f",
+        "name": "Playa Macao",
+        "distanceM": 2099,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.763,
+        "authorLon": -68.549
+      }
     },
     {
       "id": "pick-puj-indigenous-eyes",
@@ -105,7 +155,8 @@
       "costCad": 35,
       "mapsQuery": "Reserva Ecológica Ojos Indígenas, Punta Cana",
       "lat": 18.523,
-      "lon": -68.373
+      "lon": -68.373,
+      "verified": null
     },
     {
       "id": "pick-puj-hoyo-azul",
@@ -121,7 +172,8 @@
       ],
       "mapsQuery": "Hoyo Azul, Scape Park, Cap Cana",
       "lat": 18.502,
-      "lon": -68.38
+      "lon": -68.38,
+      "verified": null
     },
     {
       "id": "pick-puj-saona",
@@ -138,8 +190,18 @@
       ],
       "mapsQuery": "Isla Saona, Dominican Republic",
       "dayTrip": true,
-      "lat": 18.16,
-      "lon": -68.7
+      "lat": 18.13065,
+      "lon": -68.732,
+      "verified": {
+        "source": "overture",
+        "id": "ec5bd307-45d3-4bef-b39b-f4c5972e2c4c",
+        "name": "Saona Island",
+        "distanceM": 4700,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.16,
+        "authorLon": -68.7
+      }
     },
     {
       "id": "pick-puj-altos-de-chavon",
@@ -156,7 +218,8 @@
       "mapsQuery": "Altos de Chavón, La Romana",
       "dayTrip": true,
       "lat": 18.42,
-      "lon": -68.96
+      "lon": -68.96,
+      "verified": null
     },
     {
       "id": "pick-puj-basilica-higuey",
@@ -174,8 +237,18 @@
       "costCad": 0,
       "mapsQuery": "Basílica Catedral Nuestra Señora de la Altagracia, Punta Cana",
       "dayTrip": true,
-      "lat": 18.616,
-      "lon": -68.712
+      "lat": 18.61536,
+      "lon": -68.71697,
+      "verified": {
+        "source": "overture",
+        "id": "8fbdccf2-a6dc-41aa-9460-9ac0ead7ec49",
+        "name": "Basílica Nuestra Señora de la Altagracia",
+        "distanceM": 529,
+        "score": 0.886,
+        "release": "2026-12-16.0",
+        "authorLat": 18.616,
+        "authorLon": -68.712
+      }
     },
     {
       "id": "pick-puj-playa-blanca",
@@ -191,7 +264,8 @@
       ],
       "mapsQuery": "Playa Blanca Restaurant, Punta Cana",
       "lat": 18.519,
-      "lon": -68.369
+      "lon": -68.369,
+      "verified": null
     },
     {
       "id": "pick-puj-huracan-cafe",
@@ -206,8 +280,18 @@
         "views"
       ],
       "mapsQuery": "Huracán Café, Punta Cana",
-      "lat": 18.68,
-      "lon": -68.416
+      "lat": 18.68465,
+      "lon": -68.41391,
+      "verified": {
+        "source": "overture",
+        "id": "9ad08f73-0300-47b2-9567-ea0be17e0554",
+        "name": "Huracan Cafe",
+        "distanceM": 562,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.68,
+        "authorLon": -68.416
+      }
     },
     {
       "id": "pick-puj-coco-bongo",
@@ -223,7 +307,8 @@
       ],
       "mapsQuery": "Coco Bongo Punta Cana",
       "lat": 18.68,
-      "lon": -68.41
+      "lon": -68.41,
+      "verified": null
     },
     {
       "id": "pick-puj-palma-real",
@@ -240,7 +325,8 @@
       ],
       "mapsQuery": "Palma Real Shopping Village, Punta Cana",
       "lat": 18.69,
-      "lon": -68.445
+      "lon": -68.445,
+      "verified": null
     },
     {
       "id": "pick-puj-punta-espada",
@@ -256,7 +342,8 @@
       ],
       "mapsQuery": "Punta Espada Golf Club, Punta Cana",
       "lat": 18.453,
-      "lon": -68.375
+      "lon": -68.375,
+      "verified": null
     }
   ],
   "areas": [

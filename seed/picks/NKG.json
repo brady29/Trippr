@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sun Yat-sen Mausoleum, Nanjing",
-      "lat": 32.064,
-      "lon": 118.849
+      "lat": 32.06328,
+      "lon": 118.84832,
+      "verified": {
+        "source": "overture",
+        "id": "65cf5e46-e75a-4132-abb9-a4c542317622",
+        "name": "中山陵",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.064,
+        "authorLon": 118.849
+      }
     },
     {
       "id": "pick-nkg-ming-xiaoling",
@@ -35,8 +45,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Ming Xiaoling Mausoleum, Nanjing",
-      "lat": 32.058,
-      "lon": 118.834
+      "lat": 32.05849,
+      "lon": 118.83464,
+      "verified": {
+        "source": "overture",
+        "id": "c2dacb8e-9f22-4846-9b1f-8d060d247413",
+        "name": "明孝陵",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.058,
+        "authorLon": 118.834
+      }
     },
     {
       "id": "pick-nkg-purple-mountain",
@@ -52,8 +72,18 @@
         "views"
       ],
       "mapsQuery": "Purple Mountain, Nanjing",
-      "lat": 32.072,
-      "lon": 118.84
+      "lat": 32.07237,
+      "lon": 118.83875,
+      "verified": {
+        "source": "overture",
+        "id": "16e97dc4-b7d7-4392-8dfd-a914c398a490",
+        "name": "紫金山頂",
+        "distanceM": 125,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 32.072,
+        "authorLon": 118.84
+      }
     },
     {
       "id": "pick-nkg-massacre-memorial",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nanjing Massacre Memorial Hall, Nanjing",
-      "lat": 32.035,
-      "lon": 118.744
+      "lat": 32.03553,
+      "lon": 118.74351,
+      "verified": {
+        "source": "overture",
+        "id": "c7b23c9a-2403-4496-adcf-5f5edf7176ca",
+        "name": "侵华日军南京大屠杀遇难同胞纪念馆",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.035,
+        "authorLon": 118.744
+      }
     },
     {
       "id": "pick-nkg-nanjing-museum",
@@ -89,8 +129,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nanjing Museum, Nanjing",
-      "lat": 32.041,
-      "lon": 118.825
+      "lat": 32.0426,
+      "lon": 118.82001,
+      "verified": {
+        "source": "overture",
+        "id": "c40b23a8-d44c-4112-bbbf-438e456abb49",
+        "name": "Nanjing Museum",
+        "distanceM": 503,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.041,
+        "authorLon": 118.825
+      }
     },
     {
       "id": "pick-nkg-presidential-palace",
@@ -107,8 +157,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Presidential Palace, Nanjing",
-      "lat": 32.045,
-      "lon": 118.797
+      "lat": 32.04528,
+      "lon": 118.79222,
+      "verified": {
+        "source": "overture",
+        "id": "169b8197-2f34-4753-82bb-a756e63a56c9",
+        "name": "Presidential Palace",
+        "distanceM": 451,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.045,
+        "authorLon": 118.797
+      }
     },
     {
       "id": "pick-nkg-fuzimiao",
@@ -125,8 +185,18 @@
         "families"
       ],
       "mapsQuery": "Confucius Temple (Fuzimiao), Nanjing",
-      "lat": 32.02,
-      "lon": 118.788
+      "lat": 32.02232,
+      "lon": 118.78418,
+      "verified": {
+        "source": "overture",
+        "id": "ea43211e-5bbe-46dd-a15a-69d4bfe537fe",
+        "name": "夫子庙",
+        "distanceM": 443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.02,
+        "authorLon": 118.788
+      }
     },
     {
       "id": "pick-nkg-qinhuai-river-cruise",
@@ -145,7 +215,8 @@
       ],
       "mapsQuery": "Qinhuai River Boat Ride, Nanjing",
       "lat": 32.02,
-      "lon": 118.787
+      "lon": 118.787,
+      "verified": null
     },
     {
       "id": "pick-nkg-laomendong",
@@ -163,7 +234,8 @@
       ],
       "mapsQuery": "Laomendong, Nanjing",
       "lat": 32.013,
-      "lon": 118.79
+      "lon": 118.79,
+      "verified": null
     },
     {
       "id": "pick-nkg-zhonghua-gate",
@@ -180,8 +252,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Zhonghua Gate, Nanjing",
-      "lat": 32.01,
-      "lon": 118.778
+      "lat": 32.01468,
+      "lon": 118.77647,
+      "verified": {
+        "source": "overture",
+        "id": "ff4567f1-2234-49d3-9d1a-6b5df4745df3",
+        "name": "中华门",
+        "distanceM": 540,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.01,
+        "authorLon": 118.778
+      }
     },
     {
       "id": "pick-nkg-bao-en-temple",
@@ -198,7 +280,8 @@
       ],
       "mapsQuery": "Grand Bao'en Temple Ruins, Nanjing",
       "lat": 32.01,
-      "lon": 118.785
+      "lon": 118.785,
+      "verified": null
     },
     {
       "id": "pick-nkg-zhanyuan-garden",
@@ -214,7 +297,8 @@
       "costCad": 6,
       "mapsQuery": "Zhanyuan Garden, Nanjing",
       "lat": 32.017,
-      "lon": 118.786
+      "lon": 118.786,
+      "verified": null
     },
     {
       "id": "pick-nkg-ganxi-mansion",
@@ -232,7 +316,8 @@
       "costCad": 4,
       "mapsQuery": "Ganxi Mansion, Nanjing",
       "lat": 32.033,
-      "lon": 118.783
+      "lon": 118.783,
+      "verified": null
     },
     {
       "id": "pick-nkg-xuanwu-lake",
@@ -250,8 +335,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Xuanwu Lake Park, Nanjing",
-      "lat": 32.073,
-      "lon": 118.795
+      "lat": 32.07302,
+      "lon": 118.7982,
+      "verified": {
+        "source": "overture",
+        "id": "f1213678-c876-4a66-a578-63ba743d8047",
+        "name": "Xuanwu Lake",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.073,
+        "authorLon": 118.795
+      }
     },
     {
       "id": "pick-nkg-jiming-temple",
@@ -268,8 +363,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Jiming Temple, Nanjing",
-      "lat": 32.064,
-      "lon": 118.792
+      "lat": 32.06344,
+      "lon": 118.79108,
+      "verified": {
+        "source": "overture",
+        "id": "b0d346ab-7bf7-457b-992a-ab1e8e8214a9",
+        "name": "鸡鸣寺",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.064,
+        "authorLon": 118.792
+      }
     },
     {
       "id": "pick-nkg-yihe-road",
@@ -285,7 +390,8 @@
       "costCad": 0,
       "mapsQuery": "Yihe Road Mansions, Nanjing",
       "lat": 32.064,
-      "lon": 118.763
+      "lon": 118.763,
+      "verified": null
     },
     {
       "id": "pick-nkg-yangtze-river-bridge",
@@ -302,8 +408,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nanjing Yangtze River Bridge, Nanjing",
-      "lat": 32.106,
-      "lon": 118.746
+      "lat": 32.11528,
+      "lon": 118.73888,
+      "verified": {
+        "source": "overture",
+        "id": "6ecc8885-249d-42f0-acba-534bd8644d91",
+        "name": "Nanjing Yangtze River Bridge",
+        "distanceM": 1230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.106,
+        "authorLon": 118.746
+      }
     },
     {
       "id": "pick-nkg-niushou-mountain",
@@ -319,8 +435,18 @@
         "views"
       ],
       "mapsQuery": "Niushou Mountain, Nanjing",
-      "lat": 31.92,
-      "lon": 118.745
+      "lat": 31.91011,
+      "lon": 118.7542,
+      "verified": {
+        "source": "overture",
+        "id": "2bd2f5a2-5f98-4a65-89d1-47c01132e6cd",
+        "name": "Niushou Mountain Park",
+        "distanceM": 1401,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.92,
+        "authorLon": 118.745
+      }
     },
     {
       "id": "pick-nkg-qixia-mountain",
@@ -336,8 +462,18 @@
         "views"
       ],
       "mapsQuery": "Qixia Mountain, Nanjing",
-      "lat": 32.155,
-      "lon": 118.958
+      "lat": 32.16027,
+      "lon": 118.96472,
+      "verified": {
+        "source": "overture",
+        "id": "6b2ba6d9-a8da-4bef-ae39-2fcd6f5c9a0b",
+        "name": "Qixia Mountain",
+        "distanceM": 863,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.155,
+        "authorLon": 118.958
+      }
     },
     {
       "id": "pick-nkg-shiziqiao",
@@ -354,7 +490,8 @@
       ],
       "mapsQuery": "Shiziqiao Food Street, Nanjing",
       "lat": 32.068,
-      "lon": 118.778
+      "lon": 118.778,
+      "verified": null
     },
     {
       "id": "pick-nkg-1912-district",
@@ -370,8 +507,18 @@
         "nightlife"
       ],
       "mapsQuery": "1912 Bar District, Nanjing",
-      "lat": 32.046,
-      "lon": 118.798
+      "lat": 32.0472,
+      "lon": 118.79056,
+      "verified": {
+        "source": "overture",
+        "id": "0cf9c7e4-66a4-4c5f-8ee6-3f269ddfcb7b",
+        "name": "1912",
+        "distanceM": 714,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 32.046,
+        "authorLon": 118.798
+      }
     },
     {
       "id": "pick-nkg-xinjiekou",
@@ -387,8 +534,18 @@
         "rain"
       ],
       "mapsQuery": "Xinjiekou, Nanjing",
-      "lat": 32.042,
-      "lon": 118.784
+      "lat": 32.041,
+      "lon": 118.78472,
+      "verified": {
+        "source": "overture",
+        "id": "d0f1a9e7-98bf-49ed-aded-3b07d91b5eea",
+        "name": "Xinjiekou Dept Store",
+        "distanceM": 130,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 32.042,
+        "authorLon": 118.784
+      }
     },
     {
       "id": "pick-nkg-slender-west-lake",
@@ -405,8 +562,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Slender West Lake, Nanjing",
-      "lat": 32.413,
-      "lon": 119.418
+      "lat": 32.41302,
+      "lon": 119.41867,
+      "verified": {
+        "source": "overture",
+        "id": "01b0b65a-40f3-4597-b487-c5afb476ef17",
+        "name": "Slender West Lake",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 32.413,
+        "authorLon": 119.418
+      }
     }
   ],
   "areas": [

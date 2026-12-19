@@ -16,8 +16,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Hallgrímskirkja, Reykjavík",
-      "lat": 64.142,
-      "lon": -21.927
+      "lat": 64.14197,
+      "lon": -21.92656,
+      "verified": {
+        "source": "overture",
+        "id": "91a572f1-230f-403d-82fa-b49781f18d54",
+        "name": "Hallgrimskirkja",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.142,
+        "authorLon": -21.927
+      }
     },
     {
       "id": "pick-kef-harpa",
@@ -35,7 +45,8 @@
       "costCad": 0,
       "mapsQuery": "Harpa, Reykjavík",
       "lat": 64.15,
-      "lon": -21.932
+      "lon": -21.932,
+      "verified": null
     },
     {
       "id": "pick-kef-sun-voyager",
@@ -52,8 +63,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sólfarið, Reykjavík",
-      "lat": 64.148,
-      "lon": -21.922
+      "lat": 64.14745,
+      "lon": -21.90555,
+      "verified": {
+        "source": "overture",
+        "id": "739b9a4a-2152-4580-a7fa-758c814a9cc2",
+        "name": "Sólfarið",
+        "distanceM": 800,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.148,
+        "authorLon": -21.922
+      }
     },
     {
       "id": "pick-kef-national-museum",
@@ -70,8 +91,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Þjóðminjasafn Íslands, Reykjavík",
-      "lat": 64.142,
-      "lon": -21.948
+      "lat": 64.14166,
+      "lon": -21.94856,
+      "verified": {
+        "source": "overture",
+        "id": "bafbf615-a077-48d5-b11a-d4f80364c962",
+        "name": "National Museum of Iceland",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.142,
+        "authorLon": -21.948
+      }
     },
     {
       "id": "pick-kef-perlan",
@@ -89,8 +120,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "Perlan, Reykjavík",
-      "lat": 64.129,
-      "lon": -21.919
+      "lat": 64.12926,
+      "lon": -21.91888,
+      "verified": {
+        "source": "overture",
+        "id": "26dd92cb-981c-4ca2-b2b7-5a2226924cec",
+        "name": "Perlan",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.129,
+        "authorLon": -21.919
+      }
     },
     {
       "id": "pick-kef-hafnarhus",
@@ -106,8 +147,18 @@
         "rain"
       ],
       "mapsQuery": "Hafnarhús, Reykjavík",
-      "lat": 64.149,
-      "lon": -21.94
+      "lat": 64.1487,
+      "lon": -21.93986,
+      "verified": {
+        "source": "overture",
+        "id": "bf17dcf4-dbbf-465b-8301-3e14f68c700f",
+        "name": "Hafnarhúsið",
+        "distanceM": 34,
+        "score": 0.879,
+        "release": "2026-12-16.0",
+        "authorLat": 64.149,
+        "authorLon": -21.94
+      }
     },
     {
       "id": "pick-kef-old-harbour",
@@ -124,8 +175,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gamla höfnin, Reykjavík",
-      "lat": 64.152,
-      "lon": -21.943
+      "lat": 64.15117,
+      "lon": -21.94438,
+      "verified": {
+        "source": "overture",
+        "id": "5cca1e12-f887-4524-a982-7653da88563f",
+        "name": "Old Harbour House",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.152,
+        "authorLon": -21.943
+      }
     },
     {
       "id": "pick-kef-tjornin",
@@ -141,8 +202,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tjörnin, Reykjavík",
-      "lat": 64.144,
-      "lon": -21.941
+      "lat": 64.14532,
+      "lon": -21.93988,
+      "verified": {
+        "source": "overture",
+        "id": "db17c940-6072-42b2-beee-53558e04821c",
+        "name": "Tjörnin",
+        "distanceM": 156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.144,
+        "authorLon": -21.941
+      }
     },
     {
       "id": "pick-kef-grotta",
@@ -159,8 +230,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Grótta, Reykjavík",
-      "lat": 64.164,
-      "lon": -22.022
+      "lat": 64.16241,
+      "lon": -22.0115,
+      "verified": {
+        "source": "overture",
+        "id": "8e028ec4-98c2-45e1-9ae2-6d73a81d3a4d",
+        "name": "Grótta",
+        "distanceM": 538,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.164,
+        "authorLon": -22.022
+      }
     },
     {
       "id": "pick-kef-videy",
@@ -176,7 +257,8 @@
       ],
       "mapsQuery": "Viðey, Reykjavík",
       "lat": 64.164,
-      "lon": -21.854
+      "lon": -21.854,
+      "verified": null
     },
     {
       "id": "pick-kef-esja",
@@ -193,8 +275,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Esja, Reykjavík",
-      "lat": 64.209,
-      "lon": -21.709
+      "lat": 64.20922,
+      "lon": -21.71256,
+      "verified": {
+        "source": "overture",
+        "id": "983c62f7-c533-489e-8caf-a6c8e0ce7c66",
+        "name": "Esjan",
+        "distanceM": 174,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 64.209,
+        "authorLon": -21.709
+      }
     },
     {
       "id": "pick-kef-thingvellir",
@@ -210,9 +302,19 @@
         "views"
       ],
       "mapsQuery": "Þingvellir, Reykjavík",
-      "lat": 64.256,
-      "lon": -21.13,
-      "dayTrip": true
+      "lat": 64.2634,
+      "lon": -21.11727,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "97a7524c-3091-4134-9a78-acd96d08e376",
+        "name": "Þingvellir",
+        "distanceM": 1027,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.256,
+        "authorLon": -21.13
+      }
     },
     {
       "id": "pick-kef-geysir",
@@ -230,9 +332,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Geysir, Reykjavík",
-      "lat": 64.31,
-      "lon": -20.302,
-      "dayTrip": true
+      "lat": 64.31026,
+      "lon": -20.29909,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b96a7528-7650-4020-8464-4086790999a7",
+        "name": "Hotel Geysir",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.31,
+        "authorLon": -20.302
+      }
     },
     {
       "id": "pick-kef-blue-lagoon",
@@ -248,9 +360,19 @@
         "views"
       ],
       "mapsQuery": "Bláa lónið, Reykjavík",
-      "lat": 63.88,
-      "lon": -22.449,
-      "dayTrip": true
+      "lat": 63.8802,
+      "lon": -22.44888,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a1e1c449-4049-4ab1-9ffa-f023723d79ef",
+        "name": "Blue Lagoon Café",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 63.88,
+        "authorLon": -22.449
+      }
     },
     {
       "id": "pick-kef-sky-lagoon",
@@ -265,8 +387,18 @@
         "views"
       ],
       "mapsQuery": "Sky Lagoon, Reykjavík",
-      "lat": 64.115,
-      "lon": -21.949
+      "lat": 64.11649,
+      "lon": -21.94629,
+      "verified": {
+        "source": "overture",
+        "id": "446255a4-5aec-4e4e-9227-2fc0115c8956",
+        "name": "Sky Lagoon",
+        "distanceM": 211,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.115,
+        "authorLon": -21.949
+      }
     },
     {
       "id": "pick-kef-laugardalslaug",
@@ -282,8 +414,18 @@
       ],
       "costCad": 13,
       "mapsQuery": "Laugardalslaug, Reykjavík",
-      "lat": 64.143,
-      "lon": -21.877
+      "lat": 64.14626,
+      "lon": -21.88002,
+      "verified": {
+        "source": "overture",
+        "id": "61586fd9-afd9-4698-a3d5-457a6aa443d8",
+        "name": "Laugardalslaug",
+        "distanceM": 390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.143,
+        "authorLon": -21.877
+      }
     },
     {
       "id": "pick-kef-baejarins-beztu",
@@ -296,8 +438,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bæjarins Beztu Pylsur, Reykjavík",
-      "lat": 64.148,
-      "lon": -21.937
+      "lat": 64.14825,
+      "lon": -21.93794,
+      "verified": {
+        "source": "overture",
+        "id": "e3ae02ad-98dd-4503-b2f5-c4f5d80d73d4",
+        "name": "Bæjarins Beztu Pylsur",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.148,
+        "authorLon": -21.937
+      }
     },
     {
       "id": "pick-kef-kolaportid",
@@ -313,8 +465,18 @@
         "rain"
       ],
       "mapsQuery": "Kolaportið, Reykjavík",
-      "lat": 64.149,
-      "lon": -21.938
+      "lat": 64.14896,
+      "lon": -21.93789,
+      "verified": {
+        "source": "overture",
+        "id": "5402cbb2-f65d-4aad-a13d-997859388874",
+        "name": "Kolaportið",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.149,
+        "authorLon": -21.938
+      }
     },
     {
       "id": "pick-kef-sandholt",
@@ -329,8 +491,18 @@
         "rain"
       ],
       "mapsQuery": "Sandholt, Reykjavík",
-      "lat": 64.145,
-      "lon": -21.927
+      "lat": 64.14506,
+      "lon": -21.92631,
+      "verified": {
+        "source": "overture",
+        "id": "a24c2a01-7091-4818-af41-bda5c9bb84bb",
+        "name": "Sandholt",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.145,
+        "authorLon": -21.927
+      }
     },
     {
       "id": "pick-kef-laugavegur",
@@ -343,8 +515,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Laugavegur, Reykjavík",
-      "lat": 64.145,
-      "lon": -21.928
+      "lat": 64.14565,
+      "lon": -21.92612,
+      "verified": {
+        "source": "overture",
+        "id": "f6de5ba0-c2ac-48f7-94b8-265d96a73886",
+        "name": "Laugavegur 37",
+        "distanceM": 116,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 64.145,
+        "authorLon": -21.928
+      }
     },
     {
       "id": "pick-kef-kaffibarinn",
@@ -359,8 +541,18 @@
         "nightlife"
       ],
       "mapsQuery": "Kaffibarinn, Reykjavík",
-      "lat": 64.145,
-      "lon": -21.93
+      "lat": 64.14593,
+      "lon": -21.93127,
+      "verified": {
+        "source": "overture",
+        "id": "e2f9b986-904b-44a6-82de-e7b53da73ac2",
+        "name": "Kaffibarinn Bar",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 64.145,
+        "authorLon": -21.93
+      }
     }
   ],
   "areas": [

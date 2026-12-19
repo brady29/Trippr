@@ -17,7 +17,17 @@
       "costCad": 0,
       "mapsQuery": "Federation Square, Melbourne",
       "lat": -37.818,
-      "lon": 144.969
+      "lon": 144.96886,
+      "verified": {
+        "source": "overture",
+        "id": "81277e35-43bd-49ed-a7b4-419e7278020f",
+        "name": "Federation Square",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.818,
+        "authorLon": 144.969
+      }
     },
     {
       "id": "pick-mel-ngv-international",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "NGV International, Melbourne",
-      "lat": -37.823,
-      "lon": 144.969
+      "lat": -37.82265,
+      "lon": 144.96896,
+      "verified": {
+        "source": "overture",
+        "id": "aba82521-b9a4-42c6-882f-90a24afb5644",
+        "name": "NGV International",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.823,
+        "authorLon": 144.969
+      }
     },
     {
       "id": "pick-mel-hosier-lane",
@@ -49,8 +69,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hosier Lane, Melbourne",
-      "lat": -37.816,
-      "lon": 144.969
+      "lat": -37.81641,
+      "lon": 144.96909,
+      "verified": {
+        "source": "overture",
+        "id": "a5eea2dc-8090-4c4d-a41c-4654f56cc326",
+        "name": "Hosier Lane",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.816,
+        "authorLon": 144.969
+      }
     },
     {
       "id": "pick-mel-state-library",
@@ -66,8 +96,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "State Library Victoria, Melbourne",
-      "lat": -37.81,
-      "lon": 144.965
+      "lat": -37.80977,
+      "lon": 144.96529,
+      "verified": {
+        "source": "overture",
+        "id": "e15f6e04-4802-4ae0-8ed6-fc20927e87eb",
+        "name": "State Library of Victoria",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.81,
+        "authorLon": 144.965
+      }
     },
     {
       "id": "pick-mel-melbourne-museum",
@@ -84,8 +124,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Melbourne Museum, Melbourne",
-      "lat": -37.803,
-      "lon": 144.972
+      "lat": -37.80328,
+      "lon": 144.97171,
+      "verified": {
+        "source": "overture",
+        "id": "e9c05949-d366-4bce-b0e3-fd0083f31241",
+        "name": "Melbourne Museum",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.803,
+        "authorLon": 144.972
+      }
     },
     {
       "id": "pick-mel-royal-exhibition-building",
@@ -99,8 +149,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Royal Exhibition Building, Melbourne",
-      "lat": -37.805,
-      "lon": 144.972
+      "lat": -37.80476,
+      "lon": 144.97162,
+      "verified": {
+        "source": "overture",
+        "id": "770cc185-df32-4a86-9fad-a35bc4cda515",
+        "name": "Royal Exhibition Building",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.805,
+        "authorLon": 144.972
+      }
     },
     {
       "id": "pick-mel-old-melbourne-gaol",
@@ -116,8 +176,18 @@
       ],
       "costCad": 33,
       "mapsQuery": "Old Melbourne Gaol, Melbourne",
-      "lat": -37.808,
-      "lon": 144.965
+      "lat": -37.80783,
+      "lon": 144.96539,
+      "verified": {
+        "source": "overture",
+        "id": "6ed8bb40-5c0a-4f92-946c-8e48db7b0d88",
+        "name": "Old Melbourne Gaol",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.808,
+        "authorLon": 144.965
+      }
     },
     {
       "id": "pick-mel-shrine-of-remembrance",
@@ -133,8 +203,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shrine of Remembrance, Melbourne",
-      "lat": -37.831,
-      "lon": 144.973
+      "lat": -37.83056,
+      "lon": 144.97337,
+      "verified": {
+        "source": "overture",
+        "id": "bb8f20cb-971f-43e4-b60e-84da59b45d1b",
+        "name": "Shrine of Remembrance",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.831,
+        "authorLon": 144.973
+      }
     },
     {
       "id": "pick-mel-royal-botanic-gardens",
@@ -151,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Botanic Gardens Victoria, Melbourne",
-      "lat": -37.83,
-      "lon": 144.98
+      "lat": -37.83031,
+      "lon": 144.97987,
+      "verified": {
+        "source": "overture",
+        "id": "7958c839-e2cf-4e2d-88b7-efb14551e6a3",
+        "name": "Royal Botanic Gardens Victoria",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.83,
+        "authorLon": 144.98
+      }
     },
     {
       "id": "pick-mel-eureka-skydeck",
@@ -170,7 +260,8 @@
       "costCad": 32,
       "mapsQuery": "Melbourne Skydeck, Melbourne",
       "lat": -37.821,
-      "lon": 144.964
+      "lon": 144.964,
+      "verified": null
     },
     {
       "id": "pick-mel-st-kilda-beach",
@@ -187,8 +278,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "St Kilda Beach, Melbourne",
-      "lat": -37.866,
-      "lon": 144.974
+      "lat": -37.86788,
+      "lon": 144.974,
+      "verified": {
+        "source": "overture",
+        "id": "7d9e1b59-998d-4e2b-a770-fd27a54bcf12",
+        "name": "St Kilda Beach",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.866,
+        "authorLon": 144.974
+      }
     },
     {
       "id": "pick-mel-luna-park",
@@ -203,8 +304,18 @@
         "families"
       ],
       "mapsQuery": "Luna Park Melbourne, Melbourne",
-      "lat": -37.868,
-      "lon": 144.977
+      "lat": -37.86766,
+      "lon": 144.97675,
+      "verified": {
+        "source": "overture",
+        "id": "20c08b00-5967-4ae3-a660-c0e64f666917",
+        "name": "Luna Park Melbourne",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.868,
+        "authorLon": 144.977
+      }
     },
     {
       "id": "pick-mel-mcg",
@@ -221,8 +332,18 @@
       ],
       "costCad": 32,
       "mapsQuery": "Melbourne Cricket Ground, Melbourne",
-      "lat": -37.82,
-      "lon": 144.983
+      "lat": -37.82108,
+      "lon": 144.98358,
+      "verified": {
+        "source": "overture",
+        "id": "55f7eb67-9816-41a6-bea2-c58db8e9ffb2",
+        "name": "Bank of Melbourne ATM Melbourne Cricket Ground 1 O/S",
+        "distanceM": 131,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": -37.82,
+        "authorLon": 144.983
+      }
     },
     {
       "id": "pick-mel-arts-centre",
@@ -238,8 +359,18 @@
         "nightlife"
       ],
       "mapsQuery": "Arts Centre Melbourne, Melbourne",
-      "lat": -37.821,
-      "lon": 144.968
+      "lat": -37.82131,
+      "lon": 144.96875,
+      "verified": {
+        "source": "overture",
+        "id": "5400ac8d-61a2-4d1d-b9df-19a28ec4d1d7",
+        "name": "Arts Centre Melbourne",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.821,
+        "authorLon": 144.968
+      }
     },
     {
       "id": "pick-mel-queen-victoria-market",
@@ -255,8 +386,18 @@
         "families"
       ],
       "mapsQuery": "Queen Victoria Market, Melbourne",
-      "lat": -37.807,
-      "lon": 144.957
+      "lat": -37.80733,
+      "lon": 144.95775,
+      "verified": {
+        "source": "overture",
+        "id": "27c582e6-1a8b-4108-8f15-ae2e179b5f49",
+        "name": "Queen Victoria Market",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.807,
+        "authorLon": 144.957
+      }
     },
     {
       "id": "pick-mel-south-melbourne-market",
@@ -272,8 +413,18 @@
         "families"
       ],
       "mapsQuery": "South Melbourne Market, Melbourne",
-      "lat": -37.832,
-      "lon": 144.956
+      "lat": -37.83204,
+      "lon": 144.95596,
+      "verified": {
+        "source": "overture",
+        "id": "ea70e761-18b1-4527-8dc8-f4a616207cb6",
+        "name": "South Melbourne Market",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.832,
+        "authorLon": 144.956
+      }
     },
     {
       "id": "pick-mel-degraves-street",
@@ -287,7 +438,8 @@
       "goodFor": [],
       "mapsQuery": "Degraves Street, Melbourne",
       "lat": -37.817,
-      "lon": 144.965
+      "lon": 144.965,
+      "verified": null
     },
     {
       "id": "pick-mel-pellegrinis",
@@ -302,8 +454,18 @@
         "rain"
       ],
       "mapsQuery": "Pellegrini's Espresso Bar, Melbourne",
-      "lat": -37.811,
-      "lon": 144.971
+      "lat": -37.8118,
+      "lon": 144.97122,
+      "verified": {
+        "source": "overture",
+        "id": "bc998212-d2c9-4527-887a-d1113a3aa420",
+        "name": "Pellegrini's Espresso Bar",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.811,
+        "authorLon": 144.971
+      }
     },
     {
       "id": "pick-mel-lygon-street",
@@ -318,8 +480,18 @@
         "families"
       ],
       "mapsQuery": "Lygon Street, Melbourne",
-      "lat": -37.799,
-      "lon": 144.967
+      "lat": -37.80133,
+      "lon": 144.96684,
+      "verified": {
+        "source": "overture",
+        "id": "d63b1de8-496a-46c5-9cd4-9242b2101dc4",
+        "name": "Lygon Street",
+        "distanceM": 260,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.799,
+        "authorLon": 144.967
+      }
     },
     {
       "id": "pick-mel-chinatown",
@@ -334,8 +506,18 @@
         "nightlife"
       ],
       "mapsQuery": "Chinatown Little Bourke Street, Melbourne",
-      "lat": -37.811,
-      "lon": 144.968
+      "lat": -37.81158,
+      "lon": 144.96941,
+      "verified": {
+        "source": "overture",
+        "id": "a4fd89a1-4eea-4c8e-812e-738593fe1753",
+        "name": "Little Bourke Street",
+        "distanceM": 139,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -37.811,
+        "authorLon": 144.968
+      }
     },
     {
       "id": "pick-mel-brunswick-street",
@@ -351,7 +533,8 @@
       ],
       "mapsQuery": "Brunswick Street Fitzroy, Melbourne",
       "lat": -37.799,
-      "lon": 144.978
+      "lon": 144.978,
+      "verified": null
     },
     {
       "id": "pick-mel-puffing-billy",
@@ -369,7 +552,8 @@
       "mapsQuery": "Puffing Billy Railway, Melbourne",
       "lat": -37.909,
       "lon": 145.357,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-mel-phillip-island-penguins",
@@ -386,7 +570,8 @@
       "mapsQuery": "Penguin Parade Phillip Island, Melbourne",
       "lat": -38.51,
       "lon": 145.149,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-mel-peninsula-hot-springs",
@@ -403,7 +588,8 @@
       "mapsQuery": "Peninsula Hot Springs, Melbourne",
       "lat": -38.367,
       "lon": 144.876,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-mel-twelve-apostles",
@@ -419,9 +605,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Twelve Apostles, Melbourne",
-      "lat": -38.665,
-      "lon": 143.105,
-      "dayTrip": true
+      "lat": -38.6621,
+      "lon": 143.10509,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f2375e25-b220-4011-9bcc-52e8be52131b",
+        "name": "Twelve Apostles",
+        "distanceM": 323,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -38.665,
+        "authorLon": 143.105
+      }
     }
   ],
   "areas": [

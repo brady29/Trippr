@@ -17,8 +17,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Butchart Gardens, Victoria",
-      "lat": 48.563,
-      "lon": -123.47
+      "lat": 48.56357,
+      "lon": -123.47064,
+      "verified": {
+        "source": "overture",
+        "id": "cc5d733e-373b-4310-bdc1-7af5c3cc18d6",
+        "name": "The Butchart Gardens",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.563,
+        "authorLon": -123.47
+      }
     },
     {
       "id": "pick-yyj-royal-bc-museum",
@@ -35,8 +45,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Royal BC Museum, Victoria",
-      "lat": 48.42,
-      "lon": -123.367
+      "lat": 48.42001,
+      "lon": -123.36747,
+      "verified": {
+        "source": "overture",
+        "id": "de90d2bd-0d3f-4433-b97c-0c91b0a61d9f",
+        "name": "Royal BC Museum",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.42,
+        "authorLon": -123.367
+      }
     },
     {
       "id": "pick-yyj-bc-parliament-buildings",
@@ -54,7 +74,8 @@
       "costCad": 0,
       "mapsQuery": "BC Parliament Buildings, Victoria",
       "lat": 48.42,
-      "lon": -123.37
+      "lon": -123.37,
+      "verified": null
     },
     {
       "id": "pick-yyj-fairmont-empress",
@@ -69,8 +90,18 @@
         "rain"
       ],
       "mapsQuery": "Fairmont Empress, Victoria",
-      "lat": 48.422,
-      "lon": -123.368
+      "lat": 48.42171,
+      "lon": -123.36784,
+      "verified": {
+        "source": "overture",
+        "id": "1ea1be1f-622c-4974-9254-91e59a90c771",
+        "name": "Fairmont Empress",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.368
+      }
     },
     {
       "id": "pick-yyj-inner-harbour",
@@ -87,8 +118,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Inner Harbour Causeway, Victoria",
-      "lat": 48.422,
-      "lon": -123.37
+      "lat": 48.42098,
+      "lon": -123.37307,
+      "verified": {
+        "source": "overture",
+        "id": "83bd0c11-bb61-4fba-8755-048fb590bb10",
+        "name": "Inner Harbour",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.37
+      }
     },
     {
       "id": "pick-yyj-fishermans-wharf",
@@ -104,7 +145,17 @@
       ],
       "mapsQuery": "Fisherman's Wharf, Victoria",
       "lat": 48.422,
-      "lon": -123.383
+      "lon": -123.3829,
+      "verified": {
+        "source": "overture",
+        "id": "09d832b0-05a7-423f-a316-229ac50b5765",
+        "name": "Fisherman's Wharf Park",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.383
+      }
     },
     {
       "id": "pick-yyj-red-fish-blue-fish",
@@ -117,8 +168,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Red Fish Blue Fish, Victoria",
-      "lat": 48.425,
-      "lon": -123.371
+      "lat": 48.42444,
+      "lon": -123.37038,
+      "verified": {
+        "source": "overture",
+        "id": "384815be-0b9b-450d-b0a0-27ca224c54c6",
+        "name": "Red Fish Blue Fish",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.425,
+        "authorLon": -123.371
+      }
     },
     {
       "id": "pick-yyj-beacon-hill-park",
@@ -134,8 +195,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Beacon Hill Park, Victoria",
-      "lat": 48.413,
-      "lon": -123.364
+      "lat": 48.41224,
+      "lon": -123.36279,
+      "verified": {
+        "source": "overture",
+        "id": "a14a13d8-f65a-4e77-9f9a-dab447afd747",
+        "name": "Beacon Hill Park",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.413,
+        "authorLon": -123.364
+      }
     },
     {
       "id": "pick-yyj-dallas-road",
@@ -152,7 +223,8 @@
       "costCad": 0,
       "mapsQuery": "Mile 0 Marker, Dallas Road, Victoria",
       "lat": 48.407,
-      "lon": -123.367
+      "lon": -123.367,
+      "verified": null
     },
     {
       "id": "pick-yyj-craigdarroch-castle",
@@ -168,8 +240,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Craigdarroch Castle, Victoria",
-      "lat": 48.422,
-      "lon": -123.344
+      "lat": 48.4226,
+      "lon": -123.34371,
+      "verified": {
+        "source": "overture",
+        "id": "8931aeae-7274-4273-a056-112a87911406",
+        "name": "Craigdarroch Castle",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.344
+      }
     },
     {
       "id": "pick-yyj-fan-tan-alley",
@@ -184,7 +266,8 @@
       "costCad": 0,
       "mapsQuery": "Fan Tan Alley, Victoria",
       "lat": 48.429,
-      "lon": -123.368
+      "lon": -123.368,
+      "verified": null
     },
     {
       "id": "pick-yyj-market-square",
@@ -197,8 +280,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Market Square, Victoria",
-      "lat": 48.428,
-      "lon": -123.369
+      "lat": 48.42793,
+      "lon": -123.36884,
+      "verified": {
+        "source": "overture",
+        "id": "735e394f-3b5f-4625-ac76-b5f54acf2a3a",
+        "name": "Market Square",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.428,
+        "authorLon": -123.369
+      }
     },
     {
       "id": "pick-yyj-munros-books",
@@ -213,8 +306,18 @@
         "rain"
       ],
       "mapsQuery": "Munro's Books, Victoria",
-      "lat": 48.426,
-      "lon": -123.367
+      "lat": 48.42525,
+      "lon": -123.36789,
+      "verified": {
+        "source": "overture",
+        "id": "a233ae04-90ff-44f4-8815-80d0f9bf2543",
+        "name": "Munro's Books",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.426,
+        "authorLon": -123.367
+      }
     },
     {
       "id": "pick-yyj-victoria-public-market",
@@ -229,8 +332,18 @@
         "rain"
       ],
       "mapsQuery": "Victoria Public Market, Victoria",
-      "lat": 48.43,
-      "lon": -123.366
+      "lat": 48.42979,
+      "lon": -123.36393,
+      "verified": {
+        "source": "overture",
+        "id": "da7eca94-546c-4d34-9cae-3f7ecec10a14",
+        "name": "Victoria Public Market",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.43,
+        "authorLon": -123.366
+      }
     },
     {
       "id": "pick-yyj-spinnakers",
@@ -246,8 +359,18 @@
         "views"
       ],
       "mapsQuery": "Spinnakers Gastro Brewpub, Victoria",
-      "lat": 48.429,
-      "lon": -123.386
+      "lat": 48.42906,
+      "lon": -123.38505,
+      "verified": {
+        "source": "overture",
+        "id": "563a664c-f426-462e-9b52-749c5ec0bf28",
+        "name": "Spinnakers Gastro Brewpub and Guest Houses",
+        "distanceM": 71,
+        "score": 0.807,
+        "release": "2026-12-16.0",
+        "authorLat": 48.429,
+        "authorLon": -123.386
+      }
     },
     {
       "id": "pick-yyj-abkhazi-garden",
@@ -262,7 +385,8 @@
       "costCad": 15,
       "mapsQuery": "Abkhazi Garden, Victoria",
       "lat": 48.417,
-      "lon": -123.322
+      "lon": -123.322,
+      "verified": null
     },
     {
       "id": "pick-yyj-mount-douglas",
@@ -278,8 +402,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Douglas Park, Victoria",
-      "lat": 48.492,
-      "lon": -123.345
+      "lat": 48.49313,
+      "lon": -123.34687,
+      "verified": {
+        "source": "overture",
+        "id": "ca33127e-027b-4550-a969-b3339b46cabc",
+        "name": "Mount Douglas",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.492,
+        "authorLon": -123.345
+      }
     },
     {
       "id": "pick-yyj-hatley-castle",
@@ -294,8 +428,18 @@
         "families"
       ],
       "mapsQuery": "Hatley Castle, Victoria",
-      "lat": 48.434,
-      "lon": -123.473
+      "lat": 48.43444,
+      "lon": -123.4727,
+      "verified": {
+        "source": "overture",
+        "id": "9da9aa22-f1ad-4c9d-8f98-c5120f6ecc9d",
+        "name": "Hatley Castle",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.434,
+        "authorLon": -123.473
+      }
     },
     {
       "id": "pick-yyj-fort-rodd-hill",
@@ -313,7 +457,8 @@
       "costCad": 9,
       "mapsQuery": "Fort Rodd Hill and Fisgard Lighthouse, Victoria",
       "lat": 48.432,
-      "lon": -123.452
+      "lon": -123.452,
+      "verified": null
     },
     {
       "id": "pick-yyj-harbour-ferry",
@@ -329,8 +474,18 @@
         "views"
       ],
       "mapsQuery": "Victoria Harbour Ferry, Victoria",
-      "lat": 48.422,
-      "lon": -123.37
+      "lat": 48.4238,
+      "lon": -123.3711,
+      "verified": {
+        "source": "overture",
+        "id": "6db8c9c1-a0ff-484b-8e38-cdd3e1021978",
+        "name": "Victoria Harbour Ferry",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.422,
+        "authorLon": -123.37
+      }
     },
     {
       "id": "pick-yyj-east-sooke-park",
@@ -347,8 +502,18 @@
       "costCad": 0,
       "mapsQuery": "East Sooke Park, Victoria",
       "dayTrip": true,
-      "lat": 48.35,
-      "lon": -123.71
+      "lat": 48.38329,
+      "lon": -123.733,
+      "verified": {
+        "source": "overture",
+        "id": "832cc66f-b0e1-48d9-a3aa-1ff255310977",
+        "name": "East Sooke Park",
+        "distanceM": 4073,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.35,
+        "authorLon": -123.71
+      }
     }
   ],
   "areas": [

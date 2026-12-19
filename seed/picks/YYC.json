@@ -17,8 +17,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Calgary Tower, Calgary",
-      "lat": 51.044,
-      "lon": -114.063
+      "lat": 51.04435,
+      "lon": -114.06312,
+      "verified": {
+        "source": "overture",
+        "id": "da436189-6ef6-4edb-8b35-cd3fe3f430da",
+        "name": "Calgary Tower",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.044,
+        "authorLon": -114.063
+      }
     },
     {
       "id": "pick-yyc-studio-bell",
@@ -35,8 +45,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Studio Bell, National Music Centre, Calgary",
-      "lat": 51.045,
-      "lon": -114.052
+      "lat": 51.04454,
+      "lon": -114.0528,
+      "verified": {
+        "source": "overture",
+        "id": "e56145fe-aa67-4a1c-90d5-9c19552dc087",
+        "name": "Studio Bell",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.045,
+        "authorLon": -114.052
+      }
     },
     {
       "id": "pick-yyc-central-library",
@@ -54,7 +74,8 @@
       "costCad": 0,
       "mapsQuery": "Calgary Central Library, Calgary",
       "lat": 51.045,
-      "lon": -114.056
+      "lon": -114.056,
+      "verified": null
     },
     {
       "id": "pick-yyc-heritage-park",
@@ -71,7 +92,8 @@
       "costCad": 35,
       "mapsQuery": "Heritage Park Historical Village, Calgary",
       "lat": 50.983,
-      "lon": -114.106
+      "lon": -114.106,
+      "verified": null
     },
     {
       "id": "pick-yyc-calgary-zoo",
@@ -87,8 +109,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Calgary Zoo, Calgary",
-      "lat": 51.046,
-      "lon": -114.023
+      "lat": 51.05169,
+      "lon": -114.02278,
+      "verified": {
+        "source": "overture",
+        "id": "f1a7cb5a-440d-4bc6-8431-8125680b5ce8",
+        "name": "The Calgary Zoo",
+        "distanceM": 633,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.046,
+        "authorLon": -114.023
+      }
     },
     {
       "id": "pick-yyc-princes-island-park",
@@ -104,8 +136,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Prince's Island Park, Calgary",
-      "lat": 51.054,
-      "lon": -114.07
+      "lat": 51.05488,
+      "lon": -114.06993,
+      "verified": {
+        "source": "overture",
+        "id": "0e24b049-6e0b-47c4-bd14-91902863c2e6",
+        "name": "Prince's Island Park",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.054,
+        "authorLon": -114.07
+      }
     },
     {
       "id": "pick-yyc-peace-bridge",
@@ -121,8 +163,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Peace Bridge, Calgary",
-      "lat": 51.054,
-      "lon": -114.08
+      "lat": 51.05396,
+      "lon": -114.07896,
+      "verified": {
+        "source": "overture",
+        "id": "3c181689-be04-401b-a447-79e9255d2420",
+        "name": "Peace Bridge",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.054,
+        "authorLon": -114.08
+      }
     },
     {
       "id": "pick-yyc-stephen-avenue",
@@ -135,8 +187,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Stephen Avenue Walk, 8 Avenue SW, Calgary",
-      "lat": 51.046,
-      "lon": -114.066
+      "lat": 51.0459,
+      "lon": -114.07021,
+      "verified": {
+        "source": "overture",
+        "id": "8be393de-f0d1-486d-8376-d802fc997cc7",
+        "name": "Stephen Avenue Walk",
+        "distanceM": 295,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.046,
+        "authorLon": -114.066
+      }
     },
     {
       "id": "pick-yyc-kensington-village",
@@ -149,8 +211,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kensington Road NW and 10 Street NW, Calgary",
-      "lat": 51.053,
-      "lon": -114.088
+      "lat": 51.05281,
+      "lon": -114.08747,
+      "verified": {
+        "source": "overture",
+        "id": "f5b287c6-b862-4d7e-8bd1-ed8b470e1c68",
+        "name": "Kensington Pub",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": -114.088
+      }
     },
     {
       "id": "pick-yyc-seventeenth-avenue",
@@ -165,8 +237,18 @@
         "nightlife"
       ],
       "mapsQuery": "17 Avenue SW and 8 Street SW, Calgary",
-      "lat": 51.038,
-      "lon": -114.08
+      "lat": 51.03782,
+      "lon": -114.08144,
+      "verified": {
+        "source": "overture",
+        "id": "f5b5c729-dc33-4db4-94bb-3ae2b4469b5c",
+        "name": "17th Avenue",
+        "distanceM": 102,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 51.038,
+        "authorLon": -114.08
+      }
     },
     {
       "id": "pick-yyc-inglewood",
@@ -179,8 +261,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "9 Avenue SE, Inglewood, Calgary",
-      "lat": 51.038,
-      "lon": -114.03
+      "lat": 51.04194,
+      "lon": -114.03298,
+      "verified": {
+        "source": "overture",
+        "id": "9ee8098e-c358-4e2f-a6e5-832aefb6e096",
+        "name": "Inglewood House",
+        "distanceM": 485,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.038,
+        "authorLon": -114.03
+      }
     },
     {
       "id": "pick-yyc-calgary-farmers-market",
@@ -196,8 +288,18 @@
         "families"
       ],
       "mapsQuery": "Calgary Farmers' Market, Calgary",
-      "lat": 50.986,
-      "lon": -114.048
+      "lat": 50.98531,
+      "lon": -114.05157,
+      "verified": {
+        "source": "overture",
+        "id": "969329e2-c1fe-4520-9767-d11b8d1c511c",
+        "name": "Calgary Farmers Market",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.986,
+        "authorLon": -114.048
+      }
     },
     {
       "id": "pick-yyc-fish-creek-park",
@@ -213,8 +315,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fish Creek Provincial Park, Calgary",
-      "lat": 50.918,
-      "lon": -114.03
+      "lat": 50.91029,
+      "lon": -114.02155,
+      "verified": {
+        "source": "overture",
+        "id": "c8fc9916-f15f-4d6f-bfb0-f5b0b342da98",
+        "name": "Fish Creek Provincial Park",
+        "distanceM": 1042,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.918,
+        "authorLon": -114.03
+      }
     },
     {
       "id": "pick-yyc-nose-hill-park",
@@ -230,8 +342,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nose Hill Park, Calgary",
-      "lat": 51.115,
-      "lon": -114.11
+      "lat": 51.11143,
+      "lon": -114.1113,
+      "verified": {
+        "source": "overture",
+        "id": "e0cfb220-a211-4d4a-88a0-3b751101a9bb",
+        "name": "Nose Hill Park",
+        "distanceM": 407,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.115,
+        "authorLon": -114.11
+      }
     },
     {
       "id": "pick-yyc-winsport",
@@ -247,7 +369,8 @@
       ],
       "mapsQuery": "Canada Olympic Park, Calgary",
       "lat": 51.083,
-      "lon": -114.215
+      "lon": -114.215,
+      "verified": null
     },
     {
       "id": "pick-yyc-saddledome",
@@ -262,8 +385,18 @@
         "nightlife"
       ],
       "mapsQuery": "Scotiabank Saddledome, Calgary",
-      "lat": 51.037,
-      "lon": -114.052
+      "lat": 51.03743,
+      "lon": -114.05194,
+      "verified": {
+        "source": "overture",
+        "id": "5f729eac-af8b-4595-b2e8-a23a13cca89e",
+        "name": "Scotiabank Saddledome",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.037,
+        "authorLon": -114.052
+      }
     },
     {
       "id": "pick-yyc-stampede-park",
@@ -278,8 +411,18 @@
         "families"
       ],
       "mapsQuery": "Stampede Park, Calgary",
-      "lat": 51.038,
-      "lon": -114.055
+      "lat": 51.03704,
+      "lon": -114.0519,
+      "verified": {
+        "source": "overture",
+        "id": "deb9a61a-2374-4164-bcda-5e91162ecd0e",
+        "name": "Stampede Park",
+        "distanceM": 241,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.038,
+        "authorLon": -114.055
+      }
     },
     {
       "id": "pick-yyc-banff-gondola",
@@ -297,8 +440,18 @@
       "costCad": 80,
       "mapsQuery": "Banff Gondola, Calgary",
       "dayTrip": true,
-      "lat": 51.149,
-      "lon": -115.574
+      "lat": 51.14794,
+      "lon": -115.55563,
+      "verified": {
+        "source": "overture",
+        "id": "0bc2de32-cbe6-441f-a8c5-0483e0b62e0a",
+        "name": "Banff Gondola",
+        "distanceM": 1287,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.149,
+        "authorLon": -115.574
+      }
     },
     {
       "id": "pick-yyc-lake-louise",
@@ -315,8 +468,18 @@
       ],
       "mapsQuery": "Lake Louise, Calgary",
       "dayTrip": true,
-      "lat": 51.417,
-      "lon": -116.216
+      "lat": 51.41813,
+      "lon": -116.21712,
+      "verified": {
+        "source": "overture",
+        "id": "3bdf2403-65a4-430c-a3d9-269e74cdb0f1",
+        "name": "Lake Louise",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.417,
+        "authorLon": -116.216
+      }
     },
     {
       "id": "pick-yyc-royal-tyrrell-museum",
@@ -334,8 +497,18 @@
       "costCad": 24,
       "mapsQuery": "Royal Tyrrell Museum, Calgary",
       "dayTrip": true,
-      "lat": 51.479,
-      "lon": -112.789
+      "lat": 51.47925,
+      "lon": -112.78982,
+      "verified": {
+        "source": "overture",
+        "id": "21e61683-6ad4-4ba2-a12d-3bf0b56e494a",
+        "name": "Royal Tyrrell Museum",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 51.479,
+        "authorLon": -112.789
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "CN Tower, Toronto",
-      "lat": 43.643,
-      "lon": -79.387
+      "lat": 43.64267,
+      "lon": -79.38745,
+      "verified": {
+        "source": "overture",
+        "id": "1e34aeae-34a5-4774-adba-8a11cfd2739d",
+        "name": "CN Tower",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.643,
+        "authorLon": -79.387
+      }
     },
     {
       "id": "pick-yto-royal-ontario-museum",
@@ -35,8 +45,18 @@
       ],
       "costCad": 26,
       "mapsQuery": "Royal Ontario Museum, Toronto",
-      "lat": 43.668,
-      "lon": -79.395
+      "lat": 43.66777,
+      "lon": -79.39433,
+      "verified": {
+        "source": "overture",
+        "id": "ea64d4ac-a53e-47aa-9edb-107f249c11e9",
+        "name": "Royal Ontario Museum",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.668,
+        "authorLon": -79.395
+      }
     },
     {
       "id": "pick-yto-art-gallery-of-ontario",
@@ -52,8 +72,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Art Gallery of Ontario, Toronto",
-      "lat": 43.654,
-      "lon": -79.393
+      "lat": 43.65374,
+      "lon": -79.39262,
+      "verified": {
+        "source": "overture",
+        "id": "33fd9664-26f5-46f3-a17a-0a0e31d0907e",
+        "name": "AGO - Art Gallery of Ontario",
+        "distanceM": 43,
+        "score": 0.919,
+        "release": "2026-12-16.0",
+        "authorLat": 43.654,
+        "authorLon": -79.393
+      }
     },
     {
       "id": "pick-yto-st-lawrence-market",
@@ -69,8 +99,18 @@
         "families"
       ],
       "mapsQuery": "St. Lawrence Market, Toronto",
-      "lat": 43.649,
-      "lon": -79.372
+      "lat": 43.6492,
+      "lon": -79.37153,
+      "verified": {
+        "source": "overture",
+        "id": "2231fbbe-dc49-49ac-a7aa-1def1721740d",
+        "name": "St. Lawrence Market Kitchen",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.649,
+        "authorLon": -79.372
+      }
     },
     {
       "id": "pick-yto-kensington-market",
@@ -83,8 +123,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kensington Market, Toronto",
-      "lat": 43.655,
-      "lon": -79.401
+      "lat": 43.65405,
+      "lon": -79.40038,
+      "verified": {
+        "source": "overture",
+        "id": "6f7d41f4-646e-4d6f-bbd8-d1988cb6aef8",
+        "name": "Kensington Food Market",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.655,
+        "authorLon": -79.401
+      }
     },
     {
       "id": "pick-yto-distillery-district",
@@ -100,8 +150,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Distillery District, Toronto",
-      "lat": 43.65,
-      "lon": -79.359
+      "lat": 43.6503,
+      "lon": -79.35981,
+      "verified": {
+        "source": "overture",
+        "id": "bf302e0f-4e46-4eb0-b950-62a1f9269dcb",
+        "name": "distillery district",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.65,
+        "authorLon": -79.359
+      }
     },
     {
       "id": "pick-yto-toronto-island-park",
@@ -118,8 +178,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Centre Island, Toronto Island Park, Toronto",
-      "lat": 43.621,
-      "lon": -79.378
+      "lat": 43.61681,
+      "lon": -79.37255,
+      "verified": {
+        "source": "overture",
+        "id": "b61d37b4-a4a9-4c2c-80f6-2ff4b19fa6de",
+        "name": "Centre Island Beer Garden",
+        "distanceM": 640,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 43.621,
+        "authorLon": -79.378
+      }
     },
     {
       "id": "pick-yto-high-park",
@@ -135,8 +205,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "High Park, Toronto",
-      "lat": 43.646,
-      "lon": -79.463
+      "lat": 43.65294,
+      "lon": -79.46895,
+      "verified": {
+        "source": "overture",
+        "id": "78186a14-cec4-44de-abd8-d3bb7eed8449",
+        "name": "The High Park",
+        "distanceM": 908,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.646,
+        "authorLon": -79.463
+      }
     },
     {
       "id": "pick-yto-scarborough-bluffs",
@@ -152,8 +232,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bluffer's Park, Toronto",
-      "lat": 43.706,
-      "lon": -79.234
+      "lat": 43.70613,
+      "lon": -79.23609,
+      "verified": {
+        "source": "overture",
+        "id": "874ec08c-6861-46e1-89a2-729e36adf5f7",
+        "name": "Bluffers Park",
+        "distanceM": 169,
+        "score": 0.901,
+        "release": "2026-12-16.0",
+        "authorLat": 43.706,
+        "authorLon": -79.234
+      }
     },
     {
       "id": "pick-yto-casa-loma",
@@ -170,8 +260,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Casa Loma, Toronto",
-      "lat": 43.678,
-      "lon": -79.409
+      "lat": 43.67813,
+      "lon": -79.40947,
+      "verified": {
+        "source": "overture",
+        "id": "662f4393-9087-4bf1-b861-9e5ccfce1ffc",
+        "name": "The Garden at Casa Loma",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.678,
+        "authorLon": -79.409
+      }
     },
     {
       "id": "pick-yto-ripleys-aquarium",
@@ -188,8 +288,18 @@
       ],
       "costCad": 49,
       "mapsQuery": "Ripley's Aquarium of Canada, Toronto",
-      "lat": 43.642,
-      "lon": -79.386
+      "lat": 43.64245,
+      "lon": -79.38616,
+      "verified": {
+        "source": "overture",
+        "id": "027e50e3-f455-45de-bab1-ca29bc5cf589",
+        "name": "Ripley's Aquarium of Canada",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.642,
+        "authorLon": -79.386
+      }
     },
     {
       "id": "pick-yto-hockey-hall-of-fame",
@@ -206,8 +316,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Hockey Hall of Fame, Toronto",
-      "lat": 43.647,
-      "lon": -79.377
+      "lat": 43.64725,
+      "lon": -79.37753,
+      "verified": {
+        "source": "overture",
+        "id": "364070ba-c0ea-42b7-8a53-100af607e1e8",
+        "name": "Hockey Hall of Fame",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.647,
+        "authorLon": -79.377
+      }
     },
     {
       "id": "pick-yto-aga-khan-museum",
@@ -223,8 +343,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Aga Khan Museum, Toronto",
-      "lat": 43.725,
-      "lon": -79.332
+      "lat": 43.72547,
+      "lon": -79.33232,
+      "verified": {
+        "source": "overture",
+        "id": "682a7a35-8468-4b01-86b3-434d4f0eb0ca",
+        "name": "The Aga Khan Park",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.725,
+        "authorLon": -79.332
+      }
     },
     {
       "id": "pick-yto-bata-shoe-museum",
@@ -240,8 +370,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Bata Shoe Museum, Toronto",
-      "lat": 43.667,
-      "lon": -79.4
+      "lat": 43.66734,
+      "lon": -79.40023,
+      "verified": {
+        "source": "overture",
+        "id": "d0f7b962-378c-40d6-87d1-18096d693666",
+        "name": "Bata Shoe Museum",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.667,
+        "authorLon": -79.4
+      }
     },
     {
       "id": "pick-yto-chinatown",
@@ -254,8 +394,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Spadina Avenue and Dundas Street West, Toronto",
-      "lat": 43.653,
-      "lon": -79.398
+      "lat": 43.65238,
+      "lon": -79.39816,
+      "verified": {
+        "source": "overture",
+        "id": "a0862a91-864f-4899-ac96-01546ab79dff",
+        "name": "Bao Restaurant Chinatown",
+        "distanceM": 70,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 43.653,
+        "authorLon": -79.398
+      }
     },
     {
       "id": "pick-yto-greektown-danforth",
@@ -268,8 +418,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Danforth Avenue and Logan Avenue, Toronto",
-      "lat": 43.678,
-      "lon": -79.35
+      "lat": 43.67801,
+      "lon": -79.3504,
+      "verified": {
+        "source": "overture",
+        "id": "da95e08c-dbc3-45fa-93f6-faafd34d002b",
+        "name": "GreekTown on the Danforth",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.678,
+        "authorLon": -79.35
+      }
     },
     {
       "id": "pick-yto-ossington-avenue",
@@ -285,7 +445,8 @@
       ],
       "mapsQuery": "Ossington Avenue, Toronto",
       "lat": 43.649,
-      "lon": -79.42
+      "lon": -79.42,
+      "verified": null
     },
     {
       "id": "pick-yto-queen-street-west",
@@ -298,8 +459,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Queen Street West and Bathurst Street, Toronto",
-      "lat": 43.647,
-      "lon": -79.405
+      "lat": 43.64899,
+      "lon": -79.39614,
+      "verified": {
+        "source": "overture",
+        "id": "59481366-e2e2-41e7-b12c-c712bd8d1fa6",
+        "name": "Queen Street West",
+        "distanceM": 746,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.647,
+        "authorLon": -79.405
+      }
     },
     {
       "id": "pick-yto-evergreen-brick-works",
@@ -316,7 +487,8 @@
       "costCad": 0,
       "mapsQuery": "Evergreen Brick Works, Toronto",
       "lat": 43.685,
-      "lon": -79.365
+      "lon": -79.365,
+      "verified": null
     },
     {
       "id": "pick-yto-allan-gardens",
@@ -334,7 +506,8 @@
       "costCad": 0,
       "mapsQuery": "Allan Gardens Conservatory, Toronto",
       "lat": 43.662,
-      "lon": -79.375
+      "lon": -79.375,
+      "verified": null
     },
     {
       "id": "pick-yto-harbourfront-centre",
@@ -350,8 +523,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Harbourfront Centre, Toronto",
-      "lat": 43.639,
-      "lon": -79.382
+      "lat": 43.63909,
+      "lon": -79.38242,
+      "verified": {
+        "source": "overture",
+        "id": "8cd7d8c3-c792-4ab9-afef-f8d9cbd2ba62",
+        "name": "Harbourfront Centre",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.639,
+        "authorLon": -79.382
+      }
     },
     {
       "id": "pick-yto-nathan-phillips-square",
@@ -367,8 +550,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nathan Phillips Square, Toronto",
-      "lat": 43.652,
-      "lon": -79.384
+      "lat": 43.65273,
+      "lon": -79.38339,
+      "verified": {
+        "source": "overture",
+        "id": "7c2ffd12-5ba0-4e95-aec9-31d996f4ba78",
+        "name": "Nathan Phillips Square",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.652,
+        "authorLon": -79.384
+      }
     },
     {
       "id": "pick-yto-rogers-centre",
@@ -383,8 +576,18 @@
         "families"
       ],
       "mapsQuery": "Rogers Centre, Toronto",
-      "lat": 43.641,
-      "lon": -79.389
+      "lat": 43.64175,
+      "lon": -79.38716,
+      "verified": {
+        "source": "overture",
+        "id": "60461ee7-f8b6-4ae9-822f-90400867d18a",
+        "name": "Rogers Centre",
+        "distanceM": 170,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.641,
+        "authorLon": -79.389
+      }
     },
     {
       "id": "pick-yto-niagara-falls",
@@ -401,8 +604,18 @@
       ],
       "mapsQuery": "Table Rock Centre, Niagara Falls, Ontario",
       "dayTrip": true,
-      "lat": 43.079,
-      "lon": -79.078
+      "lat": 43.08226,
+      "lon": -79.07309,
+      "verified": {
+        "source": "overture",
+        "id": "2ccb5c88-c3e1-48e6-8b9b-5ea6c7e7d3af",
+        "name": "Niagara Falls",
+        "distanceM": 539,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.079,
+        "authorLon": -79.078
+      }
     }
   ],
   "areas": [

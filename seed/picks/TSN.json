@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Italian Style Town, Tianjin",
       "lat": 39.137,
-      "lon": 117.201
+      "lon": 117.201,
+      "verified": null
     },
     {
       "id": "pick-tsn-tianjin-eye",
@@ -36,8 +37,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Tianjin Eye, Tianjin",
-      "lat": 39.153,
-      "lon": 117.18
+      "lat": 39.15296,
+      "lon": 117.17924,
+      "verified": {
+        "source": "overture",
+        "id": "0657d441-c232-47bb-8dc6-a79049221e8c",
+        "name": "Tianjin Eye",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.153,
+        "authorLon": 117.18
+      }
     },
     {
       "id": "pick-tsn-ancient-culture-street",
@@ -54,8 +65,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ancient Culture Street, Tianjin",
-      "lat": 39.143,
-      "lon": 117.185
+      "lat": 39.14463,
+      "lon": 117.19205,
+      "verified": {
+        "source": "overture",
+        "id": "4b9968f0-a70b-4e1f-af07-8733beed7459",
+        "name": "古文化街",
+        "distanceM": 635,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.143,
+        "authorLon": 117.185
+      }
     },
     {
       "id": "pick-tsn-mingliu-teahouse",
@@ -72,8 +93,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mingliu Teahouse, Tianjin",
-      "lat": 39.142,
-      "lon": 117.186
+      "lat": 39.12366,
+      "lon": 117.19558,
+      "verified": {
+        "source": "overture",
+        "id": "5759af89-9739-4019-8aca-d7cf94497564",
+        "name": "名流茶馆",
+        "distanceM": 2200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.142,
+        "authorLon": 117.186
+      }
     },
     {
       "id": "pick-tsn-dabeiyuan",
@@ -88,7 +119,8 @@
       "goodFor": [],
       "mapsQuery": "Dabeiyuan Temple, Tianjin",
       "lat": 39.153,
-      "lon": 117.186
+      "lon": 117.186,
+      "verified": null
     },
     {
       "id": "pick-tsn-wanghailou-church",
@@ -103,8 +135,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wanghailou Church, Tianjin",
-      "lat": 39.148,
-      "lon": 117.19
+      "lat": 39.14648,
+      "lon": 117.1891,
+      "verified": {
+        "source": "overture",
+        "id": "d085d694-21c1-4866-87a6-ae0619591a5f",
+        "name": "望海楼教堂",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.148,
+        "authorLon": 117.19
+      }
     },
     {
       "id": "pick-tsn-drum-tower",
@@ -119,8 +161,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tianjin Drum Tower, Tianjin",
-      "lat": 39.139,
-      "lon": 117.174
+      "lat": 39.14011,
+      "lon": 117.17913,
+      "verified": {
+        "source": "overture",
+        "id": "a135a1b3-5eaf-4f17-b377-d0e4b8ab4600",
+        "name": "Novotel Tianjin Drum Tower",
+        "distanceM": 459,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 39.139,
+        "authorLon": 117.174
+      }
     },
     {
       "id": "pick-tsn-five-great-avenues",
@@ -138,7 +190,8 @@
       "costCad": 0,
       "mapsQuery": "Five Great Avenues, Tianjin",
       "lat": 39.112,
-      "lon": 117.196
+      "lon": 117.196,
+      "verified": null
     },
     {
       "id": "pick-tsn-porcelain-house",
@@ -156,7 +209,8 @@
       "costCad": 10,
       "mapsQuery": "Porcelain House, Tianjin",
       "lat": 39.118,
-      "lon": 117.2
+      "lon": 117.2,
+      "verified": null
     },
     {
       "id": "pick-tsn-xikai-church",
@@ -172,7 +226,8 @@
       "costCad": 0,
       "mapsQuery": "Xikai Church, Tianjin",
       "lat": 39.118,
-      "lon": 117.202
+      "lon": 117.202,
+      "verified": null
     },
     {
       "id": "pick-tsn-binjiang-road",
@@ -189,7 +244,8 @@
       ],
       "mapsQuery": "Binjiang Road, Tianjin",
       "lat": 39.125,
-      "lon": 117.199
+      "lon": 117.199,
+      "verified": null
     },
     {
       "id": "pick-tsn-jiefang-north-road",
@@ -205,7 +261,8 @@
       "costCad": 0,
       "mapsQuery": "Jiefang North Road, Tianjin",
       "lat": 39.127,
-      "lon": 117.207
+      "lon": 117.207,
+      "verified": null
     },
     {
       "id": "pick-tsn-haihe-cruise",
@@ -223,7 +280,8 @@
       ],
       "mapsQuery": "Hai River Cruise, Tianjin",
       "lat": 39.135,
-      "lon": 117.205
+      "lon": 117.205,
+      "verified": null
     },
     {
       "id": "pick-tsn-tianjin-museum",
@@ -241,8 +299,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tianjin Museum, Tianjin",
-      "lat": 39.087,
-      "lon": 117.208
+      "lat": 39.08535,
+      "lon": 117.20898,
+      "verified": {
+        "source": "overture",
+        "id": "b18d0ab0-5ad5-4c10-8dbf-bafb31c2ad94",
+        "name": "天津博物馆",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.087,
+        "authorLon": 117.208
+      }
     },
     {
       "id": "pick-tsn-water-park",
@@ -259,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tianjin Water Park, Tianjin",
-      "lat": 39.088,
-      "lon": 117.165
+      "lat": 39.09129,
+      "lon": 117.16647,
+      "verified": {
+        "source": "overture",
+        "id": "2dcb165f-7701-43a5-a3c1-b733859fd54e",
+        "name": "天津水上公園",
+        "distanceM": 387,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.088,
+        "authorLon": 117.165
+      }
     },
     {
       "id": "pick-tsn-goubuli",
@@ -277,7 +355,8 @@
       ],
       "mapsQuery": "Goubuli Baozi, Tianjin",
       "lat": 39.125,
-      "lon": 117.203
+      "lon": 117.203,
+      "verified": null
     },
     {
       "id": "pick-tsn-guifaxiang",
@@ -291,8 +370,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Guifaxiang Mahua, Tianjin",
-      "lat": 39.142,
-      "lon": 117.186
+      "lat": 39.14526,
+      "lon": 117.1841,
+      "verified": {
+        "source": "overture",
+        "id": "ce85095a-7726-4d15-9350-9ba8d78d34b0",
+        "name": "桂发祥十八街麻花(大胡同店)",
+        "distanceM": 398,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 39.142,
+        "authorLon": 117.186
+      }
     },
     {
       "id": "pick-tsn-nanshi-food-street",
@@ -308,8 +397,18 @@
         "rain"
       ],
       "mapsQuery": "Nanshi Food Street, Tianjin",
-      "lat": 39.133,
-      "lon": 117.183
+      "lat": 39.13184,
+      "lon": 117.17751,
+      "verified": {
+        "source": "overture",
+        "id": "7240fcf7-8751-41a9-904c-d4a686196650",
+        "name": "天津南市食品街",
+        "distanceM": 490,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 39.133,
+        "authorLon": 117.183
+      }
     },
     {
       "id": "pick-tsn-yangliuqing",
@@ -326,7 +425,8 @@
       ],
       "mapsQuery": "Yangliuqing Ancient Town, Tianjin",
       "lat": 39.138,
-      "lon": 117.003
+      "lon": 117.003,
+      "verified": null
     },
     {
       "id": "pick-tsn-binhai-library",
@@ -345,8 +445,18 @@
       "costCad": 0,
       "mapsQuery": "Tianjin Binhai Library, Tianjin",
       "dayTrip": true,
-      "lat": 39.039,
-      "lon": 117.709
+      "lat": 39.01594,
+      "lon": 117.68115,
+      "verified": {
+        "source": "overture",
+        "id": "1a0085c9-765f-4199-893d-8629cd1c56a7",
+        "name": "Tianjin Binhai Library",
+        "distanceM": 3516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 39.039,
+        "authorLon": 117.709
+      }
     },
     {
       "id": "pick-tsn-huangyaguan",
@@ -364,7 +474,8 @@
       "mapsQuery": "Huangyaguan Great Wall, Tianjin",
       "dayTrip": true,
       "lat": 40.248,
-      "lon": 117.452
+      "lon": 117.452,
+      "verified": null
     }
   ],
   "areas": [

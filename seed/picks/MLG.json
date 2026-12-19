@@ -18,8 +18,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Kampung Warna Warni Jodipan, Malang",
-      "lat": -7.9825,
-      "lon": 112.6375
+      "lat": -7.98278,
+      "lon": 112.63754,
+      "verified": {
+        "source": "overture",
+        "id": "8fe93910-a172-4609-b8b5-ee452257a6ed",
+        "name": "Kampung Warna Warni Jodipan",
+        "distanceM": 32,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9825,
+        "authorLon": 112.6375
+      }
     },
     {
       "id": "pick-mlg-alun-alun-tugu",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alun-Alun Tugu, Malang",
-      "lat": -7.977,
-      "lon": 112.634
+      "lat": -7.97719,
+      "lon": 112.63413,
+      "verified": {
+        "source": "overture",
+        "id": "becce820-0e50-4ec9-8bd4-4162a129f505",
+        "name": "Alun-Alun Tugu",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.977,
+        "authorLon": 112.634
+      }
     },
     {
       "id": "pick-mlg-alun-alun-malang",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alun-Alun Malang",
-      "lat": -7.9825,
-      "lon": 112.631
+      "lat": -7.98253,
+      "lon": 112.63079,
+      "verified": {
+        "source": "overture",
+        "id": "50edb116-5166-4f1f-9830-c0e8847301fe",
+        "name": "Alun-Alun Kota Malang",
+        "distanceM": 23,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9825,
+        "authorLon": 112.631
+      }
     },
     {
       "id": "pick-mlg-kayutangan",
@@ -69,7 +99,8 @@
       "goodFor": [],
       "mapsQuery": "Kampung Heritage Kayutangan, Malang",
       "lat": -7.9805,
-      "lon": 112.63
+      "lon": 112.63,
+      "verified": null
     },
     {
       "id": "pick-mlg-jalan-ijen",
@@ -84,8 +115,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jalan Ijen, Malang",
-      "lat": -7.9715,
-      "lon": 112.6205
+      "lat": -7.97238,
+      "lon": 112.62181,
+      "verified": {
+        "source": "overture",
+        "id": "890b8da5-5b7a-433f-b248-b5a0a27f6912",
+        "name": "Idjen Boulevard",
+        "distanceM": 175,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9715,
+        "authorLon": 112.6205
+      }
     },
     {
       "id": "pick-mlg-ijen-cathedral",
@@ -100,8 +141,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Gereja Katedral Ijen, Malang",
-      "lat": -7.9695,
-      "lon": 112.6205
+      "lat": -7.96881,
+      "lon": 112.62408,
+      "verified": {
+        "source": "overture",
+        "id": "52e0df82-181d-47f9-b9e0-421181c244b0",
+        "name": "Gereja Katedral",
+        "distanceM": 401,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9695,
+        "authorLon": 112.6205
+      }
     },
     {
       "id": "pick-mlg-brawijaya-museum",
@@ -119,8 +170,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Museum Brawijaya, Malang",
-      "lat": -7.9655,
-      "lon": 112.6215
+      "lat": -7.97215,
+      "lon": 112.62122,
+      "verified": {
+        "source": "overture",
+        "id": "fe284d9c-85cd-48d7-acab-d69bc07a43cd",
+        "name": "Brawijaya Museum",
+        "distanceM": 740,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9655,
+        "authorLon": 112.6215
+      }
     },
     {
       "id": "pick-mlg-candi-singosari",
@@ -135,8 +196,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Candi Singosari, Malang",
-      "lat": -7.8875,
-      "lon": 112.664
+      "lat": -7.88789,
+      "lon": 112.66351,
+      "verified": {
+        "source": "overture",
+        "id": "11e66339-f042-4565-8d6e-995d01a82613",
+        "name": "Candi Singosari",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8875,
+        "authorLon": 112.664
+      }
     },
     {
       "id": "pick-mlg-museum-angkut",
@@ -153,8 +224,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Museum Angkut, Batu",
-      "lat": -7.879,
-      "lon": 112.5195
+      "lat": -7.87849,
+      "lon": 112.51979,
+      "verified": {
+        "source": "overture",
+        "id": "682114c1-4b4e-4b18-8450-d77d7997d610",
+        "name": "Museum Angkut",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.879,
+        "authorLon": 112.5195
+      }
     },
     {
       "id": "pick-mlg-jatim-park-2",
@@ -171,8 +252,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Jatim Park 2, Batu",
-      "lat": -7.8885,
-      "lon": 112.529
+      "lat": -7.88939,
+      "lon": 112.52821,
+      "verified": {
+        "source": "overture",
+        "id": "7c0c8e8e-a309-4156-89d0-67d8fa46b42b",
+        "name": "Batu Secret Zoo",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8885,
+        "authorLon": 112.529
+      }
     },
     {
       "id": "pick-mlg-paralayang",
@@ -188,8 +279,18 @@
         "views"
       ],
       "mapsQuery": "Paralayang Gunung Banyak, Batu",
-      "lat": -7.878,
-      "lon": 112.505
+      "lat": -7.86773,
+      "lon": 112.50046,
+      "verified": {
+        "source": "overture",
+        "id": "79350660-ff6d-426d-94cf-c8cb1b38f941",
+        "name": "Gunung Banyak",
+        "distanceM": 1247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.878,
+        "authorLon": 112.505
+      }
     },
     {
       "id": "pick-mlg-coban-rondo",
@@ -206,8 +307,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Coban Rondo, Batu",
-      "lat": -7.885,
-      "lon": 112.477
+      "lat": -7.86849,
+      "lon": 112.48522,
+      "verified": {
+        "source": "overture",
+        "id": "b259a846-307a-4e05-8dd6-8a2222d946b5",
+        "name": "Coban Rondo",
+        "distanceM": 2047,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.885,
+        "authorLon": 112.477
+      }
     },
     {
       "id": "pick-mlg-cangar-hot-springs",
@@ -224,9 +335,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Pemandian Air Panas Cangar, Batu",
-      "lat": -7.741,
-      "lon": 112.528,
-      "dayTrip": true
+      "lat": -7.74169,
+      "lon": 112.53431,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c935c0b4-bf7c-457d-8c9a-0f3921413590",
+        "name": "Pemandian Air Panas Alami Cangar",
+        "distanceM": 699,
+        "score": 0.902,
+        "release": "2026-12-16.0",
+        "authorLat": -7.741,
+        "authorLon": 112.528
+      }
     },
     {
       "id": "pick-mlg-bromo",
@@ -242,9 +363,19 @@
         "views"
       ],
       "mapsQuery": "Gunung Bromo",
-      "lat": -7.9425,
+      "lat": -7.94249,
       "lon": 112.953,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "78887d80-4730-41ab-ad17-cf6a1d0dbe35",
+        "name": "Gunung Bromo",
+        "distanceM": 1,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.9425,
+        "authorLon": 112.953
+      }
     },
     {
       "id": "pick-mlg-tumpak-sewu",
@@ -260,9 +391,19 @@
         "views"
       ],
       "mapsQuery": "Air Terjun Tumpak Sewu, Lumajang",
-      "lat": -8.231,
-      "lon": 112.918,
-      "dayTrip": true
+      "lat": -8.23148,
+      "lon": 112.91762,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5a552c12-a7b4-48cf-925d-e8a3c4cd6e56",
+        "name": "Tumpak Sewu Waterfall",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.231,
+        "authorLon": 112.918
+      }
     },
     {
       "id": "pick-mlg-pasar-besar",
@@ -277,8 +418,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Besar Malang",
-      "lat": -7.988,
-      "lon": 112.6305
+      "lat": -7.98638,
+      "lon": 112.63342,
+      "verified": {
+        "source": "overture",
+        "id": "0ac753e2-57b8-4254-80b3-da13b79bf071",
+        "name": "Pasar Besar Malang",
+        "distanceM": 369,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.988,
+        "authorLon": 112.6305
+      }
     },
     {
       "id": "pick-mlg-toko-oen",
@@ -295,7 +446,8 @@
       ],
       "mapsQuery": "Toko Oen, Malang",
       "lat": -7.9814,
-      "lon": 112.6323
+      "lon": 112.6323,
+      "verified": null
     },
     {
       "id": "pick-mlg-bakso-president",
@@ -311,7 +463,8 @@
       ],
       "mapsQuery": "Bakso President, Malang",
       "lat": -7.9905,
-      "lon": 112.6385
+      "lon": 112.6385,
+      "verified": null
     },
     {
       "id": "pick-mlg-pos-ketan-legenda",
@@ -324,8 +477,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pos Ketan Legenda, Batu",
-      "lat": -7.871,
-      "lon": 112.5255
+      "lat": -7.87101,
+      "lon": 112.52599,
+      "verified": {
+        "source": "overture",
+        "id": "0cf709be-80c8-4f1e-9f93-d2fa9846c161",
+        "name": "Pos Ketan Legenda",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.871,
+        "authorLon": 112.5255
+      }
     }
   ],
   "areas": [

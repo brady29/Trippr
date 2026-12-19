@@ -17,8 +17,18 @@
       ],
       "costCad": 70,
       "mapsQuery": "Victoria Falls Rainforest, Victoria Falls",
-      "lat": -17.924,
-      "lon": 25.843
+      "lat": -17.92603,
+      "lon": 25.84159,
+      "verified": {
+        "source": "overture",
+        "id": "133d5c3a-c0fe-4e18-918b-f9d830931f0c",
+        "name": "Victoria Falls Frontiers",
+        "distanceM": 270,
+        "score": 0.862,
+        "release": "2026-12-16.0",
+        "authorLat": -17.924,
+        "authorLon": 25.843
+      }
     },
     {
       "id": "pick-vfa-victoria-falls-bridge",
@@ -33,8 +43,18 @@
         "views"
       ],
       "mapsQuery": "Victoria Falls Bridge, Victoria Falls",
-      "lat": -17.929,
-      "lon": 25.857
+      "lat": -17.92843,
+      "lon": 25.8572,
+      "verified": {
+        "source": "overture",
+        "id": "79638ee8-9647-4468-8c50-ba6ba522400f",
+        "name": "Victoria Falls Bridge",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.929,
+        "authorLon": 25.857
+      }
     },
     {
       "id": "pick-vfa-zambian-falls",
@@ -49,8 +69,18 @@
         "views"
       ],
       "mapsQuery": "Victoria Falls, Livingstone, Zambia",
-      "lat": -17.926,
-      "lon": 25.858
+      "lat": -17.92552,
+      "lon": 25.85853,
+      "verified": {
+        "source": "overture",
+        "id": "74f1bdf9-a873-436b-860f-526bc25a5302",
+        "name": "Victoria Falls",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.926,
+        "authorLon": 25.858
+      }
     },
     {
       "id": "pick-vfa-devils-pool",
@@ -65,8 +95,18 @@
         "views"
       ],
       "mapsQuery": "Livingstone Island, Zambia",
-      "lat": -17.924,
-      "lon": 25.856
+      "lat": -17.92336,
+      "lon": 25.85495,
+      "verified": {
+        "source": "overture",
+        "id": "eb6ce75a-e1d3-47a2-bbcd-65f427312fa6",
+        "name": "Livingstone Island",
+        "distanceM": 132,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.924,
+        "authorLon": 25.856
+      }
     },
     {
       "id": "pick-vfa-big-tree",
@@ -80,8 +120,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Big Tree, Zambezi Drive, Victoria Falls",
-      "lat": -17.912,
-      "lon": 25.836
+      "lat": -17.91247,
+      "lon": 25.84104,
+      "verified": {
+        "source": "overture",
+        "id": "9e309204-78a4-47ec-b5fb-70c43fd271bf",
+        "name": "The Big Tree",
+        "distanceM": 536,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.912,
+        "authorLon": 25.836
+      }
     },
     {
       "id": "pick-vfa-zambezi-national-park",
@@ -98,7 +148,8 @@
       ],
       "mapsQuery": "Zambezi National Park, Victoria Falls",
       "lat": -17.9,
-      "lon": 25.74
+      "lon": 25.74,
+      "verified": null
     },
     {
       "id": "pick-vfa-zambezi-sunset-cruise",
@@ -114,7 +165,8 @@
       ],
       "mapsQuery": "Zambezi River sunset cruise, Victoria Falls",
       "lat": -17.909,
-      "lon": 25.822
+      "lon": 25.822,
+      "verified": null
     },
     {
       "id": "pick-vfa-victoria-falls-hotel",
@@ -129,8 +181,18 @@
         "views"
       ],
       "mapsQuery": "Victoria Falls Hotel, Victoria Falls",
-      "lat": -17.933,
-      "lon": 25.838
+      "lat": -17.9307,
+      "lon": 25.8426,
+      "verified": {
+        "source": "overture",
+        "id": "ba7b685c-c7be-428f-9c9e-c7a538fda84c",
+        "name": "Hotel Victoria Falls",
+        "distanceM": 550,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.933,
+        "authorLon": 25.838
+      }
     },
     {
       "id": "pick-vfa-lookout-cafe",
@@ -145,8 +207,18 @@
         "views"
       ],
       "mapsQuery": "The Lookout Café, Victoria Falls",
-      "lat": -17.937,
-      "lon": 25.849
+      "lat": -17.92908,
+      "lon": 25.8466,
+      "verified": {
+        "source": "overture",
+        "id": "a334de47-aff9-4599-b976-ab154b43b454",
+        "name": "The Lookout Cafe",
+        "distanceM": 916,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.937,
+        "authorLon": 25.849
+      }
     },
     {
       "id": "pick-vfa-boma-dinner",
@@ -162,8 +234,18 @@
         "nightlife"
       ],
       "mapsQuery": "The Boma Restaurant, Victoria Falls Safari Lodge",
-      "lat": -17.938,
-      "lon": 25.818
+      "lat": -17.92341,
+      "lon": 25.82424,
+      "verified": {
+        "source": "overture",
+        "id": "c297e878-c6c3-4227-859c-f09e622ecd8e",
+        "name": "The Boma - Dinner & Drum Show",
+        "distanceM": 1751,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.938,
+        "authorLon": 25.818
+      }
     },
     {
       "id": "pick-vfa-elephants-walk",
@@ -177,7 +259,8 @@
       "goodFor": [],
       "mapsQuery": "Elephant's Walk Shopping Village, Victoria Falls",
       "lat": -17.929,
-      "lon": 25.831
+      "lon": 25.831,
+      "verified": null
     },
     {
       "id": "pick-vfa-craft-village",
@@ -191,7 +274,8 @@
       "goodFor": [],
       "mapsQuery": "Victoria Falls Craft Market, Victoria Falls",
       "lat": -17.93,
-      "lon": 25.833
+      "lon": 25.833,
+      "verified": null
     },
     {
       "id": "pick-vfa-livingstone-museum",
@@ -206,8 +290,18 @@
         "rain"
       ],
       "mapsQuery": "Livingstone Museum, Livingstone, Zambia",
-      "lat": -17.852,
-      "lon": 25.857
+      "lat": -17.84836,
+      "lon": 25.85513,
+      "verified": {
+        "source": "overture",
+        "id": "f5a86b5f-069a-4d2c-88da-5bfc18e6d62f",
+        "name": "Livingstone Museum",
+        "distanceM": 451,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.852,
+        "authorLon": 25.857
+      }
     },
     {
       "id": "pick-vfa-mosi-oa-tunya-park",
@@ -222,8 +316,18 @@
         "families"
       ],
       "mapsQuery": "Mosi-oa-Tunya National Park, Livingstone",
-      "lat": -17.895,
-      "lon": 25.82
+      "lat": -17.8729,
+      "lon": 25.82388,
+      "verified": {
+        "source": "overture",
+        "id": "eab00728-0c70-48e9-8a22-6b1798d59eff",
+        "name": "Mosi-oa-Tunya National Park",
+        "distanceM": 2492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.895,
+        "authorLon": 25.82
+      }
     },
     {
       "id": "pick-vfa-chobe-national-park",
@@ -239,9 +343,19 @@
         "families"
       ],
       "mapsQuery": "Chobe National Park, Kasane",
-      "lat": -17.81,
-      "lon": 25.15,
-      "dayTrip": true
+      "lat": -17.83029,
+      "lon": 25.16242,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e8a4c3d9-7678-444c-aa79-51117f28acf4",
+        "name": "Chobe National Park",
+        "distanceM": 2612,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.81,
+        "authorLon": 25.15
+      }
     }
   ],
   "areas": [

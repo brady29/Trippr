@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Christchurch Botanic Gardens, Christchurch",
-      "lat": -43.53,
-      "lon": 172.622
+      "lat": -43.53069,
+      "lon": 172.62318,
+      "verified": {
+        "source": "overture",
+        "id": "dab1e4f0-762e-429e-a29b-a7b16542c495",
+        "name": "Christchurch Botanic Gardens",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.53,
+        "authorLon": 172.622
+      }
     },
     {
       "id": "pick-chc-hagley-park",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hagley Park, Christchurch",
-      "lat": -43.528,
-      "lon": 172.618
+      "lat": -43.52444,
+      "lon": 172.62534,
+      "verified": {
+        "source": "overture",
+        "id": "4b514416-12bd-48a9-bd65-c1c5775b066e",
+        "name": "Hagley Park",
+        "distanceM": 712,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.528,
+        "authorLon": 172.618
+      }
     },
     {
       "id": "pick-chc-art-gallery",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Christchurch Art Gallery, Christchurch",
-      "lat": -43.531,
-      "lon": 172.631
+      "lat": -43.53062,
+      "lon": 172.63094,
+      "verified": {
+        "source": "overture",
+        "id": "2881134b-855d-4897-af25-a0ac117759ba",
+        "name": "Christchurch Art Gallery",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.531,
+        "authorLon": 172.631
+      }
     },
     {
       "id": "pick-chc-cardboard-cathedral",
@@ -69,7 +99,8 @@
       "costCad": 0,
       "mapsQuery": "Transitional Cathedral, Christchurch",
       "lat": -43.534,
-      "lon": 172.643
+      "lon": 172.643,
+      "verified": null
     },
     {
       "id": "pick-chc-185-empty-chairs",
@@ -84,7 +115,8 @@
       "costCad": 0,
       "mapsQuery": "185 Empty Chairs, Christchurch",
       "lat": -43.533,
-      "lon": 172.642
+      "lon": 172.642,
+      "verified": null
     },
     {
       "id": "pick-chc-earthquake-memorial",
@@ -98,8 +130,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Canterbury Earthquake National Memorial, Christchurch",
-      "lat": -43.53,
-      "lon": 172.632
+      "lat": -43.53476,
+      "lon": 172.63115,
+      "verified": {
+        "source": "overture",
+        "id": "a526ae7d-b271-45d5-8615-59bfc707e543",
+        "name": "Canterbury Earthquake National Memorial",
+        "distanceM": 534,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.53,
+        "authorLon": 172.632
+      }
     },
     {
       "id": "pick-chc-turanga",
@@ -116,8 +158,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tūranga, Christchurch",
-      "lat": -43.532,
-      "lon": 172.636
+      "lat": -43.52993,
+      "lon": 172.63707,
+      "verified": {
+        "source": "overture",
+        "id": "d9a97cd3-51ef-4b56-a203-c22f1b0ed102",
+        "name": "Tūranga",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.532,
+        "authorLon": 172.636
+      }
     },
     {
       "id": "pick-chc-punting",
@@ -133,8 +185,18 @@
         "views"
       ],
       "mapsQuery": "Punting on the Avon, Christchurch",
-      "lat": -43.535,
-      "lon": 172.627
+      "lat": -43.53391,
+      "lon": 172.6281,
+      "verified": {
+        "source": "overture",
+        "id": "19e01e62-7a75-409c-85cb-53a2b7bd7d3f",
+        "name": "Punting On The Avon",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.535,
+        "authorLon": 172.627
+      }
     },
     {
       "id": "pick-chc-tram",
@@ -150,8 +212,18 @@
         "families"
       ],
       "mapsQuery": "Christchurch Tram, Christchurch",
-      "lat": -43.531,
-      "lon": 172.636
+      "lat": -43.53057,
+      "lon": 172.63884,
+      "verified": {
+        "source": "overture",
+        "id": "b719a1f1-efcf-4680-959c-ac2d33cf82e8",
+        "name": "Christchurch Tramway",
+        "distanceM": 234,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": -43.531,
+        "authorLon": 172.636
+      }
     },
     {
       "id": "pick-chc-riverside-market",
@@ -167,8 +239,18 @@
         "families"
       ],
       "mapsQuery": "Riverside Market, Christchurch",
-      "lat": -43.533,
-      "lon": 172.633
+      "lat": -43.53393,
+      "lon": 172.63376,
+      "verified": {
+        "source": "overture",
+        "id": "bf4fd17b-6c09-4990-812c-6313fb598249",
+        "name": "Riverside Market",
+        "distanceM": 120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.533,
+        "authorLon": 172.633
+      }
     },
     {
       "id": "pick-chc-farmers-market",
@@ -183,8 +265,18 @@
         "families"
       ],
       "mapsQuery": "Christchurch Farmers' Market, Christchurch",
-      "lat": -43.528,
-      "lon": 172.598
+      "lat": -43.52627,
+      "lon": 172.59932,
+      "verified": {
+        "source": "overture",
+        "id": "5d66b74a-a048-4370-bb1e-ff8e23a963f8",
+        "name": "Christchurch Farmers' Market",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.528,
+        "authorLon": 172.598
+      }
     },
     {
       "id": "pick-chc-new-regent-street",
@@ -198,7 +290,8 @@
       "goodFor": [],
       "mapsQuery": "New Regent Street, Christchurch",
       "lat": -43.53,
-      "lon": 172.64
+      "lon": 172.64,
+      "verified": null
     },
     {
       "id": "pick-chc-the-terrace",
@@ -213,8 +306,18 @@
         "nightlife"
       ],
       "mapsQuery": "The Terrace, Christchurch",
-      "lat": -43.533,
-      "lon": 172.632
+      "lat": -43.53222,
+      "lon": 172.63484,
+      "verified": {
+        "source": "overture",
+        "id": "4dc777b1-3f13-4b1c-9234-959a3644a5ed",
+        "name": "The Terrace Car Park",
+        "distanceM": 245,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": -43.533,
+        "authorLon": 172.632
+      }
     },
     {
       "id": "pick-chc-the-tannery",
@@ -229,8 +332,18 @@
         "rain"
       ],
       "mapsQuery": "The Tannery, Christchurch",
-      "lat": -43.554,
-      "lon": 172.681
+      "lat": -43.55679,
+      "lon": 172.6803,
+      "verified": {
+        "source": "overture",
+        "id": "f8ac3147-4c5b-4fd1-a762-b0fefe109ed6",
+        "name": "The Tannery",
+        "distanceM": 315,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.554,
+        "authorLon": 172.681
+      }
     },
     {
       "id": "pick-chc-gondola",
@@ -247,8 +360,18 @@
       ],
       "costCad": 31,
       "mapsQuery": "Christchurch Gondola, Christchurch",
-      "lat": -43.59,
-      "lon": 172.73
+      "lat": -43.58939,
+      "lon": 172.7162,
+      "verified": {
+        "source": "overture",
+        "id": "3935573e-62c3-49f2-9f25-fb321153019c",
+        "name": "Christchurch Gondola",
+        "distanceM": 1113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.59,
+        "authorLon": 172.73
+      }
     },
     {
       "id": "pick-chc-lyttelton",
@@ -264,8 +387,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lyttelton, Christchurch",
-      "lat": -43.603,
-      "lon": 172.72
+      "lat": -43.60379,
+      "lon": 172.7218,
+      "verified": {
+        "source": "overture",
+        "id": "357223cc-c7cb-4356-a578-7e5b01bdf54b",
+        "name": "Lyttelton Bakery",
+        "distanceM": 169,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.603,
+        "authorLon": 172.72
+      }
     },
     {
       "id": "pick-chc-antarctic-centre",
@@ -281,8 +414,18 @@
         "families"
       ],
       "mapsQuery": "International Antarctic Centre, Christchurch",
-      "lat": -43.489,
-      "lon": 172.548
+      "lat": -43.4887,
+      "lon": 172.54659,
+      "verified": {
+        "source": "overture",
+        "id": "dbb6b625-53b6-41de-86e9-9c7681676234",
+        "name": "International Antarctic Centre",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.489,
+        "authorLon": 172.548
+      }
     },
     {
       "id": "pick-chc-orana",
@@ -298,7 +441,8 @@
       ],
       "mapsQuery": "Orana Wildlife Park, Christchurch",
       "lat": -43.464,
-      "lon": 172.585
+      "lon": 172.585,
+      "verified": null
     },
     {
       "id": "pick-chc-sumner-beach",
@@ -315,8 +459,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sumner Beach, Christchurch",
-      "lat": -43.568,
-      "lon": 172.759
+      "lat": -43.56677,
+      "lon": 172.75899,
+      "verified": {
+        "source": "overture",
+        "id": "c028b96f-4dcf-48a8-bf32-db79c98a72c6",
+        "name": "Sumner Beach",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.568,
+        "authorLon": 172.759
+      }
     },
     {
       "id": "pick-chc-akaroa",
@@ -332,9 +486,19 @@
         "views"
       ],
       "mapsQuery": "Akaroa, Christchurch",
-      "lat": -43.804,
-      "lon": 172.968,
-      "dayTrip": true
+      "lat": -43.80519,
+      "lon": 172.96736,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "aaeae643-acf0-4d08-93ec-6e7588af538f",
+        "name": "Akaroa Museum",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.804,
+        "authorLon": 172.968
+      }
     },
     {
       "id": "pick-chc-hanmer-springs",
@@ -349,9 +513,19 @@
         "families"
       ],
       "mapsQuery": "Hanmer Springs Thermal Pools, Christchurch",
-      "lat": -42.523,
-      "lon": 172.829,
-      "dayTrip": true
+      "lat": -42.52267,
+      "lon": 172.82906,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "acb586a3-f6e8-4795-9242-72292f9b9b41",
+        "name": "Hanmer Springs Thermal Pools",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.523,
+        "authorLon": 172.829
+      }
     }
   ],
   "areas": [

@@ -16,9 +16,19 @@
         "families"
       ],
       "mapsQuery": "Arusha National Park, Arusha",
-      "lat": -3.265,
-      "lon": 36.87,
-      "dayTrip": true
+      "lat": -3.25,
+      "lon": 36.83333,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dabe33b1-f7ea-41bf-aad2-41d674ba5c89",
+        "name": "Arusha-Nationalpark",
+        "distanceM": 4399,
+        "score": 0.967,
+        "release": "2026-12-16.0",
+        "authorLat": -3.265,
+        "authorLon": 36.87
+      }
     },
     {
       "id": "pick-jro-cultural-heritage-centre",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cultural Heritage Centre, Arusha",
-      "lat": -3.38,
-      "lon": 36.646
+      "lat": -3.37674,
+      "lon": 36.6581,
+      "verified": {
+        "source": "overture",
+        "id": "f8c2096a-cb79-451f-98d5-3b2929c9db4c",
+        "name": "Cultural Heritage Center",
+        "distanceM": 1391,
+        "score": 0.972,
+        "release": "2026-12-16.0",
+        "authorLat": -3.38,
+        "authorLon": 36.646
+      }
     },
     {
       "id": "pick-jro-arusha-declaration-museum",
@@ -50,8 +70,18 @@
         "rain"
       ],
       "mapsQuery": "Arusha Declaration Museum, Arusha",
-      "lat": -3.371,
-      "lon": 36.693
+      "lat": -3.36918,
+      "lon": 36.68771,
+      "verified": {
+        "source": "overture",
+        "id": "f9e24383-576a-4cd5-8d6c-3a25f5099e88",
+        "name": "Arusha Declaration Museum",
+        "distanceM": 621,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.371,
+        "authorLon": 36.693
+      }
     },
     {
       "id": "pick-jro-natural-history-museum",
@@ -68,7 +98,8 @@
       ],
       "mapsQuery": "Natural History Museum, Old Boma, Arusha",
       "lat": -3.366,
-      "lon": 36.695
+      "lon": 36.695,
+      "verified": null
     },
     {
       "id": "pick-jro-clock-tower",
@@ -83,7 +114,8 @@
       "costCad": 0,
       "mapsQuery": "Arusha Clock Tower, Arusha",
       "lat": -3.372,
-      "lon": 36.695
+      "lon": 36.695,
+      "verified": null
     },
     {
       "id": "pick-jro-central-market",
@@ -98,8 +130,18 @@
         "rain"
       ],
       "mapsQuery": "Arusha Central Market, Arusha",
-      "lat": -3.369,
-      "lon": 36.688
+      "lat": -3.37714,
+      "lon": 36.70127,
+      "verified": {
+        "source": "overture",
+        "id": "7f06a1b5-2a72-4f20-864e-c687b66af778",
+        "name": "Central Market, Arusha",
+        "distanceM": 1729,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.369,
+        "authorLon": 36.688
+      }
     },
     {
       "id": "pick-jro-kilombero-market",
@@ -112,8 +154,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kilombero Market, Arusha",
-      "lat": -3.383,
-      "lon": 36.684
+      "lat": -3.37333,
+      "lon": 36.67972,
+      "verified": {
+        "source": "overture",
+        "id": "c1bffffc-2ad4-4afe-b034-20ba24859ecc",
+        "name": "Kilombero Market",
+        "distanceM": 1175,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.383,
+        "authorLon": 36.684
+      }
     },
     {
       "id": "pick-jro-lake-duluti",
@@ -128,8 +180,18 @@
         "views"
       ],
       "mapsQuery": "Lake Duluti, Arusha",
-      "lat": -3.388,
-      "lon": 36.785
+      "lat": -3.38334,
+      "lon": 36.78334,
+      "verified": {
+        "source": "overture",
+        "id": "8fa9c990-4f4a-4afe-b13a-ae4435a2f4d0",
+        "name": "Lake Duluti",
+        "distanceM": 550,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.388,
+        "authorLon": 36.785
+      }
     },
     {
       "id": "pick-jro-meserani-snake-park",
@@ -144,8 +206,18 @@
         "families"
       ],
       "mapsQuery": "Meserani Snake Park, Arusha",
-      "lat": -3.402,
-      "lon": 36.47
+      "lat": -3.40985,
+      "lon": 36.48384,
+      "verified": {
+        "source": "overture",
+        "id": "600bc2da-82bd-48ee-82e1-830855b386e9",
+        "name": "Meserani Snake Park",
+        "distanceM": 1767,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.402,
+        "authorLon": 36.47
+      }
     },
     {
       "id": "pick-jro-materuni-waterfalls",
@@ -160,9 +232,19 @@
         "views"
       ],
       "mapsQuery": "Materuni Waterfalls, Moshi",
-      "lat": -3.264,
-      "lon": 37.408,
-      "dayTrip": true
+      "lat": -3.25407,
+      "lon": 37.38884,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1cf8f232-ab0e-425d-8355-6bdaf4a1ff8c",
+        "name": "Materuni Waterfall",
+        "distanceM": 2396,
+        "score": 0.965,
+        "release": "2026-12-16.0",
+        "authorLat": -3.264,
+        "authorLon": 37.408
+      }
     },
     {
       "id": "pick-jro-chemka-hot-springs",
@@ -179,7 +261,8 @@
       "mapsQuery": "Chemka Hot Springs, Kikuletwa",
       "lat": -3.438,
       "lon": 37.168,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-jro-kilimanjaro-marangu-gate",
@@ -196,7 +279,8 @@
       "mapsQuery": "Marangu Gate, Kilimanjaro National Park",
       "lat": -3.244,
       "lon": 37.52,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-jro-tarangire",
@@ -212,9 +296,19 @@
         "families"
       ],
       "mapsQuery": "Tarangire National Park, Arusha",
-      "lat": -3.836,
-      "lon": 36.003,
-      "dayTrip": true
+      "lat": -3.83333,
+      "lon": 36.0,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e8abc238-fbcc-41da-b747-0c3f0a296685",
+        "name": "Tarangire National Park",
+        "distanceM": 446,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.836,
+        "authorLon": 36.003
+      }
     },
     {
       "id": "pick-jro-lake-manyara",
@@ -230,9 +324,19 @@
         "families"
       ],
       "mapsQuery": "Lake Manyara National Park, Arusha",
-      "lat": -3.39,
-      "lon": 35.837,
-      "dayTrip": true
+      "lat": -3.37209,
+      "lon": 35.83949,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "97f15b97-4904-41fa-9673-ed37751f7435",
+        "name": "Lake Manyara National Park",
+        "distanceM": 2010,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -3.39,
+        "authorLon": 35.837
+      }
     }
   ],
   "areas": [

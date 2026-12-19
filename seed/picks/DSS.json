@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Gorée Island, Dakar",
-      "lat": 14.667,
-      "lon": -17.398
+      "lat": 14.66687,
+      "lon": -17.39791,
+      "verified": {
+        "source": "overture",
+        "id": "c46e72fe-7544-4ad1-8fac-c666bca10922",
+        "name": "Île de Gorée",
+        "distanceM": 17,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.667,
+        "authorLon": -17.398
+      }
     },
     {
       "id": "pick-dss-house-of-slaves",
@@ -32,8 +42,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Maison des Esclaves, Gorée",
-      "lat": 14.667,
-      "lon": -17.399
+      "lat": 14.66778,
+      "lon": -17.39722,
+      "verified": {
+        "source": "overture",
+        "id": "54e00fab-0de4-48d6-a7c5-0a40b353b5e1",
+        "name": "Maison des Esclaves",
+        "distanceM": 210,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.667,
+        "authorLon": -17.399
+      }
     },
     {
       "id": "pick-dss-african-renaissance-monument",
@@ -49,8 +69,18 @@
         "views"
       ],
       "mapsQuery": "African Renaissance Monument, Dakar",
-      "lat": 14.722,
-      "lon": -17.495
+      "lat": 14.72218,
+      "lon": -17.49501,
+      "verified": {
+        "source": "overture",
+        "id": "8a450dfb-11c8-44eb-a663-045d936d57ef",
+        "name": "African Renaissance Monument",
+        "distanceM": 20,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.722,
+        "authorLon": -17.495
+      }
     },
     {
       "id": "pick-dss-museum-black-civilizations",
@@ -66,8 +96,18 @@
         "rain"
       ],
       "mapsQuery": "Museum of Black Civilizations, Dakar",
-      "lat": 14.677,
-      "lon": -17.434
+      "lat": 14.67722,
+      "lon": -17.43528,
+      "verified": {
+        "source": "overture",
+        "id": "4812ca6d-a849-46e8-bb5d-37f54269c97d",
+        "name": "Museum of Black Civilizations",
+        "distanceM": 140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.677,
+        "authorLon": -17.434
+      }
     },
     {
       "id": "pick-dss-ifan-museum",
@@ -83,8 +123,18 @@
         "rain"
       ],
       "mapsQuery": "Théodore Monod Museum of African Art, Dakar",
-      "lat": 14.664,
-      "lon": -17.434
+      "lat": 14.66331,
+      "lon": -17.43807,
+      "verified": {
+        "source": "overture",
+        "id": "e5a50fa6-d985-417e-a4f9-090441fffa33",
+        "name": "Musée Théodore-Monod d'art africain",
+        "distanceM": 444,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.664,
+        "authorLon": -17.434
+      }
     },
     {
       "id": "pick-dss-grand-mosque",
@@ -99,8 +149,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Grand Mosque of Dakar, Dakar",
-      "lat": 14.678,
-      "lon": -17.444
+      "lat": 14.67778,
+      "lon": -17.44222,
+      "verified": {
+        "source": "overture",
+        "id": "c58e7e03-51a6-4727-9608-2f65f20e427d",
+        "name": "Grande Mosquee de Dakar",
+        "distanceM": 193,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.678,
+        "authorLon": -17.444
+      }
     },
     {
       "id": "pick-dss-mosquee-divinite",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mosque of the Divinity, Dakar",
-      "lat": 14.722,
-      "lon": -17.508
+      "lat": 14.72389,
+      "lon": -17.48917,
+      "verified": {
+        "source": "overture",
+        "id": "f63650c1-7aa5-4a51-9db9-007be17b7845",
+        "name": "Mosquée De La Divinité",
+        "distanceM": 2036,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.722,
+        "authorLon": -17.508
+      }
     },
     {
       "id": "pick-dss-kermel-market",
@@ -134,8 +204,18 @@
         "rain"
       ],
       "mapsQuery": "Kermel Market, Dakar",
-      "lat": 14.669,
-      "lon": -17.432
+      "lat": 14.67057,
+      "lon": -17.42878,
+      "verified": {
+        "source": "overture",
+        "id": "a0300574-8cd7-4482-8418-e90d1e1dd577",
+        "name": "Marche Kermel",
+        "distanceM": 388,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.669,
+        "authorLon": -17.432
+      }
     },
     {
       "id": "pick-dss-soumbedioune",
@@ -151,7 +231,8 @@
       ],
       "mapsQuery": "Village Artisanal de Soumbédioune, Dakar",
       "lat": 14.682,
-      "lon": -17.461
+      "lon": -17.461,
+      "verified": null
     },
     {
       "id": "pick-dss-chez-loutcha",
@@ -164,8 +245,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chez Loutcha, Dakar",
-      "lat": 14.672,
-      "lon": -17.437
+      "lat": 14.66867,
+      "lon": -17.43511,
+      "verified": {
+        "source": "overture",
+        "id": "dfa23b18-f756-4fc7-b791-20e1845a9f72",
+        "name": "Restaurant Chez Loutcha",
+        "distanceM": 422,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.672,
+        "authorLon": -17.437
+      }
     },
     {
       "id": "pick-dss-theatre-sorano",
@@ -181,8 +272,18 @@
         "rain"
       ],
       "mapsQuery": "Daniel Sorano National Theatre, Dakar",
-      "lat": 14.668,
-      "lon": -17.438
+      "lat": 14.66641,
+      "lon": -17.43958,
+      "verified": {
+        "source": "overture",
+        "id": "34856782-8e28-4cd0-85cb-12994d6cf733",
+        "name": "Compagnie du Theatre National Daniel Sorano",
+        "distanceM": 246,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 14.668,
+        "authorLon": -17.438
+      }
     },
     {
       "id": "pick-dss-village-des-arts",
@@ -196,8 +297,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Village des Arts, Dakar",
-      "lat": 14.735,
-      "lon": -17.452
+      "lat": 14.74665,
+      "lon": -17.45715,
+      "verified": {
+        "source": "overture",
+        "id": "82f9cc8b-1597-47b5-9f89-86ac212176a8",
+        "name": "Village Des Arts",
+        "distanceM": 1409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.735,
+        "authorLon": -17.452
+      }
     },
     {
       "id": "pick-dss-corniche-ouest",
@@ -214,7 +325,8 @@
       "costCad": 0,
       "mapsQuery": "Corniche Ouest, Dakar",
       "lat": 14.7,
-      "lon": -17.474
+      "lon": -17.474,
+      "verified": null
     },
     {
       "id": "pick-dss-mamelles-lighthouse",
@@ -230,8 +342,18 @@
         "views"
       ],
       "mapsQuery": "Mamelles Lighthouse, Dakar",
-      "lat": 14.725,
-      "lon": -17.499
+      "lat": 14.72364,
+      "lon": -17.50162,
+      "verified": {
+        "source": "overture",
+        "id": "8fb37025-3733-4cd5-8ce4-53bf7ddedafb",
+        "name": "Phare des Mamelles",
+        "distanceM": 320,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.725,
+        "authorLon": -17.499
+      }
     },
     {
       "id": "pick-dss-pointe-des-almadies",
@@ -247,8 +369,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pointe des Almadies, Dakar",
-      "lat": 14.744,
-      "lon": -17.531
+      "lat": 14.74107,
+      "lon": -17.52981,
+      "verified": {
+        "source": "overture",
+        "id": "1c31d5e4-7463-4683-8acd-db55783a7a94",
+        "name": "pointe des Almadies",
+        "distanceM": 350,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.744,
+        "authorLon": -17.531
+      }
     },
     {
       "id": "pick-dss-ngor-island",
@@ -264,8 +396,18 @@
         "families"
       ],
       "mapsQuery": "Ngor Island, Dakar",
-      "lat": 14.759,
-      "lon": -17.516
+      "lat": 14.75565,
+      "lon": -17.51181,
+      "verified": {
+        "source": "overture",
+        "id": "e40ffdc6-52c5-4b44-b27d-e6a18c2957aa",
+        "name": "Ile de Ngor",
+        "distanceM": 584,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.759,
+        "authorLon": -17.516
+      }
     },
     {
       "id": "pick-dss-lac-rose",
@@ -281,9 +423,19 @@
         "families"
       ],
       "mapsQuery": "Lac Rose, Dakar",
-      "lat": 14.84,
-      "lon": -17.235,
-      "dayTrip": true
+      "lat": 14.83889,
+      "lon": -17.23445,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c945526a-ba6b-403b-a370-b5d1653835fb",
+        "name": "Lac Rose",
+        "distanceM": 137,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.84,
+        "authorLon": -17.235
+      }
     },
     {
       "id": "pick-dss-bandia-reserve",
@@ -299,9 +451,19 @@
         "families"
       ],
       "mapsQuery": "Réserve de Bandia, Senegal",
-      "lat": 14.583,
-      "lon": -17.012,
-      "dayTrip": true
+      "lat": 14.55904,
+      "lon": -17.00916,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f99291b1-bc2f-44af-be6e-fe826c1d0348",
+        "name": "Bandia Reserve",
+        "distanceM": 2682,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 14.583,
+        "authorLon": -17.012
+      }
     }
   ],
   "areas": [

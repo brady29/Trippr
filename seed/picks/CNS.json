@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cairns Esplanade Lagoon, Cairns",
-      "lat": -16.918,
-      "lon": 145.778
+      "lat": -16.91952,
+      "lon": 145.77792,
+      "verified": {
+        "source": "overture",
+        "id": "bcebef7c-546f-40cd-bb53-5f6a9eaae484",
+        "name": "Cairns Esplanade Lagoon",
+        "distanceM": 169,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.918,
+        "authorLon": 145.778
+      }
     },
     {
       "id": "pick-cns-esplanade-boardwalk",
@@ -36,7 +46,8 @@
       "costCad": 0,
       "mapsQuery": "Cairns Esplanade Boardwalk, Cairns",
       "lat": -16.913,
-      "lon": 145.776
+      "lon": 145.776,
+      "verified": null
     },
     {
       "id": "pick-cns-reef-fleet-terminal",
@@ -53,7 +64,8 @@
       ],
       "mapsQuery": "Reef Fleet Terminal, Cairns",
       "lat": -16.925,
-      "lon": 145.781
+      "lon": 145.781,
+      "verified": null
     },
     {
       "id": "pick-cns-green-island",
@@ -69,9 +81,19 @@
         "views"
       ],
       "mapsQuery": "Green Island, Cairns",
-      "lat": -16.759,
-      "lon": 145.973,
-      "dayTrip": true
+      "lat": -16.75895,
+      "lon": 145.97174,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8008e8e8-5e9c-4c7b-917a-537f0dc68e88",
+        "name": "Green Island",
+        "distanceM": 134,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.759,
+        "authorLon": 145.973
+      }
     },
     {
       "id": "pick-cns-fitzroy-island",
@@ -87,9 +109,19 @@
         "views"
       ],
       "mapsQuery": "Fitzroy Island, Cairns",
-      "lat": -16.931,
-      "lon": 145.991,
-      "dayTrip": true
+      "lat": -16.93309,
+      "lon": 145.98505,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "870909ea-cb54-4919-bcd5-62ce274f0187",
+        "name": "Fitzroy Island Reef",
+        "distanceM": 674,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": -16.931,
+        "authorLon": 145.991
+      }
     },
     {
       "id": "pick-cns-kuranda",
@@ -105,9 +137,19 @@
         "views"
       ],
       "mapsQuery": "Kuranda, Cairns",
-      "lat": -16.819,
-      "lon": 145.637,
-      "dayTrip": true
+      "lat": -16.81836,
+      "lon": 145.63779,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fbf8502f-7d1d-4c19-88b2-cfb47731123c",
+        "name": "Kuranda Hotel",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.819,
+        "authorLon": 145.637
+      }
     },
     {
       "id": "pick-cns-skyrail",
@@ -124,7 +166,8 @@
       ],
       "mapsQuery": "Skyrail Rainforest Cableway, Cairns",
       "lat": -16.84,
-      "lon": 145.69
+      "lon": 145.69,
+      "verified": null
     },
     {
       "id": "pick-cns-barron-falls",
@@ -141,7 +184,8 @@
       "costCad": 0,
       "mapsQuery": "Barron Falls Lookout, Cairns",
       "lat": -16.844,
-      "lon": 145.643
+      "lon": 145.643,
+      "verified": null
     },
     {
       "id": "pick-cns-crystal-cascades",
@@ -157,8 +201,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Crystal Cascades, Cairns",
-      "lat": -16.959,
-      "lon": 145.682
+      "lat": -16.96196,
+      "lon": 145.67972,
+      "verified": {
+        "source": "overture",
+        "id": "4ccdcbbc-0298-4fe0-b2d8-cbd5894e55ce",
+        "name": "Crystal Cascades",
+        "distanceM": 409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.959,
+        "authorLon": 145.682
+      }
     },
     {
       "id": "pick-cns-botanic-gardens",
@@ -174,8 +228,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cairns Botanic Gardens, Cairns",
-      "lat": -16.899,
-      "lon": 145.749
+      "lat": -16.89933,
+      "lon": 145.7538,
+      "verified": {
+        "source": "overture",
+        "id": "8d3e541e-0507-4116-8282-f3f718b021b3",
+        "name": "Cairns Botanical Gardens",
+        "distanceM": 512,
+        "score": 0.899,
+        "release": "2026-12-16.0",
+        "authorLat": -16.899,
+        "authorLon": 145.749
+      }
     },
     {
       "id": "pick-cns-cairns-aquarium",
@@ -191,8 +255,18 @@
         "families"
       ],
       "mapsQuery": "Cairns Aquarium, Cairns",
-      "lat": -16.92,
-      "lon": 145.771
+      "lat": -16.91836,
+      "lon": 145.77374,
+      "verified": {
+        "source": "overture",
+        "id": "c7e9b5cb-d9b1-4bda-a0a6-459f604992bb",
+        "name": "Cairns Aquarium",
+        "distanceM": 344,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.92,
+        "authorLon": 145.771
+      }
     },
     {
       "id": "pick-cns-cairns-art-gallery",
@@ -208,8 +282,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cairns Art Gallery, Cairns",
-      "lat": -16.923,
-      "lon": 145.78
+      "lat": -16.92119,
+      "lon": 145.77722,
+      "verified": {
+        "source": "overture",
+        "id": "1440b6d7-7bf6-4624-820e-c18e2d59d820",
+        "name": "Cairns Art Gallery",
+        "distanceM": 358,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.923,
+        "authorLon": 145.78
+      }
     },
     {
       "id": "pick-cns-cairns-museum",
@@ -224,8 +308,18 @@
         "rain"
       ],
       "mapsQuery": "Cairns Museum, Cairns",
-      "lat": -16.92,
-      "lon": 145.775
+      "lat": -16.9195,
+      "lon": 145.77457,
+      "verified": {
+        "source": "overture",
+        "id": "6abd8d98-47e8-4eb6-80ea-7ba3930ddfd6",
+        "name": "Cairns",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.92,
+        "authorLon": 145.775
+      }
     },
     {
       "id": "pick-cns-rustys-markets",
@@ -241,8 +335,18 @@
         "families"
       ],
       "mapsQuery": "Rusty's Markets, Cairns",
-      "lat": -16.924,
-      "lon": 145.775
+      "lat": -16.92446,
+      "lon": 145.77457,
+      "verified": {
+        "source": "overture",
+        "id": "53d15055-1801-4607-8d21-91185a0ef793",
+        "name": "Rusty's Markets",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.924,
+        "authorLon": 145.775
+      }
     },
     {
       "id": "pick-cns-night-markets",
@@ -258,8 +362,18 @@
         "nightlife"
       ],
       "mapsQuery": "Cairns Night Markets, Cairns",
-      "lat": -16.921,
-      "lon": 145.779
+      "lat": -16.91979,
+      "lon": 145.77724,
+      "verified": {
+        "source": "overture",
+        "id": "470fdaf4-a2b2-46d2-af34-1e26337c2ec8",
+        "name": "atmx Cairns Night Markets",
+        "distanceM": 231,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": -16.921,
+        "authorLon": 145.779
+      }
     },
     {
       "id": "pick-cns-palm-cove",
@@ -274,8 +388,18 @@
         "views"
       ],
       "mapsQuery": "Palm Cove, Cairns",
-      "lat": -16.746,
-      "lon": 145.672
+      "lat": -16.74218,
+      "lon": 145.67104,
+      "verified": {
+        "source": "overture",
+        "id": "3ee25183-cedc-49e8-b2bd-38a12f1a8eb5",
+        "name": "Cafe Bar, Palm Cove",
+        "distanceM": 437,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.746,
+        "authorLon": 145.672
+      }
     },
     {
       "id": "pick-cns-hartleys",
@@ -292,7 +416,8 @@
       "mapsQuery": "Hartley's Crocodile Adventures, Cairns",
       "lat": -16.66,
       "lon": 145.618,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-cns-mossman-gorge",
@@ -307,9 +432,19 @@
         "families"
       ],
       "mapsQuery": "Mossman Gorge, Cairns",
-      "lat": -16.471,
-      "lon": 145.369,
-      "dayTrip": true
+      "lat": -16.46886,
+      "lon": 145.36377,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5e99609c-15a3-4212-b25c-20cebc04dca9",
+        "name": "Mossman Gorge B&B",
+        "distanceM": 606,
+        "score": 0.96,
+        "release": "2026-12-16.0",
+        "authorLat": -16.471,
+        "authorLon": 145.369
+      }
     }
   ],
   "areas": [

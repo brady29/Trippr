@@ -19,7 +19,8 @@
       "costCad": 7,
       "mapsQuery": "Gulangyu, Xiamen",
       "lat": 24.448,
-      "lon": 118.067
+      "lon": 118.067,
+      "verified": null
     },
     {
       "id": "pick-xmn-sunlight-rock",
@@ -36,8 +37,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Sunlight Rock, Xiamen",
-      "lat": 24.447,
-      "lon": 118.069
+      "lat": 24.44466,
+      "lon": 118.06219,
+      "verified": {
+        "source": "overture",
+        "id": "d399b27e-82a9-443a-85fa-b6ae4551137a",
+        "name": "日光岩頂",
+        "distanceM": 736,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 24.447,
+        "authorLon": 118.069
+      }
     },
     {
       "id": "pick-xmn-shuzhuang-garden",
@@ -55,7 +66,8 @@
       "costCad": 6,
       "mapsQuery": "Shuzhuang Garden, Xiamen",
       "lat": 24.443,
-      "lon": 118.069
+      "lon": 118.069,
+      "verified": null
     },
     {
       "id": "pick-xmn-longtou-road",
@@ -69,8 +81,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Longtou Road, Xiamen",
-      "lat": 24.449,
-      "lon": 118.071
+      "lat": 24.44718,
+      "lon": 118.06497,
+      "verified": {
+        "source": "overture",
+        "id": "e1e04e09-8e2c-4297-a373-4bbe328771dd",
+        "name": "龙头路",
+        "distanceM": 643,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.449,
+        "authorLon": 118.071
+      }
     },
     {
       "id": "pick-xmn-nanputuo-temple",
@@ -85,8 +107,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nanputuo Temple, Xiamen",
-      "lat": 24.443,
-      "lon": 118.098
+      "lat": 24.44344,
+      "lon": 118.09163,
+      "verified": {
+        "source": "overture",
+        "id": "506d9089-e5c3-4f40-8660-57c23c3775e0",
+        "name": "Nanputuo Si",
+        "distanceM": 647,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 24.443,
+        "authorLon": 118.098
+      }
     },
     {
       "id": "pick-xmn-xiamen-university",
@@ -103,8 +135,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Xiamen University, Xiamen",
-      "lat": 24.437,
-      "lon": 118.097
+      "lat": 24.43471,
+      "lon": 118.10555,
+      "verified": {
+        "source": "overture",
+        "id": "37b6e580-2dc7-48ed-b52a-486e13b2bbd3",
+        "name": "Xiamen University",
+        "distanceM": 903,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.437,
+        "authorLon": 118.097
+      }
     },
     {
       "id": "pick-xmn-yanwu-bridge",
@@ -121,8 +163,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yanwu Bridge Viewing Platform, Xiamen",
-      "lat": 24.436,
-      "lon": 118.094
+      "lat": 24.43486,
+      "lon": 118.08421,
+      "verified": {
+        "source": "overture",
+        "id": "0d0f7a3d-6622-4e01-a529-ecfca64ccc0a",
+        "name": "演武大桥观景平台",
+        "distanceM": 999,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.436,
+        "authorLon": 118.094
+      }
     },
     {
       "id": "pick-xmn-hulishan-fortress",
@@ -139,8 +191,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Hulishan Fortress, Xiamen",
-      "lat": 24.429,
-      "lon": 118.106
+      "lat": 24.43153,
+      "lon": 118.10179,
+      "verified": {
+        "source": "overture",
+        "id": "2f6b0c79-8771-4d81-a0c7-8c7020964d24",
+        "name": "Hulishan Fort",
+        "distanceM": 511,
+        "score": 0.843,
+        "release": "2026-12-16.0",
+        "authorLat": 24.429,
+        "authorLon": 118.106
+      }
     },
     {
       "id": "pick-xmn-huandao-road",
@@ -158,7 +220,8 @@
       ],
       "mapsQuery": "Huandao Road Cycle Path, Xiamen",
       "lat": 24.433,
-      "lon": 118.104
+      "lon": 118.104,
+      "verified": null
     },
     {
       "id": "pick-xmn-zengcuoan",
@@ -175,7 +238,8 @@
       ],
       "mapsQuery": "Zengcuoan, Xiamen",
       "lat": 24.428,
-      "lon": 118.13
+      "lon": 118.13,
+      "verified": null
     },
     {
       "id": "pick-xmn-shapowei",
@@ -191,8 +255,18 @@
         "nightlife"
       ],
       "mapsQuery": "Shapowei, Xiamen",
-      "lat": 24.442,
-      "lon": 118.09
+      "lat": 24.44322,
+      "lon": 118.0871,
+      "verified": {
+        "source": "overture",
+        "id": "9966b1f6-937c-44d6-9f86-fe7fb29cbc92",
+        "name": "沙坡尾",
+        "distanceM": 323,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.442,
+        "authorLon": 118.09
+      }
     },
     {
       "id": "pick-xmn-zhongshan-road",
@@ -209,7 +283,8 @@
       ],
       "mapsQuery": "Zhongshan Road Pedestrian Street, Xiamen",
       "lat": 24.457,
-      "lon": 118.081
+      "lon": 118.081,
+      "verified": null
     },
     {
       "id": "pick-xmn-huangzehe",
@@ -226,7 +301,8 @@
       ],
       "mapsQuery": "Huangzehe Peanut Soup, Xiamen",
       "lat": 24.457,
-      "lon": 118.082
+      "lon": 118.082,
+      "verified": null
     },
     {
       "id": "pick-xmn-bashi-market",
@@ -241,7 +317,8 @@
       "goodFor": [],
       "mapsQuery": "Bashi Market, Xiamen",
       "lat": 24.461,
-      "lon": 118.077
+      "lon": 118.077,
+      "verified": null
     },
     {
       "id": "pick-xmn-wanshi-botanical-garden",
@@ -259,8 +336,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Xiamen Botanical Garden, Xiamen",
-      "lat": 24.451,
-      "lon": 118.104
+      "lat": 24.45002,
+      "lon": 118.11884,
+      "verified": {
+        "source": "overture",
+        "id": "912cd3df-a287-4774-ae5c-a1d811916e02",
+        "name": "厦门园林植物园（东门）",
+        "distanceM": 1506,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 24.451,
+        "authorLon": 118.104
+      }
     },
     {
       "id": "pick-xmn-bailuzhou-park",
@@ -277,8 +364,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bailuzhou Park, Xiamen",
-      "lat": 24.477,
-      "lon": 118.105
+      "lat": 24.47609,
+      "lon": 118.08915,
+      "verified": {
+        "source": "overture",
+        "id": "fe2e35d5-0790-4449-9676-0994d9030d2e",
+        "name": "Bailuzhou Park",
+        "distanceM": 1607,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.477,
+        "authorLon": 118.105
+      }
     },
     {
       "id": "pick-xmn-jimei-school-village",
@@ -295,8 +392,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jimei School Village, Xiamen",
-      "lat": 24.575,
-      "lon": 118.105
+      "lat": 24.56887,
+      "lon": 118.08765,
+      "verified": {
+        "source": "overture",
+        "id": "c01bb6ce-8293-4e8a-8295-6b1a4f4364ad",
+        "name": "The Jimei School Village",
+        "distanceM": 1883,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.575,
+        "authorLon": 118.105
+      }
     },
     {
       "id": "pick-xmn-tianluokeng-tulou",
@@ -314,8 +421,18 @@
       "costCad": 20,
       "mapsQuery": "Tianluokeng Tulou Cluster, Xiamen",
       "dayTrip": true,
-      "lat": 24.583,
-      "lon": 117.057
+      "lat": 24.5872,
+      "lon": 117.05499,
+      "verified": {
+        "source": "overture",
+        "id": "c8bfa43b-d3c5-476f-9405-46ed81719a97",
+        "name": "Tianluokeng Tulou cluster",
+        "distanceM": 509,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.583,
+        "authorLon": 117.057
+      }
     }
   ],
   "areas": [

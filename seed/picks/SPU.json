@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dioklecijanova palača, Split",
-      "lat": 43.508,
-      "lon": 16.44
+      "lat": 43.50834,
+      "lon": 16.44038,
+      "verified": {
+        "source": "overture",
+        "id": "2c3210b5-7d72-4a2b-9318-fbdc94507c85",
+        "name": "Diocletian's Palace",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.508,
+        "authorLon": 16.44
+      }
     },
     {
       "id": "pick-spu-cathedral-domnius",
@@ -34,8 +44,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Katedrala svetog Duje, Split",
-      "lat": 43.508,
-      "lon": 16.44
+      "lat": 43.50807,
+      "lon": 16.44047,
+      "verified": {
+        "source": "overture",
+        "id": "8c2e2c81-2ffa-4682-933e-f3fbca10c322",
+        "name": "Saint Domnius’ Cathedral",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.508,
+        "authorLon": 16.44
+      }
     },
     {
       "id": "pick-spu-palace-cellars",
@@ -53,7 +73,8 @@
       "costCad": 12,
       "mapsQuery": "Podrumi Dioklecijanove palače, Split",
       "lat": 43.507,
-      "lon": 16.44
+      "lon": 16.44,
+      "verified": null
     },
     {
       "id": "pick-spu-gregory-of-nin",
@@ -68,8 +89,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Grgur Ninski, Split",
-      "lat": 43.51,
-      "lon": 16.44
+      "lat": 43.50943,
+      "lon": 16.44083,
+      "verified": {
+        "source": "overture",
+        "id": "cdaf59e1-fb0d-4f92-bed9-28c3a78d3ef6",
+        "name": "Gregory of Nin Statue",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.51,
+        "authorLon": 16.44
+      }
     },
     {
       "id": "pick-spu-mestrovic-gallery",
@@ -86,8 +117,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Galerija Meštrović, Split",
-      "lat": 43.504,
-      "lon": 16.42
+      "lat": 43.50471,
+      "lon": 16.41795,
+      "verified": {
+        "source": "overture",
+        "id": "fa4a612b-a481-4d12-8b97-277b177a7f29",
+        "name": "Meštrović Gallery",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.504,
+        "authorLon": 16.42
+      }
     },
     {
       "id": "pick-spu-salona",
@@ -101,8 +142,18 @@
       "goodFor": [],
       "costCad": 9,
       "mapsQuery": "Salona, Split",
-      "lat": 43.54,
-      "lon": 16.483
+      "lat": 43.53562,
+      "lon": 16.48634,
+      "verified": {
+        "source": "overture",
+        "id": "1bed9394-2994-4471-b7e1-c3b1df7a12b1",
+        "name": "Salona Vet",
+        "distanceM": 557,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 43.54,
+        "authorLon": 16.483
+      }
     },
     {
       "id": "pick-spu-klis-fortress",
@@ -120,7 +171,8 @@
       "costCad": 12,
       "mapsQuery": "Tvrđava Klis, Split",
       "lat": 43.56,
-      "lon": 16.524
+      "lon": 16.524,
+      "verified": null
     },
     {
       "id": "pick-spu-trogir",
@@ -134,8 +186,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Trogir, Split",
-      "lat": 43.517,
-      "lon": 16.251
+      "lat": 43.51653,
+      "lon": 16.2477,
+      "verified": {
+        "source": "overture",
+        "id": "515b43b0-57b7-4e26-939d-ace2a7d57d30",
+        "name": "Hotel Trogir",
+        "distanceM": 271,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.517,
+        "authorLon": 16.251
+      }
     },
     {
       "id": "pick-spu-poljud",
@@ -152,7 +214,8 @@
       ],
       "mapsQuery": "Stadion Poljud, Split",
       "lat": 43.519,
-      "lon": 16.432
+      "lon": 16.432,
+      "verified": null
     },
     {
       "id": "pick-spu-marjan",
@@ -170,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Park šuma Marjan, Split",
-      "lat": 43.511,
-      "lon": 16.415
+      "lat": 43.50773,
+      "lon": 16.43033,
+      "verified": {
+        "source": "overture",
+        "id": "c5ac2753-68dd-472e-b3e7-7c1788ec8627",
+        "name": "MarjanHill",
+        "distanceM": 1288,
+        "score": 0.939,
+        "release": "2026-12-16.0",
+        "authorLat": 43.511,
+        "authorLon": 16.415
+      }
     },
     {
       "id": "pick-spu-bacvice",
@@ -188,8 +261,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bačvice, Split",
-      "lat": 43.502,
-      "lon": 16.446
+      "lat": 43.50245,
+      "lon": 16.44683,
+      "verified": {
+        "source": "overture",
+        "id": "db8ef91c-a55a-4046-ac3e-e86c1d7bdbcf",
+        "name": "Bacvice Beach",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.502,
+        "authorLon": 16.446
+      }
     },
     {
       "id": "pick-spu-kasjuni",
@@ -204,8 +287,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kašjuni, Split",
-      "lat": 43.502,
-      "lon": 16.404
+      "lat": 43.513,
+      "lon": 16.43069,
+      "verified": {
+        "source": "overture",
+        "id": "5a635e6f-59f1-4d90-aeed-dc23fcadfc4a",
+        "name": "Kasjuni Beach",
+        "distanceM": 2476,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.502,
+        "authorLon": 16.404
+      }
     },
     {
       "id": "pick-spu-krka",
@@ -223,9 +316,19 @@
       ],
       "costCad": 60,
       "mapsQuery": "Nacionalni park Krka, Split",
-      "lat": 43.805,
-      "lon": 15.972,
-      "dayTrip": true
+      "lat": 43.80194,
+      "lon": 15.97278,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "628965bd-4d2d-4004-8001-26f0fd07b9a2",
+        "name": "Krka National Park",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.805,
+        "authorLon": 15.972
+      }
     },
     {
       "id": "pick-spu-hvar",
@@ -241,9 +344,19 @@
         "views"
       ],
       "mapsQuery": "Hvar, Split",
-      "lat": 43.172,
-      "lon": 16.443,
-      "dayTrip": true
+      "lat": 43.17299,
+      "lon": 16.44106,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1c838e80-8cf2-41ca-8a38-6951d5bddf2e",
+        "name": "Hotel Park Hvar",
+        "distanceM": 192,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.172,
+        "authorLon": 16.443
+      }
     },
     {
       "id": "pick-spu-green-market",
@@ -257,8 +370,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pazar, Split",
-      "lat": 43.509,
-      "lon": 16.442
+      "lat": 43.50739,
+      "lon": 16.44164,
+      "verified": {
+        "source": "overture",
+        "id": "803e04a8-2ec7-4a8c-b077-6f0bb8f3319f",
+        "name": "Green Market",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.509,
+        "authorLon": 16.442
+      }
     },
     {
       "id": "pick-spu-fish-market",
@@ -272,8 +395,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Ribarnica, Split",
-      "lat": 43.509,
-      "lon": 16.436
+      "lat": 43.50913,
+      "lon": 16.43737,
+      "verified": {
+        "source": "overture",
+        "id": "a7fae387-12ef-4451-8ff1-bc675042d916",
+        "name": "Ribarnica",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.509,
+        "authorLon": 16.436
+      }
     },
     {
       "id": "pick-spu-luxor",
@@ -286,8 +419,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Café Luxor, Split",
-      "lat": 43.508,
-      "lon": 16.44
+      "lat": 43.50821,
+      "lon": 16.44023,
+      "verified": {
+        "source": "overture",
+        "id": "f28cfead-483f-4b42-925b-04658065eb70",
+        "name": "Luxor",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.508,
+        "authorLon": 16.44
+      }
     },
     {
       "id": "pick-spu-riva",
@@ -304,8 +447,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Riva, Split",
-      "lat": 43.507,
-      "lon": 16.439
+      "lat": 43.50768,
+      "lon": 16.43911,
+      "verified": {
+        "source": "overture",
+        "id": "8b9189b4-1aef-4829-8e6b-cd237e055c84",
+        "name": "Coffee Bar St. Riva",
+        "distanceM": 76,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 43.507,
+        "authorLon": 16.439
+      }
     },
     {
       "id": "pick-spu-marmontova",
@@ -320,7 +473,8 @@
       "goodFor": [],
       "mapsQuery": "Marmontova ulica, Split",
       "lat": 43.509,
-      "lon": 16.437
+      "lon": 16.437,
+      "verified": null
     }
   ],
   "areas": [

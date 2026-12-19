@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Aapravasi Ghat, Port Louis",
-      "lat": -20.158,
-      "lon": 57.503
+      "lat": -20.15859,
+      "lon": 57.50295,
+      "verified": {
+        "source": "overture",
+        "id": "5ac5bbbf-6bdd-48ce-b785-18ccbe8cad8c",
+        "name": "Aapravasi Ghat",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.158,
+        "authorLon": 57.503
+      }
     },
     {
       "id": "pick-poi-central-market",
@@ -30,8 +40,18 @@
         "rain"
       ],
       "mapsQuery": "Port Louis Central Market, Port Louis",
-      "lat": -20.16,
-      "lon": 57.505
+      "lat": -20.1607,
+      "lon": 57.50296,
+      "verified": {
+        "source": "overture",
+        "id": "f239bd8c-8a70-489c-a308-2c5be15f7bd7",
+        "name": "Central Market Port Louis",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.16,
+        "authorLon": 57.505
+      }
     },
     {
       "id": "pick-poi-chinatown",
@@ -44,8 +64,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Chinatown, Port Louis",
-      "lat": -20.159,
-      "lon": 57.508
+      "lat": -20.15902,
+      "lon": 57.50602,
+      "verified": {
+        "source": "overture",
+        "id": "e14daa5c-6c19-4152-82f9-ef947179d861",
+        "name": "Chinatown Deli",
+        "distanceM": 206,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": -20.159,
+        "authorLon": 57.508
+      }
     },
     {
       "id": "pick-poi-blue-penny-museum",
@@ -60,8 +90,18 @@
         "rain"
       ],
       "mapsQuery": "Blue Penny Museum, Port Louis",
-      "lat": -20.161,
-      "lon": 57.498
+      "lat": -20.16092,
+      "lon": 57.49746,
+      "verified": {
+        "source": "overture",
+        "id": "0102bde3-7f55-4438-9e3e-a19afec908f0",
+        "name": "Blue Penny Museum",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.161,
+        "authorLon": 57.498
+      }
     },
     {
       "id": "pick-poi-caudan-waterfront",
@@ -77,8 +117,18 @@
         "families"
       ],
       "mapsQuery": "Caudan Waterfront, Port Louis",
-      "lat": -20.162,
-      "lon": 57.497
+      "lat": -20.16121,
+      "lon": 57.49809,
+      "verified": {
+        "source": "overture",
+        "id": "b5d62d1e-dab0-42cf-87d3-5d2fc76f0ddc",
+        "name": "MCB | Caudan WaterFront",
+        "distanceM": 143,
+        "score": 0.914,
+        "release": "2026-12-16.0",
+        "authorLat": -20.162,
+        "authorLon": 57.497
+      }
     },
     {
       "id": "pick-poi-natural-history-museum",
@@ -95,8 +145,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mauritius Institute, Port Louis",
-      "lat": -20.163,
-      "lon": 57.503
+      "lat": -20.1632,
+      "lon": 57.5023,
+      "verified": {
+        "source": "overture",
+        "id": "ce2d63e1-9f49-43a7-8379-a0ec627267ff",
+        "name": "Natural History Museum",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.163,
+        "authorLon": 57.503
+      }
     },
     {
       "id": "pick-poi-jummah-mosque",
@@ -110,8 +170,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jummah Mosque, Port Louis",
-      "lat": -20.159,
-      "lon": 57.507
+      "lat": -20.15983,
+      "lon": 57.50482,
+      "verified": {
+        "source": "overture",
+        "id": "ebb7392c-6a54-4906-b1ed-4e3c90b0cb43",
+        "name": "Jummah Mosque",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.159,
+        "authorLon": 57.507
+      }
     },
     {
       "id": "pick-poi-fort-adelaide",
@@ -128,7 +198,8 @@
       "costCad": 0,
       "mapsQuery": "Fort Adelaide, Port Louis",
       "lat": -20.165,
-      "lon": 57.508
+      "lon": 57.508,
+      "verified": null
     },
     {
       "id": "pick-poi-champ-de-mars",
@@ -142,7 +213,8 @@
       "goodFor": [],
       "mapsQuery": "Champ de Mars Racecourse, Port Louis",
       "lat": -20.168,
-      "lon": 57.51
+      "lon": 57.51,
+      "verified": null
     },
     {
       "id": "pick-poi-le-pouce",
@@ -159,7 +231,8 @@
       "costCad": 0,
       "mapsQuery": "Le Pouce, Port Louis",
       "lat": -20.2,
-      "lon": 57.527
+      "lon": 57.527,
+      "verified": null
     },
     {
       "id": "pick-poi-eureka",
@@ -175,7 +248,8 @@
       ],
       "mapsQuery": "Eureka House, Port Louis",
       "lat": -20.228,
-      "lon": 57.538
+      "lon": 57.538,
+      "verified": null
     },
     {
       "id": "pick-poi-pamplemousses-garden",
@@ -190,8 +264,18 @@
         "families"
       ],
       "mapsQuery": "Sir Seewoosagur Ramgoolam Botanical Garden, Port Louis",
-      "lat": -20.104,
-      "lon": 57.58
+      "lat": -20.10457,
+      "lon": 57.58032,
+      "verified": {
+        "source": "overture",
+        "id": "70864019-db70-429f-8937-ee5abcef7435",
+        "name": "Sir Seewoosagur Ramgoolam Botanical Garden",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.104,
+        "authorLon": 57.58
+      }
     },
     {
       "id": "pick-poi-aventure-du-sucre",
@@ -207,8 +291,18 @@
         "families"
       ],
       "mapsQuery": "L'Aventure du Sucre, Port Louis",
-      "lat": -20.09,
-      "lon": 57.583
+      "lat": -20.09803,
+      "lon": 57.57415,
+      "verified": {
+        "source": "overture",
+        "id": "753a2287-c4ec-4bbf-9b30-9bfe2bb0d3f4",
+        "name": "L'Aventure du Sucre",
+        "distanceM": 1285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.09,
+        "authorLon": 57.583
+      }
     },
     {
       "id": "pick-poi-grand-baie",
@@ -223,8 +317,18 @@
         "nightlife"
       ],
       "mapsQuery": "Grand Baie, Port Louis",
-      "lat": -20.011,
-      "lon": 57.58
+      "lat": -20.01293,
+      "lon": 57.58455,
+      "verified": {
+        "source": "overture",
+        "id": "d30bdd41-2e49-4a90-9d35-ef51b423c688",
+        "name": "Grand Baie Store",
+        "distanceM": 522,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.011,
+        "authorLon": 57.58
+      }
     },
     {
       "id": "pick-poi-trou-aux-biches",
@@ -240,8 +344,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Trou aux Biches, Port Louis",
-      "lat": -20.034,
-      "lon": 57.546
+      "lat": -20.03586,
+      "lon": 57.54574,
+      "verified": {
+        "source": "overture",
+        "id": "1299a7e3-bcf6-4a11-bf11-f376cf5bdc6a",
+        "name": "Trou Aux Biches",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.034,
+        "authorLon": 57.546
+      }
     },
     {
       "id": "pick-poi-flic-en-flac",
@@ -258,8 +372,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Flic en Flac, Port Louis",
-      "lat": -20.275,
-      "lon": 57.366
+      "lat": -20.27545,
+      "lon": 57.37073,
+      "verified": {
+        "source": "overture",
+        "id": "724c00f2-fb00-45a1-90cd-3d69748c3f68",
+        "name": "Flic en Flac",
+        "distanceM": 496,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.275,
+        "authorLon": 57.366
+      }
     },
     {
       "id": "pick-poi-casela",
@@ -275,7 +399,8 @@
       ],
       "mapsQuery": "Casela Nature Parks, Port Louis",
       "lat": -20.291,
-      "lon": 57.405
+      "lon": 57.405,
+      "verified": null
     },
     {
       "id": "pick-poi-black-river-gorges",
@@ -291,9 +416,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Black River Gorges National Park, Port Louis",
-      "lat": -20.411,
-      "lon": 57.445,
-      "dayTrip": true
+      "lat": -20.42311,
+      "lon": 57.42978,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "029ffdc9-1839-42d5-bee9-9a7eec0ee999",
+        "name": "Black River Gorges National Park",
+        "distanceM": 2081,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.411,
+        "authorLon": 57.445
+      }
     },
     {
       "id": "pick-poi-grand-bassin",
@@ -308,9 +443,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Grand Bassin, Port Louis",
-      "lat": -20.418,
-      "lon": 57.492,
-      "dayTrip": true
+      "lat": -20.41806,
+      "lon": 57.49194,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "09943fd4-bdd9-44c8-843d-2dae7abbc402",
+        "name": "Ganga Talao",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.418,
+        "authorLon": 57.492
+      }
     },
     {
       "id": "pick-poi-chamarel",
@@ -326,9 +471,19 @@
         "views"
       ],
       "mapsQuery": "Seven Coloured Earth Geopark, Chamarel",
-      "lat": -20.44,
-      "lon": 57.373,
-      "dayTrip": true
+      "lat": -20.44008,
+      "lon": 57.37316,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "a56ed227-2db2-4594-afee-d789748331d4",
+        "name": "Chamarel Seven Colored Earth Geopark",
+        "distanceM": 19,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": -20.44,
+        "authorLon": 57.373
+      }
     },
     {
       "id": "pick-poi-le-morne",
@@ -343,9 +498,19 @@
         "views"
       ],
       "mapsQuery": "Le Morne Brabant, Port Louis",
-      "lat": -20.452,
-      "lon": 57.318,
-      "dayTrip": true
+      "lat": -20.45337,
+      "lon": 57.32422,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6ffb0cbf-237e-4318-b8ec-0887c16a7b55",
+        "name": "Le Morne Brabant",
+        "distanceM": 666,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -20.452,
+        "authorLon": 57.318
+      }
     }
   ],
   "areas": [

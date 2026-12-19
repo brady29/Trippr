@@ -17,8 +17,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Prague Castle, Prague",
-      "lat": 50.091,
-      "lon": 14.402
+      "lat": 50.08975,
+      "lon": 14.3984,
+      "verified": {
+        "source": "overture",
+        "id": "7f71eed5-b15c-4b24-8a3e-81c0a3e43d2a",
+        "name": "Pražský hrad",
+        "distanceM": 292,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.091,
+        "authorLon": 14.402
+      }
     },
     {
       "id": "pick-prg-st-vitus",
@@ -34,8 +44,18 @@
         "rain"
       ],
       "mapsQuery": "St. Vitus Cathedral, Prague",
-      "lat": 50.091,
-      "lon": 14.4
+      "lat": 50.09087,
+      "lon": 14.40059,
+      "verified": {
+        "source": "overture",
+        "id": "b635b4c1-b467-46a7-b89f-75b1c51cb8dc",
+        "name": "St. Vitus Cathedral",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.091,
+        "authorLon": 14.4
+      }
     },
     {
       "id": "pick-prg-charles-bridge",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Charles Bridge, Prague",
-      "lat": 50.086,
-      "lon": 14.411
+      "lat": 50.08588,
+      "lon": 14.414,
+      "verified": {
+        "source": "overture",
+        "id": "702043a2-c55c-4a17-a8b7-3cc9af9cbfc9",
+        "name": "Charles Bridge Restaurant",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.086,
+        "authorLon": 14.411
+      }
     },
     {
       "id": "pick-prg-astronomical-clock",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Old Town Square and Astronomical Clock, Prague",
-      "lat": 50.087,
-      "lon": 14.421
+      "lat": 50.08656,
+      "lon": 14.41959,
+      "verified": {
+        "source": "overture",
+        "id": "fdfcdde2-ec7b-46f6-9084-434df12810ea",
+        "name": "Pražský orloj",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.087,
+        "authorLon": 14.421
+      }
     },
     {
       "id": "pick-prg-jewish-museum",
@@ -88,7 +128,8 @@
       ],
       "mapsQuery": "Jewish Museum in Prague, Prague",
       "lat": 50.09,
-      "lon": 14.418
+      "lon": 14.418,
+      "verified": null
     },
     {
       "id": "pick-prg-strahov-library",
@@ -105,8 +146,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Strahov Monastery Library, Prague",
-      "lat": 50.086,
-      "lon": 14.389
+      "lat": 50.08632,
+      "lon": 14.38926,
+      "verified": {
+        "source": "overture",
+        "id": "f67b2ce1-2002-4ab9-b043-10e3be4cf270",
+        "name": "Strahov Monastery",
+        "distanceM": 40,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 50.086,
+        "authorLon": 14.389
+      }
     },
     {
       "id": "pick-prg-vysehrad",
@@ -123,8 +174,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Vyšehrad, Prague",
-      "lat": 50.064,
-      "lon": 14.418
+      "lat": 50.06279,
+      "lon": 14.42272,
+      "verified": {
+        "source": "overture",
+        "id": "30ebd5b4-98ef-408d-86b7-18e698b5e7b4",
+        "name": "Garden Restaurant Vyšehrad",
+        "distanceM": 363,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.064,
+        "authorLon": 14.418
+      }
     },
     {
       "id": "pick-prg-national-museum",
@@ -142,8 +203,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "National Museum, Prague",
-      "lat": 50.079,
-      "lon": 14.431
+      "lat": 50.07912,
+      "lon": 14.43094,
+      "verified": {
+        "source": "overture",
+        "id": "d5dca00e-adf6-4475-b37e-19c58635f83c",
+        "name": "National Museum",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.079,
+        "authorLon": 14.431
+      }
     },
     {
       "id": "pick-prg-municipal-house",
@@ -159,8 +230,18 @@
         "rain"
       ],
       "mapsQuery": "Municipal House, Prague",
-      "lat": 50.088,
-      "lon": 14.428
+      "lat": 50.08762,
+      "lon": 14.42824,
+      "verified": {
+        "source": "overture",
+        "id": "75f8f1a6-7332-4293-8975-58356f45d7d3",
+        "name": "Obecní dům",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.088,
+        "authorLon": 14.428
+      }
     },
     {
       "id": "pick-prg-dancing-house",
@@ -176,8 +257,18 @@
         "views"
       ],
       "mapsQuery": "Dancing House, Prague",
-      "lat": 50.075,
-      "lon": 14.414
+      "lat": 50.0755,
+      "lon": 14.41419,
+      "verified": {
+        "source": "overture",
+        "id": "19030b29-2587-4419-bc81-26dda4f26538",
+        "name": "Dancing House Hotel",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.075,
+        "authorLon": 14.414
+      }
     },
     {
       "id": "pick-prg-lennon-wall",
@@ -192,8 +283,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Lennon Wall, Prague",
-      "lat": 50.086,
-      "lon": 14.407
+      "lat": 50.08624,
+      "lon": 14.40678,
+      "verified": {
+        "source": "overture",
+        "id": "d78138e5-072e-4fca-9e89-591ea68b6a2f",
+        "name": "Lennon Wall",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.086,
+        "authorLon": 14.407
+      }
     },
     {
       "id": "pick-prg-wallenstein-garden",
@@ -209,7 +310,8 @@
       "costCad": 0,
       "mapsQuery": "Wallenstein Garden, Prague",
       "lat": 50.089,
-      "lon": 14.406
+      "lon": 14.406,
+      "verified": null
     },
     {
       "id": "pick-prg-petrin",
@@ -227,8 +329,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Petřín Lookout Tower, Prague",
-      "lat": 50.084,
-      "lon": 14.395
+      "lat": 50.08154,
+      "lon": 14.39984,
+      "verified": {
+        "source": "overture",
+        "id": "141d1d88-f2c9-4657-b383-fb8a00728876",
+        "name": "Petřínská Rozhledna",
+        "distanceM": 441,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.084,
+        "authorLon": 14.395
+      }
     },
     {
       "id": "pick-prg-letna-park",
@@ -245,8 +357,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Letná Park, Prague",
-      "lat": 50.096,
-      "lon": 14.418
+      "lat": 50.09597,
+      "lon": 14.41528,
+      "verified": {
+        "source": "overture",
+        "id": "f64a85d1-c474-4143-9a3f-bc5f8ac874e3",
+        "name": "Letna Park",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.096,
+        "authorLon": 14.418
+      }
     },
     {
       "id": "pick-prg-stromovka",
@@ -263,8 +385,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Stromovka, Prague",
-      "lat": 50.106,
-      "lon": 14.42
+      "lat": 50.10582,
+      "lon": 14.41857,
+      "verified": {
+        "source": "overture",
+        "id": "3c5710b5-5057-4f3f-8f72-6c3193da9032",
+        "name": "Park Stromovka",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.106,
+        "authorLon": 14.42
+      }
     },
     {
       "id": "pick-prg-zizkov-tv-tower",
@@ -282,8 +414,18 @@
       ],
       "costCad": 17,
       "mapsQuery": "Žižkov Television Tower, Prague",
-      "lat": 50.081,
-      "lon": 14.451
+      "lat": 50.08107,
+      "lon": 14.45112,
+      "verified": {
+        "source": "overture",
+        "id": "fac9133b-ed49-4fb9-b623-eea25b69ca76",
+        "name": "Žižkov Television Tower",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.081,
+        "authorLon": 14.451
+      }
     },
     {
       "id": "pick-prg-u-fleku",
@@ -299,8 +441,18 @@
         "nightlife"
       ],
       "mapsQuery": "U Fleků, Prague",
-      "lat": 50.079,
-      "lon": 14.417
+      "lat": 50.07885,
+      "lon": 14.41703,
+      "verified": {
+        "source": "overture",
+        "id": "ed4b043d-c0f3-42a8-b01c-0b8d8e9b9dd6",
+        "name": "U Fleků",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.079,
+        "authorLon": 14.417
+      }
     },
     {
       "id": "pick-prg-lokal-dlouha",
@@ -316,8 +468,18 @@
         "rain"
       ],
       "mapsQuery": "Lokál Dlouhááá, Prague",
-      "lat": 50.091,
-      "lon": 14.426
+      "lat": 50.09066,
+      "lon": 14.42577,
+      "verified": {
+        "source": "overture",
+        "id": "faaae105-433d-466d-afba-bd8721165ddc",
+        "name": "Lokál Dlouhááá",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.091,
+        "authorLon": 14.426
+      }
     },
     {
       "id": "pick-prg-riegrovy-sady",
@@ -334,8 +496,18 @@
         "nightlife"
       ],
       "mapsQuery": "Riegrovy sady Beer Garden, Prague",
-      "lat": 50.079,
-      "lon": 14.444
+      "lat": 50.08028,
+      "lon": 14.44156,
+      "verified": {
+        "source": "overture",
+        "id": "65ea7fd4-6cf8-4a84-a201-c59fc389d1b1",
+        "name": "Riegrovy sady",
+        "distanceM": 225,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.079,
+        "authorLon": 14.444
+      }
     },
     {
       "id": "pick-prg-naplavka-market",
@@ -351,8 +523,18 @@
         "views"
       ],
       "mapsQuery": "Náplavka Farmers' Market, Prague",
-      "lat": 50.072,
-      "lon": 14.414
+      "lat": 50.08329,
+      "lon": 14.4167,
+      "verified": {
+        "source": "overture",
+        "id": "bb887439-5c21-48d3-b83c-5d999aff89e8",
+        "name": "Naplavka Farmers' Market",
+        "distanceM": 1271,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.072,
+        "authorLon": 14.414
+      }
     },
     {
       "id": "pick-prg-cafe-louvre",
@@ -368,8 +550,18 @@
         "rain"
       ],
       "mapsQuery": "Café Louvre, Prague",
-      "lat": 50.082,
-      "lon": 14.418
+      "lat": 50.0821,
+      "lon": 14.41855,
+      "verified": {
+        "source": "overture",
+        "id": "ad97eb75-e6e8-4e4e-a45c-667f872e0c46",
+        "name": "Café Louvre",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.082,
+        "authorLon": 14.418
+      }
     },
     {
       "id": "pick-prg-cross-club",
@@ -385,8 +577,18 @@
         "nightlife"
       ],
       "mapsQuery": "Cross Club, Prague",
-      "lat": 50.108,
-      "lon": 14.443
+      "lat": 50.1082,
+      "lon": 14.4433,
+      "verified": {
+        "source": "overture",
+        "id": "7cdfbc16-6698-4d70-a4d2-4fe50770b1dc",
+        "name": "Cross Club",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.108,
+        "authorLon": 14.443
+      }
     },
     {
       "id": "pick-prg-dox",
@@ -404,7 +606,8 @@
       "costCad": 15,
       "mapsQuery": "DOX Centre for Contemporary Art, Prague",
       "lat": 50.107,
-      "lon": 14.448
+      "lon": 14.448,
+      "verified": null
     },
     {
       "id": "pick-prg-kutna-hora",
@@ -419,8 +622,18 @@
       "goodFor": [],
       "mapsQuery": "Sedlec Ossuary, Kutná Hora, Kutná Hora",
       "dayTrip": true,
-      "lat": 49.962,
-      "lon": 15.288
+      "lat": 49.96194,
+      "lon": 15.2883,
+      "verified": {
+        "source": "overture",
+        "id": "c3fff63c-2811-41cc-9807-ed7c335ab710",
+        "name": "Kostnice v Sedlci",
+        "distanceM": 22,
+        "score": 0.838,
+        "release": "2026-12-16.0",
+        "authorLat": 49.962,
+        "authorLon": 15.288
+      }
     },
     {
       "id": "pick-prg-karlstejn",
@@ -439,8 +652,18 @@
       "costCad": 20,
       "mapsQuery": "Karlštejn Castle, Karlštejn",
       "dayTrip": true,
-      "lat": 49.939,
-      "lon": 14.188
+      "lat": 49.93613,
+      "lon": 14.18404,
+      "verified": {
+        "source": "overture",
+        "id": "4b697b9c-3fae-4411-86ab-f2afda479ca6",
+        "name": "Karlstejn Castle",
+        "distanceM": 427,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.939,
+        "authorLon": 14.188
+      }
     }
   ],
   "areas": [

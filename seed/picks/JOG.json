@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Keraton Yogyakarta",
-      "lat": -7.8053,
-      "lon": 110.3642
+      "lat": -7.80533,
+      "lon": 110.36432,
+      "verified": {
+        "source": "overture",
+        "id": "7618d9ac-fa7c-401e-b128-9c6bb0d12554",
+        "name": "Keraton Ngayogyakarta Hadiningrat",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8053,
+        "authorLon": 110.3642
+      }
     },
     {
       "id": "pick-jog-taman-sari",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Taman Sari, Yogyakarta",
-      "lat": -7.81,
-      "lon": 110.3594
+      "lat": -7.81009,
+      "lon": 110.35948,
+      "verified": {
+        "source": "overture",
+        "id": "ea855846-8b37-45ea-9a4b-dab2e497da9f",
+        "name": "Taman Sari Water Castle",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.81,
+        "authorLon": 110.3594
+      }
     },
     {
       "id": "pick-jog-prambanan",
@@ -50,8 +70,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Candi Prambanan, Yogyakarta",
-      "lat": -7.752,
-      "lon": 110.4915
+      "lat": -7.75202,
+      "lon": 110.49146,
+      "verified": {
+        "source": "overture",
+        "id": "209ca113-7fa8-4b2f-a38e-8845fd224017",
+        "name": "Prambanan Temple",
+        "distanceM": 5,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.752,
+        "authorLon": 110.4915
+      }
     },
     {
       "id": "pick-jog-ramayana-ballet",
@@ -68,8 +98,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Sendratari Ramayana Prambanan",
-      "lat": -7.754,
-      "lon": 110.493
+      "lat": -7.75298,
+      "lon": 110.48833,
+      "verified": {
+        "source": "overture",
+        "id": "2520281a-4bd8-45cd-b88c-756edf35c0e8",
+        "name": "Ramayana Ballet Prambanan",
+        "distanceM": 527,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.754,
+        "authorLon": 110.493
+      }
     },
     {
       "id": "pick-jog-ratu-boko",
@@ -86,8 +126,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Situs Ratu Boko, Yogyakarta",
-      "lat": -7.7705,
-      "lon": 110.489
+      "lat": -7.77054,
+      "lon": 110.4894,
+      "verified": {
+        "source": "overture",
+        "id": "6fcdaf39-98ec-4757-a115-fead3d9804df",
+        "name": "Ratu Boko",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7705,
+        "authorLon": 110.489
+      }
     },
     {
       "id": "pick-jog-borobudur",
@@ -104,9 +154,19 @@
       ],
       "costCad": 40,
       "mapsQuery": "Candi Borobudur, Magelang",
-      "lat": -7.6079,
-      "lon": 110.2038,
-      "dayTrip": true
+      "lat": -7.60788,
+      "lon": 110.20375,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9946c331-32b1-4764-889b-a951099cb0a7",
+        "name": "Borobudur Temple",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.6079,
+        "authorLon": 110.2038
+      }
     },
     {
       "id": "pick-jog-sonobudoyo",
@@ -123,8 +183,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Museum Sonobudoyo, Yogyakarta",
-      "lat": -7.8023,
-      "lon": 110.3637
+      "lat": -7.80218,
+      "lon": 110.36411,
+      "verified": {
+        "source": "overture",
+        "id": "8c423cc7-103e-40b9-969e-0b85e4b2a815",
+        "name": "Museum Sonobudoyo",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8023,
+        "authorLon": 110.3637
+      }
     },
     {
       "id": "pick-jog-vredeburg",
@@ -142,8 +212,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Benteng Vredeburg, Yogyakarta",
-      "lat": -7.8003,
-      "lon": 110.3663
+      "lat": -7.79979,
+      "lon": 110.367,
+      "verified": {
+        "source": "overture",
+        "id": "c1a963ee-3015-4679-bca5-b0e30f4ea5ef",
+        "name": "Benteng Vredeburg",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8003,
+        "authorLon": 110.3663
+      }
     },
     {
       "id": "pick-jog-ullen-sentalu",
@@ -160,8 +240,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Museum Ullen Sentalu, Kaliurang",
-      "lat": -7.598,
-      "lon": 110.4235
+      "lat": -7.59806,
+      "lon": 110.42309,
+      "verified": {
+        "source": "overture",
+        "id": "bab52cdf-46e8-4c62-b0d3-81901773255a",
+        "name": "Museum Ullen Sentalu",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.598,
+        "authorLon": 110.4235
+      }
     },
     {
       "id": "pick-jog-kotagede",
@@ -175,8 +265,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kotagede, Yogyakarta",
-      "lat": -7.8285,
-      "lon": 110.399
+      "lat": -7.82796,
+      "lon": 110.40028,
+      "verified": {
+        "source": "overture",
+        "id": "8afa2ad5-03d1-408b-adfe-aa74c6acc388",
+        "name": "Toko Kotagede",
+        "distanceM": 154,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8285,
+        "authorLon": 110.399
+      }
     },
     {
       "id": "pick-jog-tugu",
@@ -191,8 +291,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tugu Yogyakarta",
-      "lat": -7.7829,
-      "lon": 110.3671
+      "lat": -7.78326,
+      "lon": 110.36711,
+      "verified": {
+        "source": "overture",
+        "id": "e4612b48-f8c2-43bf-abe1-ff5890a70203",
+        "name": "Tugu Yogyakarta",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7829,
+        "authorLon": 110.3671
+      }
     },
     {
       "id": "pick-jog-alun-alun-kidul",
@@ -209,8 +319,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alun-Alun Kidul, Yogyakarta",
-      "lat": -7.8115,
-      "lon": 110.3632
+      "lat": -7.81186,
+      "lon": 110.36314,
+      "verified": {
+        "source": "overture",
+        "id": "d29f051e-7e6a-4d7e-8731-b4109ecb0d91",
+        "name": "Alun-Alun Kidul",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8115,
+        "authorLon": 110.3632
+      }
     },
     {
       "id": "pick-jog-merapi-museum",
@@ -228,8 +348,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Museum Gunungapi Merapi, Yogyakarta",
-      "lat": -7.6155,
-      "lon": 110.4245
+      "lat": -7.61682,
+      "lon": 110.42398,
+      "verified": {
+        "source": "overture",
+        "id": "febd7b7a-5aac-495f-a6c4-c9bb7eb04b50",
+        "name": "Museum Gunungapi Merapi",
+        "distanceM": 157,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.6155,
+        "authorLon": 110.4245
+      }
     },
     {
       "id": "pick-jog-mangunan",
@@ -248,7 +378,8 @@
       "costCad": 1,
       "mapsQuery": "Hutan Pinus Mangunan, Bantul",
       "lat": -7.9265,
-      "lon": 110.431
+      "lon": 110.431,
+      "verified": null
     },
     {
       "id": "pick-jog-parangtritis",
@@ -265,9 +396,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Pantai Parangtritis",
-      "lat": -8.025,
-      "lon": 110.329,
-      "dayTrip": true
+      "lat": -8.02467,
+      "lon": 110.32977,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e783349e-109f-40ec-9b77-3396952e3e2f",
+        "name": "Parangtritis Beach",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.025,
+        "authorLon": 110.329
+      }
     },
     {
       "id": "pick-jog-jomblang-cave",
@@ -281,9 +422,19 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Goa Jomblang, Gunungkidul",
-      "lat": -8.03,
-      "lon": 110.638,
-      "dayTrip": true
+      "lat": -8.02869,
+      "lon": 110.63833,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "15aeb83c-0da1-4e73-bba2-6e8105454d3d",
+        "name": "Jomblang Cave",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.03,
+        "authorLon": 110.638
+      }
     },
     {
       "id": "pick-jog-malioboro",
@@ -300,8 +451,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jalan Malioboro, Yogyakarta",
-      "lat": -7.7926,
-      "lon": 110.3658
+      "lat": -7.79384,
+      "lon": 110.36549,
+      "verified": {
+        "source": "overture",
+        "id": "d1666f25-b1f2-4747-a6b2-1e064e91aaed",
+        "name": "Malioboro Street",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7926,
+        "authorLon": 110.3658
+      }
     },
     {
       "id": "pick-jog-beringharjo",
@@ -317,8 +478,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Beringharjo, Yogyakarta",
-      "lat": -7.7987,
-      "lon": 110.3655
+      "lat": -7.79884,
+      "lon": 110.3654,
+      "verified": {
+        "source": "overture",
+        "id": "4ab68e00-0063-4fa1-b3ca-cab9760248a2",
+        "name": "Pasar Beringharjo",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7987,
+        "authorLon": 110.3655
+      }
     },
     {
       "id": "pick-jog-gudeg-wijilan",
@@ -332,8 +503,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gudeg Wijilan, Yogyakarta",
-      "lat": -7.8058,
-      "lon": 110.3672
+      "lat": -7.80747,
+      "lon": 110.35618,
+      "verified": {
+        "source": "overture",
+        "id": "26d4041b-290f-45a4-9064-054a2b2dda2c",
+        "name": "Gudeg Wijilan",
+        "distanceM": 1228,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8058,
+        "authorLon": 110.3672
+      }
     },
     {
       "id": "pick-jog-kopi-joss",
@@ -348,8 +529,18 @@
         "nightlife"
       ],
       "mapsQuery": "Angkringan Lik Man, Yogyakarta",
-      "lat": -7.7892,
-      "lon": 110.3645
+      "lat": -7.7898,
+      "lon": 110.36497,
+      "verified": {
+        "source": "overture",
+        "id": "d34720ea-7cce-4ef5-ba52-3c0e8c10e2a7",
+        "name": "Angkringan Kopi Jos Lik Man",
+        "distanceM": 85,
+        "score": 0.976,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7892,
+        "authorLon": 110.3645
+      }
     },
     {
       "id": "pick-jog-sate-klathak-pak-pong",
@@ -364,8 +555,18 @@
         "families"
       ],
       "mapsQuery": "Sate Klathak Pak Pong, Bantul",
-      "lat": -7.865,
-      "lon": 110.38
+      "lat": -7.8714,
+      "lon": 110.38746,
+      "verified": {
+        "source": "overture",
+        "id": "bc9f7b25-58e5-4881-8984-ec0bced9a249",
+        "name": "Sate Klathak Pak Pong",
+        "distanceM": 1087,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.865,
+        "authorLon": 110.38
+      }
     },
     {
       "id": "pick-jog-bakpia-pathok",
@@ -378,8 +579,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bakpia Pathok, Yogyakarta",
-      "lat": -7.7945,
-      "lon": 110.3585
+      "lat": -7.79761,
+      "lon": 110.35841,
+      "verified": {
+        "source": "overture",
+        "id": "766f26e3-b107-4db1-9f59-7ccc6aa88adc",
+        "name": "Bakpia Pathok",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -7.7945,
+        "authorLon": 110.3585
+      }
     },
     {
       "id": "pick-jog-prawirotaman",
@@ -395,8 +606,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jalan Prawirotaman, Yogyakarta",
-      "lat": -7.8195,
-      "lon": 110.3695
+      "lat": -7.81584,
+      "lon": 110.36823,
+      "verified": {
+        "source": "overture",
+        "id": "18620af0-d26e-4b4f-b002-025e0f41e9fc",
+        "name": "The Cube Hotel Prawirotaman",
+        "distanceM": 430,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": -7.8195,
+        "authorLon": 110.3695
+      }
     }
   ],
   "areas": [

@@ -16,8 +16,18 @@
         "families"
       ],
       "mapsQuery": "uShaka Marine World, Durban",
-      "lat": -29.868,
-      "lon": 31.046
+      "lat": -29.86721,
+      "lon": 31.04592,
+      "verified": {
+        "source": "overture",
+        "id": "d9698566-30d3-4f39-a0ee-292ffc17a784",
+        "name": "uShaka Marine World",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.868,
+        "authorLon": 31.046
+      }
     },
     {
       "id": "pick-dur-golden-mile",
@@ -35,7 +45,8 @@
       "costCad": 0,
       "mapsQuery": "Golden Mile, Durban",
       "lat": -29.85,
-      "lon": 31.037
+      "lon": 31.037,
+      "verified": null
     },
     {
       "id": "pick-dur-north-beach-surf",
@@ -48,8 +59,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "North Beach, Durban",
-      "lat": -29.847,
-      "lon": 31.038
+      "lat": -29.8497,
+      "lon": 31.03749,
+      "verified": {
+        "source": "overture",
+        "id": "e2b56d83-d5a3-4c97-9123-86fd81c00cef",
+        "name": "North Beach",
+        "distanceM": 304,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.847,
+        "authorLon": 31.038
+      }
     },
     {
       "id": "pick-dur-moses-mabhida-stadium",
@@ -65,8 +86,18 @@
         "families"
       ],
       "mapsQuery": "Moses Mabhida Stadium, Durban",
-      "lat": -29.829,
-      "lon": 31.03
+      "lat": -29.82895,
+      "lon": 31.03042,
+      "verified": {
+        "source": "overture",
+        "id": "97c3b200-3dec-4d35-875e-8780cf32b32f",
+        "name": "Moses Mabhida Stadium",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.829,
+        "authorLon": 31.03
+      }
     },
     {
       "id": "pick-dur-victoria-street-market",
@@ -81,8 +112,18 @@
         "rain"
       ],
       "mapsQuery": "Victoria Street Market, Durban",
-      "lat": -29.856,
-      "lon": 31.015
+      "lat": -29.85472,
+      "lon": 31.02071,
+      "verified": {
+        "source": "overture",
+        "id": "c7184ba6-70b2-479f-b27f-633ad3d94655",
+        "name": "Victoria Street Market 2",
+        "distanceM": 568,
+        "score": 0.976,
+        "release": "2026-12-16.0",
+        "authorLat": -29.856,
+        "authorLon": 31.015
+      }
     },
     {
       "id": "pick-dur-goundens",
@@ -95,8 +136,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Gounden's, Durban",
-      "lat": -29.866,
-      "lon": 31.004
+      "lat": -29.86364,
+      "lon": 31.00843,
+      "verified": {
+        "source": "overture",
+        "id": "4d8ca9ba-1366-44a2-8028-5144db3b0581",
+        "name": "Gounden House",
+        "distanceM": 502,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -29.866,
+        "authorLon": 31.004
+      }
     },
     {
       "id": "pick-dur-juma-masjid",
@@ -111,7 +162,8 @@
       "costCad": 0,
       "mapsQuery": "Juma Masjid, Durban",
       "lat": -29.857,
-      "lon": 31.02
+      "lon": 31.02,
+      "verified": null
     },
     {
       "id": "pick-dur-durban-botanic-gardens",
@@ -127,8 +179,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Durban Botanic Gardens, Durban",
-      "lat": -29.847,
-      "lon": 31.008
+      "lat": -29.8482,
+      "lon": 31.0084,
+      "verified": {
+        "source": "overture",
+        "id": "5eea6e11-247f-4382-9674-2d29749bed23",
+        "name": "Durban Botanic Gardens",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.847,
+        "authorLon": 31.008
+      }
     },
     {
       "id": "pick-dur-durban-art-gallery",
@@ -144,8 +206,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Durban Art Gallery, Durban",
-      "lat": -29.858,
-      "lon": 31.025
+      "lat": -29.85876,
+      "lon": 31.02658,
+      "verified": {
+        "source": "overture",
+        "id": "c4e545c2-94fb-4f21-867a-bcc13d587f7d",
+        "name": "Durban Art Gallery",
+        "distanceM": 174,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.858,
+        "authorLon": 31.025
+      }
     },
     {
       "id": "pick-dur-temple-of-understanding",
@@ -160,7 +232,8 @@
       "costCad": 0,
       "mapsQuery": "Sri Sri Radha Radhanath Temple of Understanding, Chatsworth",
       "lat": -29.909,
-      "lon": 30.888
+      "lon": 30.888,
+      "verified": null
     },
     {
       "id": "pick-dur-umhlanga-promenade",
@@ -177,8 +250,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Umhlanga Lighthouse, Umhlanga",
-      "lat": -29.727,
-      "lon": 31.089
+      "lat": -29.73329,
+      "lon": 31.08388,
+      "verified": {
+        "source": "overture",
+        "id": "d520668d-0e6f-4db2-82d4-44d523393129",
+        "name": "Umhlanga Promenade",
+        "distanceM": 856,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.727,
+        "authorLon": 31.089
+      }
     },
     {
       "id": "pick-dur-krantzkloof",
@@ -193,8 +276,18 @@
         "views"
       ],
       "mapsQuery": "Krantzkloof Nature Reserve, Durban",
-      "lat": -29.773,
-      "lon": 30.834
+      "lat": -29.7643,
+      "lon": 30.8509,
+      "verified": {
+        "source": "overture",
+        "id": "15bb42b3-60c9-4ddf-88d2-69d0202b971c",
+        "name": "Krantzkloof Nature Reserve",
+        "distanceM": 1896,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.773,
+        "authorLon": 30.834
+      }
     },
     {
       "id": "pick-dur-phezulu-safari-park",
@@ -212,7 +305,8 @@
       "mapsQuery": "PheZulu Safari Park, Botha's Hill",
       "lat": -29.773,
       "lon": 30.785,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-dur-florida-road",
@@ -227,8 +321,18 @@
         "nightlife"
       ],
       "mapsQuery": "Florida Road, Durban",
-      "lat": -29.833,
-      "lon": 31.016
+      "lat": -29.83508,
+      "lon": 31.01819,
+      "verified": {
+        "source": "overture",
+        "id": "56236ff5-80cf-4f70-9f17-0dabd55ee7c9",
+        "name": "Florida Road",
+        "distanceM": 313,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.833,
+        "authorLon": 31.016
+      }
     },
     {
       "id": "pick-dur-essenwood-market",
@@ -243,8 +347,18 @@
         "families"
       ],
       "mapsQuery": "Essenwood Market, Durban",
-      "lat": -29.842,
-      "lon": 31.006
+      "lat": -29.84317,
+      "lon": 31.0001,
+      "verified": {
+        "source": "overture",
+        "id": "7a3a8bf0-4484-4e46-ac5d-9fdc81de09e6",
+        "name": "Essenwood Market",
+        "distanceM": 584,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.842,
+        "authorLon": 31.006
+      }
     },
     {
       "id": "pick-dur-kings-park-stadium",
@@ -257,8 +371,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Kings Park Stadium, Durban",
-      "lat": -29.826,
-      "lon": 31.029
+      "lat": -29.82221,
+      "lon": 31.02991,
+      "verified": {
+        "source": "overture",
+        "id": "91aa0565-40bc-4d64-92fd-7370a6d48e99",
+        "name": "Kings Park Stadium",
+        "distanceM": 430,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.826,
+        "authorLon": 31.029
+      }
     },
     {
       "id": "pick-dur-mitchell-park",
@@ -274,8 +398,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mitchell Park, Durban",
-      "lat": -29.83,
-      "lon": 31.012
+      "lat": -29.82419,
+      "lon": 31.01069,
+      "verified": {
+        "source": "overture",
+        "id": "ce0588cd-00cc-47e3-b22b-495d3a7fbc7d",
+        "name": "Mitchell Park",
+        "distanceM": 658,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.83,
+        "authorLon": 31.012
+      }
     },
     {
       "id": "pick-dur-suncoast-casino",
@@ -291,8 +425,18 @@
         "rain"
       ],
       "mapsQuery": "Suncoast Casino, Durban",
-      "lat": -29.834,
-      "lon": 31.039
+      "lat": -29.83558,
+      "lon": 31.03431,
+      "verified": {
+        "source": "overture",
+        "id": "27fc9187-8821-485d-b2b8-41fb640faf82",
+        "name": "Suncoast Casino 1",
+        "distanceM": 485,
+        "score": 0.966,
+        "release": "2026-12-16.0",
+        "authorLat": -29.834,
+        "authorLon": 31.039
+      }
     },
     {
       "id": "pick-dur-gateway",
@@ -308,8 +452,18 @@
         "families"
       ],
       "mapsQuery": "Gateway Theatre of Shopping, Durban",
-      "lat": -29.727,
-      "lon": 31.067
+      "lat": -29.72579,
+      "lon": 31.06644,
+      "verified": {
+        "source": "overture",
+        "id": "02542c4f-659d-4119-b415-dccc57d61b37",
+        "name": "Gateway Theatre of Shopping",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -29.727,
+        "authorLon": 31.067
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Château Frontenac, Quebec City",
-      "lat": 46.812,
-      "lon": -71.205
+      "lat": 46.81203,
+      "lon": -71.20529,
+      "verified": {
+        "source": "overture",
+        "id": "6c2c980f-07dd-4732-88dd-bf6e4906cacd",
+        "name": "Fairmont Le Château Frontenac",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.812,
+        "authorLon": -71.205
+      }
     },
     {
       "id": "pick-yqb-dufferin-terrace",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dufferin Terrace, Quebec City",
-      "lat": 46.811,
-      "lon": -71.204
+      "lat": 46.81156,
+      "lon": -71.20434,
+      "verified": {
+        "source": "overture",
+        "id": "38ed81ae-0bf7-4f25-9b25-3a36b362126c",
+        "name": "Dufferin Terrace",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.811,
+        "authorLon": -71.204
+      }
     },
     {
       "id": "pick-yqb-petit-champlain",
@@ -53,8 +73,18 @@
         "families"
       ],
       "mapsQuery": "Quartier Petit Champlain, Quebec City",
-      "lat": 46.811,
-      "lon": -71.202
+      "lat": 46.81176,
+      "lon": -71.20356,
+      "verified": {
+        "source": "overture",
+        "id": "66263682-efea-4280-9509-c259e819e370",
+        "name": "Quartier Petit Champlain",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.811,
+        "authorLon": -71.202
+      }
     },
     {
       "id": "pick-yqb-place-royale",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Place Royale, Quebec City",
-      "lat": 46.813,
-      "lon": -71.202
+      "lat": 46.81312,
+      "lon": -71.20275,
+      "verified": {
+        "source": "overture",
+        "id": "3b2173c1-80a0-4d36-b947-fb06e434b474",
+        "name": "Place Royale",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.813,
+        "authorLon": -71.202
+      }
     },
     {
       "id": "pick-yqb-fresque-des-quebecois",
@@ -87,8 +127,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fresque des Québécois, Quebec City",
-      "lat": 46.814,
-      "lon": -71.202
+      "lat": 46.81305,
+      "lon": -71.20569,
+      "verified": {
+        "source": "overture",
+        "id": "0a0f4029-11a8-436e-b47f-d42267022a27",
+        "name": "La Fresque des Québécois",
+        "distanceM": 300,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.814,
+        "authorLon": -71.202
+      }
     },
     {
       "id": "pick-yqb-citadelle",
@@ -105,8 +155,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "La Citadelle of Québec, Quebec City",
-      "lat": 46.808,
-      "lon": -71.207
+      "lat": 46.80845,
+      "lon": -71.21076,
+      "verified": {
+        "source": "overture",
+        "id": "f3f6a6ce-7e02-4484-b615-fa5ad053be8e",
+        "name": "Citadelle de Québec",
+        "distanceM": 291,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.808,
+        "authorLon": -71.207
+      }
     },
     {
       "id": "pick-yqb-plains-of-abraham",
@@ -124,8 +184,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plains of Abraham, Quebec City",
-      "lat": 46.803,
-      "lon": -71.215
+      "lat": 46.80685,
+      "lon": -71.21302,
+      "verified": {
+        "source": "overture",
+        "id": "b9f79e12-5c9e-4c67-b442-5213a008405d",
+        "name": "The Plains of Abraham Museum",
+        "distanceM": 454,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.803,
+        "authorLon": -71.215
+      }
     },
     {
       "id": "pick-yqb-mnbaq",
@@ -141,8 +211,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Musée national des beaux-arts du Québec, Quebec City",
-      "lat": 46.801,
-      "lon": -71.224
+      "lat": 46.80098,
+      "lon": -71.22508,
+      "verified": {
+        "source": "overture",
+        "id": "ab414da9-b289-4e32-8ef8-887774d0506c",
+        "name": "Musée national des beaux-arts du Québec (MNBAQ)",
+        "distanceM": 82,
+        "score": 0.925,
+        "release": "2026-12-16.0",
+        "authorLat": 46.801,
+        "authorLon": -71.224
+      }
     },
     {
       "id": "pick-yqb-musee-de-la-civilisation",
@@ -159,8 +239,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Musée de la civilisation, Quebec City",
-      "lat": 46.815,
-      "lon": -71.202
+      "lat": 46.81529,
+      "lon": -71.20221,
+      "verified": {
+        "source": "overture",
+        "id": "e0113a2a-6608-4044-9a8b-d5396f4a369b",
+        "name": "Musée de la civilisation",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.815,
+        "authorLon": -71.202
+      }
     },
     {
       "id": "pick-yqb-notre-dame-de-quebec",
@@ -178,7 +268,8 @@
       "costCad": 0,
       "mapsQuery": "Notre-Dame de Québec Basilica-Cathedral, Quebec City",
       "lat": 46.813,
-      "lon": -71.206
+      "lon": -71.206,
+      "verified": null
     },
     {
       "id": "pick-yqb-parliament-building",
@@ -195,8 +286,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parliament Building, Quebec City",
-      "lat": 46.808,
-      "lon": -71.214
+      "lat": 46.80867,
+      "lon": -71.21428,
+      "verified": {
+        "source": "overture",
+        "id": "b39a7310-cd11-4dac-9ae4-04a5499900f8",
+        "name": "Parliament Building",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.808,
+        "authorLon": -71.214
+      }
     },
     {
       "id": "pick-yqb-observatoire-de-la-capitale",
@@ -213,8 +314,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Observatoire de la Capitale, Quebec City",
-      "lat": 46.808,
-      "lon": -71.216
+      "lat": 46.80794,
+      "lon": -71.21794,
+      "verified": {
+        "source": "overture",
+        "id": "cd4efe26-9622-4e48-9619-8500aeb949e8",
+        "name": "Observatoire de la Capitale",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.808,
+        "authorLon": -71.216
+      }
     },
     {
       "id": "pick-yqb-rue-saint-jean",
@@ -227,8 +338,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Rue Saint-Jean and Porte Saint-Jean, Québec",
-      "lat": 46.811,
-      "lon": -71.215
+      "lat": 46.81287,
+      "lon": -71.21272,
+      "verified": {
+        "source": "overture",
+        "id": "de3eb273-668f-4cea-93f5-0a08d1cc81fd",
+        "name": "Porte Saint Jean",
+        "distanceM": 271,
+        "score": 0.903,
+        "release": "2026-12-16.0",
+        "authorLat": 46.811,
+        "authorLon": -71.215
+      }
     },
     {
       "id": "pick-yqb-aux-anciens-canadiens",
@@ -241,8 +362,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Aux Anciens Canadiens, Quebec City",
-      "lat": 46.812,
-      "lon": -71.207
+      "lat": 46.81171,
+      "lon": -71.20734,
+      "verified": {
+        "source": "overture",
+        "id": "f10c75a8-eff0-4c4e-b406-be8fc25b062a",
+        "name": "Aux Anciens Canadiens",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.812,
+        "authorLon": -71.207
+      }
     },
     {
       "id": "pick-yqb-grand-marche",
@@ -258,8 +389,18 @@
         "families"
       ],
       "mapsQuery": "Grand Marché de Québec, Quebec City",
-      "lat": 46.829,
-      "lon": -71.244
+      "lat": 46.82891,
+      "lon": -71.24581,
+      "verified": {
+        "source": "overture",
+        "id": "23db46b7-6b54-4cb8-b35f-22e29bc0e78c",
+        "name": "Le Grand Marché de Québec",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.829,
+        "authorLon": -71.244
+      }
     },
     {
       "id": "pick-yqb-rue-saint-joseph",
@@ -275,7 +416,8 @@
       ],
       "mapsQuery": "Rue Saint-Joseph Est and Rue de la Couronne, Québec",
       "lat": 46.815,
-      "lon": -71.225
+      "lon": -71.225,
+      "verified": null
     },
     {
       "id": "pick-yqb-montmorency-falls",
@@ -293,8 +435,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Montmorency Falls, Quebec City",
-      "lat": 46.891,
-      "lon": -71.147
+      "lat": 46.88803,
+      "lon": -71.15008,
+      "verified": {
+        "source": "overture",
+        "id": "b7ec94af-afa9-48cf-bb92-7eda35777a2f",
+        "name": "Montmorency Falls Park",
+        "distanceM": 404,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.891,
+        "authorLon": -71.147
+      }
     },
     {
       "id": "pick-yqb-ile-dorleans",
@@ -310,8 +462,18 @@
         "views"
       ],
       "mapsQuery": "Île d'Orléans, Quebec City",
-      "lat": 46.917,
-      "lon": -71.0
+      "lat": 46.91833,
+      "lon": -70.97639,
+      "verified": {
+        "source": "overture",
+        "id": "3cba3151-147d-4dfd-b473-2065d163b9ef",
+        "name": "Île d'Orléans",
+        "distanceM": 1799,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.917,
+        "authorLon": -71.0
+      }
     },
     {
       "id": "pick-yqb-sainte-anne-de-beaupre",
@@ -329,8 +491,18 @@
       "costCad": 0,
       "mapsQuery": "Basilica of Sainte-Anne-de-Beaupré, Quebec City",
       "dayTrip": true,
-      "lat": 47.024,
-      "lon": -70.928
+      "lat": 47.02382,
+      "lon": -70.92879,
+      "verified": {
+        "source": "overture",
+        "id": "ef88bf66-1ab6-449a-8959-79c2399e8fbb",
+        "name": "Basilique Sainte-Anne-de-Beaupré",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.024,
+        "authorLon": -70.928
+      }
     }
   ],
   "areas": [

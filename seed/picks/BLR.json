@@ -1,0 +1,372 @@
+{
+  "city": "BLR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-blr-lalbagh",
+      "title": "Lalbagh Botanical Garden",
+      "category": "park_garden",
+      "summary": "A 240-acre garden laid out by Hyder Ali, with a Victorian glasshouse and a 3,000-million-year-old rock outcrop with a watchtower.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Lalbagh Botanical Garden, Bengaluru",
+      "lat": 12.951,
+      "lon": 77.585
+    },
+    {
+      "id": "pick-blr-cubbon-park",
+      "title": "Cubbon Park",
+      "category": "park_garden",
+      "summary": "The city's green lung in the government quarter, with bamboo groves, red colonial buildings and Sunday-morning crowds.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cubbon Park, Bengaluru",
+      "lat": 12.976,
+      "lon": 77.593
+    },
+    {
+      "id": "pick-blr-vidhana-soudha",
+      "title": "Vidhana Soudha",
+      "category": "landmark",
+      "summary": "The granite state legislature of 1956 in neo-Dravidian style, seen from the road and lit up on Sundays and holidays.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Vidhana Soudha, Bengaluru",
+      "lat": 12.98,
+      "lon": 77.591
+    },
+    {
+      "id": "pick-blr-bangalore-palace",
+      "title": "Bangalore Palace",
+      "category": "castle_palace",
+      "summary": "A Tudor-style palace of the Wodeyars modelled on Windsor Castle, with hunting trophies and an audio guide.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Bangalore Palace, Bengaluru",
+      "lat": 12.999,
+      "lon": 77.592
+    },
+    {
+      "id": "pick-blr-tipu-sultans-summer-palace",
+      "title": "Tipu Sultan's Summer Palace",
+      "category": "castle_palace",
+      "summary": "A two-storey teak palace of 1791 with carved arches and a small museum on Tipu Sultan, near the old city fort.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Tipu Sultan's Summer Palace, Bengaluru",
+      "lat": 12.959,
+      "lon": 77.574
+    },
+    {
+      "id": "pick-blr-bull-temple",
+      "title": "Bull Temple",
+      "category": "temple_shrine",
+      "summary": "Dodda Basavana Gudi, a temple in Basavanagudi housing a 4.5-metre monolithic Nandi bull carved from one granite rock.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Bull Temple, Bengaluru",
+      "lat": 12.943,
+      "lon": 77.568
+    },
+    {
+      "id": "pick-blr-iskcon",
+      "title": "ISKCON Temple",
+      "category": "temple_shrine",
+      "summary": "A large Krishna temple on a hill in Rajajinagar mixing traditional and glass architecture, with evening kirtan.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "ISKCON Temple, Bengaluru",
+      "lat": 13.01,
+      "lon": 77.551
+    },
+    {
+      "id": "pick-blr-visvesvaraya-museum",
+      "title": "Visvesvaraya Industrial and Technological Museum",
+      "category": "science_tech",
+      "summary": "Hands-on science galleries on engines, electronics and space, with a full-size Wright Flyer replica; good with children.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Visvesvaraya Industrial and Technological Museum, Bengaluru",
+      "lat": 12.975,
+      "lon": 77.596
+    },
+    {
+      "id": "pick-blr-ngma",
+      "title": "National Gallery of Modern Art",
+      "category": "gallery",
+      "summary": "Modern Indian art from Raja Ravi Varma to Amrita Sher-Gil in a colonial mansion and a new wing on Palace Road.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Gallery of Modern Art, Bengaluru",
+      "lat": 12.989,
+      "lon": 77.587
+    },
+    {
+      "id": "pick-blr-mtr",
+      "title": "Mavalli Tiffin Room",
+      "category": "restaurant",
+      "summary": "Bengaluru's classic tiffin house since 1924, by Lalbagh, serving rava idli, masala dosa and filter coffee.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "MTR, Lalbagh Road, Bengaluru",
+      "lat": 12.955,
+      "lon": 77.586
+    },
+    {
+      "id": "pick-blr-vidyarthi-bhavan",
+      "title": "Vidyarthi Bhavan",
+      "category": "restaurant",
+      "summary": "A 1943 Basavanagudi canteen known for its crisp, ghee-rich masala dosas served by waiters carrying stacks of plates.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Vidyarthi Bhavan, Bengaluru",
+      "lat": 12.945,
+      "lon": 77.571
+    },
+    {
+      "id": "pick-blr-vv-puram-food-street",
+      "title": "VV Puram Food Street",
+      "category": "street_food",
+      "summary": "A lane of evening stalls near Sajjan Rao Circle selling dosas, holige, chaat and gulkand ice cream.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "VV Puram Food Street, Bengaluru",
+      "lat": 12.949,
+      "lon": 77.573
+    },
+    {
+      "id": "pick-blr-kr-market",
+      "title": "KR Market",
+      "category": "market",
+      "summary": "The city's main wholesale market, best early in the morning when the flower section is piled high with jasmine and marigolds.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "KR Market, Bengaluru",
+      "lat": 12.965,
+      "lon": 77.577
+    },
+    {
+      "id": "pick-blr-commercial-street",
+      "title": "Commercial Street",
+      "category": "shopping",
+      "summary": "A dense shopping street for clothes, fabric and jewellery in the cantonment area, near Russell Market.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Commercial Street, Bengaluru",
+      "lat": 12.983,
+      "lon": 77.608
+    },
+    {
+      "id": "pick-blr-church-street",
+      "title": "Church Street",
+      "category": "nightlife",
+      "summary": "A short street off MG Road packed with pubs, cafés and bookshops; the heart of the city's bar scene.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Church Street, Bengaluru",
+      "lat": 12.975,
+      "lon": 77.605
+    },
+    {
+      "id": "pick-blr-toit",
+      "title": "Toit",
+      "category": "bar",
+      "summary": "A brewpub in Indiranagar's 100 Feet Road known for its house-brewed beers and a lively crowd most nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Toit, Bengaluru",
+      "lat": 12.979,
+      "lon": 77.641
+    },
+    {
+      "id": "pick-blr-chinnaswamy-stadium",
+      "title": "M. Chinnaswamy Stadium",
+      "category": "sports_venue",
+      "summary": "The city's cricket ground, home of the Royal Challengers Bengaluru, with a loud crowd during IPL matches.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "M. Chinnaswamy Stadium, Bengaluru",
+      "lat": 12.979,
+      "lon": 77.6
+    },
+    {
+      "id": "pick-blr-bannerghatta",
+      "title": "Bannerghatta Biological Park",
+      "category": "aquarium_zoo",
+      "summary": "A zoo and safari park on the city's southern edge with a butterfly park and bus safaris through lion and bear enclosures.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bannerghatta Biological Park, Bengaluru",
+      "lat": 12.8,
+      "lon": 77.577
+    },
+    {
+      "id": "pick-blr-nandi-hills",
+      "title": "Nandi Hills",
+      "category": "viewpoint",
+      "summary": "A hill fort north of the city where people drive before dawn to watch the sunrise above a sea of clouds.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Nandi Hills, Bengaluru",
+      "dayTrip": true,
+      "lat": 13.37,
+      "lon": 77.684
+    },
+    {
+      "id": "pick-blr-mysore-palace",
+      "title": "Mysore Palace",
+      "category": "castle_palace",
+      "summary": "The Wodeyar royal palace in Mysuru, a riot of stained glass and gilded halls lit by thousands of bulbs on Sunday evenings.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Mysore Palace, Mysuru",
+      "dayTrip": true,
+      "lat": 12.305,
+      "lon": 76.655
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-blr-mg-road",
+      "name": "MG Road",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": 12.975,
+      "lon": 77.606
+    },
+    {
+      "id": "area-blr-indiranagar",
+      "name": "Indiranagar",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 12.972,
+      "lon": 77.641
+    },
+    {
+      "id": "area-blr-koramangala",
+      "name": "Koramangala",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 12.935,
+      "lon": 77.625
+    },
+    {
+      "id": "area-blr-basavanagudi",
+      "name": "Basavanagudi",
+      "vibes": [
+        "culture",
+        "quiet",
+        "food"
+      ],
+      "lat": 12.942,
+      "lon": 77.573
+    }
+  ]
+}

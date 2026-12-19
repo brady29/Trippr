@@ -17,7 +17,8 @@
       "costCad": 0,
       "mapsQuery": "Handelskade, Willemstad",
       "lat": 12.106,
-      "lon": -68.934
+      "lon": -68.934,
+      "verified": null
     },
     {
       "id": "pick-cur-queen-emma-bridge",
@@ -35,8 +36,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Koningin Emmabrug, Willemstad",
-      "lat": 12.106,
-      "lon": -68.936
+      "lat": 12.10604,
+      "lon": -68.93528,
+      "verified": {
+        "source": "overture",
+        "id": "424d8e4c-dc4d-4294-9f0d-f09a238098aa",
+        "name": "Queen Emma Bridge",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.106,
+        "authorLon": -68.936
+      }
     },
     {
       "id": "pick-cur-fort-amsterdam",
@@ -50,8 +61,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Fort Amsterdam, Willemstad",
-      "lat": 12.104,
-      "lon": -68.935
+      "lat": 12.10474,
+      "lon": -68.93436,
+      "verified": {
+        "source": "overture",
+        "id": "bae99c4c-246c-41bf-95be-63edf80bf8d0",
+        "name": "Fort Amsterdam",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.104,
+        "authorLon": -68.935
+      }
     },
     {
       "id": "pick-cur-mikve-israel",
@@ -67,8 +88,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Mikvé Israel-Emanuel Synagogue, Willemstad",
-      "lat": 12.108,
-      "lon": -68.934
+      "lat": 12.10508,
+      "lon": -68.93272,
+      "verified": {
+        "source": "overture",
+        "id": "94efd52e-eb08-4316-a5ad-f96a2c164adb",
+        "name": "Mikve Israel-Emanuel Synagogue",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.108,
+        "authorLon": -68.934
+      }
     },
     {
       "id": "pick-cur-rif-fort",
@@ -83,8 +114,18 @@
         "views"
       ],
       "mapsQuery": "Rif Fort, Willemstad",
-      "lat": 12.104,
-      "lon": -68.939
+      "lat": 12.10504,
+      "lon": -68.93782,
+      "verified": {
+        "source": "overture",
+        "id": "b3020b99-0da1-4f22-af48-91e7da4b78a6",
+        "name": "Rif fort bar",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.104,
+        "authorLon": -68.939
+      }
     },
     {
       "id": "pick-cur-otrobanda",
@@ -98,8 +139,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Otrobanda, Willemstad",
-      "lat": 12.108,
-      "lon": -68.938
+      "lat": 12.11068,
+      "lon": -68.9366,
+      "verified": {
+        "source": "overture",
+        "id": "b7028d11-6e25-4374-9fc5-bc078591e5ca",
+        "name": "Park Otrobanda",
+        "distanceM": 335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.108,
+        "authorLon": -68.938
+      }
     },
     {
       "id": "pick-cur-pietermaai",
@@ -114,8 +165,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pietermaai, Willemstad",
-      "lat": 12.105,
-      "lon": -68.925
+      "lat": 12.10212,
+      "lon": -68.92394,
+      "verified": {
+        "source": "overture",
+        "id": "802ec973-7a64-453a-ad4b-26d4245733ec",
+        "name": "Misa di Pietermaai",
+        "distanceM": 341,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 12.105,
+        "authorLon": -68.925
+      }
     },
     {
       "id": "pick-cur-plasa-bieu",
@@ -131,8 +192,18 @@
         "rain"
       ],
       "mapsQuery": "Marshe Bieuw, Willemstad",
-      "lat": 12.108,
-      "lon": -68.932
+      "lat": 12.10446,
+      "lon": -68.9304,
+      "verified": {
+        "source": "overture",
+        "id": "a21132dd-da00-4711-9792-2659d8254adb",
+        "name": "Plasa Bieu",
+        "distanceM": 430,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.108,
+        "authorLon": -68.932
+      }
     },
     {
       "id": "pick-cur-chobolobo",
@@ -147,8 +218,18 @@
         "rain"
       ],
       "mapsQuery": "Landhuis Chobolobo, Willemstad",
-      "lat": 12.115,
-      "lon": -68.905
+      "lat": 12.11009,
+      "lon": -68.90392,
+      "verified": {
+        "source": "overture",
+        "id": "04ceb075-f10e-417f-84fb-db78ccb01c93",
+        "name": "Landhuis Chobolobo",
+        "distanceM": 558,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.115,
+        "authorLon": -68.905
+      }
     },
     {
       "id": "pick-cur-fort-nassau",
@@ -163,8 +244,18 @@
         "views"
       ],
       "mapsQuery": "Fort Nassau, Willemstad",
-      "lat": 12.118,
-      "lon": -68.929
+      "lat": 12.11521,
+      "lon": -68.92706,
+      "verified": {
+        "source": "overture",
+        "id": "5b0ac4bf-e537-4915-bec9-d7e7f1795e7b",
+        "name": "Fort Nassau",
+        "distanceM": 375,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.118,
+        "authorLon": -68.929
+      }
     },
     {
       "id": "pick-cur-mambo-beach",
@@ -179,8 +270,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mambo Beach, Willemstad",
-      "lat": 12.083,
-      "lon": -68.896
+      "lat": 12.0874,
+      "lon": -68.89942,
+      "verified": {
+        "source": "overture",
+        "id": "c870b787-869e-4d7c-8718-7a1457e12120",
+        "name": "One Mambo Beach",
+        "distanceM": 614,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 12.083,
+        "authorLon": -68.896
+      }
     },
     {
       "id": "pick-cur-jan-thiel",
@@ -195,8 +296,18 @@
         "families"
       ],
       "mapsQuery": "Jan Thiel Beach, Willemstad",
-      "lat": 12.078,
-      "lon": -68.88
+      "lat": 12.07504,
+      "lon": -68.87968,
+      "verified": {
+        "source": "overture",
+        "id": "f5f93417-5b6e-492e-8ea0-0b1d001f5e2e",
+        "name": "Jan Thiel Beach Club",
+        "distanceM": 331,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 12.078,
+        "authorLon": -68.88
+      }
     },
     {
       "id": "pick-cur-blue-bay",
@@ -211,8 +322,18 @@
         "families"
       ],
       "mapsQuery": "Blue Bay Beach, Willemstad",
-      "lat": 12.135,
-      "lon": -68.984
+      "lat": 12.13455,
+      "lon": -68.98488,
+      "verified": {
+        "source": "overture",
+        "id": "11bd7ee8-091b-48db-9b07-975d658e9c45",
+        "name": "Blue Bay Beach Club",
+        "distanceM": 108,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 12.135,
+        "authorLon": -68.984
+      }
     },
     {
       "id": "pick-cur-hato-caves",
@@ -229,8 +350,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Hato Caves, Willemstad",
-      "lat": 12.188,
-      "lon": -68.957
+      "lat": 12.17987,
+      "lon": -68.94836,
+      "verified": {
+        "source": "overture",
+        "id": "aba09918-068a-484b-b95c-bced2b9035f7",
+        "name": "Hato Caves",
+        "distanceM": 1303,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.188,
+        "authorLon": -68.957
+      }
     },
     {
       "id": "pick-cur-tugboat",
@@ -244,7 +375,8 @@
       "goodFor": [],
       "mapsQuery": "Tugboat Beach, Caracasbaai",
       "lat": 12.067,
-      "lon": -68.866
+      "lon": -68.866,
+      "verified": null
     },
     {
       "id": "pick-cur-cas-abao",
@@ -260,8 +392,18 @@
       ],
       "mapsQuery": "Cas Abao Beach, Curaçao",
       "dayTrip": true,
-      "lat": 12.226,
-      "lon": -69.091
+      "lat": 12.228,
+      "lon": -69.09191,
+      "verified": {
+        "source": "overture",
+        "id": "8c61cbc1-2828-4c94-9876-ab6b16ad9fd4",
+        "name": "Cas Abao",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.226,
+        "authorLon": -69.091
+      }
     },
     {
       "id": "pick-cur-kenepa-grandi",
@@ -279,8 +421,18 @@
       "costCad": 0,
       "mapsQuery": "Grote Knip, Curaçao",
       "dayTrip": true,
-      "lat": 12.334,
-      "lon": -69.151
+      "lat": 12.35187,
+      "lon": -69.15149,
+      "verified": {
+        "source": "overture",
+        "id": "1d01a5dd-dda0-4af3-b073-333ad38d89de",
+        "name": "Grote Knip",
+        "distanceM": 1988,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.334,
+        "authorLon": -69.151
+      }
     },
     {
       "id": "pick-cur-christoffel",
@@ -297,8 +449,18 @@
       ],
       "mapsQuery": "Christoffelpark, Willemstad",
       "dayTrip": true,
-      "lat": 12.335,
-      "lon": -69.12
+      "lat": 12.3505,
+      "lon": -69.1066,
+      "verified": {
+        "source": "overture",
+        "id": "1b48370d-d20d-4f9c-a2e6-3f2f10ad5674",
+        "name": "Christoffel National Park",
+        "distanceM": 2256,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.335,
+        "authorLon": -69.12
+      }
     }
   ],
   "areas": [

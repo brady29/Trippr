@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Place Jacques-Cartier, Montréal",
-      "lat": 45.507,
-      "lon": -73.554
+      "lat": 45.5079,
+      "lon": -73.5531,
+      "verified": {
+        "source": "overture",
+        "id": "da09c13e-ae11-40c1-aeb0-87425d4a98bd",
+        "name": "Place Jacques Cartier",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.507,
+        "authorLon": -73.554
+      }
     },
     {
       "id": "pick-ymq-notre-dame-basilica",
@@ -35,8 +45,18 @@
       ],
       "costCad": 16,
       "mapsQuery": "Notre-Dame Basilica, Montréal",
-      "lat": 45.505,
-      "lon": -73.556
+      "lat": 45.50478,
+      "lon": -73.55665,
+      "verified": {
+        "source": "overture",
+        "id": "f5f8f072-d0a7-4cbd-b5ca-c86c30d63517",
+        "name": "Basilique Notre-Dame de Montréal",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.505,
+        "authorLon": -73.556
+      }
     },
     {
       "id": "pick-ymq-kondiaronk-belvedere",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kondiaronk Belvedere, Montréal",
-      "lat": 45.504,
-      "lon": -73.587
+      "lat": 45.50341,
+      "lon": -73.58691,
+      "verified": {
+        "source": "overture",
+        "id": "86b569fa-038b-4dc1-849f-b472c1c574a6",
+        "name": "Kondiaronk Belvedere",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.504,
+        "authorLon": -73.587
+      }
     },
     {
       "id": "pick-ymq-mount-royal-park",
@@ -71,8 +101,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Royal Park, Montréal",
-      "lat": 45.504,
-      "lon": -73.594
+      "lat": 45.50159,
+      "lon": -73.59325,
+      "verified": {
+        "source": "overture",
+        "id": "d9738760-a953-4b21-ac48-012e139f7f93",
+        "name": "Parc du Mont-Royal",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.504,
+        "authorLon": -73.594
+      }
     },
     {
       "id": "pick-ymq-jean-talon-market",
@@ -88,8 +128,18 @@
         "families"
       ],
       "mapsQuery": "Jean-Talon Market, Montréal",
-      "lat": 45.536,
-      "lon": -73.615
+      "lat": 45.53532,
+      "lon": -73.61513,
+      "verified": {
+        "source": "overture",
+        "id": "9628d78a-59f8-424c-ad59-dc3cc13266a4",
+        "name": "C15 PIZZA  Marché Jean Talon",
+        "distanceM": 76,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 45.536,
+        "authorLon": -73.615
+      }
     },
     {
       "id": "pick-ymq-atwater-market",
@@ -105,8 +155,18 @@
         "rain"
       ],
       "mapsQuery": "Atwater Market, Montréal",
-      "lat": 45.48,
-      "lon": -73.577
+      "lat": 45.47952,
+      "lon": -73.57697,
+      "verified": {
+        "source": "overture",
+        "id": "32a8199e-c98e-4025-a55a-a5a00b8767d2",
+        "name": "Marché Atwater",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.48,
+        "authorLon": -73.577
+      }
     },
     {
       "id": "pick-ymq-schwartzs-deli",
@@ -120,8 +180,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Schwartz's Deli, Montréal",
-      "lat": 45.516,
-      "lon": -73.578
+      "lat": 45.5163,
+      "lon": -73.57769,
+      "verified": {
+        "source": "overture",
+        "id": "eda6b77c-80a7-46a4-a77e-643e47330a19",
+        "name": "Schwartz's Deli",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.516,
+        "authorLon": -73.578
+      }
     },
     {
       "id": "pick-ymq-st-viateur-bagel",
@@ -134,8 +204,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "St-Viateur Bagel, Montréal",
-      "lat": 45.523,
-      "lon": -73.602
+      "lat": 45.52266,
+      "lon": -73.60192,
+      "verified": {
+        "source": "overture",
+        "id": "bbaea35a-dce1-4cfb-9a91-e1f76e46da5b",
+        "name": "St-Viateur Bagel",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.523,
+        "authorLon": -73.602
+      }
     },
     {
       "id": "pick-ymq-la-banquise",
@@ -150,8 +230,18 @@
         "nightlife"
       ],
       "mapsQuery": "La Banquise, Montréal",
-      "lat": 45.525,
-      "lon": -73.575
+      "lat": 45.52535,
+      "lon": -73.57484,
+      "verified": {
+        "source": "overture",
+        "id": "43526497-7a68-452f-bb80-eff41d51006f",
+        "name": "La Banquise",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.525,
+        "authorLon": -73.575
+      }
     },
     {
       "id": "pick-ymq-montreal-museum-of-fine-arts",
@@ -168,8 +258,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Montreal Museum of Fine Arts, Montréal",
-      "lat": 45.499,
-      "lon": -73.579
+      "lat": 45.49866,
+      "lon": -73.57958,
+      "verified": {
+        "source": "overture",
+        "id": "a501ab99-a6e8-43a5-bc2d-ed032377b163",
+        "name": "Musée des beaux-arts de Montréal",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.499,
+        "authorLon": -73.579
+      }
     },
     {
       "id": "pick-ymq-pointe-a-calliere",
@@ -188,7 +288,8 @@
       "costCad": 25,
       "mapsQuery": "Pointe-à-Callière Museum, Montréal",
       "lat": 45.502,
-      "lon": -73.554
+      "lon": -73.554,
+      "verified": null
     },
     {
       "id": "pick-ymq-biodome",
@@ -206,8 +307,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Montréal Biodôme, Montréal",
-      "lat": 45.56,
-      "lon": -73.55
+      "lat": 45.5594,
+      "lon": -73.5491,
+      "verified": {
+        "source": "overture",
+        "id": "69d98735-c38b-44c4-91d6-8f5152740b91",
+        "name": "Biodôme de Montreal",
+        "distanceM": 97,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.56,
+        "authorLon": -73.55
+      }
     },
     {
       "id": "pick-ymq-botanical-garden",
@@ -224,8 +335,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Montréal Botanical Garden, Montréal",
-      "lat": 45.56,
-      "lon": -73.563
+      "lat": 45.5592,
+      "lon": -73.55771,
+      "verified": {
+        "source": "overture",
+        "id": "c7e0ad67-be78-4a92-984c-73e0fd75b907",
+        "name": "Jardin botanique de Montréal",
+        "distanceM": 421,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.56,
+        "authorLon": -73.563
+      }
     },
     {
       "id": "pick-ymq-saint-josephs-oratory",
@@ -242,8 +363,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Saint Joseph's Oratory, Montréal",
-      "lat": 45.492,
-      "lon": -73.618
+      "lat": 45.48761,
+      "lon": -73.62576,
+      "verified": {
+        "source": "overture",
+        "id": "b4cb1945-da84-421c-8f19-3e93e5d775ce",
+        "name": "St. Joseph's Oratory",
+        "distanceM": 777,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 45.492,
+        "authorLon": -73.618
+      }
     },
     {
       "id": "pick-ymq-biosphere",
@@ -261,8 +392,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Biosphere, Montréal",
-      "lat": 45.514,
-      "lon": -73.531
+      "lat": 45.51388,
+      "lon": -73.53152,
+      "verified": {
+        "source": "overture",
+        "id": "a3da1986-8ab6-471b-9216-cce93225da10",
+        "name": "The Biosphere",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.514,
+        "authorLon": -73.531
+      }
     },
     {
       "id": "pick-ymq-lachine-canal",
@@ -279,8 +420,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lachine Canal National Historic Site, Montréal",
-      "lat": 45.483,
-      "lon": -73.573
+      "lat": 45.47882,
+      "lon": -73.57459,
+      "verified": {
+        "source": "overture",
+        "id": "8682e61e-51e2-4442-a02f-0297300139d6",
+        "name": "Canal de Lachine",
+        "distanceM": 481,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.483,
+        "authorLon": -73.573
+      }
     },
     {
       "id": "pick-ymq-parc-la-fontaine",
@@ -296,8 +447,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parc La Fontaine, Montréal",
-      "lat": 45.527,
-      "lon": -73.569
+      "lat": 45.52599,
+      "lon": -73.5689,
+      "verified": {
+        "source": "overture",
+        "id": "b1ca97bb-27d7-4f7c-9cad-1b5ceee3b41b",
+        "name": "Parc Lafontaine",
+        "distanceM": 112,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 45.527,
+        "authorLon": -73.569
+      }
     },
     {
       "id": "pick-ymq-boulevard-saint-laurent",
@@ -313,8 +474,18 @@
         "nightlife"
       ],
       "mapsQuery": "Boulevard Saint-Laurent and Rue Rachel, Montréal",
-      "lat": 45.515,
-      "lon": -73.576
+      "lat": 45.51439,
+      "lon": -73.57363,
+      "verified": {
+        "source": "overture",
+        "id": "fb1aff96-0020-4e95-97f8-8dd2caeda4be",
+        "name": "3658 Boulevard Saint-Laurent",
+        "distanceM": 197,
+        "score": 0.913,
+        "release": "2026-12-16.0",
+        "authorLat": 45.515,
+        "authorLon": -73.576
+      }
     },
     {
       "id": "pick-ymq-place-des-arts",
@@ -329,8 +500,18 @@
         "rain"
       ],
       "mapsQuery": "Place des Arts, Montréal",
-      "lat": 45.508,
-      "lon": -73.567
+      "lat": 45.50758,
+      "lon": -73.56885,
+      "verified": {
+        "source": "overture",
+        "id": "9ad0687a-ebce-4f0e-be88-a4c5b12bc29e",
+        "name": "Métro Place-des-Arts",
+        "distanceM": 151,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 45.508,
+        "authorLon": -73.567
+      }
     },
     {
       "id": "pick-ymq-rue-sainte-catherine",
@@ -344,8 +525,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Rue Sainte-Catherine Ouest and Rue Peel, Montréal",
-      "lat": 45.503,
-      "lon": -73.57
+      "lat": 45.49202,
+      "lon": -73.58138,
+      "verified": {
+        "source": "overture",
+        "id": "f945afbb-f5d3-43ce-ab13-1915535bfee4",
+        "name": "Rue Sainte Catherine",
+        "distanceM": 1510,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.503,
+        "authorLon": -73.57
+      }
     },
     {
       "id": "pick-ymq-bell-centre",
@@ -361,8 +552,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bell Centre, Montréal",
-      "lat": 45.496,
-      "lon": -73.569
+      "lat": 45.4962,
+      "lon": -73.5695,
+      "verified": {
+        "source": "overture",
+        "id": "32799f43-ec9d-48e3-8d59-23e9a6334382",
+        "name": "Centre Bell",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.496,
+        "authorLon": -73.569
+      }
     },
     {
       "id": "pick-ymq-bota-bota",
@@ -379,8 +580,18 @@
         "views"
       ],
       "mapsQuery": "Bota Bota, Montréal",
-      "lat": 45.504,
-      "lon": -73.55
+      "lat": 45.49986,
+      "lon": -73.55111,
+      "verified": {
+        "source": "overture",
+        "id": "248b54ad-ad41-4687-9659-2662c411e1f3",
+        "name": "Bota Bota, spa-sur-l'eau",
+        "distanceM": 469,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 45.504,
+        "authorLon": -73.55
+      }
     },
     {
       "id": "pick-ymq-mont-tremblant",
@@ -397,8 +608,18 @@
       ],
       "mapsQuery": "Station Mont Tremblant, Mont-Tremblant",
       "dayTrip": true,
-      "lat": 46.209,
-      "lon": -74.585
+      "lat": 46.20601,
+      "lon": -74.58509,
+      "verified": {
+        "source": "overture",
+        "id": "454824c4-3b77-489b-a4d5-bcd1abfde5fc",
+        "name": "Station Mont-Tremblant",
+        "distanceM": 333,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 46.209,
+        "authorLon": -74.585
+      }
     }
   ],
   "areas": [

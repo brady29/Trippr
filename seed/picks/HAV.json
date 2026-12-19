@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Catedral de La Habana, Havana",
-      "lat": 23.141,
-      "lon": -82.352
+      "lat": 23.14084,
+      "lon": -82.35163,
+      "verified": {
+        "source": "overture",
+        "id": "b636b453-391a-4b8a-8dcf-7f52c4d312a9",
+        "name": "Plaza de la Catedral",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.141,
+        "authorLon": -82.352
+      }
     },
     {
       "id": "pick-hav-plaza-vieja",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza Vieja, Havana",
-      "lat": 23.136,
-      "lon": -82.35
+      "lat": 23.13586,
+      "lon": -82.35037,
+      "verified": {
+        "source": "overture",
+        "id": "756971d9-48b8-4884-86ee-6f35d3bcaaae",
+        "name": "Plaza Vieja",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.136,
+        "authorLon": -82.35
+      }
     },
     {
       "id": "pick-hav-capitolio",
@@ -52,8 +72,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Capitolio Nacional, Havana",
-      "lat": 23.135,
-      "lon": -82.36
+      "lat": 23.13528,
+      "lon": -82.35944,
+      "verified": {
+        "source": "overture",
+        "id": "624452a8-77aa-4f3e-a5d2-8be44a4892c2",
+        "name": "El Capitolio",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.135,
+        "authorLon": -82.36
+      }
     },
     {
       "id": "pick-hav-museo-revolucion",
@@ -70,8 +100,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Museo de la Revolución, Havana",
-      "lat": 23.142,
-      "lon": -82.357
+      "lat": 23.14167,
+      "lon": -82.35667,
+      "verified": {
+        "source": "overture",
+        "id": "fb759367-4c6f-4f47-8d4f-a4ecf97f7bb3",
+        "name": "Museum of the Revolution",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.142,
+        "authorLon": -82.357
+      }
     },
     {
       "id": "pick-hav-bellas-artes",
@@ -87,8 +127,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo Nacional de Bellas Artes, Arte Cubano, La Habana",
-      "lat": 23.14,
-      "lon": -82.358
+      "lat": 23.14037,
+      "lon": -82.35722,
+      "verified": {
+        "source": "overture",
+        "id": "55f2c67e-fe93-43d1-a310-cb0abf13b385",
+        "name": "Museo Nacional de Bellas Artes",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.14,
+        "authorLon": -82.358
+      }
     },
     {
       "id": "pick-hav-el-morro",
@@ -105,8 +155,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Castillo de los Tres Reyes del Morro, Havana",
-      "lat": 23.15,
-      "lon": -82.356
+      "lat": 23.15046,
+      "lon": -82.35667,
+      "verified": {
+        "source": "overture",
+        "id": "f53692d9-23a9-402f-b628-6851e856c22a",
+        "name": "Morro Castle",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.15,
+        "authorLon": -82.356
+      }
     },
     {
       "id": "pick-hav-la-cabana",
@@ -124,8 +184,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Fortaleza de San Carlos de la Cabaña, Havana",
-      "lat": 23.147,
-      "lon": -82.35
+      "lat": 23.14722,
+      "lon": -82.35001,
+      "verified": {
+        "source": "overture",
+        "id": "9e94dbaa-f20d-41d9-89f9-4afe0fb47114",
+        "name": "La Fortaleza de San Carlos de la Cabaña",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.147,
+        "authorLon": -82.35
+      }
     },
     {
       "id": "pick-hav-plaza-revolucion",
@@ -141,8 +211,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de la Revolución, Havana",
-      "lat": 23.123,
-      "lon": -82.386
+      "lat": 23.12444,
+      "lon": -82.3856,
+      "verified": {
+        "source": "overture",
+        "id": "85b1351f-9965-478b-a632-0c70d13030e1",
+        "name": "Plaza de la Revolución",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.123,
+        "authorLon": -82.386
+      }
     },
     {
       "id": "pick-hav-fusterlandia",
@@ -158,8 +238,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fusterlandia, Havana",
-      "lat": 23.093,
-      "lon": -82.488
+      "lat": 23.08984,
+      "lon": -82.48313,
+      "verified": {
+        "source": "overture",
+        "id": "df43f246-5e9e-49d4-86f8-7fd8efb3152b",
+        "name": "Fusterlandia",
+        "distanceM": 609,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.093,
+        "authorLon": -82.488
+      }
     },
     {
       "id": "pick-hav-callejon-hamel",
@@ -173,8 +263,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Callejón de Hamel, Havana",
-      "lat": 23.136,
-      "lon": -82.38
+      "lat": 23.13877,
+      "lon": -82.37527,
+      "verified": {
+        "source": "overture",
+        "id": "e902a2b4-9252-4686-9137-e5f05e35f8f3",
+        "name": "Callejon de Hamel",
+        "distanceM": 574,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.136,
+        "authorLon": -82.38
+      }
     },
     {
       "id": "pick-hav-finca-vigia",
@@ -189,8 +289,18 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Museo Ernest Hemingway, Havana",
-      "lat": 23.067,
-      "lon": -82.297
+      "lat": 23.06774,
+      "lon": -82.29642,
+      "verified": {
+        "source": "overture",
+        "id": "bef973fa-f7bc-4760-8e3d-d6e46b2f36d6",
+        "name": "Museo Ernest Hemingway",
+        "distanceM": 102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.067,
+        "authorLon": -82.297
+      }
     },
     {
       "id": "pick-hav-paseo-del-prado",
@@ -205,8 +315,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Paseo de Martí, Havana",
-      "lat": 23.139,
-      "lon": -82.358
+      "lat": 23.14536,
+      "lon": -82.3585,
+      "verified": {
+        "source": "overture",
+        "id": "54712784-dd83-439a-90f4-86f726268825",
+        "name": "Hotel Paseo del Prado",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.139,
+        "authorLon": -82.358
+      }
     },
     {
       "id": "pick-hav-malecon",
@@ -223,8 +343,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Malecón, La Habana",
-      "lat": 23.143,
-      "lon": -82.37
+      "lat": 23.14167,
+      "lon": -82.3682,
+      "verified": {
+        "source": "overture",
+        "id": "453391ba-8914-4778-8a68-44c1c2759374",
+        "name": "461 malecon",
+        "distanceM": 236,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 23.143,
+        "authorLon": -82.37
+      }
     },
     {
       "id": "pick-hav-playas-del-este",
@@ -240,8 +370,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Santa María del Mar, La Habana",
-      "lat": 23.18,
-      "lon": -82.2
+      "lat": 23.17646,
+      "lon": -82.1886,
+      "verified": {
+        "source": "overture",
+        "id": "27fe7c3d-ccac-441d-9ec4-7dfa95d84616",
+        "name": "Santa Maria Del Mar",
+        "distanceM": 1230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.18,
+        "authorLon": -82.2
+      }
     },
     {
       "id": "pick-hav-vinales",
@@ -258,8 +398,18 @@
       ],
       "mapsQuery": "Valle de Viñales, Pinar del Río",
       "dayTrip": true,
-      "lat": 22.616,
-      "lon": -83.706
+      "lat": 22.61666,
+      "lon": -83.71667,
+      "verified": {
+        "source": "overture",
+        "id": "8a319315-32ed-473f-8d28-4cd4fddac3cd",
+        "name": "Vale de Viñales",
+        "distanceM": 1097,
+        "score": 0.951,
+        "release": "2026-12-16.0",
+        "authorLat": 22.616,
+        "authorLon": -83.706
+      }
     },
     {
       "id": "pick-hav-coppelia",
@@ -274,8 +424,18 @@
         "families"
       ],
       "mapsQuery": "Coppelia, Havana",
-      "lat": 23.139,
-      "lon": -82.383
+      "lat": 23.13966,
+      "lon": -82.38431,
+      "verified": {
+        "source": "overture",
+        "id": "9d40f401-ae1b-4ebc-a1a9-db91bed2a184",
+        "name": "Coppelia",
+        "distanceM": 153,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.139,
+        "authorLon": -82.383
+      }
     },
     {
       "id": "pick-hav-la-guarida",
@@ -290,8 +450,18 @@
         "views"
       ],
       "mapsQuery": "La Guarida, Havana",
-      "lat": 23.137,
-      "lon": -82.37
+      "lat": 23.13832,
+      "lon": -82.36848,
+      "verified": {
+        "source": "overture",
+        "id": "de35b8f8-1731-42c9-84fd-c00d05075d9e",
+        "name": "La Guarida",
+        "distanceM": 214,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.137,
+        "authorLon": -82.37
+      }
     },
     {
       "id": "pick-hav-el-escorial",
@@ -304,8 +474,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Café El Escorial, Havana",
-      "lat": 23.136,
-      "lon": -82.35
+      "lat": 23.13574,
+      "lon": -82.34966,
+      "verified": {
+        "source": "overture",
+        "id": "3d72e1dc-485d-4269-9a8b-1ee748369ba3",
+        "name": "Café El Escorial",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.136,
+        "authorLon": -82.35
+      }
     },
     {
       "id": "pick-hav-cerveceria-almacen",
@@ -320,8 +500,18 @@
         "nightlife"
       ],
       "mapsQuery": "Cervecería Antiguo Almacén de la Madera y el Tabaco, Havana",
-      "lat": 23.133,
-      "lon": -82.346
+      "lat": 23.13068,
+      "lon": -82.3481,
+      "verified": {
+        "source": "overture",
+        "id": "bfd315d7-25a1-4f24-843f-368c0866c252",
+        "name": "Cervecería Antiguo Almacén de la Madera y el Tabaco",
+        "distanceM": 336,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.133,
+        "authorLon": -82.346
+      }
     },
     {
       "id": "pick-hav-floridita",
@@ -336,8 +526,18 @@
         "nightlife"
       ],
       "mapsQuery": "El Floridita, Havana",
-      "lat": 23.137,
-      "lon": -82.357
+      "lat": 23.13741,
+      "lon": -82.35741,
+      "verified": {
+        "source": "overture",
+        "id": "78979c85-5179-4e7b-8e05-e5771db64556",
+        "name": "El Floridita Bar",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.137,
+        "authorLon": -82.357
+      }
     },
     {
       "id": "pick-hav-calle-obispo",
@@ -351,8 +551,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Calle Obispo, La Habana",
-      "lat": 23.137,
-      "lon": -82.353
+      "lat": 23.1387,
+      "lon": -82.35299,
+      "verified": {
+        "source": "overture",
+        "id": "dcacdc44-72e7-49a7-81f0-d6b4a1f4c4a2",
+        "name": "Calle Obispo",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.137,
+        "authorLon": -82.353
+      }
     },
     {
       "id": "pick-hav-almacenes-san-jose",
@@ -369,7 +579,8 @@
       ],
       "mapsQuery": "Centro Cultural Antiguos Almacenes de Depósito San José, Havana",
       "lat": 23.131,
-      "lon": -82.346
+      "lon": -82.346,
+      "verified": null
     },
     {
       "id": "pick-hav-tropicana",
@@ -386,7 +597,8 @@
       ],
       "mapsQuery": "Cabaret Tropicana, Havana",
       "lat": 23.104,
-      "lon": -82.418
+      "lon": -82.418,
+      "verified": null
     },
     {
       "id": "pick-hav-fac",
@@ -402,8 +614,18 @@
         "rain"
       ],
       "mapsQuery": "Fábrica de Arte Cubano, Havana",
-      "lat": 23.124,
-      "lon": -82.411
+      "lat": 23.12754,
+      "lon": -82.40984,
+      "verified": {
+        "source": "overture",
+        "id": "21423510-4c4c-446b-b5e9-bc892e420e66",
+        "name": "Fábrica de Arte Cubano",
+        "distanceM": 411,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.124,
+        "authorLon": -82.411
+      }
     }
   ],
   "areas": [

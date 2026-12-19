@@ -17,8 +17,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Yellow Crane Tower, Wuhan",
-      "lat": 30.545,
-      "lon": 114.302
+      "lat": 30.54694,
+      "lon": 114.29694,
+      "verified": {
+        "source": "overture",
+        "id": "c59f9485-1742-4174-b231-0d2770560b38",
+        "name": "Yellow Crane Tower",
+        "distanceM": 530,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.545,
+        "authorLon": 114.302
+      }
     },
     {
       "id": "pick-wuh-hubei-museum",
@@ -37,7 +47,8 @@
       "costCad": 0,
       "mapsQuery": "Hubei Provincial Museum, Wuhan",
       "lat": 30.561,
-      "lon": 114.366
+      "lon": 114.366,
+      "verified": null
     },
     {
       "id": "pick-wuh-east-lake-greenway",
@@ -56,7 +67,8 @@
       "costCad": 0,
       "mapsQuery": "East Lake Greenway, Wuhan",
       "lat": 30.552,
-      "lon": 114.406
+      "lon": 114.406,
+      "verified": null
     },
     {
       "id": "pick-wuh-moshan",
@@ -74,7 +86,8 @@
       ],
       "mapsQuery": "Moshan Hill, Wuhan",
       "lat": 30.546,
-      "lon": 114.414
+      "lon": 114.414,
+      "verified": null
     },
     {
       "id": "pick-wuh-wuhan-university",
@@ -91,8 +104,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wuhan University, Wuhan",
-      "lat": 30.54,
-      "lon": 114.365
+      "lat": 30.54083,
+      "lon": 114.3611,
+      "verified": {
+        "source": "overture",
+        "id": "cb05c59a-4e57-4a49-bebf-f0023179fd09",
+        "name": "武汉大学",
+        "distanceM": 385,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.54,
+        "authorLon": 114.365
+      }
     },
     {
       "id": "pick-wuh-yangtze-river-bridge",
@@ -109,8 +132,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wuhan Yangtze River Bridge, Wuhan",
-      "lat": 30.549,
-      "lon": 114.29
+      "lat": 30.54979,
+      "lon": 114.28822,
+      "verified": {
+        "source": "overture",
+        "id": "25cd4d85-2dab-4f3b-801b-5aee4ffc1446",
+        "name": "武汉长江大桥",
+        "distanceM": 191,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.549,
+        "authorLon": 114.29
+      }
     },
     {
       "id": "pick-wuh-red-building",
@@ -128,7 +161,8 @@
       "costCad": 0,
       "mapsQuery": "Wuchang Uprising Memorial, Wuhan",
       "lat": 30.543,
-      "lon": 114.305
+      "lon": 114.305,
+      "verified": null
     },
     {
       "id": "pick-wuh-tanhualin",
@@ -143,8 +177,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Tanhualin, Wuhan",
-      "lat": 30.552,
-      "lon": 114.311
+      "lat": 30.55504,
+      "lon": 114.30276,
+      "verified": {
+        "source": "overture",
+        "id": "f3bbdb40-70ee-44dd-a60d-29c5730b3842",
+        "name": "昙华林",
+        "distanceM": 858,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.552,
+        "authorLon": 114.311
+      }
     },
     {
       "id": "pick-wuh-guiyuan-temple",
@@ -159,8 +203,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Guiyuan Temple, Wuhan",
-      "lat": 30.548,
-      "lon": 114.265
+      "lat": 30.54808,
+      "lon": 114.25467,
+      "verified": {
+        "source": "overture",
+        "id": "b8899303-7942-48f1-867f-60dd24b326aa",
+        "name": "Guiyuan Temple",
+        "distanceM": 989,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.548,
+        "authorLon": 114.265
+      }
     },
     {
       "id": "pick-wuh-guqin-terrace",
@@ -175,8 +229,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Guqin Terrace, Wuhan",
-      "lat": 30.553,
-      "lon": 114.272
+      "lat": 30.55446,
+      "lon": 114.26344,
+      "verified": {
+        "source": "overture",
+        "id": "63fbfe9f-b9ce-4de7-9a6c-3373adcee386",
+        "name": "古琴台",
+        "distanceM": 835,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.553,
+        "authorLon": 114.272
+      }
     },
     {
       "id": "pick-wuh-qintai-grand-theatre",
@@ -193,7 +257,8 @@
       ],
       "mapsQuery": "Qintai Grand Theatre, Wuhan",
       "lat": 30.556,
-      "lon": 114.263
+      "lon": 114.263,
+      "verified": null
     },
     {
       "id": "pick-wuh-hankou-riverside",
@@ -212,7 +277,8 @@
       "costCad": 0,
       "mapsQuery": "Hankou Riverside Park, Wuhan",
       "lat": 30.59,
-      "lon": 114.3
+      "lon": 114.3,
+      "verified": null
     },
     {
       "id": "pick-wuh-lihuangpi-road",
@@ -228,7 +294,8 @@
       "costCad": 0,
       "mapsQuery": "Lihuangpi Road, Wuhan",
       "lat": 30.59,
-      "lon": 114.296
+      "lon": 114.296,
+      "verified": null
     },
     {
       "id": "pick-wuh-jianghan-road",
@@ -245,7 +312,8 @@
       ],
       "mapsQuery": "Jianghan Road Pedestrian Street, Wuhan",
       "lat": 30.58,
-      "lon": 114.29
+      "lon": 114.29,
+      "verified": null
     },
     {
       "id": "pick-wuh-chu-river-han-street",
@@ -263,7 +331,8 @@
       ],
       "mapsQuery": "Chu River and Han Street, Wuhan",
       "lat": 30.558,
-      "lon": 114.343
+      "lon": 114.343,
+      "verified": null
     },
     {
       "id": "pick-wuh-hubu-alley",
@@ -280,7 +349,8 @@
       ],
       "mapsQuery": "Hubu Alley, Wuhan",
       "lat": 30.548,
-      "lon": 114.3
+      "lon": 114.3,
+      "verified": null
     },
     {
       "id": "pick-wuh-jiqing-street",
@@ -296,8 +366,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jiqing Street, Wuhan",
-      "lat": 30.586,
-      "lon": 114.29
+      "lat": 30.5855,
+      "lon": 114.29353,
+      "verified": {
+        "source": "overture",
+        "id": "53fcdf29-f4ac-4db1-92a3-984b6cbf5448",
+        "name": "吉庆街 Jiqing Street",
+        "distanceM": 342,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 30.586,
+        "authorLon": 114.29
+      }
     },
     {
       "id": "pick-wuh-wansongyuan",
@@ -314,7 +394,8 @@
       ],
       "mapsQuery": "Wansongyuan, Wuhan",
       "lat": 30.59,
-      "lon": 114.27
+      "lon": 114.27,
+      "verified": null
     },
     {
       "id": "pick-wuh-cai-lin-ji",
@@ -330,8 +411,18 @@
         "rain"
       ],
       "mapsQuery": "Cai Lin Ji, Wuhan",
-      "lat": 30.579,
-      "lon": 114.289
+      "lat": 30.57903,
+      "lon": 114.28406,
+      "verified": {
+        "source": "overture",
+        "id": "881c1370-104d-4b01-8f6a-4ecf034ee44b",
+        "name": "蔡林记",
+        "distanceM": 473,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.579,
+        "authorLon": 114.289
+      }
     },
     {
       "id": "pick-wuh-mulan-mountain",
@@ -349,7 +440,8 @@
       "dayTrip": true,
       "mapsQuery": "Mulan Mountain, Wuhan",
       "lat": 31.1,
-      "lon": 114.42
+      "lon": 114.42,
+      "verified": null
     }
   ],
   "areas": [

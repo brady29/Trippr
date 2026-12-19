@@ -13,8 +13,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kwame Nkrumah Memorial Park and Mausoleum, Accra",
-      "lat": 5.544,
-      "lon": -0.2
+      "lat": 5.54496,
+      "lon": -0.20312,
+      "verified": {
+        "source": "overture",
+        "id": "c87bae76-423c-4d31-8ca1-562483de153a",
+        "name": "Kwame Nkrumah Memorial Park",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.544,
+        "authorLon": -0.2
+      }
     },
     {
       "id": "pick-acc-independence-square",
@@ -30,8 +40,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Black Star Square, Accra",
-      "lat": 5.548,
-      "lon": -0.192
+      "lat": 5.54749,
+      "lon": -0.19265,
+      "verified": {
+        "source": "overture",
+        "id": "2ef5d819-78fd-4ebb-b20c-4f34cc49578e",
+        "name": "Black Star Square",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.548,
+        "authorLon": -0.192
+      }
     },
     {
       "id": "pick-acc-jamestown-lighthouse",
@@ -46,8 +66,18 @@
         "views"
       ],
       "mapsQuery": "Jamestown Lighthouse, Accra",
-      "lat": 5.533,
-      "lon": -0.213
+      "lat": 5.53311,
+      "lon": -0.21203,
+      "verified": {
+        "source": "overture",
+        "id": "8aa47f48-75da-43e2-a342-bd60d5854f97",
+        "name": "James Town Lighthouse",
+        "distanceM": 108,
+        "score": 0.885,
+        "release": "2026-12-16.0",
+        "authorLat": 5.533,
+        "authorLon": -0.213
+      }
     },
     {
       "id": "pick-acc-du-bois-centre",
@@ -62,8 +92,18 @@
         "rain"
       ],
       "mapsQuery": "W.E.B. Du Bois Centre, Accra",
-      "lat": 5.578,
-      "lon": -0.181
+      "lat": 5.58223,
+      "lon": -0.17105,
+      "verified": {
+        "source": "overture",
+        "id": "dd0cf93e-f5a6-4afe-b570-6b2a8d74e959",
+        "name": "W.E.B. Du Bois Centre",
+        "distanceM": 1197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.578,
+        "authorLon": -0.181
+      }
     },
     {
       "id": "pick-acc-national-theatre",
@@ -78,8 +118,18 @@
         "rain"
       ],
       "mapsQuery": "National Theatre of Ghana, Accra",
-      "lat": 5.555,
-      "lon": -0.202
+      "lat": 5.55375,
+      "lon": -0.20057,
+      "verified": {
+        "source": "overture",
+        "id": "f4221bd4-1c16-4fc9-8c65-f571f0f88c4c",
+        "name": "National Theatre of GHANA",
+        "distanceM": 211,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.555,
+        "authorLon": -0.202
+      }
     },
     {
       "id": "pick-acc-artists-alliance-gallery",
@@ -96,7 +146,8 @@
       "costCad": 0,
       "mapsQuery": "Artists Alliance Gallery, Accra",
       "lat": 5.563,
-      "lon": -0.141
+      "lon": -0.141,
+      "verified": null
     },
     {
       "id": "pick-acc-nubuke-foundation",
@@ -112,8 +163,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nubuke Foundation, Accra",
-      "lat": 5.635,
-      "lon": -0.155
+      "lat": 5.63632,
+      "lon": -0.17469,
+      "verified": {
+        "source": "overture",
+        "id": "1c63f48c-4b2f-47d7-ae97-c762c6165480",
+        "name": "Nubuke Foundation",
+        "distanceM": 2184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.635,
+        "authorLon": -0.155
+      }
     },
     {
       "id": "pick-acc-makola-market",
@@ -126,8 +187,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Makola Market, Accra",
-      "lat": 5.548,
-      "lon": -0.209
+      "lat": 5.54779,
+      "lon": -0.20686,
+      "verified": {
+        "source": "overture",
+        "id": "a2d2b6ba-1f7d-4137-bdcc-1a28d7b678cc",
+        "name": "Makola Market",
+        "distanceM": 238,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.548,
+        "authorLon": -0.209
+      }
     },
     {
       "id": "pick-acc-osu-night-market",
@@ -142,8 +213,18 @@
         "nightlife"
       ],
       "mapsQuery": "Osu Night Market, Accra",
-      "lat": 5.557,
-      "lon": -0.179
+      "lat": 5.55192,
+      "lon": -0.18374,
+      "verified": {
+        "source": "overture",
+        "id": "7bc3fb1d-4650-46c8-ba54-890a11248315",
+        "name": "Osu Night Market",
+        "distanceM": 770,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.557,
+        "authorLon": -0.179
+      }
     },
     {
       "id": "pick-acc-republic-bar",
@@ -158,8 +239,18 @@
         "nightlife"
       ],
       "mapsQuery": "Republic Bar & Grill, Osu, Accra",
-      "lat": 5.556,
-      "lon": -0.182
+      "lat": 5.56103,
+      "lon": -0.18334,
+      "verified": {
+        "source": "overture",
+        "id": "8fad02f0-8c6d-47dd-af35-ab846594b18d",
+        "name": "The Republic Bar and Grill",
+        "distanceM": 578,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.556,
+        "authorLon": -0.182
+      }
     },
     {
       "id": "pick-acc-oxford-street",
@@ -174,8 +265,18 @@
         "nightlife"
       ],
       "mapsQuery": "Oxford Street, Osu, Accra",
-      "lat": 5.556,
-      "lon": -0.182
+      "lat": 5.56327,
+      "lon": -0.18181,
+      "verified": {
+        "source": "overture",
+        "id": "050d2903-0977-418a-bbee-36a1f5025ed1",
+        "name": "Oxford Street",
+        "distanceM": 808,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.556,
+        "authorLon": -0.182
+      }
     },
     {
       "id": "pick-acc-accra-sports-stadium",
@@ -188,8 +289,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Accra Sports Stadium, Accra",
-      "lat": 5.553,
-      "lon": -0.193
+      "lat": 5.5514,
+      "lon": -0.19219,
+      "verified": {
+        "source": "overture",
+        "id": "5f84c594-c535-4af3-a02d-b172fb3f6064",
+        "name": "Accra Sports Stadium",
+        "distanceM": 199,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.553,
+        "authorLon": -0.193
+      }
     },
     {
       "id": "pick-acc-labadi-beach",
@@ -204,8 +315,18 @@
         "nightlife"
       ],
       "mapsQuery": "Labadi Beach, Accra",
-      "lat": 5.56,
-      "lon": -0.148
+      "lat": 5.5622,
+      "lon": -0.13853,
+      "verified": {
+        "source": "overture",
+        "id": "7d6a98cd-66bf-4e81-82e8-fbb6c5b2d055",
+        "name": "Labadi Beach",
+        "distanceM": 1076,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.56,
+        "authorLon": -0.148
+      }
     },
     {
       "id": "pick-acc-kokrobite-beach",
@@ -219,8 +340,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Kokrobite Beach, Accra",
-      "lat": 5.495,
-      "lon": -0.375
+      "lat": 5.49614,
+      "lon": -0.36306,
+      "verified": {
+        "source": "overture",
+        "id": "a5f0485a-107e-408f-8eb4-3ffec28709b1",
+        "name": "Kokrobite Beach",
+        "distanceM": 1327,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.495,
+        "authorLon": -0.375
+      }
     },
     {
       "id": "pick-acc-legon-botanical-garden",
@@ -236,7 +367,8 @@
       ],
       "mapsQuery": "Legon Botanical Gardens, Accra",
       "lat": 5.661,
-      "lon": -0.188
+      "lon": -0.188,
+      "verified": null
     },
     {
       "id": "pick-acc-aburi-botanical-gardens",
@@ -252,9 +384,19 @@
         "families"
       ],
       "mapsQuery": "Aburi Botanical Gardens, Aburi",
-      "lat": 5.849,
-      "lon": -0.175,
-      "dayTrip": true
+      "lat": 5.85107,
+      "lon": -0.17297,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5c8d471e-065f-4b52-85d4-aaea9e48ec03",
+        "name": "Aburi Botanical Gardens",
+        "distanceM": 321,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.849,
+        "authorLon": -0.175
+      }
     },
     {
       "id": "pick-acc-shai-hills",
@@ -269,9 +411,19 @@
         "families"
       ],
       "mapsQuery": "Shai Hills Resource Reserve, Accra",
-      "lat": 5.89,
-      "lon": 0.05,
-      "dayTrip": true
+      "lat": 5.88393,
+      "lon": 0.03848,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "5cf9c76d-7346-402a-ac24-bf4b7e536ff1",
+        "name": "Shai Hills Resource Reserve",
+        "distanceM": 1442,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.89,
+        "authorLon": 0.05
+      }
     },
     {
       "id": "pick-acc-cape-coast-castle",
@@ -284,9 +436,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Cape Coast Castle, Cape Coast",
-      "lat": 5.103,
-      "lon": -1.241,
-      "dayTrip": true
+      "lat": 5.10364,
+      "lon": -1.24106,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "87a432fb-f362-41d9-8d0c-e871891f0168",
+        "name": "Cape Coast Castle",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 5.103,
+        "authorLon": -1.241
+      }
     }
   ],
   "areas": [

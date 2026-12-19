@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Quinta Avenida, Playa del Carmen",
-      "lat": 20.627,
-      "lon": -87.074
+      "lat": 20.63309,
+      "lon": -87.06786,
+      "verified": {
+        "source": "overture",
+        "id": "072b588a-6c85-4d7a-99dd-aa9ed358f1e8",
+        "name": "Fifth Avenue",
+        "distanceM": 931,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.627,
+        "authorLon": -87.074
+      }
     },
     {
       "id": "pick-plc-parque-fundadores",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Fundadores, Playa del Carmen",
-      "lat": 20.622,
-      "lon": -87.074
+      "lat": 20.62198,
+      "lon": -87.07502,
+      "verified": {
+        "source": "overture",
+        "id": "83ea189a-aa84-4c12-ab22-a2ed33f48277",
+        "name": "Parque Fundadores",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.622,
+        "authorLon": -87.074
+      }
     },
     {
       "id": "pick-plc-playa-mamitas",
@@ -52,7 +72,8 @@
       ],
       "mapsQuery": "Mamitas Beach, Playa del Carmen",
       "lat": 20.632,
-      "lon": -87.066
+      "lon": -87.066,
+      "verified": null
     },
     {
       "id": "pick-plc-punta-esmeralda",
@@ -68,8 +89,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Punta Esmeralda, Playa del Carmen",
-      "lat": 20.641,
-      "lon": -87.061
+      "lat": 20.65172,
+      "lon": -87.05537,
+      "verified": {
+        "source": "overture",
+        "id": "c8a80ce0-9aa0-4c8b-978f-84e8eeabcddf",
+        "name": "Hotel Punta Esmeralda",
+        "distanceM": 1328,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.641,
+        "authorLon": -87.061
+      }
     },
     {
       "id": "pick-plc-calle-12",
@@ -85,7 +116,8 @@
       ],
       "mapsQuery": "Calle 12 Norte and Quinta Avenida, Playa del Carmen",
       "lat": 20.628,
-      "lon": -87.07
+      "lon": -87.07,
+      "verified": null
     },
     {
       "id": "pick-plc-el-fogon",
@@ -99,7 +131,8 @@
       "goodFor": [],
       "mapsQuery": "El Fogón, Playa del Carmen",
       "lat": 20.63,
-      "lon": -87.075
+      "lon": -87.075,
+      "verified": null
     },
     {
       "id": "pick-plc-xcaret",
@@ -115,8 +148,18 @@
       ],
       "costCad": 150,
       "mapsQuery": "Xcaret, Playa del Carmen",
-      "lat": 20.58,
-      "lon": -87.119
+      "lat": 20.58165,
+      "lon": -87.1197,
+      "verified": {
+        "source": "overture",
+        "id": "75f42d84-5f29-4a91-b2c3-fe4275d4b45c",
+        "name": "Xcaret",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.58,
+        "authorLon": -87.119
+      }
     },
     {
       "id": "pick-plc-xplor",
@@ -133,7 +176,8 @@
       "costCad": 170,
       "mapsQuery": "Xplor, Playa del Carmen",
       "lat": 20.586,
-      "lon": -87.126
+      "lon": -87.126,
+      "verified": null
     },
     {
       "id": "pick-plc-rio-secreto",
@@ -148,8 +192,18 @@
         "rain"
       ],
       "mapsQuery": "Río Secreto, Playa del Carmen",
-      "lat": 20.589,
-      "lon": -87.138
+      "lat": 20.58819,
+      "lon": -87.13375,
+      "verified": {
+        "source": "overture",
+        "id": "5ae4396f-c7d2-4730-ac32-97a9ca231393",
+        "name": "Río Secreto",
+        "distanceM": 451,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.589,
+        "authorLon": -87.138
+      }
     },
     {
       "id": "pick-plc-cozumel",
@@ -165,8 +219,18 @@
       ],
       "mapsQuery": "San Miguel de Cozumel ferry pier, Cozumel",
       "dayTrip": true,
-      "lat": 20.509,
-      "lon": -86.951
+      "lat": 20.50443,
+      "lon": -86.94519,
+      "verified": {
+        "source": "overture",
+        "id": "2de70c5b-d749-424a-a035-475ce0fc9b91",
+        "name": "The Pub Cozumel",
+        "distanceM": 790,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.509,
+        "authorLon": -86.951
+      }
     },
     {
       "id": "pick-plc-cenote-azul",
@@ -182,8 +246,18 @@
       ],
       "mapsQuery": "Cenote Azul, Playa del Carmen",
       "dayTrip": true,
-      "lat": 20.528,
-      "lon": -87.231
+      "lat": 20.48844,
+      "lon": -87.2513,
+      "verified": {
+        "source": "overture",
+        "id": "9e4374a4-4c26-4c8c-951f-214032edecb0",
+        "name": "Cenote Azul",
+        "distanceM": 4881,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.528,
+        "authorLon": -87.231
+      }
     },
     {
       "id": "pick-plc-jardin-del-eden",
@@ -198,7 +272,8 @@
       "mapsQuery": "Cenote Jardín del Edén, Playa del Carmen",
       "dayTrip": true,
       "lat": 20.554,
-      "lon": -87.208
+      "lon": -87.208,
+      "verified": null
     },
     {
       "id": "pick-plc-akumal",
@@ -215,8 +290,18 @@
       ],
       "mapsQuery": "Akumal Bay, Playa del Carmen",
       "dayTrip": true,
-      "lat": 20.396,
-      "lon": -87.314
+      "lat": 20.39618,
+      "lon": -87.31502,
+      "verified": {
+        "source": "overture",
+        "id": "5157aee8-00d4-4d3f-b484-beeb7f2ae5c2",
+        "name": "Bahía de Akumal",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.396,
+        "authorLon": -87.314
+      }
     },
     {
       "id": "pick-plc-xel-ha",
@@ -233,8 +318,18 @@
       "costCad": 150,
       "mapsQuery": "Xel-Há, Playa del Carmen",
       "dayTrip": true,
-      "lat": 20.319,
-      "lon": -87.358
+      "lat": 20.31949,
+      "lon": -87.35771,
+      "verified": {
+        "source": "overture",
+        "id": "0b566239-934a-4538-a499-9c1fc07a0198",
+        "name": "Xel-Ha",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.319,
+        "authorLon": -87.358
+      }
     },
     {
       "id": "pick-plc-tulum-ruins",
@@ -253,8 +348,18 @@
       "costCad": 7,
       "mapsQuery": "Tulum Archaeological Zone, Playa del Carmen",
       "dayTrip": true,
-      "lat": 20.215,
-      "lon": -87.429
+      "lat": 20.21944,
+      "lon": -87.43587,
+      "verified": {
+        "source": "overture",
+        "id": "b7ad936c-dd1c-4b8c-a833-1a563ba0f984",
+        "name": "Tulum Zona Arqueológica",
+        "distanceM": 871,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.215,
+        "authorLon": -87.429
+      }
     }
   ],
   "areas": [

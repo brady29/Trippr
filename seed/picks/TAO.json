@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zhanqiao Pier, Qingdao",
-      "lat": 36.059,
-      "lon": 120.319
+      "lat": 36.06038,
+      "lon": 120.32384,
+      "verified": {
+        "source": "overture",
+        "id": "24750657-6a3f-4e98-8e7a-9b4dcfcaf00b",
+        "name": "栈桥",
+        "distanceM": 461,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.059,
+        "authorLon": 120.319
+      }
     },
     {
       "id": "pick-tao-tsingtao-beer-museum",
@@ -36,8 +46,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Tsingtao Beer Museum, Qingdao",
-      "lat": 36.075,
-      "lon": 120.348
+      "lat": 36.07899,
+      "lon": 120.34304,
+      "verified": {
+        "source": "overture",
+        "id": "06ff431c-3705-4198-8d45-c7d38ee9d4ae",
+        "name": "Tsingtao Beer Museum",
+        "distanceM": 629,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.075,
+        "authorLon": 120.348
+      }
     },
     {
       "id": "pick-tao-dengzhou-road-beer-street",
@@ -54,7 +74,8 @@
       ],
       "mapsQuery": "Dengzhou Road Beer Street, Qingdao",
       "lat": 36.076,
-      "lon": 120.35
+      "lon": 120.35,
+      "verified": null
     },
     {
       "id": "pick-tao-badaguan",
@@ -71,8 +92,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Badaguan, Qingdao",
-      "lat": 36.05,
-      "lon": 120.355
+      "lat": 36.0512,
+      "lon": 120.36005,
+      "verified": {
+        "source": "overture",
+        "id": "d6a686c8-ac74-479f-bb77-44656876f262",
+        "name": "Ba Da Guan",
+        "distanceM": 473,
+        "score": 0.822,
+        "release": "2026-12-16.0",
+        "authorLat": 36.05,
+        "authorLon": 120.355
+      }
     },
     {
       "id": "pick-tao-little-fish-hill",
@@ -90,7 +121,8 @@
       "costCad": 2,
       "mapsQuery": "Little Fish Hill Park, Qingdao",
       "lat": 36.056,
-      "lon": 120.333
+      "lon": 120.333,
+      "verified": null
     },
     {
       "id": "pick-tao-signal-hill",
@@ -108,7 +140,8 @@
       "costCad": 3,
       "mapsQuery": "Signal Hill Park, Qingdao",
       "lat": 36.064,
-      "lon": 120.333
+      "lon": 120.333,
+      "verified": null
     },
     {
       "id": "pick-tao-governors-residence",
@@ -125,8 +158,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "German Governor's Residence, Qingdao",
-      "lat": 36.065,
-      "lon": 120.335
+      "lat": 36.06437,
+      "lon": 120.32623,
+      "verified": {
+        "source": "overture",
+        "id": "78f01e86-326c-4d8b-8df8-6b0e3d066e07",
+        "name": "德国总督楼旧址",
+        "distanceM": 792,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.065,
+        "authorLon": 120.335
+      }
     },
     {
       "id": "pick-tao-st-michaels-cathedral",
@@ -141,8 +184,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "St. Michael's Cathedral, Qingdao",
-      "lat": 36.067,
-      "lon": 120.322
+      "lat": 36.06747,
+      "lon": 120.31525,
+      "verified": {
+        "source": "overture",
+        "id": "a6bdab71-06a9-44d3-9c59-2a48287025c1",
+        "name": "St. Michael's Cathedral, Qingdao",
+        "distanceM": 609,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 36.067,
+        "authorLon": 120.322
+      }
     },
     {
       "id": "pick-tao-no-1-beach",
@@ -160,7 +213,8 @@
       "costCad": 0,
       "mapsQuery": "No. 1 Bathing Beach, Qingdao",
       "lat": 36.055,
-      "lon": 120.344
+      "lon": 120.344,
+      "verified": null
     },
     {
       "id": "pick-tao-lu-xun-park",
@@ -178,7 +232,8 @@
       "costCad": 0,
       "mapsQuery": "Lu Xun Park, Qingdao",
       "lat": 36.057,
-      "lon": 120.33
+      "lon": 120.33,
+      "verified": null
     },
     {
       "id": "pick-tao-underwater-world",
@@ -196,7 +251,8 @@
       ],
       "mapsQuery": "Qingdao Underwater World, Qingdao",
       "lat": 36.056,
-      "lon": 120.334
+      "lon": 120.334,
+      "verified": null
     },
     {
       "id": "pick-tao-navy-museum",
@@ -214,7 +270,8 @@
       "costCad": 0,
       "mapsQuery": "China Navy Museum, Qingdao",
       "lat": 36.059,
-      "lon": 120.326
+      "lon": 120.326,
+      "verified": null
     },
     {
       "id": "pick-tao-zhongshan-park",
@@ -231,8 +288,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zhongshan Park, Qingdao",
-      "lat": 36.058,
-      "lon": 120.346
+      "lat": 36.06222,
+      "lon": 120.34398,
+      "verified": {
+        "source": "overture",
+        "id": "4282f236-ba0a-4104-b13f-855382841c8b",
+        "name": "中山公园 Zhongshan Park",
+        "distanceM": 503,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 36.058,
+        "authorLon": 120.346
+      }
     },
     {
       "id": "pick-tao-may-fourth-square",
@@ -250,8 +317,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "May Fourth Square, Qingdao",
-      "lat": 36.062,
-      "lon": 120.385
+      "lat": 36.0714,
+      "lon": 120.39103,
+      "verified": {
+        "source": "overture",
+        "id": "293fb1e5-3c7d-438f-819c-0c42a97bef12",
+        "name": "五四广场",
+        "distanceM": 1178,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.062,
+        "authorLon": 120.385
+      }
     },
     {
       "id": "pick-tao-olympic-sailing-center",
@@ -268,8 +345,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Olympic Sailing Center, Qingdao",
-      "lat": 36.056,
-      "lon": 120.393
+      "lat": 36.0604,
+      "lon": 120.38946,
+      "verified": {
+        "source": "overture",
+        "id": "c0c188a3-c826-4851-ac13-6fcfee571c0f",
+        "name": "Qingdao Olympic Sailing Center",
+        "distanceM": 584,
+        "score": 0.851,
+        "release": "2026-12-16.0",
+        "authorLat": 36.056,
+        "authorLon": 120.393
+      }
     },
     {
       "id": "pick-tao-shilaoren-beach",
@@ -286,8 +373,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shilaoren Beach, Qingdao",
-      "lat": 36.096,
-      "lon": 120.47
+      "lat": 36.09319,
+      "lon": 120.46642,
+      "verified": {
+        "source": "overture",
+        "id": "31b9e860-fe75-4eab-85d7-5bdf9f2c4f32",
+        "name": "Shilaoren Beach",
+        "distanceM": 449,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.096,
+        "authorLon": 120.47
+      }
     },
     {
       "id": "pick-tao-golden-beach",
@@ -304,8 +401,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Golden Sand Beach, Qingdao",
-      "lat": 35.963,
-      "lon": 120.258
+      "lat": 35.95749,
+      "lon": 120.24292,
+      "verified": {
+        "source": "overture",
+        "id": "81fe3357-47e4-49d3-9312-de537ce01d4e",
+        "name": "Golden Sand Beach",
+        "distanceM": 1489,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.963,
+        "authorLon": 120.258
+      }
     },
     {
       "id": "pick-tao-pichaiyuan",
@@ -320,7 +427,8 @@
       "goodFor": [],
       "mapsQuery": "Pichaiyuan, Qingdao",
       "lat": 36.068,
-      "lon": 120.32
+      "lon": 120.32,
+      "verified": null
     },
     {
       "id": "pick-tao-yunxiao-road",
@@ -335,7 +443,8 @@
       "goodFor": [],
       "mapsQuery": "Yunxiao Road, Qingdao",
       "lat": 36.071,
-      "lon": 120.393
+      "lon": 120.393,
+      "verified": null
     },
     {
       "id": "pick-tao-taidong-pedestrian-street",
@@ -351,8 +460,18 @@
         "nightlife"
       ],
       "mapsQuery": "Taidong Pedestrian Street, Qingdao",
-      "lat": 36.087,
-      "lon": 120.35
+      "lat": 36.08288,
+      "lon": 120.35115,
+      "verified": {
+        "source": "overture",
+        "id": "586b8bdc-d8b0-4d8a-ac98-d00ddddbe2b9",
+        "name": "Dengba Inn (Taidong Pedestrian Street)",
+        "distanceM": 469,
+        "score": 0.836,
+        "release": "2026-12-16.0",
+        "authorLat": 36.087,
+        "authorLon": 120.35
+      }
     },
     {
       "id": "pick-tao-tuandao-market",
@@ -366,8 +485,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Tuandao Farmers Market, Qingdao",
-      "lat": 36.05,
-      "lon": 120.3
+      "lat": 36.06365,
+      "lon": 120.29662,
+      "verified": {
+        "source": "overture",
+        "id": "d261cd76-51a0-4665-b59a-d30bfccedc63",
+        "name": "团岛农贸市场",
+        "distanceM": 1548,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.05,
+        "authorLon": 120.3
+      }
     },
     {
       "id": "pick-tao-laoshan",
@@ -384,8 +513,18 @@
       ],
       "mapsQuery": "Laoshan, Qingdao",
       "dayTrip": true,
-      "lat": 36.14,
-      "lon": 120.66
+      "lat": 36.13847,
+      "lon": 120.66958,
+      "verified": {
+        "source": "overture",
+        "id": "6a8d8057-5a32-4b68-a7b5-8417055a40a7",
+        "name": "Laoshan Park & Temple",
+        "distanceM": 877,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.14,
+        "authorLon": 120.66
+      }
     }
   ],
   "areas": [

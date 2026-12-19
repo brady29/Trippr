@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Xinjiang Uyghur Autonomous Region Museum, Urumqi",
-      "lat": 43.818,
-      "lon": 87.588
+      "lat": 43.81842,
+      "lon": 87.58122,
+      "verified": {
+        "source": "overture",
+        "id": "acdaef9a-5867-4fbb-8ce7-9f8d179e1530",
+        "name": "Xinjiang Uygur Autonomous Region Museum",
+        "distanceM": 546,
+        "score": 0.983,
+        "release": "2026-12-16.0",
+        "authorLat": 43.818,
+        "authorLon": 87.588
+      }
     },
     {
       "id": "pick-urc-grand-bazaar",
@@ -36,7 +46,8 @@
       ],
       "mapsQuery": "Xinjiang International Grand Bazaar, Urumqi",
       "lat": 43.778,
-      "lon": 87.627
+      "lon": 87.627,
+      "verified": null
     },
     {
       "id": "pick-urc-erdaoqiao-market",
@@ -53,7 +64,8 @@
       ],
       "mapsQuery": "Erdaoqiao Market, Urumqi",
       "lat": 43.78,
-      "lon": 87.624
+      "lon": 87.624,
+      "verified": null
     },
     {
       "id": "pick-urc-shaanxi-mosque",
@@ -69,7 +81,8 @@
       "costCad": 0,
       "mapsQuery": "Shaanxi Grand Mosque, Urumqi",
       "lat": 43.786,
-      "lon": 87.62
+      "lon": 87.62,
+      "verified": null
     },
     {
       "id": "pick-urc-red-hill-park",
@@ -88,7 +101,8 @@
       "costCad": 0,
       "mapsQuery": "Red Hill Park, Urumqi",
       "lat": 43.81,
-      "lon": 87.608
+      "lon": 87.608,
+      "verified": null
     },
     {
       "id": "pick-urc-peoples-park",
@@ -105,8 +119,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "People's Park, Urumqi",
-      "lat": 43.796,
-      "lon": 87.607
+      "lat": 43.79875,
+      "lon": 87.6004,
+      "verified": {
+        "source": "overture",
+        "id": "e397a1e9-4adc-4936-9749-2e980ae2f593",
+        "name": "人民公园",
+        "distanceM": 612,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 43.796,
+        "authorLon": 87.607
+      }
     },
     {
       "id": "pick-urc-shuimogou",
@@ -124,7 +148,8 @@
       "costCad": 0,
       "mapsQuery": "Shuimogou Park, Urumqi",
       "lat": 43.836,
-      "lon": 87.656
+      "lon": 87.656,
+      "verified": null
     },
     {
       "id": "pick-urc-hongguangshan-buddha",
@@ -141,7 +166,8 @@
       ],
       "mapsQuery": "Hongguang Mountain Great Buddha Temple, Urumqi",
       "lat": 43.856,
-      "lon": 87.63
+      "lon": 87.63,
+      "verified": null
     },
     {
       "id": "pick-urc-tianshan-wild-animal-park",
@@ -158,7 +184,8 @@
       ],
       "mapsQuery": "Tianshan Wild Animal Park, Urumqi",
       "lat": 43.67,
-      "lon": 87.7
+      "lon": 87.7,
+      "verified": null
     },
     {
       "id": "pick-urc-tianchi",
@@ -177,7 +204,8 @@
       "mapsQuery": "Tianchi Heavenly Lake, Urumqi",
       "dayTrip": true,
       "lat": 43.887,
-      "lon": 88.13
+      "lon": 88.13,
+      "verified": null
     },
     {
       "id": "pick-urc-nanshan-pastures",
@@ -195,7 +223,8 @@
       "mapsQuery": "Xibaiyanggou, Urumqi",
       "dayTrip": true,
       "lat": 43.42,
-      "lon": 87.17
+      "lon": 87.17,
+      "verified": null
     },
     {
       "id": "pick-urc-jiaohe-ruins",
@@ -213,8 +242,18 @@
       "costCad": 10,
       "mapsQuery": "Jiaohe Ruins, Urumqi",
       "dayTrip": true,
-      "lat": 42.95,
-      "lon": 89.06
+      "lat": 42.95052,
+      "lon": 89.06393,
+      "verified": {
+        "source": "overture",
+        "id": "dee3f331-cfef-4d6f-b46c-c703841b26ad",
+        "name": "交河故城",
+        "distanceM": 325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 42.95,
+        "authorLon": 89.06
+      }
     },
     {
       "id": "pick-urc-flaming-mountains",
@@ -232,7 +271,8 @@
       "mapsQuery": "Flaming Mountains, Urumqi",
       "dayTrip": true,
       "lat": 42.93,
-      "lon": 89.55
+      "lon": 89.55,
+      "verified": null
     }
   ],
   "areas": [

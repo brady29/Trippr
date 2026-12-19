@@ -16,8 +16,18 @@
       ],
       "costCad": 36,
       "mapsQuery": "MONA, Hobart",
-      "lat": -42.813,
-      "lon": 147.262
+      "lat": -42.81239,
+      "lon": 147.26158,
+      "verified": {
+        "source": "overture",
+        "id": "d16268d2-816f-4a69-9722-2fbd34f829ed",
+        "name": "MONA",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.813,
+        "authorLon": 147.262
+      }
     },
     {
       "id": "pick-hbr-tmag",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tasmanian Museum and Art Gallery, Hobart",
-      "lat": -42.882,
-      "lon": 147.332
+      "lat": -42.88187,
+      "lon": 147.33205,
+      "verified": {
+        "source": "overture",
+        "id": "c086cfa8-3807-4ff0-9718-dce5fd66896a",
+        "name": "Tasmanian Museum and Art Gallery",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.882,
+        "authorLon": 147.332
+      }
     },
     {
       "id": "pick-hbr-maritime-museum",
@@ -50,8 +70,18 @@
         "rain"
       ],
       "mapsQuery": "Maritime Museum of Tasmania, Hobart",
-      "lat": -42.884,
-      "lon": 147.333
+      "lat": -42.8826,
+      "lon": 147.33168,
+      "verified": {
+        "source": "overture",
+        "id": "759e9ede-b59b-4153-9b73-a98325b1551d",
+        "name": "Maritime Museum Tasmania",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.884,
+        "authorLon": 147.333
+      }
     },
     {
       "id": "pick-hbr-salamanca-place",
@@ -65,8 +95,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Salamanca Place, Hobart",
-      "lat": -42.886,
-      "lon": 147.332
+      "lat": -42.88682,
+      "lon": 147.33212,
+      "verified": {
+        "source": "overture",
+        "id": "7cb1ade9-7fde-479c-bb03-a46a3b1e3f9f",
+        "name": "Salamanca Place",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.886,
+        "authorLon": 147.332
+      }
     },
     {
       "id": "pick-hbr-battery-point",
@@ -82,8 +122,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Battery Point, Hobart",
-      "lat": -42.891,
-      "lon": 147.331
+      "lat": -42.88971,
+      "lon": 147.33321,
+      "verified": {
+        "source": "overture",
+        "id": "d872c982-adf6-41f1-8211-011671f0d59d",
+        "name": "BATTERY POINT LPO",
+        "distanceM": 230,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": -42.891,
+        "authorLon": 147.331
+      }
     },
     {
       "id": "pick-hbr-cascades-female-factory",
@@ -97,7 +147,8 @@
       "goodFor": [],
       "mapsQuery": "Cascades Female Factory, Hobart",
       "lat": -42.893,
-      "lon": 147.295
+      "lon": 147.295,
+      "verified": null
     },
     {
       "id": "pick-hbr-theatre-royal",
@@ -113,8 +164,18 @@
         "nightlife"
       ],
       "mapsQuery": "Theatre Royal, Hobart",
-      "lat": -42.879,
-      "lon": 147.334
+      "lat": -42.87974,
+      "lon": 147.33101,
+      "verified": {
+        "source": "overture",
+        "id": "91c3bca5-933b-4156-842e-480514b38aac",
+        "name": "Theatre Royal, Hobart",
+        "distanceM": 257,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -42.879,
+        "authorLon": 147.334
+      }
     },
     {
       "id": "pick-hbr-kunanyi",
@@ -131,7 +192,8 @@
       "costCad": 0,
       "mapsQuery": "kunanyi / Mount Wellington, Hobart",
       "lat": -42.896,
-      "lon": 147.236
+      "lon": 147.236,
+      "verified": null
     },
     {
       "id": "pick-hbr-botanical-gardens",
@@ -147,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Tasmanian Botanical Gardens, Hobart",
-      "lat": -42.866,
-      "lon": 147.33
+      "lat": -42.86553,
+      "lon": 147.33089,
+      "verified": {
+        "source": "overture",
+        "id": "27d4595a-44a5-42e7-a16a-a5c4da550fd0",
+        "name": "Royal Tasmanian Botanical Gardens",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.866,
+        "authorLon": 147.33
+      }
     },
     {
       "id": "pick-hbr-salamanca-market",
@@ -164,8 +236,18 @@
         "views"
       ],
       "mapsQuery": "Salamanca Market, Hobart",
-      "lat": -42.887,
-      "lon": 147.331
+      "lat": -42.88686,
+      "lon": 147.33212,
+      "verified": {
+        "source": "overture",
+        "id": "66244f2a-6643-4ad2-b0f0-606eb363bccf",
+        "name": "Salamanca Market",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.887,
+        "authorLon": 147.331
+      }
     },
     {
       "id": "pick-hbr-farm-gate-market",
@@ -180,8 +262,18 @@
         "families"
       ],
       "mapsQuery": "Farm Gate Market, Hobart",
-      "lat": -42.882,
-      "lon": 147.326
+      "lat": -42.88135,
+      "lon": 147.3251,
+      "verified": {
+        "source": "overture",
+        "id": "2bba260b-2d4c-4d4d-93b9-4f4feeb13581",
+        "name": "Farm Gate Market",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.882,
+        "authorLon": 147.326
+      }
     },
     {
       "id": "pick-hbr-cascade-brewery",
@@ -194,8 +286,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Cascade Brewery, Hobart",
-      "lat": -42.903,
-      "lon": 147.293
+      "lat": -42.89574,
+      "lon": 147.29279,
+      "verified": {
+        "source": "overture",
+        "id": "f5cd831d-395a-4372-b16a-1b177957a387",
+        "name": "Cascade Brewery",
+        "distanceM": 807,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.903,
+        "authorLon": 147.293
+      }
     },
     {
       "id": "pick-hbr-constitution-dock",
@@ -210,8 +312,18 @@
         "families"
       ],
       "mapsQuery": "Constitution Dock, Hobart",
-      "lat": -42.883,
-      "lon": 147.335
+      "lat": -42.8831,
+      "lon": 147.3335,
+      "verified": {
+        "source": "overture",
+        "id": "d1cc1c57-26db-4f9d-986d-9201bcb6d53a",
+        "name": "Constitution Dock",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.883,
+        "authorLon": 147.335
+      }
     },
     {
       "id": "pick-hbr-richmond",
@@ -227,8 +339,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Richmond Bridge, Hobart",
-      "lat": -42.735,
-      "lon": 147.437
+      "lat": -42.73391,
+      "lon": 147.44,
+      "verified": {
+        "source": "overture",
+        "id": "2d74896c-9f15-4509-a742-3fb93405857b",
+        "name": "Richmond Bridge",
+        "distanceM": 274,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.735,
+        "authorLon": 147.437
+      }
     },
     {
       "id": "pick-hbr-bonorong",
@@ -245,7 +367,8 @@
       "mapsQuery": "Bonorong Wildlife Sanctuary, Hobart",
       "lat": -42.667,
       "lon": 147.237,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-hbr-port-arthur",
@@ -261,9 +384,19 @@
         "views"
       ],
       "mapsQuery": "Port Arthur Historic Site, Hobart",
-      "lat": -43.147,
-      "lon": 147.851,
-      "dayTrip": true
+      "lat": -43.14572,
+      "lon": 147.85059,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "e658f1df-9577-4952-bffa-bed197a7c8f6",
+        "name": "Port Arthur Historic Site",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -43.147,
+        "authorLon": 147.851
+      }
     },
     {
       "id": "pick-hbr-bruny-island",
@@ -280,7 +413,8 @@
       "mapsQuery": "Bruny Island, Hobart",
       "lat": -43.27,
       "lon": 147.36,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-hbr-russell-falls",
@@ -295,9 +429,19 @@
         "families"
       ],
       "mapsQuery": "Russell Falls, Hobart",
-      "lat": -42.68,
-      "lon": 146.714,
-      "dayTrip": true
+      "lat": -42.68188,
+      "lon": 146.71637,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "243dd447-305d-4be7-8214-a0e5fee7ee00",
+        "name": "Russell Falls",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -42.68,
+        "authorLon": 146.714
+      }
     }
   ],
   "areas": [

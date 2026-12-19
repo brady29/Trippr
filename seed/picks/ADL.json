@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Art Gallery of South Australia, Adelaide",
-      "lat": -34.92,
-      "lon": 138.603
+      "lat": -34.92103,
+      "lon": 138.60397,
+      "verified": {
+        "source": "overture",
+        "id": "5eacd1bb-6dd2-4925-8c09-fa39e14a3979",
+        "name": "Art Gallery of South Australia",
+        "distanceM": 145,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.92,
+        "authorLon": 138.603
+      }
     },
     {
       "id": "pick-adl-sa-museum",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "South Australian Museum, Adelaide",
-      "lat": -34.921,
-      "lon": 138.603
+      "lat": -34.9206,
+      "lon": 138.60318,
+      "verified": {
+        "source": "overture",
+        "id": "68cc8710-85ce-4091-bbe7-40264081d754",
+        "name": "South Australian Museum",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.921,
+        "authorLon": 138.603
+      }
     },
     {
       "id": "pick-adl-migration-museum",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Migration Museum, Adelaide",
-      "lat": -34.919,
-      "lon": 138.6
+      "lat": -34.91975,
+      "lon": 138.60213,
+      "verified": {
+        "source": "overture",
+        "id": "230d969c-3736-48ba-bc7d-b05bee6fcbc0",
+        "name": "Migration Museum",
+        "distanceM": 211,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.919,
+        "authorLon": 138.6
+      }
     },
     {
       "id": "pick-adl-botanic-garden",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Adelaide Botanic Garden, Adelaide",
-      "lat": -34.918,
-      "lon": 138.61
+      "lat": -34.92039,
+      "lon": 138.61095,
+      "verified": {
+        "source": "overture",
+        "id": "80dd2cf7-da73-43d8-b7af-4d1343cde57f",
+        "name": "Adelaide Botanic Garden",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.918,
+        "authorLon": 138.61
+      }
     },
     {
       "id": "pick-adl-adelaide-zoo",
@@ -86,8 +126,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Adelaide Zoo, Adelaide",
-      "lat": -34.915,
-      "lon": 138.606
+      "lat": -34.91452,
+      "lon": 138.60669,
+      "verified": {
+        "source": "overture",
+        "id": "9107f4f4-0790-48a4-8bdb-3755185ad4da",
+        "name": "Adelaide Zoo",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.915,
+        "authorLon": 138.606
+      }
     },
     {
       "id": "pick-adl-adelaide-oval",
@@ -104,8 +154,18 @@
         "views"
       ],
       "mapsQuery": "Adelaide Oval, Adelaide",
-      "lat": -34.916,
-      "lon": 138.596
+      "lat": -34.91557,
+      "lon": 138.59668,
+      "verified": {
+        "source": "overture",
+        "id": "a7923f5d-5b33-428e-b9cd-86957b34bd82",
+        "name": "Adelaide Oval",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.916,
+        "authorLon": 138.596
+      }
     },
     {
       "id": "pick-adl-festival-centre",
@@ -121,8 +181,18 @@
         "nightlife"
       ],
       "mapsQuery": "Adelaide Festival Centre, Adelaide",
-      "lat": -34.919,
-      "lon": 138.598
+      "lat": -34.91958,
+      "lon": 138.59808,
+      "verified": {
+        "source": "overture",
+        "id": "16626b91-62a8-4f36-9120-92ec27b11a99",
+        "name": "Adelaide Festival Centre",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.919,
+        "authorLon": 138.598
+      }
     },
     {
       "id": "pick-adl-central-market",
@@ -138,8 +208,18 @@
         "families"
       ],
       "mapsQuery": "Adelaide Central Market, Adelaide",
-      "lat": -34.93,
-      "lon": 138.597
+      "lat": -34.9294,
+      "lon": 138.59743,
+      "verified": {
+        "source": "overture",
+        "id": "4bdc5bed-7a93-4188-b0a5-b3d936ab39e6",
+        "name": "Adelaide Central Market",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.93,
+        "authorLon": 138.597
+      }
     },
     {
       "id": "pick-adl-gouger-street",
@@ -152,8 +232,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Gouger Street, Adelaide",
-      "lat": -34.93,
-      "lon": 138.595
+      "lat": -34.93018,
+      "lon": 138.59644,
+      "verified": {
+        "source": "overture",
+        "id": "be585024-a704-4bba-ad1b-7c9456fff70e",
+        "name": "OTR Gouger Street",
+        "distanceM": 132,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": -34.93,
+        "authorLon": 138.595
+      }
     },
     {
       "id": "pick-adl-haighs",
@@ -170,7 +260,8 @@
       ],
       "mapsQuery": "Haigh's Chocolates Visitor Centre, Adelaide",
       "lat": -34.942,
-      "lon": 138.617
+      "lon": 138.617,
+      "verified": null
     },
     {
       "id": "pick-adl-national-wine-centre",
@@ -185,8 +276,18 @@
         "rain"
       ],
       "mapsQuery": "National Wine Centre of Australia, Adelaide",
-      "lat": -34.92,
-      "lon": 138.613
+      "lat": -34.9196,
+      "lon": 138.61403,
+      "verified": {
+        "source": "overture",
+        "id": "523bee0e-5570-4d1b-83b4-0c0d30edfe4a",
+        "name": "National Wine Centre of Australia",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.92,
+        "authorLon": 138.613
+      }
     },
     {
       "id": "pick-adl-penfolds-magill",
@@ -199,8 +300,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Penfolds Magill Estate, Adelaide",
-      "lat": -34.917,
-      "lon": 138.674
+      "lat": -34.92161,
+      "lon": 138.67918,
+      "verified": {
+        "source": "overture",
+        "id": "3fd9bfde-835d-4b58-9b97-9e5548ef93e9",
+        "name": "Penfolds Magill Estate Restaurant",
+        "distanceM": 697,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.917,
+        "authorLon": 138.674
+      }
     },
     {
       "id": "pick-adl-coopers",
@@ -214,7 +325,8 @@
       "goodFor": [],
       "mapsQuery": "Coopers Brewery, Adelaide",
       "lat": -34.873,
-      "lon": 138.574
+      "lon": 138.574,
+      "verified": null
     },
     {
       "id": "pick-adl-rundle-mall",
@@ -227,8 +339,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Rundle Mall, Adelaide",
-      "lat": -34.922,
-      "lon": 138.602
+      "lat": -34.92274,
+      "lon": 138.60173,
+      "verified": {
+        "source": "overture",
+        "id": "e8e83d28-856e-4f20-b666-c2e4692ceaa5",
+        "name": "Rundle Mall",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.922,
+        "authorLon": 138.602
+      }
     },
     {
       "id": "pick-adl-east-end",
@@ -244,7 +366,8 @@
       ],
       "mapsQuery": "Rundle Street East End, Adelaide",
       "lat": -34.923,
-      "lon": 138.608
+      "lon": 138.608,
+      "verified": null
     },
     {
       "id": "pick-adl-glenelg",
@@ -261,8 +384,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Glenelg Beach, Adelaide",
-      "lat": -34.981,
-      "lon": 138.512
+      "lat": -34.97936,
+      "lon": 138.5099,
+      "verified": {
+        "source": "overture",
+        "id": "bba2e020-1560-472f-8dab-9f43d1a87a05",
+        "name": "Glenelg Beach",
+        "distanceM": 264,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.981,
+        "authorLon": 138.512
+      }
     },
     {
       "id": "pick-adl-maritime-museum",
@@ -278,8 +411,18 @@
         "families"
       ],
       "mapsQuery": "South Australian Maritime Museum, Adelaide",
-      "lat": -34.845,
-      "lon": 138.503
+      "lat": -34.84305,
+      "lon": 138.50627,
+      "verified": {
+        "source": "overture",
+        "id": "225cd568-b51b-42eb-9ae9-573216b7b484",
+        "name": "South Australian Maritime Museum",
+        "distanceM": 369,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.845,
+        "authorLon": 138.503
+      }
     },
     {
       "id": "pick-adl-mount-lofty",
@@ -296,7 +439,8 @@
       "costCad": 0,
       "mapsQuery": "Mount Lofty Summit, Adelaide",
       "lat": -34.976,
-      "lon": 138.709
+      "lon": 138.709,
+      "verified": null
     },
     {
       "id": "pick-adl-cleland",
@@ -311,8 +455,18 @@
         "families"
       ],
       "mapsQuery": "Cleland Wildlife Park, Adelaide",
-      "lat": -34.966,
-      "lon": 138.698
+      "lat": -34.96733,
+      "lon": 138.69626,
+      "verified": {
+        "source": "overture",
+        "id": "9df53e2a-8b51-4a79-ba64-15920d926370",
+        "name": "Cleland Wildlife Park",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.966,
+        "authorLon": 138.698
+      }
     },
     {
       "id": "pick-adl-hahndorf",
@@ -327,8 +481,18 @@
         "families"
       ],
       "mapsQuery": "Hahndorf, Adelaide",
-      "lat": -35.029,
-      "lon": 138.808
+      "lat": -35.02963,
+      "lon": 138.81009,
+      "verified": {
+        "source": "overture",
+        "id": "08cfd54b-7764-4532-b6ae-5fd7b17f7d4f",
+        "name": "Hahndorf",
+        "distanceM": 203,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -35.029,
+        "authorLon": 138.808
+      }
     },
     {
       "id": "pick-adl-barossa",
@@ -343,9 +507,19 @@
         "views"
       ],
       "mapsQuery": "Barossa Valley, Adelaide",
-      "lat": -34.533,
-      "lon": 138.958,
-      "dayTrip": true
+      "lat": -34.53334,
+      "lon": 138.95,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1ab7afd5-35ec-4454-b373-e475a2a42bdf",
+        "name": "Barossa Valley",
+        "distanceM": 734,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.533,
+        "authorLon": 138.958
+      }
     },
     {
       "id": "pick-adl-darenberg-cube",
@@ -363,7 +537,8 @@
       "mapsQuery": "d'Arenberg Cube, Adelaide",
       "lat": -35.215,
       "lon": 138.535,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

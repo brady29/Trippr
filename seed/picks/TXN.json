@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Tunxi Old Street, Huangshan",
-      "lat": 29.712,
-      "lon": 118.311
+      "lat": 29.71062,
+      "lon": 118.30341,
+      "verified": {
+        "source": "overture",
+        "id": "5a6b47a5-4462-4449-9e06-f8c7e683ca37",
+        "name": "屯溪老街",
+        "distanceM": 749,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.712,
+        "authorLon": 118.311
+      }
     },
     {
       "id": "pick-txn-tunxi-old-bridge",
@@ -36,7 +46,8 @@
       "costCad": 0,
       "mapsQuery": "Tunxi Old Bridge, Huangshan",
       "lat": 29.709,
-      "lon": 118.308
+      "lon": 118.308,
+      "verified": null
     },
     {
       "id": "pick-txn-laojie-diyilou",
@@ -53,7 +64,8 @@
       ],
       "mapsQuery": "Laojie Diyilou, Huangshan",
       "lat": 29.712,
-      "lon": 118.313
+      "lon": 118.313,
+      "verified": null
     },
     {
       "id": "pick-txn-liyang-old-street",
@@ -69,8 +81,18 @@
         "nightlife"
       ],
       "mapsQuery": "Liyang Old Street, Huangshan",
-      "lat": 29.705,
-      "lon": 118.303
+      "lat": 29.70896,
+      "lon": 118.29379,
+      "verified": {
+        "source": "overture",
+        "id": "12cda5c7-13b8-4168-90a6-7e2e3edaf92a",
+        "name": "黎阳老街",
+        "distanceM": 993,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.705,
+        "authorLon": 118.303
+      }
     },
     {
       "id": "pick-txn-huangshan",
@@ -88,7 +110,8 @@
       "mapsQuery": "Huangshan Mountain, Huangshan",
       "dayTrip": true,
       "lat": 30.133,
-      "lon": 118.165
+      "lon": 118.165,
+      "verified": null
     },
     {
       "id": "pick-txn-west-sea-canyon",
@@ -106,7 +129,8 @@
       "mapsQuery": "West Sea Grand Canyon, Huangshan",
       "dayTrip": true,
       "lat": 30.13,
-      "lon": 118.15
+      "lon": 118.15,
+      "verified": null
     },
     {
       "id": "pick-txn-hongcun",
@@ -124,8 +148,18 @@
       "costCad": 20,
       "mapsQuery": "Hongcun, Huangshan",
       "dayTrip": true,
-      "lat": 30.0,
-      "lon": 117.987
+      "lat": 30.003,
+      "lon": 117.98414,
+      "verified": {
+        "source": "overture",
+        "id": "7f62dc80-f1b6-48cd-a174-feeccf3685c1",
+        "name": "宏村",
+        "distanceM": 433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.0,
+        "authorLon": 117.987
+      }
     },
     {
       "id": "pick-txn-xidi",
@@ -142,7 +176,8 @@
       "mapsQuery": "Xidi, Huangshan",
       "dayTrip": true,
       "lat": 29.904,
-      "lon": 117.988
+      "lon": 117.988,
+      "verified": null
     },
     {
       "id": "pick-txn-nanping-village",
@@ -158,7 +193,8 @@
       "mapsQuery": "Nanping Village, Huangshan",
       "dayTrip": true,
       "lat": 29.92,
-      "lon": 117.96
+      "lon": 117.96,
+      "verified": null
     },
     {
       "id": "pick-txn-chengkan",
@@ -174,7 +210,8 @@
       "mapsQuery": "Chengkan Village, Huangshan",
       "dayTrip": true,
       "lat": 29.98,
-      "lon": 118.3
+      "lon": 118.3,
+      "verified": null
     },
     {
       "id": "pick-txn-huizhou-ancient-city",
@@ -188,8 +225,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Huizhou Ancient City, Huangshan",
-      "lat": 29.868,
-      "lon": 118.433
+      "lat": 29.86753,
+      "lon": 118.43043,
+      "verified": {
+        "source": "overture",
+        "id": "bfa702f1-6146-42e7-ae62-cb32bebf7a54",
+        "name": "徽州古城",
+        "distanceM": 253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.868,
+        "authorLon": 118.433
+      }
     },
     {
       "id": "pick-txn-yuliang",
@@ -206,7 +253,8 @@
       ],
       "mapsQuery": "Yuliang Village, Huangshan",
       "lat": 29.857,
-      "lon": 118.444
+      "lon": 118.444,
+      "verified": null
     },
     {
       "id": "pick-txn-tangyue-archways",
@@ -221,7 +269,8 @@
       "goodFor": [],
       "mapsQuery": "Tangyue Memorial Archways, Huangshan",
       "lat": 29.85,
-      "lon": 118.38
+      "lon": 118.38,
+      "verified": null
     },
     {
       "id": "pick-txn-xinan-river-gallery",
@@ -239,7 +288,8 @@
       "mapsQuery": "Xin'an River Landscape Gallery, Huangshan",
       "dayTrip": true,
       "lat": 29.8,
-      "lon": 118.57
+      "lon": 118.57,
+      "verified": null
     },
     {
       "id": "pick-txn-qiyunshan",
@@ -256,8 +306,18 @@
       ],
       "mapsQuery": "Mount Qiyun, Huangshan",
       "dayTrip": true,
-      "lat": 29.81,
-      "lon": 118.03
+      "lat": 29.8083,
+      "lon": 118.033,
+      "verified": {
+        "source": "overture",
+        "id": "e9c83433-f9d9-4dc3-b973-b8be9bea2505",
+        "name": "Mount Qiyun",
+        "distanceM": 346,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.81,
+        "authorLon": 118.03
+      }
     }
   ],
   "areas": [

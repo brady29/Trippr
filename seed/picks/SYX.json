@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dadonghai Beach, Sanya",
-      "lat": 18.222,
-      "lon": 109.522
+      "lat": 18.22326,
+      "lon": 109.51841,
+      "verified": {
+        "source": "overture",
+        "id": "9bdc851a-162a-47df-bd89-f394b23a742d",
+        "name": "Dadonghai Beach",
+        "distanceM": 404,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.222,
+        "authorLon": 109.522
+      }
     },
     {
       "id": "pick-syx-sanya-bay",
@@ -37,7 +47,8 @@
       "costCad": 0,
       "mapsQuery": "Sanya Bay, Sanya",
       "lat": 18.265,
-      "lon": 109.48
+      "lon": 109.48,
+      "verified": null
     },
     {
       "id": "pick-syx-yalong-bay",
@@ -55,7 +66,8 @@
       "costCad": 0,
       "mapsQuery": "Yalong Bay, Sanya",
       "lat": 18.229,
-      "lon": 109.635
+      "lon": 109.635,
+      "verified": null
     },
     {
       "id": "pick-syx-yalong-forest-park",
@@ -73,7 +85,8 @@
       "costCad": 35,
       "mapsQuery": "Yalong Bay Tropical Paradise Forest Park, Sanya",
       "lat": 18.247,
-      "lon": 109.62
+      "lon": 109.62,
+      "verified": null
     },
     {
       "id": "pick-syx-luhuitou",
@@ -91,7 +104,8 @@
       "costCad": 10,
       "mapsQuery": "Luhuitou Park, Sanya",
       "lat": 18.217,
-      "lon": 109.506
+      "lon": 109.506,
+      "verified": null
     },
     {
       "id": "pick-syx-tianya-haijiao",
@@ -106,8 +120,18 @@
       "goodFor": [],
       "costCad": 16,
       "mapsQuery": "Tianya Haijiao, Sanya",
-      "lat": 18.295,
-      "lon": 109.35
+      "lat": 18.29572,
+      "lon": 109.34765,
+      "verified": {
+        "source": "overture",
+        "id": "15c162d8-1fb0-4320-a88a-6876a11dc6e2",
+        "name": "天涯海角",
+        "distanceM": 261,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.295,
+        "authorLon": 109.35
+      }
     },
     {
       "id": "pick-syx-nanshan-cultural-zone",
@@ -127,7 +151,8 @@
       "mapsQuery": "Nanshan Cultural Tourism Zone, Sanya",
       "dayTrip": true,
       "lat": 18.3,
-      "lon": 109.21
+      "lon": 109.21,
+      "verified": null
     },
     {
       "id": "pick-syx-daxiaodongtian",
@@ -144,8 +169,18 @@
       ],
       "mapsQuery": "Daxiaodongtian, Sanya",
       "dayTrip": true,
-      "lat": 18.3,
-      "lon": 109.17
+      "lat": 18.30546,
+      "lon": 109.15057,
+      "verified": {
+        "source": "overture",
+        "id": "7175cc50-e6dd-48e2-8ea2-68dbd50acb48",
+        "name": "大小洞天",
+        "distanceM": 2140,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.3,
+        "authorLon": 109.17
+      }
     },
     {
       "id": "pick-syx-first-market",
@@ -162,7 +197,8 @@
       ],
       "mapsQuery": "Sanya First Market, Sanya",
       "lat": 18.252,
-      "lon": 109.502
+      "lon": 109.502,
+      "verified": null
     },
     {
       "id": "pick-syx-chunyuan-seafood",
@@ -179,7 +215,8 @@
       ],
       "mapsQuery": "Chunyuan Seafood Square, Sanya",
       "lat": 18.256,
-      "lon": 109.508
+      "lon": 109.508,
+      "verified": null
     },
     {
       "id": "pick-syx-wuzhizhou-island",
@@ -199,7 +236,8 @@
       "mapsQuery": "Wuzhizhou Island, Sanya",
       "dayTrip": true,
       "lat": 18.312,
-      "lon": 109.76
+      "lon": 109.76,
+      "verified": null
     },
     {
       "id": "pick-syx-houhai-surf",
@@ -215,7 +253,8 @@
       "mapsQuery": "Houhai Village, Sanya",
       "dayTrip": true,
       "lat": 18.288,
-      "lon": 109.733
+      "lon": 109.733,
+      "verified": null
     },
     {
       "id": "pick-syx-atlantis-aquaventure",
@@ -233,7 +272,8 @@
       "mapsQuery": "Atlantis Sanya Aquaventure, Sanya",
       "dayTrip": true,
       "lat": 18.315,
-      "lon": 109.745
+      "lon": 109.745,
+      "verified": null
     },
     {
       "id": "pick-syx-duty-free-mall",
@@ -251,7 +291,8 @@
       "mapsQuery": "Sanya International Duty Free Shopping Complex, Sanya",
       "dayTrip": true,
       "lat": 18.303,
-      "lon": 109.718
+      "lon": 109.718,
+      "verified": null
     },
     {
       "id": "pick-syx-yanoda",
@@ -269,7 +310,8 @@
       "mapsQuery": "Yanoda Rainforest, Sanya",
       "dayTrip": true,
       "lat": 18.405,
-      "lon": 109.62
+      "lon": 109.62,
+      "verified": null
     },
     {
       "id": "pick-syx-binglang-valley",
@@ -287,7 +329,8 @@
       "mapsQuery": "Binglang Valley, Sanya",
       "dayTrip": true,
       "lat": 18.47,
-      "lon": 109.515
+      "lon": 109.515,
+      "verified": null
     }
   ],
   "areas": [

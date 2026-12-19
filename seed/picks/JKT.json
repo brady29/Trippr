@@ -18,8 +18,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Monumen Nasional, Jakarta",
-      "lat": -6.1754,
-      "lon": 106.8272
+      "lat": -6.17532,
+      "lon": 106.82718,
+      "verified": {
+        "source": "overture",
+        "id": "58fef60b-6916-4905-a28b-9dec369147f1",
+        "name": "Monumen Nasional",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1754,
+        "authorLon": 106.8272
+      }
     },
     {
       "id": "pick-jkt-istiqlal-mosque",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Masjid Istiqlal, Jakarta",
-      "lat": -6.1702,
-      "lon": 106.831
+      "lat": -6.17005,
+      "lon": 106.83112,
+      "verified": {
+        "source": "overture",
+        "id": "90743487-e286-4523-b5b5-5da4958f2b8c",
+        "name": "Masjid Istiqlal Jakarta",
+        "distanceM": 21,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1702,
+        "authorLon": 106.831
+      }
     },
     {
       "id": "pick-jkt-jakarta-cathedral",
@@ -54,8 +74,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gereja Katedral Jakarta",
-      "lat": -6.1693,
-      "lon": 106.8331
+      "lat": -6.16913,
+      "lon": 106.83324,
+      "verified": {
+        "source": "overture",
+        "id": "580596d0-616a-4b7d-8f3b-e52eaa3a7e8f",
+        "name": "Gereja Katedral Jakarta",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1693,
+        "authorLon": 106.8331
+      }
     },
     {
       "id": "pick-jkt-national-museum",
@@ -74,7 +104,17 @@
       "costCad": 3,
       "mapsQuery": "Museum Nasional Indonesia, Jakarta",
       "lat": -6.1764,
-      "lon": 106.8222
+      "lon": 106.8223,
+      "verified": {
+        "source": "overture",
+        "id": "e34d69d9-9905-4314-8d2a-d46442a116c9",
+        "name": "Museum Nasional Indonesia",
+        "distanceM": 11,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1764,
+        "authorLon": 106.8222
+      }
     },
     {
       "id": "pick-jkt-museum-macan",
@@ -92,8 +132,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Museum MACAN, Jakarta",
-      "lat": -6.1903,
-      "lon": 106.7672
+      "lat": -6.19095,
+      "lon": 106.76787,
+      "verified": {
+        "source": "overture",
+        "id": "ed927cab-9879-4c7b-8ac1-6e643fecb614",
+        "name": "Museum MACAN",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1903,
+        "authorLon": 106.7672
+      }
     },
     {
       "id": "pick-jkt-fatahillah-square",
@@ -110,8 +160,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Taman Fatahillah, Jakarta",
-      "lat": -6.1352,
-      "lon": 106.8133
+      "lat": -6.13467,
+      "lon": 106.81319,
+      "verified": {
+        "source": "overture",
+        "id": "665f0cdd-5445-4031-a78f-71f499a9f53b",
+        "name": "Taman Fatahillah",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1352,
+        "authorLon": 106.8133
+      }
     },
     {
       "id": "pick-jkt-jakarta-history-museum",
@@ -128,8 +188,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Museum Sejarah Jakarta",
-      "lat": -6.1349,
-      "lon": 106.8133
+      "lat": -6.135,
+      "lon": 106.81304,
+      "verified": {
+        "source": "overture",
+        "id": "d5e1b482-3627-4933-9d9f-bb2b8ac61493",
+        "name": "Museum Sejarah Jakarta",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1349,
+        "authorLon": 106.8133
+      }
     },
     {
       "id": "pick-jkt-sunda-kelapa",
@@ -145,8 +215,18 @@
         "views"
       ],
       "mapsQuery": "Pelabuhan Sunda Kelapa, Jakarta",
-      "lat": -6.124,
-      "lon": 106.81
+      "lat": -6.12534,
+      "lon": 106.81059,
+      "verified": {
+        "source": "overture",
+        "id": "af3a115b-5198-43ef-a34d-1556dbbbb051",
+        "name": "Pelabuhan Sunda Kelapa",
+        "distanceM": 163,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.124,
+        "authorLon": 106.81
+      }
     },
     {
       "id": "pick-jkt-dharma-bhakti",
@@ -160,8 +240,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Vihara Dharma Bhakti, Glodok, Jakarta",
-      "lat": -6.143,
-      "lon": 106.8122
+      "lat": -6.14372,
+      "lon": 106.81197,
+      "verified": {
+        "source": "overture",
+        "id": "1d508004-66c2-4f5e-8f59-ae13b3503c5a",
+        "name": "Vihara Dharma Bhakti",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.143,
+        "authorLon": 106.8122
+      }
     },
     {
       "id": "pick-jkt-petak-sembilan",
@@ -175,8 +265,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pasar Petak Sembilan, Jakarta",
-      "lat": -6.1428,
-      "lon": 106.8136
+      "lat": -6.14195,
+      "lon": 106.81367,
+      "verified": {
+        "source": "overture",
+        "id": "2848ffa5-7887-4ad7-baaa-69463447e302",
+        "name": "Petak Sembilan Market",
+        "distanceM": 94,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1428,
+        "authorLon": 106.8136
+      }
     },
     {
       "id": "pick-jkt-kopi-es-tak-kie",
@@ -189,8 +289,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kopi Es Tak Kie, Glodok, Jakarta",
-      "lat": -6.1438,
-      "lon": 106.8131
+      "lat": -6.14117,
+      "lon": 106.81376,
+      "verified": {
+        "source": "overture",
+        "id": "308dd059-70bf-498b-b594-caf95df5eb73",
+        "name": "Kopi Es Tak Kie",
+        "distanceM": 302,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1438,
+        "authorLon": 106.8131
+      }
     },
     {
       "id": "pick-jkt-cafe-batavia",
@@ -205,8 +315,18 @@
         "rain"
       ],
       "mapsQuery": "Cafe Batavia, Jakarta",
-      "lat": -6.1347,
-      "lon": 106.8137
+      "lat": -6.13442,
+      "lon": 106.81273,
+      "verified": {
+        "source": "overture",
+        "id": "b40a886b-a5e9-49d8-a441-1bab1accfa20",
+        "name": "Cafe Batavia",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1347,
+        "authorLon": 106.8137
+      }
     },
     {
       "id": "pick-jkt-jalan-sabang",
@@ -219,8 +339,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Jalan H. Agus Salim, Sabang, Jakarta",
-      "lat": -6.1865,
-      "lon": 106.8255
+      "lat": -6.18521,
+      "lon": 106.82504,
+      "verified": {
+        "source": "overture",
+        "id": "dacf7d88-cfc9-4b64-b423-fc281ab20caf",
+        "name": "Jalan Sabang",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1865,
+        "authorLon": 106.8255
+      }
     },
     {
       "id": "pick-jkt-pecenongan",
@@ -236,8 +366,18 @@
         "nightlife"
       ],
       "mapsQuery": "Jalan Pecenongan, Jakarta",
-      "lat": -6.168,
-      "lon": 106.827
+      "lat": -6.16274,
+      "lon": 106.82827,
+      "verified": {
+        "source": "overture",
+        "id": "eb8c5c6b-a038-422b-a940-35227206815a",
+        "name": "Pecenongan Hotel",
+        "distanceM": 602,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -6.168,
+        "authorLon": 106.827
+      }
     },
     {
       "id": "pick-jkt-pasar-santa",
@@ -252,8 +392,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Santa, Jakarta",
-      "lat": -6.2378,
-      "lon": 106.809
+      "lat": -6.24013,
+      "lon": 106.81207,
+      "verified": {
+        "source": "overture",
+        "id": "d3373f1a-87dc-4942-9762-5009e17c1c92",
+        "name": "Pasar Santa",
+        "distanceM": 427,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.2378,
+        "authorLon": 106.809
+      }
     },
     {
       "id": "pick-jkt-tanah-abang",
@@ -269,8 +419,18 @@
         "rain"
       ],
       "mapsQuery": "Pasar Tanah Abang, Jakarta",
-      "lat": -6.187,
-      "lon": 106.813
+      "lat": -6.18692,
+      "lon": 106.81325,
+      "verified": {
+        "source": "overture",
+        "id": "b20ae3c1-9043-4df2-9d32-766001b09a7f",
+        "name": "Tanah Abang market",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.187,
+        "authorLon": 106.813
+      }
     },
     {
       "id": "pick-jkt-grand-indonesia",
@@ -286,8 +446,18 @@
         "families"
       ],
       "mapsQuery": "Grand Indonesia, Jakarta",
-      "lat": -6.1951,
-      "lon": 106.8197
+      "lat": -6.19537,
+      "lon": 106.8204,
+      "verified": {
+        "source": "overture",
+        "id": "82b33dd9-da10-43ef-a28f-b9d8dcaac11b",
+        "name": "GRAND INDONESIA",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1951,
+        "authorLon": 106.8197
+      }
     },
     {
       "id": "pick-jkt-taman-suropati",
@@ -304,7 +474,8 @@
       "costCad": 0,
       "mapsQuery": "Taman Suropati, Jakarta",
       "lat": -6.1993,
-      "lon": 106.8325
+      "lon": 106.8325,
+      "verified": null
     },
     {
       "id": "pick-jkt-taman-mini",
@@ -320,8 +491,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Taman Mini Indonesia Indah, Jakarta",
-      "lat": -6.3025,
-      "lon": 106.8952
+      "lat": -6.30167,
+      "lon": 106.89665,
+      "verified": {
+        "source": "overture",
+        "id": "fde5d00d-d04d-4299-8909-2e9c9f8f34ec",
+        "name": "Taman Mini Indonesia Indah",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.3025,
+        "authorLon": 106.8952
+      }
     },
     {
       "id": "pick-jkt-setu-babakan",
@@ -338,8 +519,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Setu Babakan, Jakarta",
-      "lat": -6.34,
-      "lon": 106.824
+      "lat": -6.33976,
+      "lon": 106.82394,
+      "verified": {
+        "source": "overture",
+        "id": "c8eaa9d0-0970-4dde-8feb-1eb1cbb2ddac",
+        "name": "Setu Babakan",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.34,
+        "authorLon": 106.824
+      }
     },
     {
       "id": "pick-jkt-ragunan-zoo",
@@ -356,8 +547,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Kebun Binatang Ragunan, Jakarta",
-      "lat": -6.3125,
-      "lon": 106.8202
+      "lat": -6.31102,
+      "lon": 106.81992,
+      "verified": {
+        "source": "overture",
+        "id": "8871e24f-b0cf-442a-a61f-cfa374a44be0",
+        "name": "Ragunan Zoo",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.3125,
+        "authorLon": 106.8202
+      }
     },
     {
       "id": "pick-jkt-dufan",
@@ -374,8 +575,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Dunia Fantasi, Ancol, Jakarta",
-      "lat": -6.1254,
-      "lon": 106.8336
+      "lat": -6.1227,
+      "lon": 106.83154,
+      "verified": {
+        "source": "overture",
+        "id": "3bbfb917-203f-4be4-a2ff-d96614fc1dcd",
+        "name": "Dunia Fantasi",
+        "distanceM": 377,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.1254,
+        "authorLon": 106.8336
+      }
     },
     {
       "id": "pick-jkt-gbk",
@@ -392,8 +603,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Gelora Bung Karno, Jakarta",
-      "lat": -6.2183,
-      "lon": 106.8016
+      "lat": -6.21394,
+      "lon": 106.8084,
+      "verified": {
+        "source": "overture",
+        "id": "352bc970-2bb5-411c-aa68-c63f5d32f199",
+        "name": "Gelora Bung Karno",
+        "distanceM": 895,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.2183,
+        "authorLon": 106.8016
+      }
     },
     {
       "id": "pick-jkt-bogor-botanical-gardens",
@@ -410,9 +631,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Kebun Raya Bogor",
-      "lat": -6.5976,
-      "lon": 106.7997,
-      "dayTrip": true
+      "lat": -6.59762,
+      "lon": 106.79958,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b602f1ad-6103-4451-82ad-d9f0512c65d2",
+        "name": "Bogor Botanical Gardens",
+        "distanceM": 14,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.5976,
+        "authorLon": 106.7997
+      }
     },
     {
       "id": "pick-jkt-pulau-pramuka",
@@ -428,9 +659,19 @@
         "families"
       ],
       "mapsQuery": "Pulau Pramuka, Kepulauan Seribu",
-      "lat": -5.745,
-      "lon": 106.614,
-      "dayTrip": true
+      "lat": -5.74487,
+      "lon": 106.61351,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1a551953-5c8f-44da-bae0-7f7f68aebcd4",
+        "name": "RSUD Kepulauan Seribu",
+        "distanceM": 56,
+        "score": 0.882,
+        "release": "2026-12-16.0",
+        "authorLat": -5.745,
+        "authorLon": 106.614
+      }
     }
   ],
   "areas": [

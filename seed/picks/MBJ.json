@@ -17,7 +17,8 @@
       "costCad": 12,
       "mapsQuery": "Doctor's Cave Beach, Montego Bay",
       "lat": 18.48,
-      "lon": -77.93
+      "lon": -77.93,
+      "verified": null
     },
     {
       "id": "pick-mbj-dead-end-beach",
@@ -33,8 +34,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dead End Beach, Montego Bay",
-      "lat": 18.495,
-      "lon": -77.931
+      "lat": 18.49654,
+      "lon": -77.92521,
+      "verified": {
+        "source": "overture",
+        "id": "10aeb38c-cf67-47e5-aaed-72bf19bb21a3",
+        "name": "Dead End Beach",
+        "distanceM": 634,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.495,
+        "authorLon": -77.931
+      }
     },
     {
       "id": "pick-mbj-hip-strip",
@@ -51,7 +62,8 @@
       "costCad": 0,
       "mapsQuery": "Gloucester Avenue, Montego Bay",
       "lat": 18.477,
-      "lon": -77.927
+      "lon": -77.927,
+      "verified": null
     },
     {
       "id": "pick-mbj-pork-pit",
@@ -66,8 +78,18 @@
         "families"
       ],
       "mapsQuery": "The Pork Pit, Montego Bay",
-      "lat": 18.486,
-      "lon": -77.933
+      "lat": 18.47962,
+      "lon": -77.92824,
+      "verified": {
+        "source": "overture",
+        "id": "7dc2c655-4994-4c85-ad4b-7bb0edba156b",
+        "name": "The Pork Pit",
+        "distanceM": 869,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.486,
+        "authorLon": -77.933
+      }
     },
     {
       "id": "pick-mbj-scotchies",
@@ -82,8 +104,18 @@
         "families"
       ],
       "mapsQuery": "Scotchies, Montego Bay",
-      "lat": 18.502,
-      "lon": -77.87
+      "lat": 18.52135,
+      "lon": -77.86272,
+      "verified": {
+        "source": "overture",
+        "id": "d0f9bdda-bfc1-446e-86bd-fe0c3b087a42",
+        "name": "Scotchies",
+        "distanceM": 2285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.502,
+        "authorLon": -77.87
+      }
     },
     {
       "id": "pick-mbj-pier-1",
@@ -100,7 +132,8 @@
       ],
       "mapsQuery": "Pier 1, Montego Bay",
       "lat": 18.468,
-      "lon": -77.925
+      "lon": -77.925,
+      "verified": null
     },
     {
       "id": "pick-mbj-rose-hall",
@@ -116,8 +149,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Rose Hall Great House, Montego Bay",
-      "lat": 18.507,
-      "lon": -77.825
+      "lat": 18.5163,
+      "lon": -77.8191,
+      "verified": {
+        "source": "overture",
+        "id": "80d51c65-0745-41d1-8d36-0aa3baac5fd2",
+        "name": "Rose Hall Great House",
+        "distanceM": 1207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.507,
+        "authorLon": -77.825
+      }
     },
     {
       "id": "pick-mbj-greenwood",
@@ -135,7 +178,8 @@
       "costCad": 30,
       "mapsQuery": "Greenwood Great House, Montego Bay",
       "lat": 18.497,
-      "lon": -77.77
+      "lon": -77.77,
+      "verified": null
     },
     {
       "id": "pick-mbj-sam-sharpe-square",
@@ -149,8 +193,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sam Sharpe Square, Montego Bay",
-      "lat": 18.471,
-      "lon": -77.92
+      "lat": 18.47375,
+      "lon": -77.92278,
+      "verified": {
+        "source": "overture",
+        "id": "940768b0-0194-4233-a3bb-847d0babf63a",
+        "name": "Sam Sharpe Square",
+        "distanceM": 424,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.471,
+        "authorLon": -77.92
+      }
     },
     {
       "id": "pick-mbj-st-james-church",
@@ -164,8 +218,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "St James Parish Church, Montego Bay",
-      "lat": 18.469,
-      "lon": -77.917
+      "lat": 18.47202,
+      "lon": -77.92159,
+      "verified": {
+        "source": "overture",
+        "id": "68b9719c-1334-4887-96ce-540021d03116",
+        "name": "Saint James Parish Church",
+        "distanceM": 589,
+        "score": 0.829,
+        "release": "2026-12-16.0",
+        "authorLat": 18.469,
+        "authorLon": -77.917
+      }
     },
     {
       "id": "pick-mbj-craft-market",
@@ -180,7 +244,8 @@
       "costCad": 0,
       "mapsQuery": "Harbour Street Craft Market, Montego Bay",
       "lat": 18.472,
-      "lon": -77.921
+      "lon": -77.921,
+      "verified": null
     },
     {
       "id": "pick-mbj-white-witch",
@@ -195,8 +260,18 @@
         "views"
       ],
       "mapsQuery": "White Witch Golf Course, Montego Bay",
-      "lat": 18.502,
-      "lon": -77.815
+      "lat": 18.50785,
+      "lon": -77.82261,
+      "verified": {
+        "source": "overture",
+        "id": "bbeb871a-81e4-4303-b610-3ae677225659",
+        "name": "White Witch Golf Course",
+        "distanceM": 1033,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.502,
+        "authorLon": -77.815
+      }
     },
     {
       "id": "pick-mbj-rocklands",
@@ -212,8 +287,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Rocklands Bird Sanctuary, Montego Bay",
-      "lat": 18.433,
-      "lon": -77.928
+      "lat": 18.42589,
+      "lon": -77.94131,
+      "verified": {
+        "source": "overture",
+        "id": "3fa16c56-8403-4bb1-901a-b69ef7c79fe4",
+        "name": "Rocklands Bird Sanctuary",
+        "distanceM": 1611,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.433,
+        "authorLon": -77.928
+      }
     },
     {
       "id": "pick-mbj-luminous-lagoon",
@@ -231,7 +316,8 @@
       "mapsQuery": "Glistening Waters, Falmouth, Jamaica",
       "dayTrip": true,
       "lat": 18.488,
-      "lon": -77.634
+      "lon": -77.634,
+      "verified": null
     },
     {
       "id": "pick-mbj-dunns-river",
@@ -248,8 +334,18 @@
       "costCad": 35,
       "mapsQuery": "Dunn's River Falls, Ocho Rios",
       "dayTrip": true,
-      "lat": 18.417,
-      "lon": -77.135
+      "lat": 18.40739,
+      "lon": -77.10314,
+      "verified": {
+        "source": "overture",
+        "id": "62ebbed7-756c-408c-a433-6204c14fb87d",
+        "name": "Dunn's River Falls & Park",
+        "distanceM": 3527,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.417,
+        "authorLon": -77.135
+      }
     },
     {
       "id": "pick-mbj-ricks-cafe",
@@ -266,8 +362,18 @@
       ],
       "mapsQuery": "Rick's Café, Negril",
       "dayTrip": true,
-      "lat": 18.263,
-      "lon": -78.381
+      "lat": 18.25435,
+      "lon": -78.3633,
+      "verified": {
+        "source": "overture",
+        "id": "91276913-31ca-4392-ac4d-3cd91465faef",
+        "name": "Rick's Cafe",
+        "distanceM": 2102,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.263,
+        "authorLon": -78.381
+      }
     }
   ],
   "areas": [

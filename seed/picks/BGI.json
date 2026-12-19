@@ -17,7 +17,8 @@
       "costCad": 8,
       "mapsQuery": "Parliament Buildings, Bridgetown",
       "lat": 13.097,
-      "lon": -59.614
+      "lon": -59.614,
+      "verified": null
     },
     {
       "id": "pick-bgi-st-michaels",
@@ -31,8 +32,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "St Michael's Cathedral, Bridgetown",
-      "lat": 13.098,
-      "lon": -59.613
+      "lat": 13.09766,
+      "lon": -59.61241,
+      "verified": {
+        "source": "overture",
+        "id": "f922b2ad-f590-49d8-ab3d-8cfea41e5595",
+        "name": "St. Michael's Cathedral",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.098,
+        "authorLon": -59.613
+      }
     },
     {
       "id": "pick-bgi-synagogue",
@@ -49,7 +60,8 @@
       "costCad": 17,
       "mapsQuery": "Nidhe Israel Synagogue, Bridgetown",
       "lat": 13.1,
-      "lon": -59.617
+      "lon": -59.617,
+      "verified": null
     },
     {
       "id": "pick-bgi-barbados-museum",
@@ -66,8 +78,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Barbados Museum and Historical Society, Bridgetown",
-      "lat": 13.081,
-      "lon": -59.604
+      "lat": 13.0834,
+      "lon": -59.60229,
+      "verified": {
+        "source": "overture",
+        "id": "7b9385e5-3c1e-4c84-8c65-3623fb69178c",
+        "name": "Barbados Museum and Historical Society",
+        "distanceM": 325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.081,
+        "authorLon": -59.604
+      }
     },
     {
       "id": "pick-bgi-george-washington-house",
@@ -83,8 +105,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "George Washington House, Bridgetown",
-      "lat": 13.079,
-      "lon": -59.606
+      "lat": 13.08192,
+      "lon": -59.6067,
+      "verified": {
+        "source": "overture",
+        "id": "26d4e535-2363-48c1-9996-dbad31825316",
+        "name": "George Washington House",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.079,
+        "authorLon": -59.606
+      }
     },
     {
       "id": "pick-bgi-st-nicholas-abbey",
@@ -100,8 +132,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "St Nicholas Abbey, Bridgetown",
-      "lat": 13.276,
-      "lon": -59.59
+      "lat": 13.27724,
+      "lon": -59.58872,
+      "verified": {
+        "source": "overture",
+        "id": "8db673b2-99a0-4dd7-a4e1-5839d024af4b",
+        "name": "St. Nicholas Abbey",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.276,
+        "authorLon": -59.59
+      }
     },
     {
       "id": "pick-bgi-mount-gay",
@@ -118,7 +160,8 @@
       "costCad": 30,
       "mapsQuery": "Mount Gay Visitor Centre, Bridgetown",
       "lat": 13.107,
-      "lon": -59.628
+      "lon": -59.628,
+      "verified": null
     },
     {
       "id": "pick-bgi-harrisons-cave",
@@ -135,8 +178,18 @@
       ],
       "costCad": 45,
       "mapsQuery": "Harrison's Cave, Bridgetown",
-      "lat": 13.183,
-      "lon": -59.581
+      "lat": 13.18451,
+      "lon": -59.57415,
+      "verified": {
+        "source": "overture",
+        "id": "8983375b-7884-4ad7-bfb3-8d22437b00db",
+        "name": "Harrison's Cave",
+        "distanceM": 761,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.183,
+        "authorLon": -59.581
+      }
     },
     {
       "id": "pick-bgi-huntes-gardens",
@@ -152,8 +205,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Hunte's Gardens, Bridgetown",
-      "lat": 13.182,
-      "lon": -59.555
+      "lat": 13.19342,
+      "lon": -59.55117,
+      "verified": {
+        "source": "overture",
+        "id": "e9c17baa-fca8-4536-b639-5fa0faf8ea63",
+        "name": "Hunte's Gardens",
+        "distanceM": 1335,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.182,
+        "authorLon": -59.555
+      }
     },
     {
       "id": "pick-bgi-bathsheba",
@@ -169,8 +232,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bathsheba, Bridgetown",
-      "lat": 13.214,
-      "lon": -59.522
+      "lat": 13.21272,
+      "lon": -59.52017,
+      "verified": {
+        "source": "overture",
+        "id": "172f5c9b-a433-4cf0-9edc-20f5efb95da2",
+        "name": "Bathsheba",
+        "distanceM": 244,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.214,
+        "authorLon": -59.522
+      }
     },
     {
       "id": "pick-bgi-crane-beach",
@@ -186,8 +259,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Crane Beach, Bridgetown",
-      "lat": 13.105,
-      "lon": -59.441
+      "lat": 13.10675,
+      "lon": -59.44357,
+      "verified": {
+        "source": "overture",
+        "id": "96ed9be4-fbfd-4dc8-b506-07c075893a8b",
+        "name": "Crane Beach",
+        "distanceM": 340,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.105,
+        "authorLon": -59.441
+      }
     },
     {
       "id": "pick-bgi-carlisle-bay",
@@ -203,8 +286,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Carlisle Bay, Bridgetown",
-      "lat": 13.088,
-      "lon": -59.61
+      "lat": 13.08945,
+      "lon": -59.60968,
+      "verified": {
+        "source": "overture",
+        "id": "68c5e2bd-0686-4eae-b2a0-1ac797e8eddc",
+        "name": "Carlisle Bay",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.088,
+        "authorLon": -59.61
+      }
     },
     {
       "id": "pick-bgi-south-coast-boardwalk",
@@ -221,8 +314,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Richard Haynes Boardwalk, Hastings",
-      "lat": 13.073,
-      "lon": -59.59
+      "lat": 13.07389,
+      "lon": -59.59441,
+      "verified": {
+        "source": "overture",
+        "id": "28606169-4c75-4228-8642-7c0467259c97",
+        "name": "South Coast Boardwalk",
+        "distanceM": 487,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.073,
+        "authorLon": -59.59
+      }
     },
     {
       "id": "pick-bgi-animal-flower-cave",
@@ -239,8 +342,18 @@
       "costCad": 22,
       "mapsQuery": "Animal Flower Cave, Bridgetown",
       "dayTrip": true,
-      "lat": 13.333,
-      "lon": -59.61
+      "lat": 13.33457,
+      "lon": -59.61317,
+      "verified": {
+        "source": "overture",
+        "id": "42f19995-aec0-4622-8561-1868fbde6e49",
+        "name": "Animal Flower Cave and Restaurant",
+        "distanceM": 384,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.333,
+        "authorLon": -59.61
+      }
     },
     {
       "id": "pick-bgi-oistins",
@@ -256,8 +369,18 @@
         "families"
       ],
       "mapsQuery": "Oistins Fish Market, Christ Church",
-      "lat": 13.064,
-      "lon": -59.541
+      "lat": 13.0636,
+      "lon": -59.54292,
+      "verified": {
+        "source": "overture",
+        "id": "93ed4200-c2d7-4ad3-80f3-8c0e37328f25",
+        "name": "Oistins Fish Fry",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.064,
+        "authorLon": -59.541
+      }
     },
     {
       "id": "pick-bgi-cheapside-market",
@@ -270,8 +393,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Cheapside Market, Bridgetown",
-      "lat": 13.1,
-      "lon": -59.622
+      "lat": 13.09787,
+      "lon": -59.61985,
+      "verified": {
+        "source": "overture",
+        "id": "1e578169-a81d-4864-ae94-2a0948671b86",
+        "name": "Cheapside Markets",
+        "distanceM": 332,
+        "score": 0.961,
+        "release": "2026-12-16.0",
+        "authorLat": 13.1,
+        "authorLon": -59.622
+      }
     },
     {
       "id": "pick-bgi-cuzs-fish-shack",
@@ -284,8 +417,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Cuz's Fish Shack, Bridgetown",
-      "lat": 13.088,
-      "lon": -59.608
+      "lat": 13.07876,
+      "lon": -59.61154,
+      "verified": {
+        "source": "overture",
+        "id": "c0133179-293d-436b-bb2f-7d8033de58ae",
+        "name": "Cuz's Fish Shack",
+        "distanceM": 1097,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.088,
+        "authorLon": -59.608
+      }
     },
     {
       "id": "pick-bgi-brown-sugar",
@@ -300,8 +443,18 @@
         "families"
       ],
       "mapsQuery": "Brown Sugar, Bridgetown",
-      "lat": 13.085,
-      "lon": -59.605
+      "lat": 13.07862,
+      "lon": -59.61104,
+      "verified": {
+        "source": "overture",
+        "id": "4abd561a-986a-4ae4-83fd-189c4deae303",
+        "name": "Brown Sugar Restaurant",
+        "distanceM": 965,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.085,
+        "authorLon": -59.605
+      }
     },
     {
       "id": "pick-bgi-st-lawrence-gap",
@@ -316,8 +469,18 @@
         "nightlife"
       ],
       "mapsQuery": "St Lawrence Gap, Bridgetown",
-      "lat": 13.066,
-      "lon": -59.566
+      "lat": 13.06877,
+      "lon": -59.57106,
+      "verified": {
+        "source": "overture",
+        "id": "5244310e-5755-4c3f-b57c-2b4e29e2daa6",
+        "name": "St Lawrence Gap",
+        "distanceM": 629,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.066,
+        "authorLon": -59.566
+      }
     },
     {
       "id": "pick-bgi-kensington-oval",
@@ -332,8 +495,18 @@
         "families"
       ],
       "mapsQuery": "Kensington Oval, Bridgetown",
-      "lat": 13.105,
-      "lon": -59.627
+      "lat": 13.10499,
+      "lon": -59.62255,
+      "verified": {
+        "source": "overture",
+        "id": "d7da30f3-bea0-4c00-96db-0e249f367c77",
+        "name": "Kensington Oval",
+        "distanceM": 482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.105,
+        "authorLon": -59.627
+      }
     },
     {
       "id": "pick-bgi-wildlife-reserve",
@@ -349,8 +522,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Barbados Wildlife Reserve, Bridgetown",
-      "lat": 13.268,
-      "lon": -59.588
+      "lat": 13.26744,
+      "lon": -59.59364,
+      "verified": {
+        "source": "overture",
+        "id": "73d60396-4c8c-4b8e-9949-ad8dedb388f5",
+        "name": "Barbados Wildlife Reserve",
+        "distanceM": 613,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 13.268,
+        "authorLon": -59.588
+      }
     }
   ],
   "areas": [

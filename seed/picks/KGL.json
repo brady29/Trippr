@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kigali Genocide Memorial, Kigali",
-      "lat": -1.931,
-      "lon": 30.061
+      "lat": -1.93074,
+      "lon": 30.06064,
+      "verified": {
+        "source": "overture",
+        "id": "c8043d5d-aa06-4b4a-8323-daeb82f02dba",
+        "name": "Kigali Genocide Memorial",
+        "distanceM": 50,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.931,
+        "authorLon": 30.061
+      }
     },
     {
       "id": "pick-kgl-campaign-against-genocide-museum",
@@ -33,8 +43,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Campaign Against Genocide Museum, Kigali",
-      "lat": -1.952,
-      "lon": 30.095
+      "lat": -1.95248,
+      "lon": 30.09889,
+      "verified": {
+        "source": "overture",
+        "id": "9b0063ba-51e7-4fe6-8c69-cd866b9dd090",
+        "name": "Campaign Against Genocide Museum",
+        "distanceM": 435,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.952,
+        "authorLon": 30.095
+      }
     },
     {
       "id": "pick-kgl-camp-kigali",
@@ -48,8 +68,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Camp Kigali Memorial, Kigali",
-      "lat": -1.952,
-      "lon": 30.061
+      "lat": -1.95779,
+      "lon": 30.05992,
+      "verified": {
+        "source": "overture",
+        "id": "80548287-68ef-4596-afa3-74ecd86cb6b5",
+        "name": "Camp Kigali Memorial",
+        "distanceM": 655,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.952,
+        "authorLon": 30.061
+      }
     },
     {
       "id": "pick-kgl-kandt-house",
@@ -64,8 +94,18 @@
         "views"
       ],
       "mapsQuery": "Kandt House Museum, Kigali",
-      "lat": -1.947,
-      "lon": 30.058
+      "lat": -1.9467,
+      "lon": 30.05322,
+      "verified": {
+        "source": "overture",
+        "id": "1ce3104e-0ff2-4bac-9d65-51a7225a80aa",
+        "name": "Kandt House Museum",
+        "distanceM": 532,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.947,
+        "authorLon": 30.058
+      }
     },
     {
       "id": "pick-kgl-rwanda-art-museum",
@@ -81,7 +121,8 @@
       ],
       "mapsQuery": "Rwanda Art Museum, Kigali",
       "lat": -1.966,
-      "lon": 30.14
+      "lon": 30.14,
+      "verified": null
     },
     {
       "id": "pick-kgl-inema-arts-center",
@@ -97,8 +138,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Inema Arts Center, Kigali",
-      "lat": -1.945,
-      "lon": 30.092
+      "lat": -1.94439,
+      "lon": 30.09068,
+      "verified": {
+        "source": "overture",
+        "id": "b0f5d74b-c5af-43fa-984b-8dd8eaf0b2ac",
+        "name": "Inema Arts Centre",
+        "distanceM": 162,
+        "score": 0.961,
+        "release": "2026-12-16.0",
+        "authorLat": -1.945,
+        "authorLon": 30.092
+      }
     },
     {
       "id": "pick-kgl-nyamirambo-womens-center",
@@ -112,7 +163,8 @@
       "goodFor": [],
       "mapsQuery": "Nyamirambo Women's Center, Kigali",
       "lat": -1.978,
-      "lon": 30.043
+      "lon": 30.043,
+      "verified": null
     },
     {
       "id": "pick-kgl-kimironko-market",
@@ -128,7 +180,8 @@
       ],
       "mapsQuery": "Kimironko Market, Kigali",
       "lat": -1.95,
-      "lon": 30.126
+      "lon": 30.126,
+      "verified": null
     },
     {
       "id": "pick-kgl-question-coffee",
@@ -143,8 +196,18 @@
         "rain"
       ],
       "mapsQuery": "Question Coffee, Gishushu, Kigali",
-      "lat": -1.953,
-      "lon": 30.102
+      "lat": -1.95488,
+      "lon": 30.08108,
+      "verified": {
+        "source": "overture",
+        "id": "166f15ec-6912-48f9-ac95-1aac35c78f7c",
+        "name": "Question Coffee",
+        "distanceM": 2334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.953,
+        "authorLon": 30.102
+      }
     },
     {
       "id": "pick-kgl-car-free-zone",
@@ -161,7 +224,8 @@
       "costCad": 0,
       "mapsQuery": "Imbuga City Walk, Kigali",
       "lat": -1.946,
-      "lon": 30.06
+      "lon": 30.06,
+      "verified": null
     },
     {
       "id": "pick-kgl-kigali-convention-centre",
@@ -177,8 +241,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kigali Convention Centre, Kigali",
-      "lat": -1.954,
-      "lon": 30.093
+      "lat": -1.95463,
+      "lon": 30.09388,
+      "verified": {
+        "source": "overture",
+        "id": "727a62a9-cef4-42a2-93f9-f01839c043cf",
+        "name": "Kigali Convention Centre",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.954,
+        "authorLon": 30.093
+      }
     },
     {
       "id": "pick-kgl-bk-arena",
@@ -193,8 +267,18 @@
         "rain"
       ],
       "mapsQuery": "BK Arena, Kigali",
-      "lat": -1.955,
-      "lon": 30.117
+      "lat": -1.95319,
+      "lon": 30.11553,
+      "verified": {
+        "source": "overture",
+        "id": "80389b7c-4aa4-4f2a-afc9-28c14e0130e1",
+        "name": "BK Arena",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.955,
+        "authorLon": 30.117
+      }
     },
     {
       "id": "pick-kgl-mount-kigali",
@@ -210,8 +294,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Kigali, Kigali",
-      "lat": -1.973,
-      "lon": 30.025
+      "lat": -1.96389,
+      "lon": 30.0383,
+      "verified": {
+        "source": "overture",
+        "id": "1e6913f8-d81b-4489-be12-aa2eba9d947e",
+        "name": "Mount Kigali",
+        "distanceM": 1792,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.973,
+        "authorLon": 30.025
+      }
     },
     {
       "id": "pick-kgl-nyandungu-eco-park",
@@ -227,7 +321,8 @@
       ],
       "mapsQuery": "Nyandungu Eco-Park, Kigali",
       "lat": -1.946,
-      "lon": 30.147
+      "lon": 30.147,
+      "verified": null
     },
     {
       "id": "pick-kgl-nyamata-church",
@@ -241,8 +336,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nyamata Genocide Memorial, Kigali",
-      "lat": -2.148,
-      "lon": 30.091
+      "lat": -2.14915,
+      "lon": 30.09368,
+      "verified": {
+        "source": "overture",
+        "id": "1ca0c654-295f-4a02-ad7a-c4e97aafd590",
+        "name": "Nyamata Church Genocide Memorial",
+        "distanceM": 324,
+        "score": 0.885,
+        "release": "2026-12-16.0",
+        "authorLat": -2.148,
+        "authorLon": 30.091
+      }
     },
     {
       "id": "pick-kgl-lake-muhazi",
@@ -260,7 +365,8 @@
       "mapsQuery": "Lake Muhazi, Kigali",
       "lat": -1.851,
       "lon": 30.3,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kgl-akagera",
@@ -276,9 +382,19 @@
         "families"
       ],
       "mapsQuery": "Akagera National Park, Kigali",
-      "lat": -1.877,
-      "lon": 30.716,
-      "dayTrip": true
+      "lat": -1.8741,
+      "lon": 30.71507,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "dce30052-3e9b-4ac9-8a58-ec6fff33fd51",
+        "name": "Akagera National Park",
+        "distanceM": 338,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -1.877,
+        "authorLon": 30.716
+      }
     }
   ],
   "areas": [

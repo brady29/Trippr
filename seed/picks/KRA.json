@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Main Market Square, Kraków",
-      "lat": 50.062,
-      "lon": 19.937
+      "lat": 50.06228,
+      "lon": 19.9387,
+      "verified": {
+        "source": "overture",
+        "id": "dcbd975a-a71a-484b-9a8a-58aa531ab759",
+        "name": "Rynek Główny 45",
+        "distanceM": 125,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 50.062,
+        "authorLon": 19.937
+      }
     },
     {
       "id": "pick-kra-st-marys-basilica",
@@ -35,7 +45,8 @@
       "costCad": 10,
       "mapsQuery": "St. Mary's Basilica, Kraków",
       "lat": 50.062,
-      "lon": 19.939
+      "lon": 19.939,
+      "verified": null
     },
     {
       "id": "pick-kra-rynek-underground",
@@ -52,8 +63,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Rynek Underground, Kraków",
-      "lat": 50.062,
-      "lon": 19.937
+      "lat": 50.06197,
+      "lon": 19.93775,
+      "verified": {
+        "source": "overture",
+        "id": "5797eb16-2b6d-44db-b1b8-2e631839a7a9",
+        "name": "Rynek Underground Museum",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.062,
+        "authorLon": 19.937
+      }
     },
     {
       "id": "pick-kra-wawel-castle",
@@ -70,7 +91,8 @@
       ],
       "mapsQuery": "Wawel Royal Castle, Kraków",
       "lat": 50.054,
-      "lon": 19.935
+      "lon": 19.935,
+      "verified": null
     },
     {
       "id": "pick-kra-wawel-cathedral",
@@ -87,7 +109,8 @@
       ],
       "mapsQuery": "Wawel Cathedral, Kraków",
       "lat": 50.055,
-      "lon": 19.935
+      "lon": 19.935,
+      "verified": null
     },
     {
       "id": "pick-kra-czartoryski-museum",
@@ -104,8 +127,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Czartoryski Museum, Kraków",
-      "lat": 50.064,
-      "lon": 19.942
+      "lat": 50.06472,
+      "lon": 19.94008,
+      "verified": {
+        "source": "overture",
+        "id": "9b467949-366e-4beb-abbb-daa90819a6b3",
+        "name": "Czartoryski Museum",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.064,
+        "authorLon": 19.942
+      }
     },
     {
       "id": "pick-kra-schindler-factory",
@@ -122,8 +155,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Oskar Schindler's Enamel Factory, Kraków",
-      "lat": 50.048,
-      "lon": 19.962
+      "lat": 50.0474,
+      "lon": 19.96165,
+      "verified": {
+        "source": "overture",
+        "id": "ec191ed0-84c2-4de9-aed6-f506d4489fb2",
+        "name": "Oskar Schindler's Enamel Factory",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.048,
+        "authorLon": 19.962
+      }
     },
     {
       "id": "pick-kra-old-synagogue",
@@ -140,8 +183,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Old Synagogue, Kraków",
-      "lat": 50.052,
-      "lon": 19.949
+      "lat": 50.0515,
+      "lon": 19.94857,
+      "verified": {
+        "source": "overture",
+        "id": "e0d11fd2-d7e8-45aa-a5ba-298513cda600",
+        "name": "Stara Synagoga",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.052,
+        "authorLon": 19.949
+      }
     },
     {
       "id": "pick-kra-mocak",
@@ -158,8 +211,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "MOCAK, Kraków",
-      "lat": 50.047,
-      "lon": 19.961
+      "lat": 50.04802,
+      "lon": 19.96189,
+      "verified": {
+        "source": "overture",
+        "id": "c878c61f-2395-4932-a2e1-5477de9d0911",
+        "name": "MOCAK Cafe",
+        "distanceM": 130,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.047,
+        "authorLon": 19.961
+      }
     },
     {
       "id": "pick-kra-kosciuszko-mound",
@@ -176,8 +239,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Kościuszko Mound, Kraków",
-      "lat": 50.055,
-      "lon": 19.893
+      "lat": 50.05421,
+      "lon": 19.89327,
+      "verified": {
+        "source": "overture",
+        "id": "b5c2f4a4-a824-4680-ba6f-b10759ff39ba",
+        "name": "Kościuszko Museum",
+        "distanceM": 90,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 50.055,
+        "authorLon": 19.893
+      }
     },
     {
       "id": "pick-kra-planty",
@@ -194,8 +267,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Planty Park, Kraków",
-      "lat": 50.063,
-      "lon": 19.938
+      "lat": 50.06138,
+      "lon": 19.93833,
+      "verified": {
+        "source": "overture",
+        "id": "a08370bb-f9b9-4092-948b-bfbd96a40393",
+        "name": "Planty",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.063,
+        "authorLon": 19.938
+      }
     },
     {
       "id": "pick-kra-zakrzowek",
@@ -212,8 +295,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zakrzówek, Kraków",
-      "lat": 50.038,
-      "lon": 19.91
+      "lat": 50.03501,
+      "lon": 19.9131,
+      "verified": {
+        "source": "overture",
+        "id": "08d1ee46-50a3-4368-8945-d656458cae8e",
+        "name": "Cafe Zakrzówek",
+        "distanceM": 400,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.038,
+        "authorLon": 19.91
+      }
     },
     {
       "id": "pick-kra-tyniec-abbey",
@@ -231,7 +324,8 @@
       "costCad": 0,
       "mapsQuery": "Tyniec Abbey, Kraków",
       "lat": 50.02,
-      "lon": 19.82
+      "lon": 19.82,
+      "verified": null
     },
     {
       "id": "pick-kra-plac-nowy",
@@ -247,8 +341,18 @@
         "nightlife"
       ],
       "mapsQuery": "Plac Nowy, Kraków",
-      "lat": 50.052,
-      "lon": 19.945
+      "lat": 50.05175,
+      "lon": 19.94498,
+      "verified": {
+        "source": "overture",
+        "id": "90c34e9e-63e6-4fa3-8279-00b68205de79",
+        "name": "Plac Nowy",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.052,
+        "authorLon": 19.945
+      }
     },
     {
       "id": "pick-kra-stary-kleparz",
@@ -262,8 +366,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Stary Kleparz, Kraków",
-      "lat": 50.068,
-      "lon": 19.939
+      "lat": 50.06683,
+      "lon": 19.94088,
+      "verified": {
+        "source": "overture",
+        "id": "7584c961-82e6-4837-b7ac-fec3ab0ad3fc",
+        "name": "Stary Kleparz",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.068,
+        "authorLon": 19.939
+      }
     },
     {
       "id": "pick-kra-pod-temida",
@@ -277,8 +391,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Milk Bar Pod Temidą, Kraków",
-      "lat": 50.058,
-      "lon": 19.938
+      "lat": 50.05777,
+      "lon": 19.93785,
+      "verified": {
+        "source": "overture",
+        "id": "068f249e-12be-49e0-a7cf-ef895544b77a",
+        "name": "Bar Mleczny Pod Temidą",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.058,
+        "authorLon": 19.938
+      }
     },
     {
       "id": "pick-kra-alchemia",
@@ -294,8 +418,18 @@
         "nightlife"
       ],
       "mapsQuery": "Alchemia, Kraków",
-      "lat": 50.052,
-      "lon": 19.945
+      "lat": 50.05224,
+      "lon": 19.94502,
+      "verified": {
+        "source": "overture",
+        "id": "b269798b-b4e4-4b5d-9bd6-1e18fa0556d1",
+        "name": "Alchemia",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 50.052,
+        "authorLon": 19.945
+      }
     },
     {
       "id": "pick-kra-florianska",
@@ -310,7 +444,8 @@
       "goodFor": [],
       "mapsQuery": "Floriańska Street, Kraków",
       "lat": 50.064,
-      "lon": 19.94
+      "lon": 19.94,
+      "verified": null
     },
     {
       "id": "pick-kra-wieliczka",
@@ -328,8 +463,18 @@
       ],
       "mapsQuery": "Wieliczka Salt Mine, Wieliczka",
       "dayTrip": true,
-      "lat": 49.983,
-      "lon": 20.055
+      "lat": 49.98344,
+      "lon": 20.05466,
+      "verified": {
+        "source": "overture",
+        "id": "ee5fe958-f657-409d-9345-717c8c49a67e",
+        "name": "Wieliczka Salt Mine",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 49.983,
+        "authorLon": 20.055
+      }
     },
     {
       "id": "pick-kra-auschwitz",
@@ -346,7 +491,8 @@
       "mapsQuery": "Auschwitz-Birkenau Memorial, Oświęcim",
       "dayTrip": true,
       "lat": 50.027,
-      "lon": 19.204
+      "lon": 19.204,
+      "verified": null
     }
   ],
   "areas": [

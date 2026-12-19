@@ -19,8 +19,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "The Bund, Shanghai",
-      "lat": 31.24,
-      "lon": 121.49
+      "lat": 31.23958,
+      "lon": 121.48563,
+      "verified": {
+        "source": "overture",
+        "id": "61033ca0-8787-4e8a-bb0a-7acec0c018e1",
+        "name": "Bund Museum",
+        "distanceM": 418,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.24,
+        "authorLon": 121.49
+      }
     },
     {
       "id": "pick-sha-yu-garden",
@@ -37,8 +47,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Yu Garden, Shanghai",
-      "lat": 31.227,
-      "lon": 121.492
+      "lat": 31.22917,
+      "lon": 121.48749,
+      "verified": {
+        "source": "overture",
+        "id": "e0185012-0777-43c5-8474-f825a24539bf",
+        "name": "Yu Garden",
+        "distanceM": 492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.227,
+        "authorLon": 121.492
+      }
     },
     {
       "id": "pick-sha-nanxiang-mantou",
@@ -55,8 +75,18 @@
         "families"
       ],
       "mapsQuery": "Nanxiang Mantou Dian, Shanghai",
-      "lat": 31.227,
-      "lon": 121.491
+      "lat": 31.23432,
+      "lon": 121.47165,
+      "verified": {
+        "source": "overture",
+        "id": "66d5b9ea-9ac5-4ae5-9bc1-07708e8cf47e",
+        "name": "南翔馒头店",
+        "distanceM": 2012,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.227,
+        "authorLon": 121.491
+      }
     },
     {
       "id": "pick-sha-shanghai-museum",
@@ -74,8 +104,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shanghai Museum, Shanghai",
-      "lat": 31.228,
-      "lon": 121.475
+      "lat": 31.23366,
+      "lon": 121.47158,
+      "verified": {
+        "source": "overture",
+        "id": "452808dc-80b3-4230-9ae1-4da50bd92d7d",
+        "name": "Park Hotel Shanghai",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.228,
+        "authorLon": 121.475
+      }
     },
     {
       "id": "pick-sha-shanghai-tower",
@@ -93,8 +133,18 @@
       ],
       "costCad": 36,
       "mapsQuery": "Shanghai Tower, Shanghai",
-      "lat": 31.234,
-      "lon": 121.506
+      "lat": 31.2335,
+      "lon": 121.5056,
+      "verified": {
+        "source": "overture",
+        "id": "d57bc132-b09d-4112-a4a7-d27c00268c3e",
+        "name": "J Hotel, Shanghai Tower",
+        "distanceM": 67,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 31.234,
+        "authorLon": 121.506
+      }
     },
     {
       "id": "pick-sha-nanjing-road",
@@ -110,8 +160,18 @@
         "nightlife"
       ],
       "mapsQuery": "Nanjing Road Pedestrian Street, Shanghai",
-      "lat": 31.236,
-      "lon": 121.478
+      "lat": 31.23696,
+      "lon": 121.47241,
+      "verified": {
+        "source": "overture",
+        "id": "b6a1a77b-5d6b-4f53-a0b5-53862a9a59ef",
+        "name": "上海南京路步行街",
+        "distanceM": 542,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 31.236,
+        "authorLon": 121.478
+      }
     },
     {
       "id": "pick-sha-tianzifang",
@@ -126,7 +186,8 @@
       "goodFor": [],
       "mapsQuery": "Tianzifang, Shanghai",
       "lat": 31.21,
-      "lon": 121.469
+      "lon": 121.469,
+      "verified": null
     },
     {
       "id": "pick-sha-xintiandi",
@@ -142,8 +203,18 @@
         "nightlife"
       ],
       "mapsQuery": "Xintiandi, Shanghai",
-      "lat": 31.22,
-      "lon": 121.475
+      "lat": 31.2226,
+      "lon": 121.47009,
+      "verified": {
+        "source": "overture",
+        "id": "387a7a75-c02c-43d4-9836-a1eec99d30af",
+        "name": "新天地",
+        "distanceM": 549,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.22,
+        "authorLon": 121.475
+      }
     },
     {
       "id": "pick-sha-cpc-first-congress",
@@ -161,7 +232,8 @@
       "costCad": 0,
       "mapsQuery": "Memorial of the First National Congress of the CPC, Shanghai",
       "lat": 31.221,
-      "lon": 121.475
+      "lon": 121.475,
+      "verified": null
     },
     {
       "id": "pick-sha-jingan-temple",
@@ -176,8 +248,18 @@
       "goodFor": [],
       "costCad": 10,
       "mapsQuery": "Jing'an Temple, Shanghai",
-      "lat": 31.224,
-      "lon": 121.446
+      "lat": 31.22469,
+      "lon": 121.44165,
+      "verified": {
+        "source": "overture",
+        "id": "faf9fd29-9f70-4172-8d5c-07c45818db19",
+        "name": "静安寺",
+        "distanceM": 421,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.224,
+        "authorLon": 121.446
+      }
     },
     {
       "id": "pick-sha-jade-buddha-temple",
@@ -194,8 +276,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Jade Buddha Temple, Shanghai",
-      "lat": 31.242,
-      "lon": 121.445
+      "lat": 31.24332,
+      "lon": 121.44042,
+      "verified": {
+        "source": "overture",
+        "id": "d903ba35-2b55-4e03-acc1-fd9de02ef877",
+        "name": "Jade Buddha Temple",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.242,
+        "authorLon": 121.445
+      }
     },
     {
       "id": "pick-sha-wukang-road",
@@ -211,7 +303,8 @@
       "costCad": 0,
       "mapsQuery": "Wukang Road, Shanghai",
       "lat": 31.205,
-      "lon": 121.437
+      "lon": 121.437,
+      "verified": null
     },
     {
       "id": "pick-sha-fuxing-park",
@@ -228,8 +321,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fuxing Park, Shanghai",
-      "lat": 31.216,
-      "lon": 121.468
+      "lat": 31.21792,
+      "lon": 121.46998,
+      "verified": {
+        "source": "overture",
+        "id": "734448b9-4920-4b5f-820f-29255fe9c358",
+        "name": "FuXing Bakery",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.216,
+        "authorLon": 121.468
+      }
     },
     {
       "id": "pick-sha-natural-history-museum",
@@ -247,8 +350,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Shanghai Natural History Museum, Shanghai",
-      "lat": 31.235,
-      "lon": 121.456
+      "lat": 31.23691,
+      "lon": 121.45818,
+      "verified": {
+        "source": "overture",
+        "id": "dc58b9ab-9855-4e1b-b3fa-8d8b149d2970",
+        "name": "上海自然博物館",
+        "distanceM": 297,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 31.235,
+        "authorLon": 121.456
+      }
     },
     {
       "id": "pick-sha-power-station-of-art",
@@ -264,8 +377,18 @@
         "rain"
       ],
       "mapsQuery": "Power Station of Art, Shanghai",
-      "lat": 31.204,
-      "lon": 121.494
+      "lat": 31.20287,
+      "lon": 121.49399,
+      "verified": {
+        "source": "overture",
+        "id": "4ab0701d-8b69-4663-aed7-6dbf565ffebe",
+        "name": "Power Station of Art",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.204,
+        "authorLon": 121.494
+      }
     },
     {
       "id": "pick-sha-long-museum-west-bund",
@@ -281,8 +404,18 @@
         "rain"
       ],
       "mapsQuery": "Long Museum West Bund, Shanghai",
-      "lat": 31.177,
-      "lon": 121.458
+      "lat": 31.18596,
+      "lon": 121.46011,
+      "verified": {
+        "source": "overture",
+        "id": "764c9b3f-2812-4eee-892a-f41441e2a36f",
+        "name": "Long Museum, West Bund",
+        "distanceM": 1017,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.177,
+        "authorLon": 121.458
+      }
     },
     {
       "id": "pick-sha-century-park",
@@ -299,8 +432,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Century Park, Shanghai",
-      "lat": 31.218,
-      "lon": 121.551
+      "lat": 31.2167,
+      "lon": 121.54798,
+      "verified": {
+        "source": "overture",
+        "id": "7b2f5391-2f1e-47cc-9058-63112df5cf41",
+        "name": "Century Park",
+        "distanceM": 321,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.218,
+        "authorLon": 121.551
+      }
     },
     {
       "id": "pick-sha-yunnan-road",
@@ -317,7 +460,8 @@
       ],
       "mapsQuery": "Yunnan South Road Food Street, Shanghai",
       "lat": 31.23,
-      "lon": 121.481
+      "lon": 121.481,
+      "verified": null
     },
     {
       "id": "pick-sha-huanghe-road",
@@ -334,7 +478,8 @@
       ],
       "mapsQuery": "Huanghe Road Food Street, Shanghai",
       "lat": 31.237,
-      "lon": 121.473
+      "lon": 121.473,
+      "verified": null
     },
     {
       "id": "pick-sha-1933-laoyangfang",
@@ -352,7 +497,8 @@
       "costCad": 0,
       "mapsQuery": "1933 Laoyangfang, Shanghai",
       "lat": 31.258,
-      "lon": 121.494
+      "lon": 121.494,
+      "verified": null
     },
     {
       "id": "pick-sha-circus-world",
@@ -369,8 +515,18 @@
         "rain"
       ],
       "mapsQuery": "Shanghai Circus World, Shanghai",
-      "lat": 31.281,
-      "lon": 121.448
+      "lat": 31.2808,
+      "lon": 121.448,
+      "verified": {
+        "source": "overture",
+        "id": "bd04708b-2b2e-4a50-90aa-3eea6511d3a1",
+        "name": "Shanghai Circus World Station",
+        "distanceM": 22,
+        "score": 0.844,
+        "release": "2026-12-16.0",
+        "authorLat": 31.281,
+        "authorLon": 121.448
+      }
     },
     {
       "id": "pick-sha-disneyland",
@@ -389,7 +545,17 @@
       "dayTrip": true,
       "mapsQuery": "Shanghai Disneyland, Shanghai",
       "lat": 31.144,
-      "lon": 121.657
+      "lon": 121.657,
+      "verified": {
+        "source": "overture",
+        "id": "0da53059-7c1c-484e-bd48-64ecaf37099b",
+        "name": "上海迪士尼乐园",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.144,
+        "authorLon": 121.657
+      }
     },
     {
       "id": "pick-sha-zhujiajiao",
@@ -407,8 +573,18 @@
       "costCad": 0,
       "dayTrip": true,
       "mapsQuery": "Zhujiajiao Water Town, Shanghai",
-      "lat": 31.11,
-      "lon": 121.055
+      "lat": 31.11028,
+      "lon": 121.0548,
+      "verified": {
+        "source": "overture",
+        "id": "120ed863-e9a8-4210-b518-7545d9e293b7",
+        "name": "朱家角古镇",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.11,
+        "authorLon": 121.055
+      }
     },
     {
       "id": "pick-sha-humble-administrators-garden",
@@ -426,8 +602,18 @@
       "costCad": 16,
       "dayTrip": true,
       "mapsQuery": "Humble Administrator's Garden, Shanghai",
-      "lat": 31.326,
-      "lon": 120.628
+      "lat": 31.32583,
+      "lon": 120.62444,
+      "verified": {
+        "source": "overture",
+        "id": "fc0583a3-4fba-497d-935d-850b476207d2",
+        "name": "Humble Administrator's Garden",
+        "distanceM": 338,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.326,
+        "authorLon": 120.628
+      }
     }
   ],
   "areas": [

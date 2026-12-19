@@ -19,8 +19,18 @@
       "costCad": 24,
       "dayTrip": true,
       "mapsQuery": "Terracotta Army, Xi'an",
-      "lat": 34.385,
-      "lon": 109.279
+      "lat": 34.38493,
+      "lon": 109.2748,
+      "verified": {
+        "source": "overture",
+        "id": "c8c82446-ecb1-487b-8106-8775a6de6f1a",
+        "name": "秦始皇帝陵博物館",
+        "distanceM": 386,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 34.385,
+        "authorLon": 109.279
+      }
     },
     {
       "id": "pick-sia-city-wall",
@@ -38,8 +48,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Xi'an City Wall, Xi'an",
-      "lat": 34.252,
-      "lon": 108.947
+      "lat": 34.25607,
+      "lon": 108.94198,
+      "verified": {
+        "source": "overture",
+        "id": "c76c452c-06d1-4628-8e18-96137b006a46",
+        "name": "Xi'an City Wall",
+        "distanceM": 647,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.252,
+        "authorLon": 108.947
+      }
     },
     {
       "id": "pick-sia-bell-tower",
@@ -56,8 +76,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Bell Tower, Xi'an",
-      "lat": 34.261,
-      "lon": 108.943
+      "lat": 34.26101,
+      "lon": 108.94236,
+      "verified": {
+        "source": "overture",
+        "id": "c64f0c88-73af-42a8-8107-91dce7df2d34",
+        "name": "Bell Tower of Xi'an",
+        "distanceM": 59,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 34.261,
+        "authorLon": 108.943
+      }
     },
     {
       "id": "pick-sia-drum-tower",
@@ -74,8 +104,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Drum Tower, Xi'an",
-      "lat": 34.262,
-      "lon": 108.94
+      "lat": 34.26165,
+      "lon": 108.93899,
+      "verified": {
+        "source": "overture",
+        "id": "857ffdc0-98cb-4150-8beb-381ebebb32c8",
+        "name": "鼓楼 Drum Tower",
+        "distanceM": 101,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 34.262,
+        "authorLon": 108.94
+      }
     },
     {
       "id": "pick-sia-muslim-quarter",
@@ -93,7 +133,8 @@
       ],
       "mapsQuery": "Muslim Quarter, Xi'an",
       "lat": 34.264,
-      "lon": 108.94
+      "lon": 108.94,
+      "verified": null
     },
     {
       "id": "pick-sia-great-mosque",
@@ -108,8 +149,18 @@
       "goodFor": [],
       "costCad": 5,
       "mapsQuery": "Great Mosque of Xi'an, Xi'an",
-      "lat": 34.264,
-      "lon": 108.938
+      "lat": 34.26333,
+      "lon": 108.93639,
+      "verified": {
+        "source": "overture",
+        "id": "16cb6075-b084-4563-9e3b-505ddfad08cd",
+        "name": "Great Mosque of Xi'an",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.264,
+        "authorLon": 108.938
+      }
     },
     {
       "id": "pick-sia-shaanxi-history-museum",
@@ -127,8 +178,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shaanxi History Museum, Xi'an",
-      "lat": 34.224,
-      "lon": 108.954
+      "lat": 34.22528,
+      "lon": 108.95139,
+      "verified": {
+        "source": "overture",
+        "id": "e255b64c-09c3-46e3-80af-1ec65a0892a8",
+        "name": "Shaanxi History Museum",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.224,
+        "authorLon": 108.954
+      }
     },
     {
       "id": "pick-sia-big-wild-goose-pagoda",
@@ -145,8 +206,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Big Wild Goose Pagoda, Xi'an",
-      "lat": 34.219,
-      "lon": 108.964
+      "lat": 34.21663,
+      "lon": 108.96417,
+      "verified": {
+        "source": "overture",
+        "id": "7df899ec-fc33-465d-85e0-83fb4f87d9f3",
+        "name": "Big Wild Goose Pagoda",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.219,
+        "authorLon": 108.964
+      }
     },
     {
       "id": "pick-sia-small-wild-goose-pagoda",
@@ -163,8 +234,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Small Wild Goose Pagoda and Xi'an Museum, Xi'an",
-      "lat": 34.24,
-      "lon": 108.942
+      "lat": 34.2401,
+      "lon": 108.93788,
+      "verified": {
+        "source": "overture",
+        "id": "ee862a3e-708d-4475-b95d-ab10407b485b",
+        "name": "Small Wild Goose Pagoda",
+        "distanceM": 379,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 34.24,
+        "authorLon": 108.942
+      }
     },
     {
       "id": "pick-sia-stele-forest",
@@ -182,7 +263,8 @@
       "costCad": 13,
       "mapsQuery": "Forest of Stone Steles Museum, Xi'an",
       "lat": 34.256,
-      "lon": 108.954
+      "lon": 108.954,
+      "verified": null
     },
     {
       "id": "pick-sia-datang-everbright-city",
@@ -201,8 +283,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Datang Everbright City, Xi'an",
-      "lat": 34.211,
-      "lon": 108.965
+      "lat": 34.21225,
+      "lon": 108.95945,
+      "verified": {
+        "source": "overture",
+        "id": "eba04146-971d-4984-a7ec-25ff54643c1c",
+        "name": "大唐不夜城",
+        "distanceM": 529,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.211,
+        "authorLon": 108.965
+      }
     },
     {
       "id": "pick-sia-tang-paradise",
@@ -220,8 +312,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Tang Paradise, Xi'an",
-      "lat": 34.213,
-      "lon": 108.975
+      "lat": 34.21693,
+      "lon": 108.95802,
+      "verified": {
+        "source": "overture",
+        "id": "93124cce-ebf1-45dc-aa6c-3db88692ab22",
+        "name": "大唐芙蓉园",
+        "distanceM": 1622,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.213,
+        "authorLon": 108.975
+      }
     },
     {
       "id": "pick-sia-qujiang-pool",
@@ -238,8 +340,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Qujiang Pool Heritage Park, Xi'an",
-      "lat": 34.205,
-      "lon": 108.984
+      "lat": 34.20186,
+      "lon": 108.97942,
+      "verified": {
+        "source": "overture",
+        "id": "1f409870-ccf3-4aee-8af7-92d33fb0769f",
+        "name": "曲江池遗址公园",
+        "distanceM": 547,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.205,
+        "authorLon": 108.984
+      }
     },
     {
       "id": "pick-sia-daming-palace",
@@ -255,8 +367,18 @@
         "families"
       ],
       "mapsQuery": "Daming Palace National Heritage Park, Xi'an",
-      "lat": 34.284,
-      "lon": 108.96
+      "lat": 34.29486,
+      "lon": 108.96104,
+      "verified": {
+        "source": "overture",
+        "id": "1e36a8af-dd2f-4a77-8e09-5048d2bc3f56",
+        "name": "Daming Palace National Heritage Park",
+        "distanceM": 1211,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.284,
+        "authorLon": 108.96
+      }
     },
     {
       "id": "pick-sia-hanyangling",
@@ -274,7 +396,8 @@
       "costCad": 18,
       "mapsQuery": "Hanyangling Museum, Xi'an",
       "lat": 34.443,
-      "lon": 108.94
+      "lon": 108.94,
+      "verified": null
     },
     {
       "id": "pick-sia-banpo",
@@ -291,8 +414,18 @@
         "families"
       ],
       "mapsQuery": "Banpo Museum, Xi'an",
-      "lat": 34.273,
-      "lon": 109.051
+      "lat": 34.27435,
+      "lon": 109.04661,
+      "verified": {
+        "source": "overture",
+        "id": "56881c6b-aa1a-4088-9d12-1e0714cc148b",
+        "name": "西安半坡博物館",
+        "distanceM": 431,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 34.273,
+        "authorLon": 109.051
+      }
     },
     {
       "id": "pick-sia-huaqing-palace",
@@ -310,8 +443,18 @@
       "costCad": 24,
       "dayTrip": true,
       "mapsQuery": "Huaqing Palace, Xi'an",
-      "lat": 34.364,
-      "lon": 109.212
+      "lat": 34.36501,
+      "lon": 109.2081,
+      "verified": {
+        "source": "overture",
+        "id": "0061b4e0-25be-4b2a-a5b5-1557cb32bdc1",
+        "name": "Huaqing palace Xian",
+        "distanceM": 375,
+        "score": 0.867,
+        "release": "2026-12-16.0",
+        "authorLat": 34.364,
+        "authorLon": 109.212
+      }
     },
     {
       "id": "pick-sia-mount-hua",
@@ -328,8 +471,18 @@
       ],
       "dayTrip": true,
       "mapsQuery": "Mount Hua, Xi'an",
-      "lat": 34.484,
-      "lon": 110.087
+      "lat": 34.48333,
+      "lon": 110.08332,
+      "verified": {
+        "source": "overture",
+        "id": "c4f63ac6-ef71-4459-86ff-a51194040891",
+        "name": "Mount Hua",
+        "distanceM": 345,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.484,
+        "authorLon": 110.087
+      }
     },
     {
       "id": "pick-sia-sajinqiao",
@@ -345,8 +498,18 @@
         "nightlife"
       ],
       "mapsQuery": "Sajinqiao, Xi'an",
-      "lat": 34.268,
-      "lon": 108.93
+      "lat": 34.2675,
+      "lon": 108.92798,
+      "verified": {
+        "source": "overture",
+        "id": "9a69a6a2-d935-4085-8150-a8e579ace4be",
+        "name": "洒金桥",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.268,
+        "authorLon": 108.93
+      }
     },
     {
       "id": "pick-sia-yongxingfang",
@@ -363,7 +526,8 @@
       ],
       "mapsQuery": "Yongxingfang, Xi'an",
       "lat": 34.268,
-      "lon": 108.962
+      "lon": 108.962,
+      "verified": null
     },
     {
       "id": "pick-sia-defachang",
@@ -381,7 +545,8 @@
       ],
       "mapsQuery": "Defachang Dumpling Restaurant, Xi'an",
       "lat": 34.261,
-      "lon": 108.944
+      "lon": 108.944,
+      "verified": null
     },
     {
       "id": "pick-sia-lao-sun-jia",
@@ -397,8 +562,18 @@
         "rain"
       ],
       "mapsQuery": "Lao Sun Jia, Xi'an",
-      "lat": 34.26,
-      "lon": 108.953
+      "lat": 34.25974,
+      "lon": 108.97327,
+      "verified": {
+        "source": "overture",
+        "id": "d276ceae-a90d-4641-9775-f3b7c1ef07a3",
+        "name": "老孙家饭庄",
+        "distanceM": 1863,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.26,
+        "authorLon": 108.953
+      }
     },
     {
       "id": "pick-sia-shuyuanmen",
@@ -413,7 +588,8 @@
       "goodFor": [],
       "mapsQuery": "Shuyuanmen, Xi'an",
       "lat": 34.253,
-      "lon": 108.95
+      "lon": 108.95,
+      "verified": null
     },
     {
       "id": "pick-sia-defu-lane",
@@ -430,7 +606,8 @@
       ],
       "mapsQuery": "Defu Lane, Xi'an",
       "lat": 34.254,
-      "lon": 108.943
+      "lon": 108.943,
+      "verified": null
     }
   ],
   "areas": [

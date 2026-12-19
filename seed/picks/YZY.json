@@ -18,7 +18,8 @@
       "costCad": 8,
       "mapsQuery": "Great Buddha Temple, Zhangye",
       "lat": 38.931,
-      "lon": 100.452
+      "lon": 100.452,
+      "verified": null
     },
     {
       "id": "pick-yzy-wooden-pagoda",
@@ -33,7 +34,8 @@
       "goodFor": [],
       "mapsQuery": "Wooden Pagoda Temple, Zhangye",
       "lat": 38.937,
-      "lon": 100.453
+      "lon": 100.453,
+      "verified": null
     },
     {
       "id": "pick-yzy-drum-tower",
@@ -49,7 +51,8 @@
       "costCad": 0,
       "mapsQuery": "Zhenyuan Tower, Zhangye",
       "lat": 38.934,
-      "lon": 100.452
+      "lon": 100.452,
+      "verified": null
     },
     {
       "id": "pick-yzy-mingqing-street",
@@ -64,7 +67,8 @@
       "goodFor": [],
       "mapsQuery": "Mingqing Street, Zhangye",
       "lat": 38.93,
-      "lon": 100.455
+      "lon": 100.455,
+      "verified": null
     },
     {
       "id": "pick-yzy-ganzhou-market",
@@ -80,8 +84,18 @@
         "rain"
       ],
       "mapsQuery": "Ganzhou Market, Zhangye",
-      "lat": 38.935,
-      "lon": 100.456
+      "lat": 38.93428,
+      "lon": 100.46031,
+      "verified": {
+        "source": "overture",
+        "id": "65108631-ff18-4bc7-a07f-3ba3f984cd11",
+        "name": "甘州市场",
+        "distanceM": 382,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.935,
+        "authorLon": 100.456
+      }
     },
     {
       "id": "pick-yzy-wetland-park",
@@ -97,8 +111,18 @@
         "families"
       ],
       "mapsQuery": "Zhangye National Wetland Park, Zhangye",
-      "lat": 38.96,
-      "lon": 100.45
+      "lat": 38.97194,
+      "lon": 100.44093,
+      "verified": {
+        "source": "overture",
+        "id": "e8257037-b203-424d-9896-d825da09d755",
+        "name": "Zhangye National Wetland Park",
+        "distanceM": 1542,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.96,
+        "authorLon": 100.45
+      }
     },
     {
       "id": "pick-yzy-qicai-danxia",
@@ -118,7 +142,8 @@
       "mapsQuery": "Zhangye Danxia National Geopark, Zhangye",
       "dayTrip": true,
       "lat": 38.95,
-      "lon": 100.08
+      "lon": 100.08,
+      "verified": null
     },
     {
       "id": "pick-yzy-binggou-danxia",
@@ -135,8 +160,18 @@
       ],
       "mapsQuery": "Binggou Danxia, Zhangye",
       "dayTrip": true,
-      "lat": 38.97,
-      "lon": 99.96
+      "lat": 38.96649,
+      "lon": 99.90825,
+      "verified": {
+        "source": "overture",
+        "id": "cec74d8c-f43a-46f5-9a91-9677011b7452",
+        "name": "冰沟丹霞",
+        "distanceM": 4491,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.97,
+        "authorLon": 99.96
+      }
     },
     {
       "id": "pick-yzy-pingshanhu-canyon",
@@ -154,7 +189,8 @@
       "mapsQuery": "Pingshanhu Grand Canyon, Zhangye",
       "dayTrip": true,
       "lat": 39.23,
-      "lon": 100.71
+      "lon": 100.71,
+      "verified": null
     },
     {
       "id": "pick-yzy-mati-temple",
@@ -172,8 +208,18 @@
       "costCad": 15,
       "mapsQuery": "Mati Temple, Zhangye",
       "dayTrip": true,
-      "lat": 38.48,
-      "lon": 100.42
+      "lat": 38.48455,
+      "lon": 100.42377,
+      "verified": {
+        "source": "overture",
+        "id": "901a3827-2094-4852-a76b-cae759daf29a",
+        "name": "马蹄寺",
+        "distanceM": 603,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 38.48,
+        "authorLon": 100.42
+      }
     },
     {
       "id": "pick-yzy-zhuoer-mountain",
@@ -191,7 +237,8 @@
       "mapsQuery": "Zhuoer Mountain, Zhangye",
       "dayTrip": true,
       "lat": 38.19,
-      "lon": 100.25
+      "lon": 100.25,
+      "verified": null
     }
   ],
   "areas": [

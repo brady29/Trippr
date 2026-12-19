@@ -1,0 +1,432 @@
+{
+  "city": "DEL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-del-red-fort",
+      "title": "Red Fort",
+      "nameLocal": "लाल क़िला",
+      "category": "castle_palace",
+      "summary": "Shah Jahan's red sandstone citadel of 1648, with marble audience halls and museums inside its walls; go early before the crowds.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Red Fort, Delhi",
+      "lat": 28.656,
+      "lon": 77.241
+    },
+    {
+      "id": "pick-del-jama-masjid",
+      "title": "Jama Masjid",
+      "nameLocal": "जामा मस्जिद",
+      "category": "place_of_worship",
+      "summary": "India's largest mosque, its courtyard holding 25,000; climb the south minaret for views over the rooftops of Old Delhi.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jama Masjid, Delhi",
+      "lat": 28.651,
+      "lon": 77.234
+    },
+    {
+      "id": "pick-del-chandni-chowk",
+      "title": "Chandni Chowk",
+      "nameLocal": "चाँदनी चौक",
+      "category": "market",
+      "summary": "Old Delhi's 17th-century main street, a tangle of lanes selling saris, silver, spices and sweets; explore on foot or by cycle rickshaw.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chandni Chowk, Delhi",
+      "lat": 28.656,
+      "lon": 77.23
+    },
+    {
+      "id": "pick-del-paranthe-wali-gali",
+      "title": "Paranthe Wali Gali",
+      "category": "street_food",
+      "summary": "A narrow lane off Chandni Chowk where family shops have fried stuffed parathas in ghee for over a century.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Paranthe Wali Gali, Delhi",
+      "lat": 28.656,
+      "lon": 77.231
+    },
+    {
+      "id": "pick-del-karims",
+      "title": "Karim's",
+      "category": "restaurant",
+      "summary": "Mughlai cooking served since 1913 in a lane beside Jama Masjid; order the mutton korma, nihari or seekh kebabs with roomali roti.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Karim's, Delhi",
+      "lat": 28.65,
+      "lon": 77.234
+    },
+    {
+      "id": "pick-del-khari-baoli",
+      "title": "Khari Baoli",
+      "category": "market",
+      "summary": "Asia's largest wholesale spice market, where sacks of chillies, turmeric and dried fruit line the street; the stairs to Gadodia Market's roof give a view.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Khari Baoli, Delhi",
+      "lat": 28.658,
+      "lon": 77.221
+    },
+    {
+      "id": "pick-del-humayuns-tomb",
+      "title": "Humayun's Tomb",
+      "category": "historic_site",
+      "summary": "The 1570 garden tomb of the Mughal emperor Humayun, a red sandstone forerunner of the Taj Mahal set in four-part gardens.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Humayun's Tomb, Delhi",
+      "lat": 28.593,
+      "lon": 77.251
+    },
+    {
+      "id": "pick-del-sunder-nursery",
+      "title": "Sunder Nursery",
+      "category": "park_garden",
+      "summary": "Restored Mughal-era gardens next to Humayun's Tomb, with ponds, garden tombs and lawns that are good for a picnic.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Sunder Nursery, Delhi",
+      "lat": 28.593,
+      "lon": 77.245
+    },
+    {
+      "id": "pick-del-nizamuddin-dargah",
+      "title": "Hazrat Nizamuddin Dargah",
+      "category": "place_of_worship",
+      "summary": "The shrine of a 14th-century Sufi saint reached through a busy lane; qawwali singers perform in the courtyard on Thursday evenings.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hazrat Nizamuddin Dargah, Delhi",
+      "lat": 28.591,
+      "lon": 77.242
+    },
+    {
+      "id": "pick-del-lodhi-garden",
+      "title": "Lodhi Garden",
+      "category": "park_garden",
+      "summary": "Shaded city park dotted with 15th-century Sayyid and Lodi tombs, popular with morning walkers and joggers.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lodhi Garden, Delhi",
+      "lat": 28.593,
+      "lon": 77.22
+    },
+    {
+      "id": "pick-del-qutub-minar",
+      "title": "Qutub Minar",
+      "category": "monument",
+      "summary": "A 73-metre fluted victory tower begun in 1193, surrounded by ruined mosques and the rust-free Iron Pillar.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 10,
+      "mapsQuery": "Qutub Minar, Delhi",
+      "lat": 28.524,
+      "lon": 77.186
+    },
+    {
+      "id": "pick-del-mehrauli-archaeological-park",
+      "title": "Mehrauli Archaeological Park",
+      "category": "park_garden",
+      "summary": "Wooded park beside the Qutub with over a hundred tombs, step-wells and ruins on quiet trails; Jamali Kamali is a highlight.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mehrauli Archaeological Park, Delhi",
+      "lat": 28.52,
+      "lon": 77.186
+    },
+    {
+      "id": "pick-del-india-gate",
+      "title": "India Gate",
+      "category": "monument",
+      "summary": "A 42-metre war memorial arch at the end of Kartavya Path, with the National War Memorial beside it; lively with families after dark.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "India Gate, Delhi",
+      "lat": 28.613,
+      "lon": 77.23
+    },
+    {
+      "id": "pick-del-national-museum",
+      "title": "National Museum",
+      "category": "museum",
+      "summary": "Five thousand years of Indian art, from Harappan seals to Mughal miniatures and Chola bronzes, a good escape from the heat.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "National Museum, Delhi",
+      "lat": 28.612,
+      "lon": 77.219
+    },
+    {
+      "id": "pick-del-bangla-sahib",
+      "title": "Gurudwara Bangla Sahib",
+      "category": "place_of_worship",
+      "summary": "A white-marble Sikh temple with a holy pool and a free community kitchen that feeds thousands a day; cover your head to enter.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Gurudwara Bangla Sahib, Delhi",
+      "lat": 28.626,
+      "lon": 77.209
+    },
+    {
+      "id": "pick-del-agrasen-ki-baoli",
+      "title": "Agrasen ki Baoli",
+      "category": "historic_site",
+      "summary": "A 60-metre stepwell of 108 steps hidden among office blocks near Connaught Place, cool and echoing at the bottom.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Agrasen ki Baoli, Delhi",
+      "lat": 28.626,
+      "lon": 77.225
+    },
+    {
+      "id": "pick-del-akshardham",
+      "title": "Swaminarayan Akshardham",
+      "category": "temple_shrine",
+      "summary": "A vast carved temple complex of pink sandstone and marble with exhibitions and an evening fountain show; phones are not allowed inside.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Swaminarayan Akshardham, Delhi",
+      "lat": 28.613,
+      "lon": 77.277
+    },
+    {
+      "id": "pick-del-lotus-temple",
+      "title": "Lotus Temple",
+      "category": "place_of_worship",
+      "summary": "The Bahá'í House of Worship, shaped like a white lotus of 27 marble petals, open to all for silent prayer.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lotus Temple, Delhi",
+      "lat": 28.554,
+      "lon": 77.259
+    },
+    {
+      "id": "pick-del-purana-qila",
+      "title": "Purana Qila",
+      "category": "castle_palace",
+      "summary": "Sher Shah Suri's 16th-century fort with massive gateways, an elegant mosque and a boating lake by the walls.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 5,
+      "mapsQuery": "Purana Qila, Delhi",
+      "lat": 28.61,
+      "lon": 77.244
+    },
+    {
+      "id": "pick-del-dilli-haat",
+      "title": "Dilli Haat",
+      "category": "market",
+      "summary": "An open-air crafts bazaar with stalls from every Indian state and regional food counters, from momos to Kashmiri wazwan.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Dilli Haat, Delhi",
+      "lat": 28.573,
+      "lon": 77.208
+    },
+    {
+      "id": "pick-del-connaught-place",
+      "title": "Connaught Place",
+      "category": "shopping",
+      "summary": "Georgian-style colonnaded rings of shops, bars and restaurants in the heart of New Delhi, built in the 1930s.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Connaught Place, Delhi",
+      "lat": 28.632,
+      "lon": 77.217
+    },
+    {
+      "id": "pick-del-khan-market",
+      "title": "Khan Market",
+      "category": "shopping",
+      "summary": "A compact upscale market of bookshops, boutiques and cafés favoured by diplomats and Delhi's well-heeled.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Khan Market, Delhi",
+      "lat": 28.6,
+      "lon": 77.227
+    },
+    {
+      "id": "pick-del-hauz-khas-village",
+      "title": "Hauz Khas Village",
+      "category": "nightlife",
+      "summary": "Bars and boutiques packed into an urban village overlooking a medieval reservoir and the ruins of a 14th-century madrasa.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Hauz Khas Village, Delhi",
+      "lat": 28.554,
+      "lon": 77.194
+    },
+    {
+      "id": "pick-del-sultanpur-national-park",
+      "title": "Sultanpur National Park",
+      "category": "nature_spot",
+      "summary": "A wetland bird sanctuary southwest of Gurugram where painted storks, flamingos and migratory ducks winter around the lake.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sultanpur National Park, Delhi",
+      "dayTrip": true,
+      "lat": 28.465,
+      "lon": 76.891
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-del-connaught-place",
+      "name": "Connaught Place",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 28.632,
+      "lon": 77.217
+    },
+    {
+      "id": "area-del-paharganj",
+      "name": "Paharganj",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": 28.644,
+      "lon": 77.213
+    },
+    {
+      "id": "area-del-old-delhi",
+      "name": "Old Delhi",
+      "vibes": [
+        "culture",
+        "food"
+      ],
+      "lat": 28.651,
+      "lon": 77.23
+    },
+    {
+      "id": "area-del-hauz-khas",
+      "name": "Hauz Khas",
+      "vibes": [
+        "nightlife",
+        "food",
+        "quiet"
+      ],
+      "lat": 28.549,
+      "lon": 77.2
+    }
+  ]
+}

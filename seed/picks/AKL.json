@@ -18,8 +18,18 @@
       ],
       "costCad": 32,
       "mapsQuery": "Sky Tower, Auckland",
-      "lat": -36.848,
-      "lon": 174.762
+      "lat": -36.84845,
+      "lon": 174.76219,
+      "verified": {
+        "source": "overture",
+        "id": "33c669ca-b6a0-4211-811b-47f3b2549cd0",
+        "name": "Sky Tower",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.848,
+        "authorLon": 174.762
+      }
     },
     {
       "id": "pick-akl-auckland-museum",
@@ -37,8 +47,18 @@
       ],
       "costCad": 23,
       "mapsQuery": "Auckland War Memorial Museum, Auckland",
-      "lat": -36.86,
-      "lon": 174.778
+      "lat": -36.8473,
+      "lon": 174.76569,
+      "verified": {
+        "source": "overture",
+        "id": "06e32dfc-19bf-4bde-9c29-2f1b39161308",
+        "name": "Auckland War Memorial Museum",
+        "distanceM": 1787,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.86,
+        "authorLon": 174.778
+      }
     },
     {
       "id": "pick-akl-auckland-art-gallery",
@@ -55,8 +75,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Auckland Art Gallery, Auckland",
-      "lat": -36.851,
-      "lon": 174.766
+      "lat": -36.85123,
+      "lon": 174.7661,
+      "verified": {
+        "source": "overture",
+        "id": "1c6ecab9-49f0-4cd7-a575-4f05445ceef6",
+        "name": "Auckland Art Gallery",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.851,
+        "authorLon": 174.766
+      }
     },
     {
       "id": "pick-akl-auckland-domain",
@@ -74,8 +104,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Auckland Domain, Auckland",
-      "lat": -36.859,
-      "lon": 174.776
+      "lat": -36.85958,
+      "lon": 174.77377,
+      "verified": {
+        "source": "overture",
+        "id": "17062633-27f2-46be-9231-3154d7963989",
+        "name": "Auckland Domain Pond",
+        "distanceM": 208,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": -36.859,
+        "authorLon": 174.776
+      }
     },
     {
       "id": "pick-akl-maungawhau",
@@ -92,8 +132,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Maungawhau / Mount Eden, Auckland",
-      "lat": -36.877,
-      "lon": 174.764
+      "lat": -36.87691,
+      "lon": 174.76161,
+      "verified": {
+        "source": "overture",
+        "id": "d852a4d5-b808-414a-a2f5-551ea69b910b",
+        "name": "Maungawhau Park",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.877,
+        "authorLon": 174.764
+      }
     },
     {
       "id": "pick-akl-maungakiekie",
@@ -111,8 +161,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Maungakiekie / One Tree Hill, Auckland",
-      "lat": -36.9,
-      "lon": 174.783
+      "lat": -36.89994,
+      "lon": 174.78325,
+      "verified": {
+        "source": "overture",
+        "id": "c53fb479-3bee-4ae3-9017-5159e603e035",
+        "name": "Maungakiekie",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.9,
+        "authorLon": 174.783
+      }
     },
     {
       "id": "pick-akl-rangitoto",
@@ -128,7 +188,8 @@
       ],
       "mapsQuery": "Rangitoto Island, Auckland",
       "lat": -36.787,
-      "lon": 174.86
+      "lon": 174.86,
+      "verified": null
     },
     {
       "id": "pick-akl-devonport",
@@ -145,8 +206,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Devonport, Auckland",
-      "lat": -36.83,
-      "lon": 174.797
+      "lat": -36.8251,
+      "lon": 174.80257,
+      "verified": {
+        "source": "overture",
+        "id": "303e0254-206d-496a-bf62-d61b10a503b2",
+        "name": "Devonport Museum",
+        "distanceM": 736,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.83,
+        "authorLon": 174.797
+      }
     },
     {
       "id": "pick-akl-waiheke",
@@ -161,9 +232,19 @@
         "views"
       ],
       "mapsQuery": "Waiheke Island, Auckland",
-      "lat": -36.788,
-      "lon": 175.02,
-      "dayTrip": true
+      "lat": -36.78684,
+      "lon": 175.07065,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9acd6f8d-74d7-49a8-ad72-09049553db0f",
+        "name": "Waiheke Island",
+        "distanceM": 4512,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.788,
+        "authorLon": 175.02
+      }
     },
     {
       "id": "pick-akl-kelly-tarlton",
@@ -179,8 +260,18 @@
         "families"
       ],
       "mapsQuery": "Kelly Tarlton's Sea Life Aquarium, Auckland",
-      "lat": -36.847,
-      "lon": 174.817
+      "lat": -36.84697,
+      "lon": 174.81743,
+      "verified": {
+        "source": "overture",
+        "id": "028288fd-992d-4cb1-826c-0708a19f5838",
+        "name": "SEA LIFE Kelly Tarlton's Aquarium",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.847,
+        "authorLon": 174.817
+      }
     },
     {
       "id": "pick-akl-auckland-zoo",
@@ -195,8 +286,18 @@
         "families"
       ],
       "mapsQuery": "Auckland Zoo, Auckland",
-      "lat": -36.864,
-      "lon": 174.719
+      "lat": -36.86308,
+      "lon": 174.71892,
+      "verified": {
+        "source": "overture",
+        "id": "dc765acf-212d-4b16-ae5a-c995aca74af6",
+        "name": "Auckland Zoo",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.864,
+        "authorLon": 174.719
+      }
     },
     {
       "id": "pick-akl-motat",
@@ -212,8 +313,18 @@
         "families"
       ],
       "mapsQuery": "MOTAT, Auckland",
-      "lat": -36.867,
-      "lon": 174.727
+      "lat": -36.86778,
+      "lon": 174.72723,
+      "verified": {
+        "source": "overture",
+        "id": "d6d46428-53b2-4c72-83bd-9dfbe35c4a98",
+        "name": "MOTAT",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.867,
+        "authorLon": 174.727
+      }
     },
     {
       "id": "pick-akl-viaduct-harbour",
@@ -229,8 +340,18 @@
         "views"
       ],
       "mapsQuery": "Viaduct Harbour, Auckland",
-      "lat": -36.844,
-      "lon": 174.759
+      "lat": -36.84301,
+      "lon": 174.76213,
+      "verified": {
+        "source": "overture",
+        "id": "b501383e-79fe-46c0-89cd-ecbb86fdb568",
+        "name": "Viaduct Harbour",
+        "distanceM": 299,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.844,
+        "authorLon": 174.759
+      }
     },
     {
       "id": "pick-akl-wynyard-quarter",
@@ -247,8 +368,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wynyard Quarter, Auckland",
-      "lat": -36.84,
-      "lon": 174.757
+      "lat": -36.84025,
+      "lon": 174.75522,
+      "verified": {
+        "source": "overture",
+        "id": "9392c05c-cc2f-46b7-b8ff-5dc66adf35ab",
+        "name": "Wynyard Quarter",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.84,
+        "authorLon": 174.757
+      }
     },
     {
       "id": "pick-akl-la-cigale",
@@ -264,7 +395,8 @@
       ],
       "mapsQuery": "La Cigale French Market, Auckland",
       "lat": -36.856,
-      "lon": 174.784
+      "lon": 174.784,
+      "verified": null
     },
     {
       "id": "pick-akl-dominion-road",
@@ -277,8 +409,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Dominion Road, Auckland",
-      "lat": -36.885,
-      "lon": 174.746
+      "lat": -36.88079,
+      "lon": 174.74921,
+      "verified": {
+        "source": "overture",
+        "id": "a95a85e8-aa44-4faa-82dd-942bf21e014f",
+        "name": "GAS Dominion Road",
+        "distanceM": 548,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": -36.885,
+        "authorLon": 174.746
+      }
     },
     {
       "id": "pick-akl-ponsonby-road",
@@ -293,8 +435,18 @@
         "nightlife"
       ],
       "mapsQuery": "Ponsonby Road, Auckland",
-      "lat": -36.852,
-      "lon": 174.744
+      "lat": -36.85447,
+      "lon": 174.74594,
+      "verified": {
+        "source": "overture",
+        "id": "a36a3a26-09f4-415b-8039-b13034a6fff9",
+        "name": "Ponsonby Road Bistro",
+        "distanceM": 324,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -36.852,
+        "authorLon": 174.744
+      }
     },
     {
       "id": "pick-akl-karangahape-road",
@@ -309,8 +461,18 @@
         "nightlife"
       ],
       "mapsQuery": "Karangahape Road, Auckland",
-      "lat": -36.858,
-      "lon": 174.758
+      "lat": -36.85892,
+      "lon": 174.7594,
+      "verified": {
+        "source": "overture",
+        "id": "ab78ac19-c4ec-4157-924e-07e17c437ed5",
+        "name": "Karangahape Road",
+        "distanceM": 161,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.858,
+        "authorLon": 174.758
+      }
     },
     {
       "id": "pick-akl-britomart",
@@ -323,8 +485,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Britomart, Auckland",
-      "lat": -36.844,
-      "lon": 174.768
+      "lat": -36.8448,
+      "lon": 174.76868,
+      "verified": {
+        "source": "overture",
+        "id": "10309e26-73fd-476f-bcd0-3de9d1124c8a",
+        "name": "The Hotel Britomart",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.844,
+        "authorLon": 174.768
+      }
     },
     {
       "id": "pick-akl-eden-park",
@@ -339,8 +511,18 @@
         "nightlife"
       ],
       "mapsQuery": "Eden Park, Auckland",
-      "lat": -36.875,
-      "lon": 174.745
+      "lat": -36.87497,
+      "lon": 174.74475,
+      "verified": {
+        "source": "overture",
+        "id": "b2a0f693-5d40-4a36-8f4b-dca91652b7f8",
+        "name": "Eden Park",
+        "distanceM": 22,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.875,
+        "authorLon": 174.745
+      }
     },
     {
       "id": "pick-akl-arataki",
@@ -356,8 +538,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arataki Visitor Centre, Auckland",
-      "lat": -36.951,
-      "lon": 174.613
+      "lat": -36.94719,
+      "lon": 174.60661,
+      "verified": {
+        "source": "overture",
+        "id": "c4458537-9efe-48fe-ba78-3a63fc882e79",
+        "name": "Arataki Visitor Centre",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.951,
+        "authorLon": 174.613
+      }
     },
     {
       "id": "pick-akl-piha",
@@ -373,9 +565,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Piha Beach, Auckland",
-      "lat": -36.954,
-      "lon": 174.47,
-      "dayTrip": true
+      "lat": -36.95654,
+      "lon": 174.46762,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7045b6d8-ecd4-46b7-b1d9-9570564b2c03",
+        "name": "Piha Beach",
+        "distanceM": 353,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -36.954,
+        "authorLon": 174.47
+      }
     },
     {
       "id": "pick-akl-hobbiton",
@@ -391,9 +593,19 @@
         "views"
       ],
       "mapsQuery": "Hobbiton Movie Set, Auckland",
-      "lat": -37.872,
-      "lon": 175.683,
-      "dayTrip": true
+      "lat": -37.85802,
+      "lon": 175.68095,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ca9f744b-69de-4f59-b5b9-96f18f4c9a4a",
+        "name": "Hobbiton Movie Set",
+        "distanceM": 1565,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -37.872,
+        "authorLon": 175.683
+      }
     }
   ],
   "areas": [

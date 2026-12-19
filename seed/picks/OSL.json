@@ -18,7 +18,8 @@
       "costCad": 0,
       "mapsQuery": "Vigelandsparken, Oslo",
       "lat": 59.927,
-      "lon": 10.7
+      "lon": 10.7,
+      "verified": null
     },
     {
       "id": "pick-osl-opera-house",
@@ -36,7 +37,8 @@
       "costCad": 0,
       "mapsQuery": "Operahuset, Oslo",
       "lat": 59.907,
-      "lon": 10.753
+      "lon": 10.753,
+      "verified": null
     },
     {
       "id": "pick-osl-munch",
@@ -53,8 +55,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "MUNCH, Oslo",
-      "lat": 59.906,
-      "lon": 10.755
+      "lat": 59.90605,
+      "lon": 10.75542,
+      "verified": {
+        "source": "overture",
+        "id": "9e368609-4016-43b4-80f3-39e9e8d090a2",
+        "name": "MUNCH BAR",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.906,
+        "authorLon": 10.755
+      }
     },
     {
       "id": "pick-osl-nasjonalmuseet",
@@ -71,8 +83,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Nasjonalmuseet, Oslo",
-      "lat": 59.911,
-      "lon": 10.73
+      "lat": 59.9113,
+      "lon": 10.72885,
+      "verified": {
+        "source": "overture",
+        "id": "b302b5fe-84e0-41d9-820a-5ff3be88c193",
+        "name": "Nasjonalmuseet",
+        "distanceM": 73,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.911,
+        "authorLon": 10.73
+      }
     },
     {
       "id": "pick-osl-akershus",
@@ -90,8 +112,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Akershus festning, Oslo",
-      "lat": 59.907,
-      "lon": 10.737
+      "lat": 59.90841,
+      "lon": 10.73755,
+      "verified": {
+        "source": "overture",
+        "id": "c39c2da2-fa9b-4a03-ad4c-cecf9a1a0b2f",
+        "name": "Akershus festning",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.907,
+        "authorLon": 10.737
+      }
     },
     {
       "id": "pick-osl-fram-museum",
@@ -109,8 +141,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Frammuseet, Oslo",
-      "lat": 59.903,
-      "lon": 10.699
+      "lat": 59.90337,
+      "lon": 10.69952,
+      "verified": {
+        "source": "overture",
+        "id": "bcd44fe7-0053-465f-9b2a-b74fc95911bb",
+        "name": "The Fram Museum",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.903,
+        "authorLon": 10.699
+      }
     },
     {
       "id": "pick-osl-folkemuseum",
@@ -127,8 +169,18 @@
       ],
       "costCad": 27,
       "mapsQuery": "Norsk Folkemuseum, Oslo",
-      "lat": 59.907,
-      "lon": 10.686
+      "lat": 59.90731,
+      "lon": 10.68642,
+      "verified": {
+        "source": "overture",
+        "id": "ba4a4a25-2eba-418e-9706-2a3969e912c9",
+        "name": "The Norwegian Museum of Cultural History",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.907,
+        "authorLon": 10.686
+      }
     },
     {
       "id": "pick-osl-kon-tiki",
@@ -146,8 +198,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Kon-Tiki Museet, Oslo",
-      "lat": 59.904,
-      "lon": 10.698
+      "lat": 59.90343,
+      "lon": 10.69805,
+      "verified": {
+        "source": "overture",
+        "id": "5606e236-1df8-4382-99c2-96e93ae44ff1",
+        "name": "Kon-Tiki Museet",
+        "distanceM": 63,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.904,
+        "authorLon": 10.698
+      }
     },
     {
       "id": "pick-osl-holmenkollen",
@@ -165,8 +227,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Holmenkollbakken, Oslo",
-      "lat": 59.964,
-      "lon": 10.668
+      "lat": 59.965,
+      "lon": 10.66466,
+      "verified": {
+        "source": "overture",
+        "id": "d2dd7478-5187-44c2-ad6b-3ac868b12238",
+        "name": "Holmenkollbakken",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.964,
+        "authorLon": 10.668
+      }
     },
     {
       "id": "pick-osl-city-hall",
@@ -183,8 +255,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Oslo rådhus, Oslo",
-      "lat": 59.912,
-      "lon": 10.734
+      "lat": 59.91146,
+      "lon": 10.74526,
+      "verified": {
+        "source": "overture",
+        "id": "afb51189-2fca-4f31-b354-d67dced71d55",
+        "name": "City Bar Oslo",
+        "distanceM": 630,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 59.912,
+        "authorLon": 10.734
+      }
     },
     {
       "id": "pick-osl-royal-palace",
@@ -199,8 +281,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Det kongelige slott, Oslo",
-      "lat": 59.917,
-      "lon": 10.727
+      "lat": 59.91708,
+      "lon": 10.72757,
+      "verified": {
+        "source": "overture",
+        "id": "91884bad-634e-4338-98c5-8dfa068ef7d4",
+        "name": "The Royal Palace",
+        "distanceM": 33,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.917,
+        "authorLon": 10.727
+      }
     },
     {
       "id": "pick-osl-ekebergparken",
@@ -217,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ekebergparken, Oslo",
-      "lat": 59.899,
-      "lon": 10.762
+      "lat": 59.89495,
+      "lon": 10.76593,
+      "verified": {
+        "source": "overture",
+        "id": "997b73a0-2a00-4d71-a719-541eed41a597",
+        "name": "Ekebergparken",
+        "distanceM": 501,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.899,
+        "authorLon": 10.762
+      }
     },
     {
       "id": "pick-osl-hovedoya",
@@ -234,7 +336,8 @@
       ],
       "mapsQuery": "Hovedøya, Oslo",
       "lat": 59.895,
-      "lon": 10.729
+      "lon": 10.729,
+      "verified": null
     },
     {
       "id": "pick-osl-sognsvann",
@@ -250,8 +353,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sognsvann, Oslo",
-      "lat": 59.973,
-      "lon": 10.731
+      "lat": 59.97553,
+      "lon": 10.72736,
+      "verified": {
+        "source": "overture",
+        "id": "df329592-921f-43e7-a6e8-24b89c50a780",
+        "name": "Sognsvann",
+        "distanceM": 347,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.973,
+        "authorLon": 10.731
+      }
     },
     {
       "id": "pick-osl-sorenga-sjobad",
@@ -268,8 +381,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sørenga sjøbad, Oslo",
-      "lat": 59.902,
-      "lon": 10.755
+      "lat": 59.90387,
+      "lon": 10.75737,
+      "verified": {
+        "source": "overture",
+        "id": "30edc247-c4e5-4c22-9c6a-e55030730681",
+        "name": "Sørenga sjøbad",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.902,
+        "authorLon": 10.755
+      }
     },
     {
       "id": "pick-osl-fredrikstad",
@@ -284,9 +407,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Gamlebyen Fredrikstad, Oslo",
-      "lat": 59.205,
-      "lon": 10.957,
-      "dayTrip": true
+      "lat": 59.20419,
+      "lon": 10.95571,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "90e600fe-cecc-4164-ab6b-a81c65e48a5d",
+        "name": "Gamlebyen Fredrikstad",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.205,
+        "authorLon": 10.957
+      }
     },
     {
       "id": "pick-osl-mathallen",
@@ -301,8 +434,18 @@
         "rain"
       ],
       "mapsQuery": "Mathallen Oslo, Oslo",
-      "lat": 59.922,
-      "lon": 10.752
+      "lat": 59.92225,
+      "lon": 10.75176,
+      "verified": {
+        "source": "overture",
+        "id": "66979b4b-756d-4d4d-a303-57cbb3288af4",
+        "name": "Mathallen Oslo",
+        "distanceM": 30,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.922,
+        "authorLon": 10.752
+      }
     },
     {
       "id": "pick-osl-tim-wendelboe",
@@ -317,8 +460,18 @@
         "rain"
       ],
       "mapsQuery": "Tim Wendelboe, Oslo",
-      "lat": 59.923,
-      "lon": 10.755
+      "lat": 59.9234,
+      "lon": 10.75569,
+      "verified": {
+        "source": "overture",
+        "id": "fab3fa01-701f-4f4a-a3b4-205f057cc7f6",
+        "name": "Tim Wendelboe",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.923,
+        "authorLon": 10.755
+      }
     },
     {
       "id": "pick-osl-olympen",
@@ -334,8 +487,18 @@
         "rain"
       ],
       "mapsQuery": "Olympen, Oslo",
-      "lat": 59.912,
-      "lon": 10.761
+      "lat": 59.91226,
+      "lon": 10.76437,
+      "verified": {
+        "source": "overture",
+        "id": "b9ace7e3-31b0-42f6-a910-9e6f511bf672",
+        "name": "Olympen Bar & Restaurant",
+        "distanceM": 190,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.912,
+        "authorLon": 10.761
+      }
     },
     {
       "id": "pick-osl-grunerlokka",
@@ -350,8 +513,18 @@
         "nightlife"
       ],
       "mapsQuery": "Grünerløkka, Oslo",
-      "lat": 59.923,
-      "lon": 10.759
+      "lat": 59.922,
+      "lon": 10.7631,
+      "verified": {
+        "source": "overture",
+        "id": "915cfa4f-aed5-415f-9c84-821663ef9380",
+        "name": "Grunerløkka",
+        "distanceM": 254,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.923,
+        "authorLon": 10.759
+      }
     },
     {
       "id": "pick-osl-aker-brygge",
@@ -366,8 +539,18 @@
         "views"
       ],
       "mapsQuery": "Aker Brygge, Oslo",
-      "lat": 59.91,
-      "lon": 10.727
+      "lat": 59.90958,
+      "lon": 10.72552,
+      "verified": {
+        "source": "overture",
+        "id": "62d6b9b0-caee-4a9e-9d4f-bfcdf59d244d",
+        "name": "Aker Brygge",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 59.91,
+        "authorLon": 10.727
+      }
     }
   ],
   "areas": [

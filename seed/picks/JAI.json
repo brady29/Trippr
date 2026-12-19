@@ -1,0 +1,360 @@
+{
+  "city": "JAI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jai-amber-fort",
+      "title": "Amber Fort",
+      "nameLocal": "आमेर का किला",
+      "category": "castle_palace",
+      "summary": "A hilltop fort-palace of the Kachwaha kings with mirrored halls and courtyards above Maota Lake; arrive at opening to beat the heat.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Amber Fort, Jaipur",
+      "lat": 26.986,
+      "lon": 75.851
+    },
+    {
+      "id": "pick-jai-panna-meena-ka-kund",
+      "title": "Panna Meena ka Kund",
+      "category": "historic_site",
+      "summary": "A 16th-century stepwell near Amber with criss-crossing stairs on all four sides, a short walk from the fort.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Panna Meena ka Kund, Jaipur",
+      "lat": 26.987,
+      "lon": 75.855
+    },
+    {
+      "id": "pick-jai-jaigarh-fort",
+      "title": "Jaigarh Fort",
+      "category": "castle_palace",
+      "summary": "A ridge-top fort above Amber holding Jaivana, a huge 18th-century cannon, with long views from the ramparts.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Jaigarh Fort, Jaipur",
+      "lat": 26.985,
+      "lon": 75.846
+    },
+    {
+      "id": "pick-jai-nahargarh-fort",
+      "title": "Nahargarh Fort",
+      "category": "viewpoint",
+      "summary": "A fort on the ridge over the city, with the best sunset over Jaipur from its walls and the Madhavendra Bhawan palace inside.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Nahargarh Fort, Jaipur",
+      "lat": 26.937,
+      "lon": 75.815
+    },
+    {
+      "id": "pick-jai-hawa-mahal",
+      "title": "Hawa Mahal",
+      "nameLocal": "हवा महल",
+      "category": "castle_palace",
+      "summary": "A five-storey pink honeycomb façade of 953 small windows built so royal women could watch street life; the cafés opposite face it.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Hawa Mahal, Jaipur",
+      "lat": 26.924,
+      "lon": 75.827
+    },
+    {
+      "id": "pick-jai-city-palace",
+      "title": "City Palace",
+      "category": "castle_palace",
+      "summary": "The royal family's palace in the walled city, with textile and arms galleries and the four painted gates of Pritam Niwas Chowk.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "costCad": 20,
+      "mapsQuery": "City Palace, Jaipur",
+      "lat": 26.926,
+      "lon": 75.824
+    },
+    {
+      "id": "pick-jai-jantar-mantar",
+      "title": "Jantar Mantar",
+      "category": "historic_site",
+      "summary": "Jai Singh II's 18th-century observatory of giant stone instruments, including a sundial accurate to two seconds.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Jantar Mantar, Jaipur",
+      "lat": 26.925,
+      "lon": 75.825
+    },
+    {
+      "id": "pick-jai-albert-hall",
+      "title": "Albert Hall Museum",
+      "category": "museum",
+      "summary": "Rajasthan's oldest museum, an Indo-Saracenic hall in Ram Niwas Garden with an Egyptian mummy and decorative arts; lit up at night.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Albert Hall Museum, Jaipur",
+      "lat": 26.912,
+      "lon": 75.82
+    },
+    {
+      "id": "pick-jai-jal-mahal",
+      "title": "Jal Mahal",
+      "category": "viewpoint",
+      "summary": "A palace half submerged in Man Sagar Lake on the Amber road, best seen from the promenade at sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jal Mahal, Jaipur",
+      "lat": 26.954,
+      "lon": 75.846
+    },
+    {
+      "id": "pick-jai-galtaji",
+      "title": "Galtaji Temple",
+      "category": "temple_shrine",
+      "summary": "A pilgrimage temple complex in a gorge east of the city with sacred water tanks and many resident monkeys.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Galtaji Temple, Jaipur",
+      "lat": 26.917,
+      "lon": 75.858
+    },
+    {
+      "id": "pick-jai-birla-mandir",
+      "title": "Birla Mandir",
+      "category": "temple_shrine",
+      "summary": "A white marble Lakshmi-Narayan temple below Moti Dungri, carved with saints and scriptures; lovely when lit at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Birla Mandir, Jaipur",
+      "lat": 26.892,
+      "lon": 75.815
+    },
+    {
+      "id": "pick-jai-patrika-gate",
+      "title": "Patrika Gate",
+      "category": "landmark",
+      "summary": "A brightly painted gateway at Jawahar Circle with colourful arched corridors, popular for photos in the early morning.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Patrika Gate, Jaipur",
+      "lat": 26.842,
+      "lon": 75.805
+    },
+    {
+      "id": "pick-jai-johari-bazaar",
+      "title": "Johari Bazaar",
+      "category": "market",
+      "summary": "The walled city's jewellers' market, also selling block-printed textiles and bangles under the pink arcades.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Johari Bazaar, Jaipur",
+      "lat": 26.922,
+      "lon": 75.827
+    },
+    {
+      "id": "pick-jai-bapu-bazaar",
+      "title": "Bapu Bazaar",
+      "category": "shopping",
+      "summary": "A busy pink-arcaded bazaar for mojari slippers, block prints and bandhani fabric; bargaining is expected.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Bapu Bazaar, Jaipur",
+      "lat": 26.916,
+      "lon": 75.82
+    },
+    {
+      "id": "pick-jai-lmb",
+      "title": "Laxmi Mishthan Bhandar",
+      "category": "dessert_bakery",
+      "summary": "A Johari Bazaar sweet shop and restaurant from 1954, known for ghewar, paneer ghewar and Rajasthani thalis.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "LMB, Johari Bazaar, Jaipur",
+      "lat": 26.921,
+      "lon": 75.826
+    },
+    {
+      "id": "pick-jai-rawat-mishthan-bhandar",
+      "title": "Rawat Mishthan Bhandar",
+      "category": "street_food",
+      "summary": "A sweet and snack shop near Sindhi Camp famous for its pyaaz kachori, an onion-filled fried pastry eaten for breakfast.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Rawat Mishthan Bhandar, Jaipur",
+      "lat": 26.923,
+      "lon": 75.8
+    },
+    {
+      "id": "pick-jai-masala-chowk",
+      "title": "Masala Chowk",
+      "category": "street_food",
+      "summary": "An open-air food court in Ram Niwas Garden bringing together stalls from the walled city's best-known snack sellers.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Masala Chowk, Jaipur",
+      "lat": 26.911,
+      "lon": 75.817
+    },
+    {
+      "id": "pick-jai-raj-mandir",
+      "title": "Raj Mandir Cinema",
+      "category": "cinema",
+      "summary": "A 1976 meringue-pink art-deco movie palace where a Bollywood film comes with whistles and applause from the crowd.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Raj Mandir Cinema, Jaipur",
+      "lat": 26.916,
+      "lon": 75.81
+    },
+    {
+      "id": "pick-jai-chokhi-dhani",
+      "title": "Chokhi Dhani",
+      "category": "cultural_centre",
+      "summary": "A mock Rajasthani village south of the city with folk dancers, puppet shows, camel rides and a vast thali dinner.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Chokhi Dhani, Jaipur",
+      "lat": 26.767,
+      "lon": 75.837
+    },
+    {
+      "id": "pick-jai-chand-baori",
+      "title": "Chand Baori",
+      "category": "historic_site",
+      "summary": "A 9th-century stepwell at Abhaneri with 3,500 steps zigzagging thirteen storeys down; about two hours' drive east.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chand Baori, Jaipur",
+      "dayTrip": true,
+      "lat": 27.007,
+      "lon": 76.607
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jai-pink-city",
+      "name": "Pink City (Old City)",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 26.923,
+      "lon": 75.824
+    },
+    {
+      "id": "area-jai-c-scheme",
+      "name": "C-Scheme",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": 26.906,
+      "lon": 75.805
+    },
+    {
+      "id": "area-jai-bani-park",
+      "name": "Bani Park",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 26.929,
+      "lon": 75.793
+    }
+  ]
+}

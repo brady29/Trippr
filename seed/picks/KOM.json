@@ -17,7 +17,8 @@
       ],
       "mapsQuery": "Loh Liang, Pulau Komodo",
       "lat": -8.567,
-      "lon": 119.501
+      "lon": 119.501,
+      "verified": null
     },
     {
       "id": "pick-kom-sulphurea-hill",
@@ -34,7 +35,8 @@
       ],
       "mapsQuery": "Bukit Sulphurea, Pulau Komodo",
       "lat": -8.574,
-      "lon": 119.495
+      "lon": 119.495,
+      "verified": null
     },
     {
       "id": "pick-kom-komodo-village",
@@ -50,7 +52,8 @@
       "costCad": 0,
       "mapsQuery": "Kampung Komodo, Pulau Komodo",
       "lat": -8.601,
-      "lon": 119.496
+      "lon": 119.496,
+      "verified": null
     },
     {
       "id": "pick-kom-pink-beach",
@@ -67,8 +70,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pink Beach, Pulau Komodo",
-      "lat": -8.598,
-      "lon": 119.513
+      "lat": -8.6012,
+      "lon": 119.51974,
+      "verified": {
+        "source": "overture",
+        "id": "76fe567b-e586-40c8-ba0f-0aa373dfef3a",
+        "name": "Pink Beach",
+        "distanceM": 822,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.598,
+        "authorLon": 119.513
+      }
     },
     {
       "id": "pick-kom-padar-island",
@@ -84,9 +97,19 @@
         "views"
       ],
       "mapsQuery": "Pulau Padar, Komodo National Park",
-      "lat": -8.652,
-      "lon": 119.587,
-      "dayTrip": true
+      "lat": -8.6465,
+      "lon": 119.58112,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fd4c7b01-01bc-42eb-938f-1f35586571db",
+        "name": "Pulau Padar",
+        "distanceM": 890,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.652,
+        "authorLon": 119.587
+      }
     },
     {
       "id": "pick-kom-manta-point",
@@ -102,7 +125,8 @@
       "mapsQuery": "Manta Point, Komodo National Park",
       "lat": -8.54,
       "lon": 119.6,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kom-taka-makassar",
@@ -119,7 +143,8 @@
       "mapsQuery": "Taka Makassar, Komodo National Park",
       "lat": -8.535,
       "lon": 119.612,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kom-batu-bolong",
@@ -134,7 +159,8 @@
       "mapsQuery": "Batu Bolong dive site, Komodo",
       "lat": -8.54,
       "lon": 119.565,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kom-gili-lawa-darat",
@@ -151,7 +177,8 @@
       "mapsQuery": "Gili Lawa Darat, Komodo National Park",
       "lat": -8.445,
       "lon": 119.565,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kom-rinca-island",
@@ -169,7 +196,8 @@
       "mapsQuery": "Loh Buaya, Pulau Rinca",
       "lat": -8.651,
       "lon": 119.716,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-kom-kalong-island",
@@ -187,7 +215,8 @@
       "mapsQuery": "Pulau Kalong, Komodo National Park",
       "lat": -8.598,
       "lon": 119.655,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

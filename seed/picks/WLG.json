@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Te Papa, Wellington",
-      "lat": -41.29,
-      "lon": 174.782
+      "lat": -41.2906,
+      "lon": 174.78168,
+      "verified": {
+        "source": "overture",
+        "id": "a57c0e1a-bb36-493f-9152-fa617bf7d0b7",
+        "name": "Te Papa",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.29,
+        "authorLon": 174.782
+      }
     },
     {
       "id": "pick-wlg-wellington-museum",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wellington Museum, Wellington",
-      "lat": -41.285,
-      "lon": 174.779
+      "lat": -41.28525,
+      "lon": 174.77812,
+      "verified": {
+        "source": "overture",
+        "id": "8c23b3e7-888f-41bc-a745-6444925c0b3a",
+        "name": "Wellington Museum Store",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.285,
+        "authorLon": 174.779
+      }
     },
     {
       "id": "pick-wlg-parliament",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "New Zealand Parliament, Wellington",
-      "lat": -41.278,
-      "lon": 174.776
+      "lat": -41.27771,
+      "lon": 174.77701,
+      "verified": {
+        "source": "overture",
+        "id": "fdb1cbc7-a8fd-4e71-b7f8-58066da9fa47",
+        "name": "New Zealand Parliament",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.278,
+        "authorLon": 174.776
+      }
     },
     {
       "id": "pick-wlg-old-st-pauls",
@@ -70,8 +100,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Old St Paul's, Wellington",
-      "lat": -41.276,
-      "lon": 174.779
+      "lat": -41.27628,
+      "lon": 174.78026,
+      "verified": {
+        "source": "overture",
+        "id": "8617fb87-138c-49dd-a40a-334418a7b035",
+        "name": "Old St Paul's",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.276,
+        "authorLon": 174.779
+      }
     },
     {
       "id": "pick-wlg-cable-car",
@@ -88,8 +128,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Wellington Cable Car, Wellington",
-      "lat": -41.285,
-      "lon": 174.774
+      "lat": -41.28458,
+      "lon": 174.7733,
+      "verified": {
+        "source": "overture",
+        "id": "cb412d39-fb86-46bc-923a-c2029e868878",
+        "name": "Wellington Cable Car",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.285,
+        "authorLon": 174.774
+      }
     },
     {
       "id": "pick-wlg-botanic-garden",
@@ -107,8 +157,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wellington Botanic Garden, Wellington",
-      "lat": -41.282,
-      "lon": 174.767
+      "lat": -41.28294,
+      "lon": 174.7666,
+      "verified": {
+        "source": "overture",
+        "id": "759bbbd4-ef44-4b7f-8173-9cf56fe2805c",
+        "name": "Wellington Botanic Garden",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.282,
+        "authorLon": 174.767
+      }
     },
     {
       "id": "pick-wlg-space-place",
@@ -125,7 +185,8 @@
       ],
       "mapsQuery": "Space Place at Carter Observatory, Wellington",
       "lat": -41.284,
-      "lon": 174.767
+      "lon": 174.767,
+      "verified": null
     },
     {
       "id": "pick-wlg-mount-victoria",
@@ -141,8 +202,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mount Victoria Lookout, Wellington",
-      "lat": -41.296,
-      "lon": 174.794
+      "lat": -41.29607,
+      "lon": 174.7943,
+      "verified": {
+        "source": "overture",
+        "id": "702d82f4-a79e-4c11-8ff6-6ed3d98e6a25",
+        "name": "Mount Victoria Lookout",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.296,
+        "authorLon": 174.794
+      }
     },
     {
       "id": "pick-wlg-zealandia",
@@ -160,8 +231,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Zealandia, Wellington",
-      "lat": -41.29,
-      "lon": 174.754
+      "lat": -41.29438,
+      "lon": 174.75,
+      "verified": {
+        "source": "overture",
+        "id": "56fb8f37-3f1e-44f9-b565-54659d80647b",
+        "name": "Zealandia",
+        "distanceM": 590,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.29,
+        "authorLon": 174.754
+      }
     },
     {
       "id": "pick-wlg-oriental-bay",
@@ -178,8 +259,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Oriental Bay, Wellington",
-      "lat": -41.292,
-      "lon": 174.792
+      "lat": -41.29118,
+      "lon": 174.79536,
+      "verified": {
+        "source": "overture",
+        "id": "c1fda289-65f0-4389-b59f-8c159d614f6b",
+        "name": "Oriental Bay Store",
+        "distanceM": 296,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.292,
+        "authorLon": 174.792
+      }
     },
     {
       "id": "pick-wlg-red-rocks",
@@ -196,7 +287,8 @@
       "costCad": 0,
       "mapsQuery": "Red Rocks Coastal Walk, Wellington",
       "lat": -41.349,
-      "lon": 174.739
+      "lon": 174.739,
+      "verified": null
     },
     {
       "id": "pick-wlg-matiu-somes",
@@ -214,7 +306,8 @@
       ],
       "mapsQuery": "Matiu / Somes Island, Wellington",
       "lat": -41.258,
-      "lon": 174.866
+      "lon": 174.866,
+      "verified": null
     },
     {
       "id": "pick-wlg-wellington-zoo",
@@ -229,8 +322,18 @@
         "families"
       ],
       "mapsQuery": "Wellington Zoo, Wellington",
-      "lat": -41.319,
-      "lon": 174.784
+      "lat": -41.31949,
+      "lon": 174.78447,
+      "verified": {
+        "source": "overture",
+        "id": "4eb29800-a89d-4e41-8ed7-9dfd646dcc58",
+        "name": "Wellington Zoo",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.319,
+        "authorLon": 174.784
+      }
     },
     {
       "id": "pick-wlg-weta-cave",
@@ -247,7 +350,8 @@
       ],
       "mapsQuery": "Wētā Cave, Wellington",
       "lat": -41.317,
-      "lon": 174.825
+      "lon": 174.825,
+      "verified": null
     },
     {
       "id": "pick-wlg-harbourside-market",
@@ -262,8 +366,18 @@
         "families"
       ],
       "mapsQuery": "Harbourside Market, Wellington",
-      "lat": -41.293,
-      "lon": 174.783
+      "lat": -41.29138,
+      "lon": 174.78322,
+      "verified": {
+        "source": "overture",
+        "id": "88382143-edf8-47ae-8821-0a103945d6d2",
+        "name": "Harbourside Market",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.293,
+        "authorLon": 174.783
+      }
     },
     {
       "id": "pick-wlg-cuba-street",
@@ -278,8 +392,18 @@
         "nightlife"
       ],
       "mapsQuery": "Cuba Street, Wellington",
-      "lat": -41.294,
-      "lon": 174.775
+      "lat": -41.2936,
+      "lon": 174.77556,
+      "verified": {
+        "source": "overture",
+        "id": "7e30b1a0-f7c0-49d1-b83a-535eafa100c4",
+        "name": "Cuba Street",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.775
+      }
     },
     {
       "id": "pick-wlg-fidels",
@@ -294,8 +418,18 @@
         "rain"
       ],
       "mapsQuery": "Fidel's Café, Wellington",
-      "lat": -41.294,
-      "lon": 174.775
+      "lat": -41.29593,
+      "lon": 174.77464,
+      "verified": {
+        "source": "overture",
+        "id": "f50e0a30-0046-4902-a8fa-a16e35beccfd",
+        "name": "Fidel's Cafe",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.775
+      }
     },
     {
       "id": "pick-wlg-garage-project",
@@ -310,8 +444,18 @@
         "nightlife"
       ],
       "mapsQuery": "Garage Project, Wellington",
-      "lat": -41.293,
-      "lon": 174.765
+      "lat": -41.29523,
+      "lon": 174.76767,
+      "verified": {
+        "source": "overture",
+        "id": "802feb0a-cd44-446e-9bad-6405688db247",
+        "name": "Garage Project",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.293,
+        "authorLon": 174.765
+      }
     },
     {
       "id": "pick-wlg-courtenay-place",
@@ -326,8 +470,18 @@
         "nightlife"
       ],
       "mapsQuery": "Courtenay Place, Wellington",
-      "lat": -41.294,
-      "lon": 174.781
+      "lat": -41.2939,
+      "lon": 174.7822,
+      "verified": {
+        "source": "overture",
+        "id": "17fa7f14-35cb-4e8d-8e99-08a659274a89",
+        "name": "Courtenay Place Bakery",
+        "distanceM": 101,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.294,
+        "authorLon": 174.781
+      }
     },
     {
       "id": "pick-wlg-sky-stadium",
@@ -343,7 +497,8 @@
       ],
       "mapsQuery": "Sky Stadium, Wellington",
       "lat": -41.273,
-      "lon": 174.786
+      "lon": 174.786,
+      "verified": null
     },
     {
       "id": "pick-wlg-martinborough",
@@ -358,9 +513,19 @@
         "views"
       ],
       "mapsQuery": "Martinborough, Wellington",
-      "lat": -41.218,
-      "lon": 175.459,
-      "dayTrip": true
+      "lat": -41.21831,
+      "lon": 175.45874,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2acc7f7c-34b5-4022-b88d-f68c86c23cdd",
+        "name": "The Martinborough Hotel",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -41.218,
+        "authorLon": 175.459
+      }
     }
   ],
   "areas": [

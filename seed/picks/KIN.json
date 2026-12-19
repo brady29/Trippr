@@ -17,7 +17,8 @@
       "costCad": 35,
       "mapsQuery": "Bob Marley Museum, Kingston",
       "lat": 18.023,
-      "lon": -76.781
+      "lon": -76.781,
+      "verified": null
     },
     {
       "id": "pick-kin-devon-house",
@@ -33,8 +34,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Devon House, Kingston",
-      "lat": 18.017,
-      "lon": -76.787
+      "lat": 18.01493,
+      "lon": -76.78984,
+      "verified": {
+        "source": "overture",
+        "id": "7e76f4c1-417a-43f2-87a6-57702db09d6b",
+        "name": "Devon House",
+        "distanceM": 379,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.017,
+        "authorLon": -76.787
+      }
     },
     {
       "id": "pick-kin-devon-i-scream",
@@ -49,8 +60,18 @@
         "families"
       ],
       "mapsQuery": "Devon House I-Scream, Kingston",
-      "lat": 18.017,
-      "lon": -76.788
+      "lat": 18.01545,
+      "lon": -76.78985,
+      "verified": {
+        "source": "overture",
+        "id": "30e37d5c-df7a-44a4-a215-a5f06cc2c852",
+        "name": "Devon House I Scream",
+        "distanceM": 261,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.017,
+        "authorLon": -76.788
+      }
     },
     {
       "id": "pick-kin-national-gallery",
@@ -66,8 +87,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "National Gallery of Jamaica, Kingston",
-      "lat": 17.966,
-      "lon": -76.793
+      "lat": 17.96479,
+      "lon": -76.79449,
+      "verified": {
+        "source": "overture",
+        "id": "77e37766-feb6-42ff-80ba-e94577f0e867",
+        "name": "National Gallery of Jamaica",
+        "distanceM": 207,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.966,
+        "authorLon": -76.793
+      }
     },
     {
       "id": "pick-kin-trench-town",
@@ -81,8 +112,18 @@
       "goodFor": [],
       "costCad": 20,
       "mapsQuery": "Trench Town Culture Yard, Kingston",
-      "lat": 17.985,
-      "lon": -76.8
+      "lat": 17.98207,
+      "lon": -76.80572,
+      "verified": {
+        "source": "overture",
+        "id": "bfcaab66-84bd-4eed-9ffc-3edd680157e1",
+        "name": "Trench Town Culture Yard Museum",
+        "distanceM": 687,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.985,
+        "authorLon": -76.8
+      }
     },
     {
       "id": "pick-kin-port-royal",
@@ -98,8 +139,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Fort Charles, Port Royal",
-      "lat": 17.937,
-      "lon": -76.841
+      "lat": 17.93511,
+      "lon": -76.84261,
+      "verified": {
+        "source": "overture",
+        "id": "9f0ece6b-6edf-4df3-b957-b6705de2df50",
+        "name": "Fort Charles",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.937,
+        "authorLon": -76.841
+      }
     },
     {
       "id": "pick-kin-emancipation-park",
@@ -115,8 +166,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Emancipation Park, Kingston",
-      "lat": 18.009,
-      "lon": -76.785
+      "lat": 18.00693,
+      "lon": -76.78729,
+      "verified": {
+        "source": "overture",
+        "id": "20c05472-b15f-48c5-a908-a4d6d7f7a250",
+        "name": "Emancipation Park",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.009,
+        "authorLon": -76.785
+      }
     },
     {
       "id": "pick-kin-hope-gardens",
@@ -133,8 +194,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Royal Botanical Gardens, Hope, Kingston",
-      "lat": 18.022,
-      "lon": -76.749
+      "lat": 18.02105,
+      "lon": -76.74876,
+      "verified": {
+        "source": "overture",
+        "id": "a6c12e8f-48c2-40ee-bcd1-c81b510159e4",
+        "name": "Hope Botanical Gardens",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.022,
+        "authorLon": -76.749
+      }
     },
     {
       "id": "pick-kin-lime-cay",
@@ -151,7 +222,8 @@
       "costCad": 15,
       "mapsQuery": "Lime Cay, Kingston",
       "lat": 17.92,
-      "lon": -76.82
+      "lon": -76.82,
+      "verified": null
     },
     {
       "id": "pick-kin-hellshire",
@@ -166,8 +238,18 @@
         "families"
       ],
       "mapsQuery": "Hellshire Beach, Portmore",
-      "lat": 17.88,
-      "lon": -76.89
+      "lat": 17.89791,
+      "lon": -76.89407,
+      "verified": {
+        "source": "overture",
+        "id": "f48c95ea-0e51-468e-923e-a9409fc79d38",
+        "name": "Hellshire Beach",
+        "distanceM": 2038,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.88,
+        "authorLon": -76.89
+      }
     },
     {
       "id": "pick-kin-holywell",
@@ -185,7 +267,8 @@
       "costCad": 10,
       "mapsQuery": "Holywell, Blue Mountains",
       "lat": 18.087,
-      "lon": -76.73
+      "lon": -76.73,
+      "verified": null
     },
     {
       "id": "pick-kin-blue-mountain-peak",
@@ -201,8 +284,18 @@
       ],
       "mapsQuery": "Blue Mountain Peak, Kingston",
       "dayTrip": true,
-      "lat": 18.046,
-      "lon": -76.579
+      "lat": 18.04667,
+      "lon": -76.57918,
+      "verified": {
+        "source": "overture",
+        "id": "3a0b2f6e-3709-4311-9232-894321cf3717",
+        "name": "Blue Mountain Peak",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.046,
+        "authorLon": -76.579
+      }
     },
     {
       "id": "pick-kin-coronation-market",
@@ -215,8 +308,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Coronation Market, Kingston",
-      "lat": 17.97,
-      "lon": -76.795
+      "lat": 17.97252,
+      "lon": -76.79806,
+      "verified": {
+        "source": "overture",
+        "id": "ea639feb-bab6-465d-963d-bfcf8a725983",
+        "name": "Coronation Market Jamaica",
+        "distanceM": 428,
+        "score": 0.821,
+        "release": "2026-12-16.0",
+        "authorLat": 17.97,
+        "authorLon": -76.795
+      }
     },
     {
       "id": "pick-kin-glorias",
@@ -231,8 +334,18 @@
         "families"
       ],
       "mapsQuery": "Gloria's Seafood Restaurant, Port Royal",
-      "lat": 17.937,
-      "lon": -76.84
+      "lat": 17.93893,
+      "lon": -76.84254,
+      "verified": {
+        "source": "overture",
+        "id": "95c9a5ba-1d43-4a22-938f-9f77ad4eb4f5",
+        "name": "Gloria's",
+        "distanceM": 344,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.937,
+        "authorLon": -76.84
+      }
     },
     {
       "id": "pick-kin-sabina-park",
@@ -247,8 +360,18 @@
         "families"
       ],
       "mapsQuery": "Sabina Park, Kingston",
-      "lat": 17.977,
-      "lon": -76.781
+      "lat": 17.97781,
+      "lon": -76.78255,
+      "verified": {
+        "source": "overture",
+        "id": "cdb58c36-2202-4b87-8590-b6cd26593396",
+        "name": "Sabina Park",
+        "distanceM": 187,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 17.977,
+        "authorLon": -76.781
+      }
     },
     {
       "id": "pick-kin-rockfort-bath",
@@ -264,7 +387,8 @@
       ],
       "mapsQuery": "Rockfort Mineral Bath, Kingston",
       "lat": 17.975,
-      "lon": -76.74
+      "lon": -76.74,
+      "verified": null
     },
     {
       "id": "pick-kin-dub-club",
@@ -280,8 +404,18 @@
         "views"
       ],
       "mapsQuery": "Dub Club, Skyline Drive, Kingston",
-      "lat": 18.04,
-      "lon": -76.765
+      "lat": 18.03331,
+      "lon": -76.74525,
+      "verified": {
+        "source": "overture",
+        "id": "84a03f5e-07ff-48a6-b00b-c91ff0bcf5d6",
+        "name": "Kingston Dub Club",
+        "distanceM": 2217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.04,
+        "authorLon": -76.765
+      }
     }
   ],
   "areas": [

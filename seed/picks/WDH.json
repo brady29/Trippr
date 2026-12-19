@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Christuskirche, Windhoek",
-      "lat": -22.567,
-      "lon": 17.088
+      "lat": -22.56783,
+      "lon": 17.08722,
+      "verified": {
+        "source": "overture",
+        "id": "b4808d7d-7bdf-4f63-8ae4-19602200278d",
+        "name": "Christuskirche",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.567,
+        "authorLon": 17.088
+      }
     },
     {
       "id": "pick-wdh-independence-memorial-museum",
@@ -32,8 +42,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Independence Memorial Museum, Windhoek",
-      "lat": -22.567,
-      "lon": 17.087
+      "lat": -22.56881,
+      "lon": 17.08806,
+      "verified": {
+        "source": "overture",
+        "id": "676e32c8-90eb-41e2-81ca-84ee9b94dce3",
+        "name": "National Independence Memorial Museum Restaurant",
+        "distanceM": 229,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": -22.567,
+        "authorLon": 17.087
+      }
     },
     {
       "id": "pick-wdh-tintenpalast",
@@ -48,7 +68,8 @@
       "costCad": 0,
       "mapsQuery": "Tintenpalast, Windhoek",
       "lat": -22.565,
-      "lon": 17.09
+      "lon": 17.09,
+      "verified": null
     },
     {
       "id": "pick-wdh-national-art-gallery",
@@ -63,8 +84,18 @@
         "rain"
       ],
       "mapsQuery": "National Art Gallery of Namibia, Windhoek",
-      "lat": -22.569,
-      "lon": 17.087
+      "lat": -22.56235,
+      "lon": 17.08572,
+      "verified": {
+        "source": "overture",
+        "id": "68736967-6eb3-4030-9bf7-e6c58fcb8172",
+        "name": "National Art Gallery of Namibia",
+        "distanceM": 751,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.569,
+        "authorLon": 17.087
+      }
     },
     {
       "id": "pick-wdh-gibeon-meteorites",
@@ -80,8 +111,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Post Street Mall, Windhoek",
-      "lat": -22.567,
-      "lon": 17.083
+      "lat": -22.56653,
+      "lon": 17.08251,
+      "verified": {
+        "source": "overture",
+        "id": "2a663a67-6f1f-474f-823e-c5b0dcd3b255",
+        "name": "Post Street Mall",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.567,
+        "authorLon": 17.083
+      }
     },
     {
       "id": "pick-wdh-zoo-park",
@@ -97,8 +138,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Zoo Park, Windhoek",
-      "lat": -22.569,
-      "lon": 17.085
+      "lat": -22.56726,
+      "lon": 17.08514,
+      "verified": {
+        "source": "overture",
+        "id": "fc451d90-b1c4-48e6-a2a8-c479a3736063",
+        "name": "Zoo Park",
+        "distanceM": 194,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.569,
+        "authorLon": 17.085
+      }
     },
     {
       "id": "pick-wdh-heinitzburg",
@@ -114,7 +165,8 @@
       ],
       "mapsQuery": "Heinitzburg Castle, Windhoek",
       "lat": -22.573,
-      "lon": 17.093
+      "lon": 17.093,
+      "verified": null
     },
     {
       "id": "pick-wdh-craft-centre",
@@ -129,8 +181,18 @@
         "rain"
       ],
       "mapsQuery": "Namibia Craft Centre, Windhoek",
-      "lat": -22.57,
-      "lon": 17.083
+      "lat": -22.57204,
+      "lon": 17.08383,
+      "verified": {
+        "source": "overture",
+        "id": "a93c83b5-8ec1-4df1-bff0-c0c03a192899",
+        "name": "Namibia Craft Centre",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.57,
+        "authorLon": 17.083
+      }
     },
     {
       "id": "pick-wdh-joes-beerhouse",
@@ -145,8 +207,18 @@
         "nightlife"
       ],
       "mapsQuery": "Joe's Beerhouse, Windhoek",
-      "lat": -22.551,
-      "lon": 17.092
+      "lat": -22.5507,
+      "lon": 17.09037,
+      "verified": {
+        "source": "overture",
+        "id": "be966c47-0ca3-4f53-8971-ee8435d9c664",
+        "name": "Joe's Beerhouse",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.551,
+        "authorLon": 17.092
+      }
     },
     {
       "id": "pick-wdh-single-quarters-market",
@@ -159,8 +231,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Single Quarters, Katutura, Windhoek",
-      "lat": -22.518,
-      "lon": 17.054
+      "lat": -22.53069,
+      "lon": 17.04932,
+      "verified": {
+        "source": "overture",
+        "id": "c51712b8-385b-4e25-aaeb-efa6c8875a00",
+        "name": "Single quarters",
+        "distanceM": 1491,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.518,
+        "authorLon": 17.054
+      }
     },
     {
       "id": "pick-wdh-maerua-mall",
@@ -175,8 +257,18 @@
         "rain"
       ],
       "mapsQuery": "Maerua Mall, Windhoek",
-      "lat": -22.585,
-      "lon": 17.091
+      "lat": -22.58351,
+      "lon": 17.0937,
+      "verified": {
+        "source": "overture",
+        "id": "f9754318-7a24-447c-a595-8727cab92e29",
+        "name": "Maerua Mall",
+        "distanceM": 323,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.585,
+        "authorLon": 17.091
+      }
     },
     {
       "id": "pick-wdh-heroes-acre",
@@ -191,8 +283,18 @@
         "views"
       ],
       "mapsQuery": "Heroes' Acre, Windhoek",
-      "lat": -22.667,
-      "lon": 17.058
+      "lat": -22.6638,
+      "lon": 17.07816,
+      "verified": {
+        "source": "overture",
+        "id": "3243df99-2193-43fe-8fe9-02f6630e1dd7",
+        "name": "Heroes' Acre",
+        "distanceM": 2099,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.667,
+        "authorLon": 17.058
+      }
     },
     {
       "id": "pick-wdh-avis-dam",
@@ -208,8 +310,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Avis Dam, Windhoek",
-      "lat": -22.583,
-      "lon": 17.132
+      "lat": -22.57477,
+      "lon": 17.12934,
+      "verified": {
+        "source": "overture",
+        "id": "370a05c6-ec69-4c06-b12a-20e8c7f7e6db",
+        "name": "Avis Dam",
+        "distanceM": 955,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -22.583,
+        "authorLon": 17.132
+      }
     },
     {
       "id": "pick-wdh-daan-viljoen",
@@ -226,7 +338,8 @@
       ],
       "mapsQuery": "Daan Viljoen Game Park, Windhoek",
       "lat": -22.543,
-      "lon": 16.96
+      "lon": 16.96,
+      "verified": null
     },
     {
       "id": "pick-wdh-okahandja-craft-market",
@@ -239,9 +352,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Okahandja Mbangura Woodcarvers Market",
-      "lat": -21.99,
-      "lon": 16.92,
-      "dayTrip": true
+      "lat": -21.97434,
+      "lon": 16.91204,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "3f21132d-aff8-47b0-960e-a5f3b2fb4bf7",
+        "name": "Okahandja Mbangura Woodcarvers Craft Market",
+        "distanceM": 1925,
+        "score": 0.932,
+        "release": "2026-12-16.0",
+        "authorLat": -21.99,
+        "authorLon": 16.92
+      }
     }
   ],
   "areas": [

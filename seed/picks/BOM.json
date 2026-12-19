@@ -1,0 +1,437 @@
+{
+  "city": "BOM",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bom-gateway-of-india",
+      "title": "Gateway of India",
+      "category": "monument",
+      "summary": "A basalt arch on the Apollo Bunder waterfront built for a royal visit in 1911; ferries to Elephanta leave from the jetties here.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gateway of India, Mumbai",
+      "lat": 18.922,
+      "lon": 72.835
+    },
+    {
+      "id": "pick-bom-elephanta-caves",
+      "title": "Elephanta Caves",
+      "category": "historic_site",
+      "summary": "Rock-cut Shiva cave temples on an island in the harbour, including the three-headed Sadashiva; an hour by ferry from the Gateway.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Elephanta Caves, Mumbai",
+      "lat": 18.963,
+      "lon": 72.932
+    },
+    {
+      "id": "pick-bom-csmt",
+      "title": "Chhatrapati Shivaji Maharaj Terminus",
+      "category": "landmark",
+      "summary": "A Victorian Gothic railway terminus of 1888, still Mumbai's busiest station; admire its domes and gargoyles from across the street.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Chhatrapati Shivaji Maharaj Terminus, Mumbai",
+      "lat": 18.94,
+      "lon": 72.836
+    },
+    {
+      "id": "pick-bom-csmvs-museum",
+      "title": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+      "category": "museum",
+      "summary": "The city's main museum, in an Indo-Saracenic building, with Mughal miniatures, Gandhara sculpture and arms; formerly the Prince of Wales Museum.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 11,
+      "mapsQuery": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, Mumbai",
+      "lat": 18.927,
+      "lon": 72.833
+    },
+    {
+      "id": "pick-bom-jehangir-art-gallery",
+      "title": "Jehangir Art Gallery",
+      "category": "gallery",
+      "summary": "Free changing shows of contemporary Indian art in the Kala Ghoda arts district, with more galleries in the lanes around it.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jehangir Art Gallery, Mumbai",
+      "lat": 18.927,
+      "lon": 72.832
+    },
+    {
+      "id": "pick-bom-marine-drive",
+      "title": "Marine Drive",
+      "category": "viewpoint",
+      "summary": "A curving 3-km seafront promenade known as the Queen's Necklace for its lights after dark; sit on the sea wall at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marine Drive, Mumbai",
+      "lat": 18.944,
+      "lon": 72.823
+    },
+    {
+      "id": "pick-bom-girgaum-chowpatty",
+      "title": "Girgaum Chowpatty",
+      "category": "street_food",
+      "summary": "The city beach at the end of Marine Drive, where evening stalls serve bhel puri, pav bhaji and kulfi.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Girgaum Chowpatty, Mumbai",
+      "lat": 18.955,
+      "lon": 72.815
+    },
+    {
+      "id": "pick-bom-banganga-tank",
+      "title": "Banganga Tank",
+      "category": "historic_site",
+      "summary": "An ancient stone-stepped water tank surrounded by temples on Malabar Hill, a calm pocket away from the traffic.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Banganga Tank, Mumbai",
+      "lat": 18.946,
+      "lon": 72.794
+    },
+    {
+      "id": "pick-bom-haji-ali-dargah",
+      "title": "Haji Ali Dargah",
+      "category": "place_of_worship",
+      "summary": "A white mosque and Sufi tomb on an islet reached by a causeway that floods at high tide; time a visit for low water.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Haji Ali Dargah, Mumbai",
+      "lat": 18.983,
+      "lon": 72.809
+    },
+    {
+      "id": "pick-bom-dhobi-ghat",
+      "title": "Mahalaxmi Dhobi Ghat",
+      "category": "landmark",
+      "summary": "Rows of open-air concrete wash pens where hundreds of laundry workers scrub the city's clothes; the best view is from the bridge.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mahalaxmi Dhobi Ghat, Mumbai",
+      "lat": 18.983,
+      "lon": 72.825
+    },
+    {
+      "id": "pick-bom-crawford-market",
+      "title": "Crawford Market",
+      "category": "market",
+      "summary": "A Victorian market hall with friezes by Lockwood Kipling, selling fruit, spices and dry goods; also called Mahatma Jyotiba Phule Mandai.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Crawford Market, Mumbai",
+      "lat": 18.947,
+      "lon": 72.834
+    },
+    {
+      "id": "pick-bom-mohammed-ali-road",
+      "title": "Mohammed Ali Road",
+      "category": "street_food",
+      "summary": "The street around Minara Masjid lined with kebab grills and sweet shops, busiest at night during Ramadan.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mohammed Ali Road, Mumbai",
+      "lat": 18.956,
+      "lon": 72.834
+    },
+    {
+      "id": "pick-bom-chor-bazaar",
+      "title": "Chor Bazaar",
+      "category": "shopping",
+      "summary": "A rambling flea market of antiques, vintage posters, brass and old car parts in the lanes of Bhendi Bazaar.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chor Bazaar, Mumbai",
+      "lat": 18.96,
+      "lon": 72.828
+    },
+    {
+      "id": "pick-bom-britannia",
+      "title": "Britannia & Co.",
+      "category": "restaurant",
+      "summary": "A Parsi café in Ballard Estate since 1923, known for berry pulao and salli boti; it opens for lunch only.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Britannia & Co., Mumbai",
+      "lat": 18.934,
+      "lon": 72.84
+    },
+    {
+      "id": "pick-bom-kyani",
+      "title": "Kyani & Co.",
+      "category": "cafe",
+      "summary": "An Irani café from 1904 serving bun maska, chai and mawa cakes at marble-topped tables near Metro Cinema.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kyani & Co., Mumbai",
+      "lat": 18.944,
+      "lon": 72.829
+    },
+    {
+      "id": "pick-bom-leopold-cafe",
+      "title": "Leopold Cafe",
+      "category": "bar",
+      "summary": "A Colaba café-bar open since 1871, with beer towers, ceiling fans and a crowd of travellers and locals.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Leopold Cafe, Mumbai",
+      "lat": 18.923,
+      "lon": 72.832
+    },
+    {
+      "id": "pick-bom-colaba-causeway",
+      "title": "Colaba Causeway",
+      "category": "shopping",
+      "summary": "A covered street market of clothes, jewellery and trinkets running through Colaba, good for bargaining.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Colaba Causeway, Mumbai",
+      "lat": 18.918,
+      "lon": 72.832
+    },
+    {
+      "id": "pick-bom-siddhivinayak",
+      "title": "Shree Siddhivinayak Temple",
+      "category": "temple_shrine",
+      "summary": "Mumbai's most visited Ganesh temple in Prabhadevi, with a gold-plated inner shrine; Tuesdays bring long queues.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Shree Siddhivinayak Temple, Mumbai",
+      "lat": 19.017,
+      "lon": 72.83
+    },
+    {
+      "id": "pick-bom-mount-mary",
+      "title": "Mount Mary Basilica",
+      "category": "place_of_worship",
+      "summary": "A hilltop Catholic church in Bandra overlooking the sea, the centre of a week-long fair each September.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Mary Basilica, Mumbai",
+      "lat": 19.047,
+      "lon": 72.822
+    },
+    {
+      "id": "pick-bom-bandstand",
+      "title": "Bandstand Promenade",
+      "category": "viewpoint",
+      "summary": "A seafront walk in Bandra with the ruins of Bandra Fort at one end and views of the Sea Link at sunset.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bandstand Promenade, Mumbai",
+      "lat": 19.046,
+      "lon": 72.82
+    },
+    {
+      "id": "pick-bom-juhu-beach",
+      "title": "Juhu Beach",
+      "category": "beach",
+      "summary": "A long sandy city beach where families come at sunset for pav bhaji, pani puri and gola stalls; not for swimming.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Juhu Beach, Mumbai",
+      "lat": 19.099,
+      "lon": 72.827
+    },
+    {
+      "id": "pick-bom-wankhede-stadium",
+      "title": "Wankhede Stadium",
+      "category": "sports_venue",
+      "summary": "The 33,000-seat cricket ground near Marine Drive where India won the 2011 World Cup; catch an IPL match in spring.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Wankhede Stadium, Mumbai",
+      "lat": 18.939,
+      "lon": 72.826
+    },
+    {
+      "id": "pick-bom-sanjay-gandhi-national-park",
+      "title": "Sanjay Gandhi National Park",
+      "category": "park_garden",
+      "summary": "A large forest inside the city limits with leopards, a lion safari and the 2,000-year-old Kanheri Buddhist caves.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sanjay Gandhi National Park, Mumbai",
+      "lat": 19.229,
+      "lon": 72.868
+    },
+    {
+      "id": "pick-bom-global-vipassana-pagoda",
+      "title": "Global Vipassana Pagoda",
+      "category": "temple_shrine",
+      "summary": "A huge golden meditation dome at Gorai modelled on Yangon's Shwedagon, with a hall that seats 8,000 meditators.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Global Vipassana Pagoda, Mumbai",
+      "lat": 19.228,
+      "lon": 72.806
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bom-colaba",
+      "name": "Colaba",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": 18.915,
+      "lon": 72.827
+    },
+    {
+      "id": "area-bom-fort",
+      "name": "Fort and Churchgate",
+      "vibes": [
+        "culture",
+        "transit",
+        "central"
+      ],
+      "lat": 18.933,
+      "lon": 72.832
+    },
+    {
+      "id": "area-bom-bandra-west",
+      "name": "Bandra West",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": 19.06,
+      "lon": 72.83
+    },
+    {
+      "id": "area-bom-juhu",
+      "name": "Juhu",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 19.105,
+      "lon": 72.827
+    }
+  ]
+}

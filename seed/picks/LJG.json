@@ -18,8 +18,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Lijiang Old Town, Lijiang",
-      "lat": 26.873,
-      "lon": 100.237
+      "lat": 26.86666,
+      "lon": 100.23333,
+      "verified": {
+        "source": "overture",
+        "id": "9f01c2e9-7ba8-482b-ba5f-9f662b30abf8",
+        "name": "Old Town of Lijiang",
+        "distanceM": 793,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.873,
+        "authorLon": 100.237
+      }
     },
     {
       "id": "pick-ljg-sifang-street",
@@ -37,7 +47,8 @@
       "costCad": 0,
       "mapsQuery": "Sifang Square, Lijiang",
       "lat": 26.871,
-      "lon": 100.235
+      "lon": 100.235,
+      "verified": null
     },
     {
       "id": "pick-ljg-lion-hill-wangu-tower",
@@ -55,7 +66,8 @@
       "costCad": 8,
       "mapsQuery": "Lion Hill and Wangu Tower, Lijiang",
       "lat": 26.87,
-      "lon": 100.232
+      "lon": 100.232,
+      "verified": null
     },
     {
       "id": "pick-ljg-mu-mansion",
@@ -72,8 +84,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Mu Family Mansion, Lijiang",
-      "lat": 26.869,
-      "lon": 100.234
+      "lat": 26.87291,
+      "lon": 100.2323,
+      "verified": {
+        "source": "overture",
+        "id": "7ee1d363-98db-40f6-a7a3-48f1fcbd30dc",
+        "name": "木府",
+        "distanceM": 466,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.869,
+        "authorLon": 100.234
+      }
     },
     {
       "id": "pick-ljg-black-dragon-pool",
@@ -90,8 +112,18 @@
         "families"
       ],
       "mapsQuery": "Black Dragon Pool, Lijiang",
-      "lat": 26.884,
-      "lon": 100.235
+      "lat": 26.88489,
+      "lon": 100.23337,
+      "verified": {
+        "source": "overture",
+        "id": "74f3d60a-4de9-470f-a692-a0a500b3792f",
+        "name": "Black Dragon Pool 黑龙潭公园",
+        "distanceM": 190,
+        "score": 0.833,
+        "release": "2026-12-16.0",
+        "authorLat": 26.884,
+        "authorLon": 100.235
+      }
     },
     {
       "id": "pick-ljg-dongba-museum",
@@ -109,7 +141,8 @@
       "costCad": 0,
       "mapsQuery": "Lijiang Museum, Lijiang",
       "lat": 26.888,
-      "lon": 100.234
+      "lon": 100.234,
+      "verified": null
     },
     {
       "id": "pick-ljg-water-wheels",
@@ -127,7 +160,8 @@
       "costCad": 0,
       "mapsQuery": "Old Town Water Wheels, Lijiang",
       "lat": 26.877,
-      "lon": 100.236
+      "lon": 100.236,
+      "verified": null
     },
     {
       "id": "pick-ljg-zhongyi-market",
@@ -142,7 +176,8 @@
       "goodFor": [],
       "mapsQuery": "Zhongyi Market, Lijiang",
       "lat": 26.865,
-      "lon": 100.233
+      "lon": 100.233,
+      "verified": null
     },
     {
       "id": "pick-ljg-bar-street",
@@ -159,7 +194,8 @@
       ],
       "mapsQuery": "Xinhua Street bar street, Lijiang",
       "lat": 26.874,
-      "lon": 100.236
+      "lon": 100.236,
+      "verified": null
     },
     {
       "id": "pick-ljg-shuhe",
@@ -176,8 +212,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Shuhe Old Town, Lijiang",
-      "lat": 26.922,
-      "lon": 100.209
+      "lat": 26.92617,
+      "lon": 100.2041,
+      "verified": {
+        "source": "overture",
+        "id": "3904ed60-c9b5-472c-8710-b8dd078ca533",
+        "name": "Shuhe Old Town",
+        "distanceM": 671,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.922,
+        "authorLon": 100.209
+      }
     },
     {
       "id": "pick-ljg-baisha",
@@ -192,7 +238,8 @@
       "goodFor": [],
       "mapsQuery": "Baisha Village, Lijiang",
       "lat": 26.951,
-      "lon": 100.214
+      "lon": 100.214,
+      "verified": null
     },
     {
       "id": "pick-ljg-jade-water-village",
@@ -209,7 +256,8 @@
       "mapsQuery": "Jade Water Village, Lijiang",
       "dayTrip": true,
       "lat": 26.969,
-      "lon": 100.209
+      "lon": 100.209,
+      "verified": null
     },
     {
       "id": "pick-ljg-jade-dragon-snow-mountain",
@@ -226,8 +274,18 @@
       ],
       "mapsQuery": "Jade Dragon Snow Mountain, Lijiang",
       "dayTrip": true,
-      "lat": 27.1,
-      "lon": 100.2
+      "lat": 27.09833,
+      "lon": 100.17499,
+      "verified": {
+        "source": "overture",
+        "id": "eb979731-4634-4037-b4db-a1f600854cd1",
+        "name": "玉龙雪山",
+        "distanceM": 2483,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.1,
+        "authorLon": 100.2
+      }
     },
     {
       "id": "pick-ljg-blue-moon-valley",
@@ -246,7 +304,8 @@
       "mapsQuery": "Blue Moon Valley, Lijiang",
       "dayTrip": true,
       "lat": 27.075,
-      "lon": 100.235
+      "lon": 100.235,
+      "verified": null
     },
     {
       "id": "pick-ljg-lashi-lake",
@@ -264,8 +323,18 @@
       ],
       "mapsQuery": "Lashi Lake, Lijiang",
       "dayTrip": true,
-      "lat": 26.865,
-      "lon": 100.135
+      "lat": 26.87916,
+      "lon": 100.13333,
+      "verified": {
+        "source": "overture",
+        "id": "85401ab4-7de1-49b5-bfcb-d265c5b2aa02",
+        "name": "拉市海",
+        "distanceM": 1584,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 26.865,
+        "authorLon": 100.135
+      }
     },
     {
       "id": "pick-ljg-tiger-leaping-gorge",
@@ -283,8 +352,18 @@
       "costCad": 10,
       "mapsQuery": "Tiger Leaping Gorge, Lijiang",
       "dayTrip": true,
-      "lat": 27.19,
-      "lon": 100.08
+      "lat": 27.17599,
+      "lon": 100.06924,
+      "verified": {
+        "source": "overture",
+        "id": "82c4487e-cec8-4f6e-ab41-ee6856c40126",
+        "name": "虎跳峡",
+        "distanceM": 1887,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 27.19,
+        "authorLon": 100.08
+      }
     }
   ],
   "areas": [

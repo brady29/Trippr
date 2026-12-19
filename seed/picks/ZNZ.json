@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Stone Town, Zanzibar",
-      "lat": -6.162,
-      "lon": 39.19
+      "lat": -6.16327,
+      "lon": 39.18782,
+      "verified": {
+        "source": "overture",
+        "id": "c760be96-ec89-4bba-b03a-d9604e9bbe32",
+        "name": "Stone Town Cafe",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.162,
+        "authorLon": 39.19
+      }
     },
     {
       "id": "pick-znz-old-fort",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Old Fort, Stone Town",
-      "lat": -6.162,
-      "lon": 39.188
+      "lat": -6.1613,
+      "lon": 39.18904,
+      "verified": {
+        "source": "overture",
+        "id": "8f78f0fd-9eeb-4b97-a14a-9d43cb1232ad",
+        "name": "Old Fort",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.162,
+        "authorLon": 39.188
+      }
     },
     {
       "id": "pick-znz-forodhani-gardens",
@@ -49,7 +69,8 @@
       ],
       "mapsQuery": "Forodhani Gardens, Stone Town",
       "lat": -6.159,
-      "lon": 39.188
+      "lon": 39.188,
+      "verified": null
     },
     {
       "id": "pick-znz-darajani-market",
@@ -62,8 +83,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Darajani Market, Stone Town",
-      "lat": -6.162,
-      "lon": 39.196
+      "lat": -6.16243,
+      "lon": 39.19386,
+      "verified": {
+        "source": "overture",
+        "id": "332b4418-d141-4df8-bc41-e9da70f3c40d",
+        "name": "Darajani Market",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.162,
+        "authorLon": 39.196
+      }
     },
     {
       "id": "pick-znz-anglican-cathedral",
@@ -80,7 +111,8 @@
       "costCad": 14,
       "mapsQuery": "Anglican Cathedral, Stone Town",
       "lat": -6.165,
-      "lon": 39.193
+      "lon": 39.193,
+      "verified": null
     },
     {
       "id": "pick-znz-palace-museum",
@@ -95,8 +127,18 @@
         "rain"
       ],
       "mapsQuery": "Palace Museum, Stone Town",
-      "lat": -6.158,
-      "lon": 39.189
+      "lat": -6.16046,
+      "lon": 39.18957,
+      "verified": {
+        "source": "overture",
+        "id": "90b75d57-5372-47b7-bc06-ea5794a5015c",
+        "name": "Palace Museum",
+        "distanceM": 281,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.158,
+        "authorLon": 39.189
+      }
     },
     {
       "id": "pick-znz-hamamni-persian-baths",
@@ -112,7 +154,8 @@
       ],
       "mapsQuery": "Hamamni Persian Baths, Stone Town",
       "lat": -6.164,
-      "lon": 39.192
+      "lon": 39.192,
+      "verified": null
     },
     {
       "id": "pick-znz-old-dispensary",
@@ -126,8 +169,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Old Dispensary, Stone Town",
-      "lat": -6.157,
-      "lon": 39.191
+      "lat": -6.15824,
+      "lon": 39.19253,
+      "verified": {
+        "source": "overture",
+        "id": "1ae3d10c-78b3-44ed-93e9-a4b57a1e3696",
+        "name": "Old Dispensary",
+        "distanceM": 218,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.157,
+        "authorLon": 39.191
+      }
     },
     {
       "id": "pick-znz-freddie-mercury-museum",
@@ -142,8 +195,18 @@
         "rain"
       ],
       "mapsQuery": "Freddie Mercury Museum, Stone Town",
-      "lat": -6.161,
-      "lon": 39.188
+      "lat": -6.15838,
+      "lon": 39.19193,
+      "verified": {
+        "source": "overture",
+        "id": "06d1f20c-9013-4517-b5d5-c08109399bac",
+        "name": "Freddie Mercury Bar&Re",
+        "distanceM": 523,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -6.161,
+        "authorLon": 39.188
+      }
     },
     {
       "id": "pick-znz-lukmaan",
@@ -157,7 +220,8 @@
       "goodFor": [],
       "mapsQuery": "Lukmaan Restaurant, Stone Town",
       "lat": -6.163,
-      "lon": 39.191
+      "lon": 39.191,
+      "verified": null
     },
     {
       "id": "pick-znz-africa-house",
@@ -173,8 +237,18 @@
         "nightlife"
       ],
       "mapsQuery": "Africa House Hotel, Stone Town",
-      "lat": -6.16,
-      "lon": 39.186
+      "lat": -6.1643,
+      "lon": 39.18755,
+      "verified": {
+        "source": "overture",
+        "id": "c9b838d4-f5d2-420d-b5f9-0337f73ccbd8",
+        "name": "Africa Hotel",
+        "distanceM": 507,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.16,
+        "authorLon": 39.186
+      }
     },
     {
       "id": "pick-znz-prison-island",
@@ -190,7 +264,8 @@
       ],
       "mapsQuery": "Changuu Island, Zanzibar",
       "lat": -6.113,
-      "lon": 39.174
+      "lon": 39.174,
+      "verified": null
     },
     {
       "id": "pick-znz-maruhubi-palace",
@@ -204,7 +279,8 @@
       "goodFor": [],
       "mapsQuery": "Maruhubi Palace Ruins, Zanzibar",
       "lat": -6.135,
-      "lon": 39.21
+      "lon": 39.21,
+      "verified": null
     },
     {
       "id": "pick-znz-mangapwani-slave-chamber",
@@ -217,8 +293,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mangapwani Slave Chamber, Zanzibar",
-      "lat": -5.997,
-      "lon": 39.189
+      "lat": -5.99264,
+      "lon": 39.1861,
+      "verified": {
+        "source": "overture",
+        "id": "60d6f00e-8757-4f4c-bb28-092a1f8413d9",
+        "name": "Mangapwani Slave Chambers",
+        "distanceM": 581,
+        "score": 0.973,
+        "release": "2026-12-16.0",
+        "authorLat": -5.997,
+        "authorLon": 39.189
+      }
     },
     {
       "id": "pick-znz-jozani-forest",
@@ -234,9 +320,19 @@
       ],
       "costCad": 14,
       "mapsQuery": "Jozani Chwaka Bay National Park, Zanzibar",
-      "lat": -6.258,
-      "lon": 39.414,
-      "dayTrip": true
+      "lat": -6.233,
+      "lon": 39.404,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "890199b3-7e0b-43fb-831f-334218782ca4",
+        "name": "Jozani Chwaka Bay National Park",
+        "distanceM": 2992,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -6.258,
+        "authorLon": 39.414
+      }
     },
     {
       "id": "pick-znz-nungwi-beach",
@@ -252,9 +348,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Nungwi Beach, Zanzibar",
-      "lat": -5.727,
-      "lon": 39.296,
-      "dayTrip": true
+      "lat": -5.73121,
+      "lon": 39.29112,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "90312b45-a464-40dc-ad6d-79a134fb8ca6",
+        "name": "Nungwi Beach",
+        "distanceM": 715,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -5.727,
+        "authorLon": 39.296
+      }
     },
     {
       "id": "pick-znz-paje-beach",
@@ -269,7 +375,8 @@
       "mapsQuery": "Paje Beach, Zanzibar",
       "lat": -6.266,
       "lon": 39.536,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-znz-the-rock",
@@ -286,7 +393,8 @@
       "mapsQuery": "The Rock Restaurant, Michamvi Pingwe, Zanzibar",
       "lat": -6.272,
       "lon": 39.54,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Castillo San Felipe del Morro, San Juan",
-      "lat": 18.471,
-      "lon": -66.124
+      "lat": 18.47063,
+      "lon": -66.12393,
+      "verified": {
+        "source": "overture",
+        "id": "6cfeab09-a46b-4066-9bef-e1b835404acc",
+        "name": "Castillo San Felipe del Morro",
+        "distanceM": 42,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.471,
+        "authorLon": -66.124
+      }
     },
     {
       "id": "pick-sju-san-cristobal",
@@ -34,8 +44,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Castillo San Cristóbal, San Juan",
-      "lat": 18.467,
-      "lon": -66.111
+      "lat": 18.4674,
+      "lon": -66.11103,
+      "verified": {
+        "source": "overture",
+        "id": "02868fe9-b93b-4231-9a3a-b08c015c9895",
+        "name": "Castillo San Cristóbal",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.467,
+        "authorLon": -66.111
+      }
     },
     {
       "id": "pick-sju-paseo-princesa",
@@ -51,8 +71,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Paseo de la Princesa, San Juan",
-      "lat": 18.463,
-      "lon": -66.117
+      "lat": 18.46353,
+      "lon": -66.11737,
+      "verified": {
+        "source": "overture",
+        "id": "b23a9b89-22e1-4a3a-9e58-b00f5531913e",
+        "name": "Paseo La Princesa",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.463,
+        "authorLon": -66.117
+      }
     },
     {
       "id": "pick-sju-san-juan-gate",
@@ -69,8 +99,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Puerta de San Juan, San Juan",
-      "lat": 18.464,
-      "lon": -66.121
+      "lat": 18.46512,
+      "lon": -66.11955,
+      "verified": {
+        "source": "overture",
+        "id": "36bc419b-c4f2-42fb-8dd7-1f54cc4c5fcd",
+        "name": "Puerta de San Juan",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.464,
+        "authorLon": -66.121
+      }
     },
     {
       "id": "pick-sju-cathedral",
@@ -87,8 +127,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Catedral Metropolitana Basílica de San Juan Bautista, San Juan",
-      "lat": 18.466,
-      "lon": -66.118
+      "lat": 18.46584,
+      "lon": -66.11816,
+      "verified": {
+        "source": "overture",
+        "id": "b323f09a-f066-41c4-b647-e8ec7c7d01f2",
+        "name": "San Juan Catheral",
+        "distanceM": 25,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 18.466,
+        "authorLon": -66.118
+      }
     },
     {
       "id": "pick-sju-cementerio",
@@ -105,8 +155,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cementerio Santa María Magdalena de Pazzis, San Juan",
-      "lat": 18.469,
-      "lon": -66.121
+      "lat": 18.4696,
+      "lon": -66.11975,
+      "verified": {
+        "source": "overture",
+        "id": "cd06c609-7184-419e-80d1-f74608684bd7",
+        "name": "Cementerio Santa Maria Magdalena de Pazzis",
+        "distanceM": 148,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.469,
+        "authorLon": -66.121
+      }
     },
     {
       "id": "pick-sju-map",
@@ -122,8 +182,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Museo de Arte de Puerto Rico, San Juan",
-      "lat": 18.448,
-      "lon": -66.068
+      "lat": 18.44839,
+      "lon": -66.06646,
+      "verified": {
+        "source": "overture",
+        "id": "75911300-2b3c-4c67-96e9-a3ebb47a7d12",
+        "name": "Museo de Arte de Puerto Rico",
+        "distanceM": 168,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.448,
+        "authorLon": -66.068
+      }
     },
     {
       "id": "pick-sju-museo-americas",
@@ -140,8 +210,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Museo de las Américas, San Juan",
-      "lat": 18.468,
-      "lon": -66.12
+      "lat": 18.46766,
+      "lon": -66.12025,
+      "verified": {
+        "source": "overture",
+        "id": "4ca439b0-52fa-4ede-9e08-c15d99590eb6",
+        "name": "Museo de las Americas",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.468,
+        "authorLon": -66.12
+      }
     },
     {
       "id": "pick-sju-calle-cerra",
@@ -156,7 +236,8 @@
       "costCad": 0,
       "mapsQuery": "Calle Cerra, Santurce, San Juan",
       "lat": 18.451,
-      "lon": -66.071
+      "lon": -66.071,
+      "verified": null
     },
     {
       "id": "pick-sju-casa-bacardi",
@@ -173,7 +254,8 @@
       "costCad": 70,
       "mapsQuery": "Casa Bacardí, Cataño",
       "lat": 18.459,
-      "lon": -66.14
+      "lon": -66.14,
+      "verified": null
     },
     {
       "id": "pick-sju-escambron",
@@ -189,8 +271,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Balneario El Escambrón, San Juan",
-      "lat": 18.466,
-      "lon": -66.087
+      "lat": 18.46691,
+      "lon": -66.09019,
+      "verified": {
+        "source": "overture",
+        "id": "a09d10a2-0775-47b9-bf29-818b58d895c0",
+        "name": "Balneario Del Escambrón",
+        "distanceM": 352,
+        "score": 0.971,
+        "release": "2026-12-16.0",
+        "authorLat": 18.466,
+        "authorLon": -66.087
+      }
     },
     {
       "id": "pick-sju-condado-beach",
@@ -207,8 +299,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa del Condado, San Juan",
-      "lat": 18.459,
-      "lon": -66.075
+      "lat": 18.45994,
+      "lon": -66.07795,
+      "verified": {
+        "source": "overture",
+        "id": "8fff8266-2733-4e41-b8f1-0b61f9dfa21f",
+        "name": "Condado Beach",
+        "distanceM": 328,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.459,
+        "authorLon": -66.075
+      }
     },
     {
       "id": "pick-sju-isla-verde",
@@ -225,8 +327,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa de Isla Verde, San Juan",
-      "lat": 18.443,
-      "lon": -66.02
+      "lat": 18.44404,
+      "lon": -66.02048,
+      "verified": {
+        "source": "overture",
+        "id": "d2ddd7f2-b415-402c-8db5-dd49c94d51bf",
+        "name": "Isla Verde Beach",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.443,
+        "authorLon": -66.02
+      }
     },
     {
       "id": "pick-sju-jardin-botanico",
@@ -242,8 +354,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jardín Botánico UPR, San Juan",
-      "lat": 18.393,
-      "lon": -66.05
+      "lat": 18.38958,
+      "lon": -66.05611,
+      "verified": {
+        "source": "overture",
+        "id": "29caf67a-0622-45b5-9cd9-96142d979934",
+        "name": "Jardín Botánico de la UPR",
+        "distanceM": 749,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.393,
+        "authorLon": -66.05
+      }
     },
     {
       "id": "pick-sju-el-yunque",
@@ -261,8 +383,18 @@
       "costCad": 3,
       "mapsQuery": "El Yunque National Forest, Puerto Rico",
       "dayTrip": true,
-      "lat": 18.3,
-      "lon": -65.784
+      "lat": 18.31666,
+      "lon": -65.78334,
+      "verified": {
+        "source": "overture",
+        "id": "d023f1f1-de00-4a33-afb3-6415440e9f21",
+        "name": "El Yunque National Forest",
+        "distanceM": 1854,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.3,
+        "authorLon": -65.784
+      }
     },
     {
       "id": "pick-sju-bio-bay-fajardo",
@@ -280,7 +412,8 @@
       "mapsQuery": "Laguna Grande, Fajardo",
       "dayTrip": true,
       "lat": 18.381,
-      "lon": -65.63
+      "lon": -65.63,
+      "verified": null
     },
     {
       "id": "pick-sju-la-placita",
@@ -296,8 +429,18 @@
         "nightlife"
       ],
       "mapsQuery": "Plaza del Mercado de Santurce, San Juan",
-      "lat": 18.448,
-      "lon": -66.062
+      "lat": 18.45049,
+      "lon": -66.0705,
+      "verified": {
+        "source": "overture",
+        "id": "2a40a0da-8efa-4411-a78c-62d9838df66d",
+        "name": "Placita de Santurce",
+        "distanceM": 938,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.448,
+        "authorLon": -66.062
+      }
     },
     {
       "id": "pick-sju-calle-loiza",
@@ -312,8 +455,18 @@
         "nightlife"
       ],
       "mapsQuery": "Calle Loíza, San Juan",
-      "lat": 18.452,
-      "lon": -66.057
+      "lat": 18.44958,
+      "lon": -66.04436,
+      "verified": {
+        "source": "overture",
+        "id": "d407f0e2-9f4a-4c75-a454-729ae910cc14",
+        "name": "Calle Loíza",
+        "distanceM": 1360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.452,
+        "authorLon": -66.057
+      }
     },
     {
       "id": "pick-sju-lote-23",
@@ -328,8 +481,18 @@
         "families"
       ],
       "mapsQuery": "Lote 23, San Juan",
-      "lat": 18.449,
-      "lon": -66.066
+      "lat": 18.44503,
+      "lon": -66.06719,
+      "verified": {
+        "source": "overture",
+        "id": "4a2d7e91-8e2d-43df-bcb7-58bbdc995865",
+        "name": "Lote 23",
+        "distanceM": 459,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.449,
+        "authorLon": -66.066
+      }
     },
     {
       "id": "pick-sju-pinones",
@@ -345,7 +508,8 @@
       ],
       "mapsQuery": "Piñones, Loíza",
       "lat": 18.447,
-      "lon": -65.935
+      "lon": -65.935,
+      "verified": null
     },
     {
       "id": "pick-sju-barrachina",
@@ -358,8 +522,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Barrachina, San Juan",
-      "lat": 18.465,
-      "lon": -66.117
+      "lat": 18.46453,
+      "lon": -66.11739,
+      "verified": {
+        "source": "overture",
+        "id": "b872105b-ffbe-4d6f-a0ef-e61e093b33a0",
+        "name": "Barrachina",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.465,
+        "authorLon": -66.117
+      }
     },
     {
       "id": "pick-sju-la-factoria",
@@ -374,8 +548,18 @@
         "nightlife"
       ],
       "mapsQuery": "La Factoría, San Juan",
-      "lat": 18.466,
-      "lon": -66.117
+      "lat": 18.46725,
+      "lon": -66.11754,
+      "verified": {
+        "source": "overture",
+        "id": "5a9b722a-b693-4474-8275-f0e8aa12a236",
+        "name": "La Factoría",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.466,
+        "authorLon": -66.117
+      }
     },
     {
       "id": "pick-sju-calle-san-sebastian",
@@ -391,7 +575,8 @@
       ],
       "mapsQuery": "Calle San Sebastián, Viejo San Juan",
       "lat": 18.467,
-      "lon": -66.118
+      "lon": -66.118,
+      "verified": null
     },
     {
       "id": "pick-sju-plaza-las-americas",
@@ -407,8 +592,18 @@
         "families"
       ],
       "mapsQuery": "Plaza Las Américas, San Juan",
-      "lat": 18.422,
-      "lon": -66.075
+      "lat": 18.41805,
+      "lon": -66.07533,
+      "verified": {
+        "source": "overture",
+        "id": "6fa531dc-081d-4697-8164-c13a99b70521",
+        "name": "Plaza Las Américas",
+        "distanceM": 441,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.422,
+        "authorLon": -66.075
+      }
     }
   ],
   "areas": [

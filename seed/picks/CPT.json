@@ -18,7 +18,8 @@
       "costCad": 35,
       "mapsQuery": "Table Mountain Aerial Cableway, Cape Town",
       "lat": -33.948,
-      "lon": 18.403
+      "lon": 18.403,
+      "verified": null
     },
     {
       "id": "pick-cpt-platteklip-gorge",
@@ -34,8 +35,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Platteklip Gorge, Cape Town",
-      "lat": -33.956,
-      "lon": 18.405
+      "lat": -33.94064,
+      "lon": 18.39635,
+      "verified": {
+        "source": "overture",
+        "id": "2c352dc2-c886-4cd9-b7f4-da143e36be41",
+        "name": "Platteklip Gorge",
+        "distanceM": 1886,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.956,
+        "authorLon": 18.405
+      }
     },
     {
       "id": "pick-cpt-lions-head",
@@ -51,8 +62,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lion's Head, Cape Town",
-      "lat": -33.936,
-      "lon": 18.394
+      "lat": -33.93507,
+      "lon": 18.38899,
+      "verified": {
+        "source": "overture",
+        "id": "60636fce-5879-4084-8196-1c837c2ad995",
+        "name": "Lion's Head",
+        "distanceM": 473,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.936,
+        "authorLon": 18.394
+      }
     },
     {
       "id": "pick-cpt-kirstenbosch",
@@ -69,8 +90,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Kirstenbosch National Botanical Garden, Cape Town",
-      "lat": -33.988,
-      "lon": 18.432
+      "lat": -33.9875,
+      "lon": 18.4327,
+      "verified": {
+        "source": "overture",
+        "id": "d4675092-00f6-481a-8bfa-1a9143990d98",
+        "name": "Kirstenbosch National Botanical Garden",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.988,
+        "authorLon": 18.432
+      }
     },
     {
       "id": "pick-cpt-robben-island",
@@ -86,8 +117,18 @@
       ],
       "costCad": 46,
       "mapsQuery": "Nelson Mandela Gateway, V&A Waterfront, Cape Town",
-      "lat": -33.907,
-      "lon": 18.419
+      "lat": -33.90671,
+      "lon": 18.42258,
+      "verified": {
+        "source": "overture",
+        "id": "f056dcaf-24b5-49bd-8420-d97126038e36",
+        "name": "Robben Island",
+        "distanceM": 332,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.907,
+        "authorLon": 18.419
+      }
     },
     {
       "id": "pick-cpt-zeitz-mocaa",
@@ -103,8 +144,18 @@
       ],
       "costCad": 23,
       "mapsQuery": "Zeitz MOCAA, Cape Town",
-      "lat": -33.908,
-      "lon": 18.423
+      "lat": -33.90842,
+      "lon": 18.423,
+      "verified": {
+        "source": "overture",
+        "id": "ec69689f-973d-4043-a496-42446a272aa1",
+        "name": "Zeitz Mocaa Food",
+        "distanceM": 47,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.908,
+        "authorLon": 18.423
+      }
     },
     {
       "id": "pick-cpt-bo-kaap",
@@ -121,7 +172,8 @@
       "costCad": 0,
       "mapsQuery": "Bo-Kaap, Cape Town",
       "lat": -33.921,
-      "lon": 18.415
+      "lon": 18.415,
+      "verified": null
     },
     {
       "id": "pick-cpt-district-six-museum",
@@ -137,8 +189,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "District Six Museum, Cape Town",
-      "lat": -33.928,
-      "lon": 18.424
+      "lat": -33.92771,
+      "lon": 18.42366,
+      "verified": {
+        "source": "overture",
+        "id": "57d5858c-f2a2-4541-8f68-a84ac0f7d1f0",
+        "name": "District Six Museum",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.928,
+        "authorLon": 18.424
+      }
     },
     {
       "id": "pick-cpt-castle-of-good-hope",
@@ -154,8 +216,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Castle of Good Hope, Cape Town",
-      "lat": -33.926,
-      "lon": 18.428
+      "lat": -33.92605,
+      "lon": 18.42798,
+      "verified": {
+        "source": "overture",
+        "id": "5ae5c1d1-09e3-4cf0-9788-c2a6683db59a",
+        "name": "Castle of Good Hope",
+        "distanceM": 6,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.926,
+        "authorLon": 18.428
+      }
     },
     {
       "id": "pick-cpt-companys-garden",
@@ -171,8 +243,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Company's Garden, Cape Town",
-      "lat": -33.927,
-      "lon": 18.417
+      "lat": -33.92782,
+      "lon": 18.41656,
+      "verified": {
+        "source": "overture",
+        "id": "a29c4ada-2b04-481c-a658-cf1252e38688",
+        "name": "The Company's Garden",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.927,
+        "authorLon": 18.417
+      }
     },
     {
       "id": "pick-cpt-ozcf-market",
@@ -188,7 +270,8 @@
       ],
       "mapsQuery": "Oranjezicht City Farm Market, Cape Town",
       "lat": -33.902,
-      "lon": 18.411
+      "lon": 18.411,
+      "verified": null
     },
     {
       "id": "pick-cpt-neighbourgoods-market",
@@ -203,8 +286,18 @@
         "rain"
       ],
       "mapsQuery": "Old Biscuit Mill, Woodstock, Cape Town",
-      "lat": -33.927,
-      "lon": 18.457
+      "lat": -33.92744,
+      "lon": 18.45739,
+      "verified": {
+        "source": "overture",
+        "id": "fafe8b56-f0dc-426a-8e74-b4225f7a72d9",
+        "name": "The Old Biscuit Mill",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.927,
+        "authorLon": 18.457
+      }
     },
     {
       "id": "pick-cpt-kalkys",
@@ -219,8 +312,18 @@
         "families"
       ],
       "mapsQuery": "Kalky's, Kalk Bay",
-      "lat": -34.128,
-      "lon": 18.449
+      "lat": -34.12905,
+      "lon": 18.44888,
+      "verified": {
+        "source": "overture",
+        "id": "9f3c306a-8a5a-461b-b2cb-d313746be1e1",
+        "name": "Kalky's",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.128,
+        "authorLon": 18.449
+      }
     },
     {
       "id": "pick-cpt-groot-constantia",
@@ -235,8 +338,18 @@
         "views"
       ],
       "mapsQuery": "Groot Constantia, Cape Town",
-      "lat": -34.027,
-      "lon": 18.424
+      "lat": -34.02743,
+      "lon": 18.42392,
+      "verified": {
+        "source": "overture",
+        "id": "c724db56-155e-4233-ac74-ac600ad95891",
+        "name": "Groot Constantia",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.027,
+        "authorLon": 18.424
+      }
     },
     {
       "id": "pick-cpt-boulders-beach",
@@ -252,9 +365,19 @@
       ],
       "costCad": 17,
       "mapsQuery": "Boulders Beach, Simon's Town",
-      "lat": -34.197,
-      "lon": 18.451,
-      "dayTrip": true
+      "lat": -34.19842,
+      "lon": 18.45304,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f07df99f-d847-47e3-9db1-622cbe162a15",
+        "name": "Boulders Beach Hotel",
+        "distanceM": 245,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.197,
+        "authorLon": 18.451
+      }
     },
     {
       "id": "pick-cpt-cape-point",
@@ -271,9 +394,19 @@
       ],
       "costCad": 35,
       "mapsQuery": "Cape Point, Cape Town",
-      "lat": -34.357,
-      "lon": 18.497,
-      "dayTrip": true
+      "lat": -34.35672,
+      "lon": 18.49681,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2a8be057-7fe4-4b11-a3e1-7312c99a12b2",
+        "name": "Cape Point",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.357,
+        "authorLon": 18.497
+      }
     },
     {
       "id": "pick-cpt-chapmans-peak-drive",
@@ -288,8 +421,18 @@
         "views"
       ],
       "mapsQuery": "Chapman's Peak Drive, Cape Town",
-      "lat": -34.088,
-      "lon": 18.359
+      "lat": -34.08842,
+      "lon": 18.35948,
+      "verified": {
+        "source": "overture",
+        "id": "de14d1e3-c81e-4b72-97a5-377378c9db9c",
+        "name": "Chapman's Peak",
+        "distanceM": 64,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": -34.088,
+        "authorLon": 18.359
+      }
     },
     {
       "id": "pick-cpt-camps-bay-beach",
@@ -307,7 +450,8 @@
       "costCad": 0,
       "mapsQuery": "Camps Bay Beach, Cape Town",
       "lat": -33.951,
-      "lon": 18.377
+      "lon": 18.377,
+      "verified": null
     },
     {
       "id": "pick-cpt-muizenberg-beach",
@@ -323,8 +467,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Muizenberg Beach, Cape Town",
-      "lat": -34.108,
-      "lon": 18.47
+      "lat": -34.10874,
+      "lon": 18.47019,
+      "verified": {
+        "source": "overture",
+        "id": "6d3cba80-715b-4e25-b4bd-578cf1dbf678",
+        "name": "Muizenberg Beach",
+        "distanceM": 84,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -34.108,
+        "authorLon": 18.47
+      }
     },
     {
       "id": "pick-cpt-signal-hill",
@@ -340,8 +494,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Signal Hill, Cape Town",
-      "lat": -33.919,
-      "lon": 18.396
+      "lat": -33.91787,
+      "lon": 18.40251,
+      "verified": {
+        "source": "overture",
+        "id": "b7a22bba-459e-435d-b927-b8d44476a945",
+        "name": "Signal Hill",
+        "distanceM": 613,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.919,
+        "authorLon": 18.396
+      }
     },
     {
       "id": "pick-cpt-two-oceans-aquarium",
@@ -358,8 +522,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Two Oceans Aquarium, Cape Town",
-      "lat": -33.908,
-      "lon": 18.418
+      "lat": -33.90779,
+      "lon": 18.41767,
+      "verified": {
+        "source": "overture",
+        "id": "c53c6bfe-f735-4e54-a169-6393e97bb507",
+        "name": "Two Oceans Aquarium",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.908,
+        "authorLon": 18.418
+      }
     },
     {
       "id": "pick-cpt-long-street",
@@ -374,8 +548,18 @@
         "nightlife"
       ],
       "mapsQuery": "Long Street, Cape Town",
-      "lat": -33.924,
-      "lon": 18.416
+      "lat": -33.92613,
+      "lon": 18.41511,
+      "verified": {
+        "source": "overture",
+        "id": "2cc99f21-617a-40a8-a249-da08cdaf1c4f",
+        "name": "Long Street Café",
+        "distanceM": 251,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.924,
+        "authorLon": 18.416
+      }
     },
     {
       "id": "pick-cpt-mzolis",
@@ -390,8 +574,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mzoli's, Gugulethu, Cape Town",
-      "lat": -33.981,
-      "lon": 18.567
+      "lat": -33.9808,
+      "lon": 18.56852,
+      "verified": {
+        "source": "overture",
+        "id": "56040359-618f-4724-b58d-d9bcc7745e0e",
+        "name": "Mzoli's",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.981,
+        "authorLon": 18.567
+      }
     },
     {
       "id": "pick-cpt-stellenbosch",
@@ -406,9 +600,19 @@
         "views"
       ],
       "mapsQuery": "Stellenbosch, Cape Town",
-      "lat": -33.936,
-      "lon": 18.861,
-      "dayTrip": true
+      "lat": -33.93837,
+      "lon": 18.86137,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "340fc44b-bcc4-466f-8dd0-9adba64cd606",
+        "name": "The Stellenbosch Hotel",
+        "distanceM": 265,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.936,
+        "authorLon": 18.861
+      }
     }
   ],
   "areas": [

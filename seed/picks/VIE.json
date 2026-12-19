@@ -17,8 +17,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Schönbrunn Palace, Vienna",
-      "lat": 48.185,
-      "lon": 16.312
+      "lat": 48.18226,
+      "lon": 16.32443,
+      "verified": {
+        "source": "overture",
+        "id": "1fa8e35c-1fef-4e6b-a784-49eb303248a3",
+        "name": "Schönbrunn Palace",
+        "distanceM": 970,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.185,
+        "authorLon": 16.312
+      }
     },
     {
       "id": "pick-vie-hofburg",
@@ -35,8 +45,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Hofburg and Sisi Museum, Vienna",
-      "lat": 48.207,
-      "lon": 16.366
+      "lat": 48.20778,
+      "lon": 16.36534,
+      "verified": {
+        "source": "overture",
+        "id": "3e3419c6-4976-4c12-ab04-85799e80685b",
+        "name": "Café Hofburg",
+        "distanceM": 99,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.207,
+        "authorLon": 16.366
+      }
     },
     {
       "id": "pick-vie-kunsthistorisches",
@@ -53,8 +73,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Kunsthistorisches Museum, Vienna",
-      "lat": 48.204,
-      "lon": 16.362
+      "lat": 48.2038,
+      "lon": 16.36178,
+      "verified": {
+        "source": "overture",
+        "id": "b2111c70-cf8c-4ca7-8e38-33f8ba91ed7f",
+        "name": "Kunsthistorisches Museum Wien",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.204,
+        "authorLon": 16.362
+      }
     },
     {
       "id": "pick-vie-belvedere",
@@ -71,8 +101,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Upper Belvedere, Vienna",
-      "lat": 48.192,
-      "lon": 16.381
+      "lat": 48.17529,
+      "lon": 16.37861,
+      "verified": {
+        "source": "overture",
+        "id": "89bb0dfe-9cfc-405a-ae85-52653b2dcf88",
+        "name": "Oberes Belvedere",
+        "distanceM": 1867,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.192,
+        "authorLon": 16.381
+      }
     },
     {
       "id": "pick-vie-stephansdom",
@@ -90,8 +130,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "St. Stephen's Cathedral, Vienna",
-      "lat": 48.209,
-      "lon": 16.373
+      "lat": 48.20846,
+      "lon": 16.37314,
+      "verified": {
+        "source": "overture",
+        "id": "1afa87e9-5150-4c44-8d5b-9be682bd420c",
+        "name": "Stephansdom",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.209,
+        "authorLon": 16.373
+      }
     },
     {
       "id": "pick-vie-albertina",
@@ -108,8 +158,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Albertina, Vienna",
-      "lat": 48.205,
-      "lon": 16.368
+      "lat": 48.20465,
+      "lon": 16.36825,
+      "verified": {
+        "source": "overture",
+        "id": "a4eacc02-9ff7-43b7-92bc-7d7493033afc",
+        "name": "Albertina",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.205,
+        "authorLon": 16.368
+      }
     },
     {
       "id": "pick-vie-leopold-museum",
@@ -126,8 +186,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Leopold Museum, Vienna",
-      "lat": 48.203,
-      "lon": 16.359
+      "lat": 48.20272,
+      "lon": 16.3588,
+      "verified": {
+        "source": "overture",
+        "id": "4bc651ad-93dc-4324-8f9c-ee7f659b6cfc",
+        "name": "Café Leopold",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.203,
+        "authorLon": 16.359
+      }
     },
     {
       "id": "pick-vie-staatsoper",
@@ -143,8 +213,18 @@
         "rain"
       ],
       "mapsQuery": "Vienna State Opera, Vienna",
-      "lat": 48.203,
-      "lon": 16.369
+      "lat": 48.20333,
+      "lon": 16.36962,
+      "verified": {
+        "source": "overture",
+        "id": "9de0ff2a-8aed-4144-828a-8e4aa89a9522",
+        "name": "Wiener Staatsoper",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.203,
+        "authorLon": 16.369
+      }
     },
     {
       "id": "pick-vie-spanish-riding-school",
@@ -162,7 +242,8 @@
       ],
       "mapsQuery": "Spanish Riding School, Vienna",
       "lat": 48.208,
-      "lon": 16.367
+      "lon": 16.367,
+      "verified": null
     },
     {
       "id": "pick-vie-karlskirche",
@@ -179,8 +260,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Karlskirche, Vienna",
-      "lat": 48.198,
-      "lon": 16.372
+      "lat": 48.19825,
+      "lon": 16.37142,
+      "verified": {
+        "source": "overture",
+        "id": "70c7336c-5e9c-44b2-bb8f-776cbf646c33",
+        "name": "Karlskirche",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.198,
+        "authorLon": 16.372
+      }
     },
     {
       "id": "pick-vie-hundertwasserhaus",
@@ -197,8 +288,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hundertwasserhaus, Vienna",
-      "lat": 48.207,
-      "lon": 16.394
+      "lat": 48.20776,
+      "lon": 16.39446,
+      "verified": {
+        "source": "overture",
+        "id": "4e01fe5c-c328-4c5c-b4b8-c457a3f0ec72",
+        "name": "PAUL Bakery @Hundertwasserhaus",
+        "distanceM": 91,
+        "score": 0.895,
+        "release": "2026-12-16.0",
+        "authorLat": 48.207,
+        "authorLon": 16.394
+      }
     },
     {
       "id": "pick-vie-riesenrad",
@@ -216,8 +317,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Giant Ferris Wheel at the Prater, Vienna",
-      "lat": 48.217,
-      "lon": 16.396
+      "lat": 48.21692,
+      "lon": 16.39594,
+      "verified": {
+        "source": "overture",
+        "id": "d6c5e45d-00eb-40ff-bce5-34d143973f03",
+        "name": "Wiener Riesenrad",
+        "distanceM": 10,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.217,
+        "authorLon": 16.396
+      }
     },
     {
       "id": "pick-vie-tiergarten-schoenbrunn",
@@ -234,8 +345,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Schönbrunn Zoo, Vienna",
-      "lat": 48.182,
-      "lon": 16.303
+      "lat": 48.18189,
+      "lon": 16.30335,
+      "verified": {
+        "source": "overture",
+        "id": "ce7fcedc-7004-4512-9a69-3acf03d91b96",
+        "name": "Zoo Vienna Schönbrunn",
+        "distanceM": 29,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 48.182,
+        "authorLon": 16.303
+      }
     },
     {
       "id": "pick-vie-kahlenberg",
@@ -252,8 +373,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kahlenberg, Vienna",
-      "lat": 48.277,
-      "lon": 16.333
+      "lat": 48.27439,
+      "lon": 16.33727,
+      "verified": {
+        "source": "overture",
+        "id": "d06ff0a8-11f6-4681-806b-ff520d15a1a3",
+        "name": "Kahlenberg",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.277,
+        "authorLon": 16.333
+      }
     },
     {
       "id": "pick-vie-donauinsel",
@@ -270,8 +401,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Danube Island, Vienna",
-      "lat": 48.228,
-      "lon": 16.412
+      "lat": 48.22906,
+      "lon": 16.41336,
+      "verified": {
+        "source": "overture",
+        "id": "95e2bb1f-85d7-43bb-b6fb-b54b4f211aa4",
+        "name": "Danube Island",
+        "distanceM": 155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.228,
+        "authorLon": 16.412
+      }
     },
     {
       "id": "pick-vie-naschmarkt",
@@ -285,8 +426,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Naschmarkt, Vienna",
-      "lat": 48.199,
-      "lon": 16.363
+      "lat": 48.19895,
+      "lon": 16.36411,
+      "verified": {
+        "source": "overture",
+        "id": "9060cc68-e793-40ce-8179-8f8dac0dc5a3",
+        "name": "Naschmarkt",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.199,
+        "authorLon": 16.363
+      }
     },
     {
       "id": "pick-vie-cafe-central",
@@ -302,8 +453,18 @@
         "rain"
       ],
       "mapsQuery": "Café Central, Vienna",
-      "lat": 48.21,
-      "lon": 16.366
+      "lat": 48.21378,
+      "lon": 16.38907,
+      "verified": {
+        "source": "overture",
+        "id": "f69f7d19-0c95-4cf7-8110-adbd6a1a86dc",
+        "name": "Central Garden",
+        "distanceM": 1760,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.21,
+        "authorLon": 16.366
+      }
     },
     {
       "id": "pick-vie-cafe-sacher",
@@ -319,8 +480,18 @@
         "rain"
       ],
       "mapsQuery": "Café Sacher, Vienna",
-      "lat": 48.204,
-      "lon": 16.369
+      "lat": 48.21419,
+      "lon": 16.3646,
+      "verified": {
+        "source": "overture",
+        "id": "5dbb82d3-2570-4eb5-b2d3-39e27510ee9a",
+        "name": "Hotel Sacher",
+        "distanceM": 1179,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.204,
+        "authorLon": 16.369
+      }
     },
     {
       "id": "pick-vie-figlmueller",
@@ -334,8 +505,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Figlmüller, Vienna",
-      "lat": 48.209,
-      "lon": 16.375
+      "lat": 48.20926,
+      "lon": 16.37553,
+      "verified": {
+        "source": "overture",
+        "id": "6137f621-de20-485b-aae0-6d9fa4d9abb6",
+        "name": "Figlmüller",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.209,
+        "authorLon": 16.375
+      }
     },
     {
       "id": "pick-vie-bitzinger",
@@ -352,7 +533,8 @@
       ],
       "mapsQuery": "Bitzinger Würstelstand Albertina, Vienna",
       "lat": 48.204,
-      "lon": 16.369
+      "lon": 16.369,
+      "verified": null
     },
     {
       "id": "pick-vie-mayer-am-pfarrplatz",
@@ -366,8 +548,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Mayer am Pfarrplatz, Vienna",
-      "lat": 48.254,
-      "lon": 16.356
+      "lat": 48.25502,
+      "lon": 16.35883,
+      "verified": {
+        "source": "overture",
+        "id": "cab54eb6-a464-4e4d-aca7-a67e535811d7",
+        "name": "Mayer am Pfarrplatz",
+        "distanceM": 238,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.254,
+        "authorLon": 16.356
+      }
     },
     {
       "id": "pick-vie-mariahilfer-strasse",
@@ -381,8 +573,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Mariahilfer Straße, Vienna",
-      "lat": 48.198,
-      "lon": 16.348
+      "lat": 48.19705,
+      "lon": 16.34508,
+      "verified": {
+        "source": "overture",
+        "id": "e17bff88-c6ec-4901-a8b2-33ccb1c3b46e",
+        "name": "Wien Mariahilfer Strasse",
+        "distanceM": 241,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": 48.198,
+        "authorLon": 16.348
+      }
     },
     {
       "id": "pick-vie-therme-wien",
@@ -400,8 +602,18 @@
       ],
       "costCad": 40,
       "mapsQuery": "Therme Wien, Vienna",
-      "lat": 48.143,
-      "lon": 16.4
+      "lat": 48.14313,
+      "lon": 16.40123,
+      "verified": {
+        "source": "overture",
+        "id": "ae862aac-2ab1-46fa-aca6-1f9b1cf57d15",
+        "name": "Therme Wien",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.143,
+        "authorLon": 16.4
+      }
     },
     {
       "id": "pick-vie-melk-abbey",
@@ -419,8 +631,18 @@
       "costCad": 25,
       "mapsQuery": "Melk Abbey, Melk",
       "dayTrip": true,
-      "lat": 48.228,
-      "lon": 15.332
+      "lat": 48.22719,
+      "lon": 15.32935,
+      "verified": {
+        "source": "overture",
+        "id": "69474697-eedb-486e-984e-3f62aa642af4",
+        "name": "Melk Abby",
+        "distanceM": 216,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 48.228,
+        "authorLon": 15.332
+      }
     }
   ],
   "areas": [

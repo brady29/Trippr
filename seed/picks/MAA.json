@@ -1,0 +1,363 @@
+{
+  "city": "MAA",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-maa-marina-beach",
+      "title": "Marina Beach",
+      "category": "beach",
+      "summary": "A 13-km urban beach where Chennai comes at dusk for kites, horse rides and snacks; swimming is unsafe.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marina Beach, Chennai",
+      "lat": 13.05,
+      "lon": 80.283
+    },
+    {
+      "id": "pick-maa-elliots-beach",
+      "title": "Elliot's Beach",
+      "category": "beach",
+      "summary": "A quieter beach in Besant Nagar with a promenade, the Karl Schmidt memorial and food stalls behind the sand.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Elliot's Beach, Chennai",
+      "lat": 12.999,
+      "lon": 80.273
+    },
+    {
+      "id": "pick-maa-kapaleeshwarar",
+      "title": "Kapaleeshwarar Temple",
+      "category": "temple_shrine",
+      "summary": "A Shiva temple in Mylapore with a towering painted gopuram and a large temple tank; the streets around are full of flower sellers.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kapaleeshwarar Temple, Chennai",
+      "lat": 13.034,
+      "lon": 80.27
+    },
+    {
+      "id": "pick-maa-santhome",
+      "title": "San Thome Basilica",
+      "category": "place_of_worship",
+      "summary": "A white neo-Gothic basilica built over the tomb of the apostle Thomas, near the shore in Mylapore.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "San Thome Basilica, Chennai",
+      "lat": 13.033,
+      "lon": 80.278
+    },
+    {
+      "id": "pick-maa-parthasarathy",
+      "title": "Parthasarathy Temple",
+      "category": "temple_shrine",
+      "summary": "An 8th-century Vishnu temple in Triplicane dedicated to Krishna as Arjuna's charioteer, with busy evening worship.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Parthasarathy Temple, Chennai",
+      "lat": 13.054,
+      "lon": 80.277
+    },
+    {
+      "id": "pick-maa-government-museum",
+      "title": "Government Museum",
+      "category": "museum",
+      "summary": "An Egmore museum complex with one of the world's finest collections of Chola bronzes, plus archaeology and a gallery of art.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Government Museum, Chennai",
+      "lat": 13.07,
+      "lon": 80.256
+    },
+    {
+      "id": "pick-maa-fort-st-george",
+      "title": "Fort St. George",
+      "category": "historic_site",
+      "summary": "The first British fort in India, from 1644, holding the state assembly, St. Mary's Church and a small museum.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fort St. George, Chennai",
+      "lat": 13.08,
+      "lon": 80.287
+    },
+    {
+      "id": "pick-maa-valluvar-kottam",
+      "title": "Valluvar Kottam",
+      "category": "monument",
+      "summary": "A memorial to the poet Thiruvalluvar shaped like a temple chariot, with the 1,330 couplets of the Tirukkural carved around it.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Valluvar Kottam, Chennai",
+      "lat": 13.05,
+      "lon": 80.24
+    },
+    {
+      "id": "pick-maa-semmozhi-poonga",
+      "title": "Semmozhi Poonga",
+      "category": "park_garden",
+      "summary": "A botanical garden on Cathedral Road with themed plant sections and shady paths, a green escape in the city.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Semmozhi Poonga, Chennai",
+      "lat": 13.052,
+      "lon": 80.251
+    },
+    {
+      "id": "pick-maa-theosophical-society",
+      "title": "Theosophical Society",
+      "category": "park_garden",
+      "summary": "Large wooded grounds in Adyar beside the river estuary, shading an enormous old banyan tree; open on weekday mornings and afternoons.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Theosophical Society, Chennai",
+      "lat": 13.011,
+      "lon": 80.268
+    },
+    {
+      "id": "pick-maa-kalakshetra",
+      "title": "Kalakshetra Foundation",
+      "category": "performance",
+      "summary": "A school of Bharatanatyam and Carnatic music set in shady campus grounds, with performances in its open-air theatre.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kalakshetra Foundation, Chennai",
+      "lat": 12.986,
+      "lon": 80.258
+    },
+    {
+      "id": "pick-maa-ratna-cafe",
+      "title": "Ratna Cafe",
+      "category": "restaurant",
+      "summary": "A Triplicane institution since 1948, famous for idlis drowned in a bowl of sambar that's refilled as you eat.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ratna Cafe, Chennai",
+      "lat": 13.057,
+      "lon": 80.276
+    },
+    {
+      "id": "pick-maa-karpagambal-mess",
+      "title": "Karpagambal Mess",
+      "category": "restaurant",
+      "summary": "A Mylapore vegetarian eatery near the temple serving dosas, adai-avial and filter coffee to a crowd of regulars.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Karpagambal Mess, Chennai",
+      "lat": 13.034,
+      "lon": 80.269
+    },
+    {
+      "id": "pick-maa-sowcarpet",
+      "title": "Sowcarpet",
+      "category": "street_food",
+      "summary": "The north Chennai Marwari quarter, where Mint Street stalls serve chaat, jalebis and kachoris in the evening.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Sowcarpet, Chennai",
+      "lat": 13.092,
+      "lon": 80.279
+    },
+    {
+      "id": "pick-maa-kasimedu-fishing-harbour",
+      "title": "Kasimedu Fishing Harbour",
+      "category": "market",
+      "summary": "A frantic dawn fish auction where trawlers unload tuna, prawns and crabs onto the quay.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Kasimedu Fishing Harbour, Chennai",
+      "lat": 13.124,
+      "lon": 80.296
+    },
+    {
+      "id": "pick-maa-t-nagar",
+      "title": "T. Nagar",
+      "category": "shopping",
+      "summary": "Chennai's shopping district, packed with silk and gold stores along Ranganathan Street and Pondy Bazaar.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "T. Nagar, Chennai",
+      "lat": 13.04,
+      "lon": 80.234
+    },
+    {
+      "id": "pick-maa-chepauk-stadium",
+      "title": "M. A. Chidambaram Stadium",
+      "category": "sports_venue",
+      "summary": "The cricket ground at Chepauk, home of the Chennai Super Kings, with a famously knowledgeable crowd.",
+      "durationMin": 240,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "M. A. Chidambaram Stadium, Chennai",
+      "lat": 13.063,
+      "lon": 80.279
+    },
+    {
+      "id": "pick-maa-vandalur-zoo",
+      "title": "Arignar Anna Zoological Park",
+      "category": "aquarium_zoo",
+      "summary": "A large forested zoo at Vandalur on the city's southern edge with lion safaris and a nocturnal animal house.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Arignar Anna Zoological Park, Chennai",
+      "dayTrip": true,
+      "lat": 12.879,
+      "lon": 80.082
+    },
+    {
+      "id": "pick-maa-dakshinachitra",
+      "title": "DakshinaChitra",
+      "category": "cultural_centre",
+      "summary": "A living museum on the East Coast Road with relocated traditional houses from across South India and craft workshops.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "DakshinaChitra, Chennai",
+      "dayTrip": true,
+      "lat": 12.823,
+      "lon": 80.241
+    },
+    {
+      "id": "pick-maa-shore-temple",
+      "title": "Shore Temple",
+      "category": "temple_shrine",
+      "summary": "An 8th-century granite temple at Mamallapuram on the sea, near carved rathas and the Arjuna's Penance relief.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Shore Temple, Mamallapuram",
+      "dayTrip": true,
+      "lat": 12.617,
+      "lon": 80.199
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-maa-mylapore",
+      "name": "Mylapore",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 13.033,
+      "lon": 80.268
+    },
+    {
+      "id": "area-maa-t-nagar",
+      "name": "T. Nagar",
+      "vibes": [
+        "food",
+        "budget",
+        "transit"
+      ],
+      "lat": 13.042,
+      "lon": 80.234
+    },
+    {
+      "id": "area-maa-egmore",
+      "name": "Egmore",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 13.078,
+      "lon": 80.261
+    },
+    {
+      "id": "area-maa-besant-nagar",
+      "name": "Besant Nagar",
+      "vibes": [
+        "beach",
+        "quiet",
+        "food"
+      ],
+      "lat": 13.0,
+      "lon": 80.266
+    }
+  ]
+}

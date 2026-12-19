@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marienplatz and New Town Hall, Munich",
-      "lat": 48.137,
-      "lon": 11.576
+      "lat": 48.13739,
+      "lon": 11.57615,
+      "verified": {
+        "source": "overture",
+        "id": "32677646-1a1a-4f5a-b42c-b9870bfa1bb0",
+        "name": "Neues Rathaus",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.137,
+        "authorLon": 11.576
+      }
     },
     {
       "id": "pick-muc-frauenkirche",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Frauenkirche, Munich",
-      "lat": 48.139,
-      "lon": 11.574
+      "lat": 48.13864,
+      "lon": 11.57329,
+      "verified": {
+        "source": "overture",
+        "id": "c7e95570-a4f3-4da5-8cbd-c1795d154aae",
+        "name": "Frauenkirche",
+        "distanceM": 66,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.139,
+        "authorLon": 11.574
+      }
     },
     {
       "id": "pick-muc-residenz",
@@ -53,8 +73,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Munich Residence, Munich",
-      "lat": 48.141,
-      "lon": 11.579
+      "lat": 48.14175,
+      "lon": 11.57948,
+      "verified": {
+        "source": "overture",
+        "id": "cb6e858f-d97a-46d7-ad2c-468d6064362f",
+        "name": "Munich Residence",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.141,
+        "authorLon": 11.579
+      }
     },
     {
       "id": "pick-muc-alte-pinakothek",
@@ -71,8 +101,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Alte Pinakothek, Munich",
-      "lat": 48.148,
-      "lon": 11.57
+      "lat": 48.14833,
+      "lon": 11.57031,
+      "verified": {
+        "source": "overture",
+        "id": "f316cfc7-2134-4521-9e63-8fe9592fe175",
+        "name": "Alte Pinakothek",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.148,
+        "authorLon": 11.57
+      }
     },
     {
       "id": "pick-muc-pinakothek-der-moderne",
@@ -89,8 +129,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Pinakothek der Moderne, Munich",
-      "lat": 48.147,
-      "lon": 11.572
+      "lat": 48.14714,
+      "lon": 11.5723,
+      "verified": {
+        "source": "overture",
+        "id": "81884926-dd76-45e1-988a-aad6bc7be02c",
+        "name": "Café in der Pinakothek der Moderne",
+        "distanceM": 28,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 48.147,
+        "authorLon": 11.572
+      }
     },
     {
       "id": "pick-muc-deutsches-museum",
@@ -108,8 +158,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Deutsches Museum, Munich",
-      "lat": 48.13,
-      "lon": 11.583
+      "lat": 48.12996,
+      "lon": 11.58345,
+      "verified": {
+        "source": "overture",
+        "id": "30c6af15-6e13-4c1f-beb0-716fd28f99d5",
+        "name": "Deutsches Museum",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.13,
+        "authorLon": 11.583
+      }
     },
     {
       "id": "pick-muc-bmw-welt",
@@ -127,8 +187,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "BMW Welt and BMW Museum, Munich",
-      "lat": 48.177,
-      "lon": 11.556
+      "lat": 48.17743,
+      "lon": 11.55701,
+      "verified": {
+        "source": "overture",
+        "id": "0157253a-b16f-4449-9e36-4c771c2e236c",
+        "name": "BMW Welt",
+        "distanceM": 89,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.177,
+        "authorLon": 11.556
+      }
     },
     {
       "id": "pick-muc-asamkirche",
@@ -145,8 +215,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Asam Church, Munich",
-      "lat": 48.135,
-      "lon": 11.57
+      "lat": 48.13514,
+      "lon": 11.56964,
+      "verified": {
+        "source": "overture",
+        "id": "aa7f76e4-87c0-457b-b427-519f3bb88a18",
+        "name": "Asamkirche",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.135,
+        "authorLon": 11.57
+      }
     },
     {
       "id": "pick-muc-staatsoper",
@@ -162,8 +242,18 @@
         "rain"
       ],
       "mapsQuery": "Bavarian State Opera, Munich",
-      "lat": 48.139,
-      "lon": 11.58
+      "lat": 48.13955,
+      "lon": 11.57954,
+      "verified": {
+        "source": "overture",
+        "id": "c9e8f9fc-a087-4389-99ce-d05297e2acd7",
+        "name": "Bayerische Staatsoper",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.139,
+        "authorLon": 11.58
+      }
     },
     {
       "id": "pick-muc-dachau-memorial",
@@ -178,8 +268,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dachau Concentration Camp Memorial Site, Munich",
-      "lat": 48.27,
-      "lon": 11.468
+      "lat": 48.26802,
+      "lon": 11.46878,
+      "verified": {
+        "source": "overture",
+        "id": "0ea3b583-3ee2-41fb-941a-50e2b4a31338",
+        "name": "Dachau Concentration Camp Memorial Site",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.27,
+        "authorLon": 11.468
+      }
     },
     {
       "id": "pick-muc-englischer-garten",
@@ -196,8 +296,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "English Garden, Munich",
-      "lat": 48.152,
-      "lon": 11.592
+      "lat": 48.15194,
+      "lon": 11.59224,
+      "verified": {
+        "source": "overture",
+        "id": "380c4603-76d2-49f0-b2e1-43606215b411",
+        "name": "Englischer Garten",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.152,
+        "authorLon": 11.592
+      }
     },
     {
       "id": "pick-muc-olympiapark",
@@ -216,7 +326,8 @@
       "costCad": 0,
       "mapsQuery": "Olympic Park, Munich",
       "lat": 48.173,
-      "lon": 11.55
+      "lon": 11.55,
+      "verified": null
     },
     {
       "id": "pick-muc-flaucher",
@@ -233,8 +344,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Flaucher, Munich",
-      "lat": 48.108,
-      "lon": 11.556
+      "lat": 48.1031,
+      "lon": 11.55169,
+      "verified": {
+        "source": "overture",
+        "id": "48c38050-1156-4225-9d33-78f9db953ae8",
+        "name": "Isar Flaucher",
+        "distanceM": 632,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 48.108,
+        "authorLon": 11.556
+      }
     },
     {
       "id": "pick-muc-viktualienmarkt",
@@ -248,8 +369,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Viktualienmarkt, Munich",
-      "lat": 48.135,
-      "lon": 11.576
+      "lat": 48.13523,
+      "lon": 11.57616,
+      "verified": {
+        "source": "overture",
+        "id": "6ee98e83-d929-4943-94dd-9b3f91d6aac2",
+        "name": "Viktualienmarkt",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.135,
+        "authorLon": 11.576
+      }
     },
     {
       "id": "pick-muc-hofbraeuhaus",
@@ -266,8 +397,18 @@
         "rain"
       ],
       "mapsQuery": "Hofbräuhaus, Munich",
-      "lat": 48.138,
-      "lon": 11.58
+      "lat": 48.13649,
+      "lon": 11.58364,
+      "verified": {
+        "source": "overture",
+        "id": "ffd51402-5301-47a7-8429-9a6381a6d979",
+        "name": "Q-Park Hofbräuhaus",
+        "distanceM": 318,
+        "score": 0.957,
+        "release": "2026-12-16.0",
+        "authorLat": 48.138,
+        "authorLon": 11.58
+      }
     },
     {
       "id": "pick-muc-augustiner-keller",
@@ -283,8 +424,18 @@
         "nightlife"
       ],
       "mapsQuery": "Augustiner-Keller, Munich",
-      "lat": 48.144,
-      "lon": 11.55
+      "lat": 48.14344,
+      "lon": 11.55173,
+      "verified": {
+        "source": "overture",
+        "id": "1005eb94-8314-4ae2-9657-22e79d792ec7",
+        "name": "Augustiner-Keller",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.144,
+        "authorLon": 11.55
+      }
     },
     {
       "id": "pick-muc-chinesischer-turm",
@@ -301,7 +452,8 @@
       ],
       "mapsQuery": "Chinese Tower Beer Garden, Munich",
       "lat": 48.153,
-      "lon": 11.592
+      "lon": 11.592,
+      "verified": null
     },
     {
       "id": "pick-muc-weisses-brauhaus",
@@ -317,8 +469,18 @@
         "rain"
       ],
       "mapsQuery": "Schneider Bräuhaus, Munich",
-      "lat": 48.137,
-      "lon": 11.579
+      "lat": 48.13635,
+      "lon": 11.5784,
+      "verified": {
+        "source": "overture",
+        "id": "63612d92-158c-427c-a021-e396bd9de2d7",
+        "name": "Weisses Bräuhaus im Tal",
+        "distanceM": 85,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 48.137,
+        "authorLon": 11.579
+      }
     },
     {
       "id": "pick-muc-dallmayr",
@@ -335,7 +497,8 @@
       ],
       "mapsQuery": "Dallmayr, Munich",
       "lat": 48.139,
-      "lon": 11.578
+      "lon": 11.578,
+      "verified": null
     },
     {
       "id": "pick-muc-paulaner-nockherberg",
@@ -351,8 +514,18 @@
         "nightlife"
       ],
       "mapsQuery": "Paulaner am Nockherberg, Munich",
-      "lat": 48.124,
-      "lon": 11.581
+      "lat": 48.12165,
+      "lon": 11.58288,
+      "verified": {
+        "source": "overture",
+        "id": "44ad4588-f015-4a6d-913d-6138ffb1e2ec",
+        "name": "Paulaner am Nockherberg",
+        "distanceM": 296,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.124,
+        "authorLon": 11.581
+      }
     },
     {
       "id": "pick-muc-muellersches-volksbad",
@@ -369,8 +542,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Müller'sches Volksbad, Munich",
-      "lat": 48.132,
-      "lon": 11.59
+      "lat": 48.13224,
+      "lon": 11.58835,
+      "verified": {
+        "source": "overture",
+        "id": "8980a544-fdb1-4479-bc67-615aa014f312",
+        "name": "Müllersches Volksbad",
+        "distanceM": 125,
+        "score": 0.868,
+        "release": "2026-12-16.0",
+        "authorLat": 48.132,
+        "authorLon": 11.59
+      }
     },
     {
       "id": "pick-muc-allianz-arena",
@@ -387,8 +570,18 @@
       ],
       "costCad": 30,
       "mapsQuery": "Allianz Arena, Munich",
-      "lat": 48.219,
-      "lon": 11.625
+      "lat": 48.21861,
+      "lon": 11.62555,
+      "verified": {
+        "source": "overture",
+        "id": "c5864b45-3153-4006-ab5d-d13e8df161b4",
+        "name": "Allianz Aren",
+        "distanceM": 60,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 48.219,
+        "authorLon": 11.625
+      }
     },
     {
       "id": "pick-muc-lake-starnberg",
@@ -406,8 +599,18 @@
       ],
       "mapsQuery": "Lake Starnberg, Starnberg",
       "dayTrip": true,
-      "lat": 48.0,
-      "lon": 11.341
+      "lat": 47.99662,
+      "lon": 11.34382,
+      "verified": {
+        "source": "overture",
+        "id": "e137ee8b-5166-47cb-8260-6f0c51a1d4dd",
+        "name": "Hotel Starnberger See",
+        "distanceM": 431,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 48.0,
+        "authorLon": 11.341
+      }
     },
     {
       "id": "pick-muc-neuschwanstein",
@@ -426,8 +629,18 @@
       "costCad": 30,
       "mapsQuery": "Neuschwanstein Castle, Schwangau",
       "dayTrip": true,
-      "lat": 47.558,
-      "lon": 10.75
+      "lat": 47.55749,
+      "lon": 10.74973,
+      "verified": {
+        "source": "overture",
+        "id": "9b348314-d081-4831-b5f8-c63d052f4e4d",
+        "name": "Schloss Neuschwanstein",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 47.558,
+        "authorLon": 10.75
+      }
     }
   ],
   "areas": [

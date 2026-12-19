@@ -17,7 +17,17 @@
       "costCad": 5,
       "mapsQuery": "Catedral Primada de América, Santo Domingo",
       "lat": 18.473,
-      "lon": -69.884
+      "lon": -69.88407,
+      "verified": {
+        "source": "overture",
+        "id": "b114de73-8974-42c1-9df9-debd2c2d6614",
+        "name": "Catedral Primada de America",
+        "distanceM": 8,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.473,
+        "authorLon": -69.884
+      }
     },
     {
       "id": "pick-sdq-alcazar-colon",
@@ -33,8 +43,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Alcázar de Colón, Santo Domingo",
-      "lat": 18.477,
-      "lon": -69.883
+      "lat": 18.4775,
+      "lon": -69.88275,
+      "verified": {
+        "source": "overture",
+        "id": "b4054fc2-4af1-4ae9-b44d-5d34f1b2e446",
+        "name": "Alcázar de Colón",
+        "distanceM": 61,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.477,
+        "authorLon": -69.883
+      }
     },
     {
       "id": "pick-sdq-fortaleza-ozama",
@@ -50,8 +70,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Fortaleza Ozama, Santo Domingo",
-      "lat": 18.473,
-      "lon": -69.882
+      "lat": 18.47313,
+      "lon": -69.88181,
+      "verified": {
+        "source": "overture",
+        "id": "98930a84-7fc8-49b5-bff5-a6f0caad57c6",
+        "name": "Fortaleza Ozama",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.473,
+        "authorLon": -69.882
+      }
     },
     {
       "id": "pick-sdq-casas-reales",
@@ -68,7 +98,8 @@
       "costCad": 3,
       "mapsQuery": "Museo de las Casas Reales, Santo Domingo",
       "lat": 18.476,
-      "lon": -69.883
+      "lon": -69.883,
+      "verified": null
     },
     {
       "id": "pick-sdq-ruinas-san-francisco",
@@ -85,7 +116,8 @@
       "costCad": 0,
       "mapsQuery": "Ruinas del Monasterio de San Francisco, Santo Domingo",
       "lat": 18.477,
-      "lon": -69.885
+      "lon": -69.885,
+      "verified": null
     },
     {
       "id": "pick-sdq-panteon",
@@ -100,7 +132,8 @@
       "costCad": 0,
       "mapsQuery": "Panteón de la Patria, Santo Domingo",
       "lat": 18.475,
-      "lon": -69.884
+      "lon": -69.884,
+      "verified": null
     },
     {
       "id": "pick-sdq-faro-colon",
@@ -116,8 +149,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Faro a Colón, Santo Domingo",
-      "lat": 18.478,
-      "lon": -69.861
+      "lat": 18.47867,
+      "lon": -69.86819,
+      "verified": {
+        "source": "overture",
+        "id": "6275c746-0037-4a50-9305-5c5ece108300",
+        "name": "Faro a Colon",
+        "distanceM": 762,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.478,
+        "authorLon": -69.861
+      }
     },
     {
       "id": "pick-sdq-museo-hombre",
@@ -133,8 +176,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Museo del Hombre Dominicano, Santo Domingo",
-      "lat": 18.473,
-      "lon": -69.911
+      "lat": 18.47222,
+      "lon": -69.90806,
+      "verified": {
+        "source": "overture",
+        "id": "65723e3d-5dfa-441f-a4eb-72657aeb9c13",
+        "name": "Museo del Hombre Dominicano",
+        "distanceM": 322,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.473,
+        "authorLon": -69.911
+      }
     },
     {
       "id": "pick-sdq-ambar-mundo",
@@ -152,8 +205,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Museo Mundo de Ámbar, Santo Domingo",
-      "lat": 18.476,
-      "lon": -69.884
+      "lat": 18.47746,
+      "lon": -69.88513,
+      "verified": {
+        "source": "overture",
+        "id": "85ddda46-4b7a-4ffb-b7ea-cfc37d8e4cf3",
+        "name": "Museo Mundo de Ambar",
+        "distanceM": 201,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.476,
+        "authorLon": -69.884
+      }
     },
     {
       "id": "pick-sdq-tres-ojos",
@@ -170,7 +233,8 @@
       "costCad": 2,
       "mapsQuery": "Los Tres Ojos, Santo Domingo",
       "lat": 18.48,
-      "lon": -69.844
+      "lon": -69.844,
+      "verified": null
     },
     {
       "id": "pick-sdq-malecon",
@@ -186,8 +250,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Malecón de Santo Domingo",
-      "lat": 18.462,
-      "lon": -69.9
+      "lat": 18.45775,
+      "lon": -69.91,
+      "verified": {
+        "source": "overture",
+        "id": "d7acbb4e-1e85-4c94-8035-545a21e7d095",
+        "name": "Malecon De Santo Domingo",
+        "distanceM": 1156,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.462,
+        "authorLon": -69.9
+      }
     },
     {
       "id": "pick-sdq-jardin-botanico",
@@ -204,8 +278,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Jardín Botánico Nacional Dr. Rafael Ma. Moscoso, Santo Domingo",
-      "lat": 18.493,
-      "lon": -69.955
+      "lat": 18.49045,
+      "lon": -69.95934,
+      "verified": {
+        "source": "overture",
+        "id": "dd16cad8-1a7a-4d4a-9b59-f6669867576d",
+        "name": "Jardin Botanico Nacional",
+        "distanceM": 539,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.493,
+        "authorLon": -69.955
+      }
     },
     {
       "id": "pick-sdq-mirador-sur",
@@ -221,8 +305,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Mirador Sur, Santo Domingo",
-      "lat": 18.443,
-      "lon": -69.96
+      "lat": 18.44394,
+      "lon": -69.95439,
+      "verified": {
+        "source": "overture",
+        "id": "5af730ae-e35a-4a11-82ea-392c01471c53",
+        "name": "Parque Mirador Sur",
+        "distanceM": 601,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.443,
+        "authorLon": -69.96
+      }
     },
     {
       "id": "pick-sdq-boca-chica",
@@ -239,8 +333,18 @@
       "costCad": 0,
       "mapsQuery": "Playa Boca Chica",
       "dayTrip": true,
-      "lat": 18.449,
-      "lon": -69.606
+      "lat": 18.44874,
+      "lon": -69.60523,
+      "verified": {
+        "source": "overture",
+        "id": "9ff5ccd5-adc4-4eb7-92b6-5bcab35ee938",
+        "name": "Boca chica",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.449,
+        "authorLon": -69.606
+      }
     },
     {
       "id": "pick-sdq-mercado-modelo",
@@ -255,8 +359,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Modelo, Santo Domingo",
-      "lat": 18.481,
-      "lon": -69.888
+      "lat": 18.47528,
+      "lon": -69.89097,
+      "verified": {
+        "source": "overture",
+        "id": "ba59c31b-d2fb-4805-9d21-b4d10052e037",
+        "name": "Mercado Modelo",
+        "distanceM": 709,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.481,
+        "authorLon": -69.888
+      }
     },
     {
       "id": "pick-sdq-meson-de-la-cava",
@@ -272,7 +386,8 @@
       ],
       "mapsQuery": "Mesón de la Cava, Santo Domingo",
       "lat": 18.443,
-      "lon": -69.952
+      "lon": -69.952,
+      "verified": null
     },
     {
       "id": "pick-sdq-pat-e-palo",
@@ -286,7 +401,8 @@
       "goodFor": [],
       "mapsQuery": "Pat'e Palo, Santo Domingo",
       "lat": 18.477,
-      "lon": -69.884
+      "lon": -69.884,
+      "verified": null
     },
     {
       "id": "pick-sdq-adrian-tropical",
@@ -302,8 +418,18 @@
         "families"
       ],
       "mapsQuery": "Adrian Tropical, Avenida George Washington, Santo Domingo",
-      "lat": 18.458,
-      "lon": -69.913
+      "lat": 18.46036,
+      "lon": -69.90338,
+      "verified": {
+        "source": "overture",
+        "id": "9387ab5b-6632-4539-b06d-d578363058d5",
+        "name": "Adrian Tropical",
+        "distanceM": 1048,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.458,
+        "authorLon": -69.913
+      }
     },
     {
       "id": "pick-sdq-calle-el-conde",
@@ -317,8 +443,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Calle El Conde, Santo Domingo",
-      "lat": 18.473,
-      "lon": -69.886
+      "lat": 18.4738,
+      "lon": -69.88394,
+      "verified": {
+        "source": "overture",
+        "id": "a5da3fb4-208b-411f-bfcd-872e823a0ae4",
+        "name": "Calle El Conde",
+        "distanceM": 234,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.473,
+        "authorLon": -69.886
+      }
     },
     {
       "id": "pick-sdq-parque-duarte",
@@ -335,7 +471,8 @@
       "costCad": 0,
       "mapsQuery": "Parque Duarte, Santo Domingo",
       "lat": 18.474,
-      "lon": -69.889
+      "lon": -69.889,
+      "verified": null
     },
     {
       "id": "pick-sdq-estadio-quisqueya",
@@ -352,8 +489,18 @@
         "families"
       ],
       "mapsQuery": "Estadio Quisqueya Juan Marichal, Santo Domingo",
-      "lat": 18.484,
-      "lon": -69.92
+      "lat": 18.48816,
+      "lon": -69.92642,
+      "verified": {
+        "source": "overture",
+        "id": "f247fc6b-e8a8-4868-85fa-697a85fd26e4",
+        "name": "Estadio Quisqueya Juan Marichal",
+        "distanceM": 820,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 18.484,
+        "authorLon": -69.92
+      }
     }
   ],
   "areas": [

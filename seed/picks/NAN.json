@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "Sri Siva Subramaniya Temple, Nadi",
-      "lat": -17.81,
-      "lon": 177.419
+      "lat": -17.80727,
+      "lon": 177.41502,
+      "verified": {
+        "source": "overture",
+        "id": "f54f2fcd-6e07-4a83-901f-65c75ace3cd8",
+        "name": "Sri Siva Subramaniya Swami Temple",
+        "distanceM": 519,
+        "score": 0.878,
+        "release": "2026-12-16.0",
+        "authorLat": -17.81,
+        "authorLon": 177.419
+      }
     },
     {
       "id": "pick-nan-nadi-market",
@@ -32,7 +42,8 @@
       ],
       "mapsQuery": "Nadi Municipal Market, Nadi",
       "lat": -17.801,
-      "lon": 177.416
+      "lon": 177.416,
+      "verified": null
     },
     {
       "id": "pick-nan-handicraft-market",
@@ -45,8 +56,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Nadi Handicraft Market, Nadi",
-      "lat": -17.798,
-      "lon": 177.416
+      "lat": -17.80497,
+      "lon": 177.41512,
+      "verified": {
+        "source": "overture",
+        "id": "11ad5c82-0356-4f67-971a-92e3d7722192",
+        "name": "Nadi Handicraft Market",
+        "distanceM": 780,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.798,
+        "authorLon": 177.416
+      }
     },
     {
       "id": "pick-nan-jacks-handicrafts",
@@ -61,8 +82,18 @@
         "rain"
       ],
       "mapsQuery": "Jack's of Fiji, Nadi",
-      "lat": -17.801,
-      "lon": 177.417
+      "lat": -17.80125,
+      "lon": 177.41592,
+      "verified": {
+        "source": "overture",
+        "id": "3c842b4e-c312-4631-8f34-d3cf37520b48",
+        "name": "Jack's Of Fiji",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.801,
+        "authorLon": 177.417
+      }
     },
     {
       "id": "pick-nan-sleeping-giant",
@@ -79,7 +110,8 @@
       "costCad": 15,
       "mapsQuery": "Garden of the Sleeping Giant, Nadi",
       "lat": -17.738,
-      "lon": 177.461
+      "lon": 177.461,
+      "verified": null
     },
     {
       "id": "pick-nan-sabeto-mud-pool",
@@ -95,8 +127,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Sabeto Hot Springs and Mud Pool, Nadi",
-      "lat": -17.727,
-      "lon": 177.501
+      "lat": -17.71855,
+      "lon": 177.48543,
+      "verified": {
+        "source": "overture",
+        "id": "48389d31-f2ad-4857-9106-464e667f4f4d",
+        "name": "Sabeto Hot Springs and Mud Pools",
+        "distanceM": 1898,
+        "score": 0.979,
+        "release": "2026-12-16.0",
+        "authorLat": -17.727,
+        "authorLon": 177.501
+      }
     },
     {
       "id": "pick-nan-port-denarau",
@@ -112,8 +154,18 @@
         "views"
       ],
       "mapsQuery": "Port Denarau Marina, Nadi",
-      "lat": -17.774,
-      "lon": 177.384
+      "lat": -17.7726,
+      "lon": 177.38113,
+      "verified": {
+        "source": "overture",
+        "id": "b75f8a3f-3e3a-44f1-b012-94f0180d8c63",
+        "name": "Port Denarau Marina",
+        "distanceM": 341,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.774,
+        "authorLon": 177.384
+      }
     },
     {
       "id": "pick-nan-denarau-golf",
@@ -126,8 +178,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Denarau Golf and Racquet Club, Nadi",
-      "lat": -17.766,
-      "lon": 177.389
+      "lat": -17.76824,
+      "lon": 177.3775,
+      "verified": {
+        "source": "overture",
+        "id": "1f8674f3-fbe3-4cfc-af59-e6b84010fec7",
+        "name": "Denarau Golf & Racquet Club",
+        "distanceM": 1243,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.766,
+        "authorLon": 177.389
+      }
     },
     {
       "id": "pick-nan-wailoaloa-beach",
@@ -144,7 +206,8 @@
       "costCad": 0,
       "mapsQuery": "Wailoaloa Beach, Nadi",
       "lat": -17.781,
-      "lon": 177.396
+      "lon": 177.396,
+      "verified": null
     },
     {
       "id": "pick-nan-viseisei",
@@ -158,7 +221,8 @@
       "goodFor": [],
       "mapsQuery": "Viseisei Village, Nadi",
       "lat": -17.687,
-      "lon": 177.444
+      "lon": 177.444,
+      "verified": null
     },
     {
       "id": "pick-nan-momi-battery",
@@ -174,7 +238,8 @@
       ],
       "mapsQuery": "Momi Bay Battery Historical Park, Nadi",
       "lat": -17.919,
-      "lon": 177.264
+      "lon": 177.264,
+      "verified": null
     },
     {
       "id": "pick-nan-lautoka-market",
@@ -189,8 +254,18 @@
         "rain"
       ],
       "mapsQuery": "Lautoka Market, Nadi",
-      "lat": -17.612,
-      "lon": 177.451
+      "lat": -17.6042,
+      "lon": 177.45432,
+      "verified": {
+        "source": "overture",
+        "id": "24cc9a01-c3d1-4679-9ad4-ff1e74be6a98",
+        "name": "Lautoka Market",
+        "distanceM": 936,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -17.612,
+        "authorLon": 177.451
+      }
     },
     {
       "id": "pick-nan-natadola-beach",
@@ -207,9 +282,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Natadola Beach, Nadi",
-      "lat": -18.106,
-      "lon": 177.318,
-      "dayTrip": true
+      "lat": -18.10222,
+      "lon": 177.31833,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9df3ea45-3e76-4f9e-8afe-ba704ded0fea",
+        "name": "Natadola Beach",
+        "distanceM": 422,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -18.106,
+        "authorLon": 177.318
+      }
     },
     {
       "id": "pick-nan-sigatoka-dunes",
@@ -224,9 +309,19 @@
         "views"
       ],
       "mapsQuery": "Sigatoka Sand Dunes National Park, Nadi",
-      "lat": -18.162,
-      "lon": 177.485,
-      "dayTrip": true
+      "lat": -18.1643,
+      "lon": 177.48033,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "784b780d-62d2-4d08-a7cb-7b0687679f2b",
+        "name": "Sigatoka Sand Dunes National Park",
+        "distanceM": 555,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -18.162,
+        "authorLon": 177.485
+      }
     },
     {
       "id": "pick-nan-monuriki",
@@ -244,7 +339,8 @@
       "mapsQuery": "Monuriki Island, Nadi",
       "lat": -17.613,
       "lon": 177.036,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

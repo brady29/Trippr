@@ -17,8 +17,18 @@
       ],
       "costCad": 22,
       "mapsQuery": "Kon-Katidral ta' San Ġwann, Valletta",
-      "lat": 35.898,
-      "lon": 14.512
+      "lat": 35.89755,
+      "lon": 14.51244,
+      "verified": {
+        "source": "overture",
+        "id": "61d8e3e7-28bc-4627-8844-4b17c372f0d6",
+        "name": "St. John's Co-Cathedral",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.512
+      }
     },
     {
       "id": "pick-mla-grandmasters-palace",
@@ -35,8 +45,18 @@
       ],
       "costCad": 18,
       "mapsQuery": "Il-Palazz tal-Granmastru, Valletta",
-      "lat": 35.899,
-      "lon": 14.514
+      "lat": 35.89883,
+      "lon": 14.51406,
+      "verified": {
+        "source": "overture",
+        "id": "6632b2a7-5d2c-4028-a17b-bdc378cc18ae",
+        "name": "Grand Master's Palace",
+        "distanceM": 20,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 35.899,
+        "authorLon": 14.514
+      }
     },
     {
       "id": "pick-mla-fort-st-elmo",
@@ -54,7 +74,8 @@
       "costCad": 15,
       "mapsQuery": "Forti Sant'Iermu, Valletta",
       "lat": 35.902,
-      "lon": 14.519
+      "lon": 14.519,
+      "verified": null
     },
     {
       "id": "pick-mla-manoel-theatre",
@@ -70,8 +91,18 @@
         "rain"
       ],
       "mapsQuery": "Teatru Manoel, Valletta",
-      "lat": 35.9,
-      "lon": 14.512
+      "lat": 35.8998,
+      "lon": 14.51252,
+      "verified": {
+        "source": "overture",
+        "id": "da391f50-0a4c-4027-8ade-6012c53cfdfa",
+        "name": "Manoel Theatre",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.9,
+        "authorLon": 14.512
+      }
     },
     {
       "id": "pick-mla-hypogeum",
@@ -86,8 +117,18 @@
       "goodFor": [],
       "costCad": 50,
       "mapsQuery": "Ipoġew ta' Ħal Saflieni, Valletta",
-      "lat": 35.87,
-      "lon": 14.507
+      "lat": 35.86952,
+      "lon": 14.50688,
+      "verified": {
+        "source": "overture",
+        "id": "ed2aa157-8a49-4a1d-894b-fac5af90c2b9",
+        "name": "Hal Saflieni Hypogeum",
+        "distanceM": 54,
+        "score": 0.894,
+        "release": "2026-12-16.0",
+        "authorLat": 35.87,
+        "authorLon": 14.507
+      }
     },
     {
       "id": "pick-mla-birgu",
@@ -104,8 +145,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Il-Birgu, Valletta",
-      "lat": 35.89,
-      "lon": 14.522
+      "lat": 35.89219,
+      "lon": 14.51825,
+      "verified": {
+        "source": "overture",
+        "id": "c86346b1-dc0d-40cb-8e77-0eb1b4eddf11",
+        "name": "Fort St Angelo",
+        "distanceM": 417,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 35.89,
+        "authorLon": 14.522
+      }
     },
     {
       "id": "pick-mla-mdina",
@@ -124,7 +175,8 @@
       "mapsQuery": "L-Imdina, Valletta",
       "lat": 35.886,
       "lon": 14.403,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-mla-upper-barrakka",
@@ -142,8 +194,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Il-Barrakka ta' Fuq, Valletta",
-      "lat": 35.895,
-      "lon": 14.512
+      "lat": 35.89756,
+      "lon": 14.51446,
+      "verified": {
+        "source": "overture",
+        "id": "0165c1ef-2834-49ac-83f1-e8f4a88fb26f",
+        "name": "Upper Barrakka Gardens",
+        "distanceM": 361,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.895,
+        "authorLon": 14.512
+      }
     },
     {
       "id": "pick-mla-lower-barrakka",
@@ -160,8 +222,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Il-Barrakka t'Isfel, Valletta",
-      "lat": 35.899,
-      "lon": 14.518
+      "lat": 35.8997,
+      "lon": 14.5147,
+      "verified": {
+        "source": "overture",
+        "id": "fa17c65d-16af-4665-ba9b-9b077fb4920c",
+        "name": "Lower Barrakka Gardens",
+        "distanceM": 307,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.899,
+        "authorLon": 14.518
+      }
     },
     {
       "id": "pick-mla-sliema-promenade",
@@ -179,8 +251,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ix-Xatt ta' Tas-Sliema, Valletta",
-      "lat": 35.914,
-      "lon": 14.505
+      "lat": 35.90866,
+      "lon": 14.50612,
+      "verified": {
+        "source": "overture",
+        "id": "6b9bd518-3ef7-4dec-b7b2-b256fad4016e",
+        "name": "Sliema Sea Front",
+        "distanceM": 602,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 35.914,
+        "authorLon": 14.505
+      }
     },
     {
       "id": "pick-mla-st-peters-pool",
@@ -195,8 +277,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Il-Bajja ta' San Pietru, Valletta",
-      "lat": 35.833,
-      "lon": 14.562
+      "lat": 35.83311,
+      "lon": 14.56211,
+      "verified": {
+        "source": "overture",
+        "id": "aeccc944-0f78-4b1f-bb45-77a9ded1a0fc",
+        "name": "St. Peter's Pool",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.833,
+        "authorLon": 14.562
+      }
     },
     {
       "id": "pick-mla-blue-grotto",
@@ -214,9 +306,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Il-Blue Grotto, Valletta",
-      "lat": 35.821,
-      "lon": 14.457,
-      "dayTrip": true
+      "lat": 35.82143,
+      "lon": 14.4567,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fee3aeed-4eaf-4f62-992a-aedefc761a4e",
+        "name": "Blue Grotto",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.821,
+        "authorLon": 14.457
+      }
     },
     {
       "id": "pick-mla-gozo",
@@ -233,9 +335,19 @@
         "families"
       ],
       "mapsQuery": "Għawdex, Valletta",
-      "lat": 36.046,
-      "lon": 14.24,
-      "dayTrip": true
+      "lat": 36.04469,
+      "lon": 14.2388,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9cde898f-5ce9-4215-b14b-74d2877edbc2",
+        "name": "House of Gozo",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.046,
+        "authorLon": 14.24
+      }
     },
     {
       "id": "pick-mla-comino",
@@ -251,9 +363,19 @@
         "views"
       ],
       "mapsQuery": "Il-Bejta ta' Kemmuna, Valletta",
-      "lat": 36.014,
-      "lon": 14.323,
-      "dayTrip": true
+      "lat": 36.01423,
+      "lon": 14.32403,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "74a45ce5-de6c-4f1a-804a-d98e73845fe9",
+        "name": "Comino Blue Lagon",
+        "distanceM": 96,
+        "score": 0.963,
+        "release": "2026-12-16.0",
+        "authorLat": 36.014,
+        "authorLon": 14.323
+      }
     },
     {
       "id": "pick-mla-marsaxlokk",
@@ -266,8 +388,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Marsaxlokk, Valletta",
-      "lat": 35.842,
-      "lon": 14.543
+      "lat": 35.84031,
+      "lon": 14.54472,
+      "verified": {
+        "source": "overture",
+        "id": "cb9e57a5-61c2-4016-80b6-cb114aa6fe20",
+        "name": "Marsaxlokk Bay",
+        "distanceM": 244,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": 35.842,
+        "authorLon": 14.543
+      }
     },
     {
       "id": "pick-mla-is-suq",
@@ -283,7 +415,8 @@
       ],
       "mapsQuery": "Is-Suq tal-Belt, Valletta",
       "lat": 35.897,
-      "lon": 14.511
+      "lon": 14.511,
+      "verified": null
     },
     {
       "id": "pick-mla-caffe-cordina",
@@ -298,8 +431,18 @@
         "rain"
       ],
       "mapsQuery": "Caffe Cordina, Valletta",
-      "lat": 35.898,
-      "lon": 14.513
+      "lat": 35.89872,
+      "lon": 14.51315,
+      "verified": {
+        "source": "overture",
+        "id": "35fcab70-e617-4aa3-bf02-d9c5a739465f",
+        "name": "Caffe Cordina",
+        "distanceM": 81,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.513
+      }
     },
     {
       "id": "pick-mla-republic-street",
@@ -314,7 +457,8 @@
       "goodFor": [],
       "mapsQuery": "Triq ir-Repubblika, Valletta",
       "lat": 35.898,
-      "lon": 14.513
+      "lon": 14.513,
+      "verified": null
     },
     {
       "id": "pick-mla-strait-street",
@@ -330,8 +474,18 @@
         "nightlife"
       ],
       "mapsQuery": "Triq id-Dejqa, Valletta",
-      "lat": 35.898,
-      "lon": 14.514
+      "lat": 35.89751,
+      "lon": 14.51017,
+      "verified": {
+        "source": "overture",
+        "id": "67da1d9d-4245-4c57-84b7-ebfd20e5e4ca",
+        "name": "10 Strait Street",
+        "distanceM": 350,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": 35.898,
+        "authorLon": 14.514
+      }
     },
     {
       "id": "pick-mla-paceville",
@@ -346,8 +500,18 @@
         "nightlife"
       ],
       "mapsQuery": "Paceville, Valletta",
-      "lat": 35.923,
-      "lon": 14.489
+      "lat": 35.9237,
+      "lon": 14.48953,
+      "verified": {
+        "source": "overture",
+        "id": "ea2f110c-f74a-46cf-89fb-fc52a365051e",
+        "name": "Paceville",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 35.923,
+        "authorLon": 14.489
+      }
     }
   ],
   "areas": [

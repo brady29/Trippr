@@ -1,0 +1,330 @@
+{
+  "city": "COK",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cok-chinese-fishing-nets",
+      "title": "Chinese Fishing Nets",
+      "category": "landmark",
+      "summary": "Giant cantilevered fishing nets on the Fort Kochi shore, worked by teams of fishermen; best watched at sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Chinese Fishing Nets, Kochi",
+      "lat": 9.968,
+      "lon": 76.242
+    },
+    {
+      "id": "pick-cok-fort-kochi-beach",
+      "title": "Fort Kochi Beach",
+      "category": "beach",
+      "summary": "A walkway along the harbour mouth past the fishing nets and fish stalls, where locals gather in the evening breeze.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fort Kochi Beach, Kochi",
+      "lat": 9.964,
+      "lon": 76.238
+    },
+    {
+      "id": "pick-cok-st-francis-church",
+      "title": "St. Francis Church",
+      "category": "place_of_worship",
+      "summary": "India's oldest European-built church, from 1503, where Vasco da Gama was first buried; simple whitewashed interior.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "St. Francis Church, Kochi",
+      "lat": 9.966,
+      "lon": 76.242
+    },
+    {
+      "id": "pick-cok-santa-cruz-basilica",
+      "title": "Santa Cruz Cathedral Basilica",
+      "category": "place_of_worship",
+      "summary": "A pastel Gothic-style cathedral of 1905 in Fort Kochi with a painted ceiling and Italian murals.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Santa Cruz Cathedral Basilica, Kochi",
+      "lat": 9.964,
+      "lon": 76.243
+    },
+    {
+      "id": "pick-cok-mattancherry-palace",
+      "title": "Mattancherry Palace",
+      "category": "castle_palace",
+      "summary": "The Dutch Palace, a Portuguese gift to the Raja of Kochi, with superb Hindu murals of the Ramayana inside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Mattancherry Palace, Kochi",
+      "lat": 9.958,
+      "lon": 76.259
+    },
+    {
+      "id": "pick-cok-paradesi-synagogue",
+      "title": "Paradesi Synagogue",
+      "category": "place_of_worship",
+      "summary": "A 1568 synagogue at the end of Jew Town with hand-painted Chinese floor tiles and Belgian chandeliers.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 1,
+      "mapsQuery": "Paradesi Synagogue, Kochi",
+      "lat": 9.957,
+      "lon": 76.259
+    },
+    {
+      "id": "pick-cok-jew-town",
+      "title": "Jew Town",
+      "category": "shopping",
+      "summary": "The lanes around the synagogue lined with antique warehouses, spice shops and handicraft stores.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Jew Town, Kochi",
+      "lat": 9.957,
+      "lon": 76.26
+    },
+    {
+      "id": "pick-cok-bazaar-road",
+      "title": "Bazaar Road",
+      "category": "market",
+      "summary": "Mattancherry's old trading street, where godowns still sort pepper, ginger and cardamom; the smell of spices fills the air.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Bazaar Road, Kochi",
+      "lat": 9.962,
+      "lon": 76.256
+    },
+    {
+      "id": "pick-cok-kashi-art-cafe",
+      "title": "Kashi Art Cafe",
+      "category": "cafe",
+      "summary": "A café and gallery in an old Dutch house on Burgher Street, serving breakfasts and cakes among changing art shows.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kashi Art Cafe, Kochi",
+      "lat": 9.966,
+      "lon": 76.244
+    },
+    {
+      "id": "pick-cok-dhobi-khana",
+      "title": "Dhobi Khana",
+      "category": "landmark",
+      "summary": "A community laundry in Fort Kochi where families still wash and press clothes by hand with charcoal irons.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Dhobi Khana, Kochi",
+      "lat": 9.962,
+      "lon": 76.247
+    },
+    {
+      "id": "pick-cok-kerala-kathakali-centre",
+      "title": "Kerala Kathakali Centre",
+      "category": "performance",
+      "summary": "Nightly Kathakali dance-drama shows in Fort Kochi; arrive early to watch the performers apply their elaborate make-up.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Kerala Kathakali Centre, Kochi",
+      "lat": 9.964,
+      "lon": 76.244
+    },
+    {
+      "id": "pick-cok-kerala-folklore-museum",
+      "title": "Kerala Folklore Museum",
+      "category": "museum",
+      "summary": "Three floors of masks, costumes and carved wood in a building styled on Kerala architecture, with a small theatre upstairs.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kerala Folklore Museum, Kochi",
+      "lat": 9.939,
+      "lon": 76.3
+    },
+    {
+      "id": "pick-cok-hill-palace",
+      "title": "Hill Palace Museum",
+      "category": "castle_palace",
+      "summary": "The former palace of the Kochi royal family at Tripunithura, with crowns, paintings and a deer park in its grounds.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Hill Palace Museum, Kochi",
+      "lat": 9.952,
+      "lon": 76.364
+    },
+    {
+      "id": "pick-cok-marine-drive",
+      "title": "Marine Drive",
+      "category": "viewpoint",
+      "summary": "A waterfront walkway on the Ernakulam side looking over the backwaters, with sunset boat cruises from the jetty.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marine Drive, Kochi",
+      "lat": 9.981,
+      "lon": 76.276
+    },
+    {
+      "id": "pick-cok-mangalavanam",
+      "title": "Mangalavanam Bird Sanctuary",
+      "category": "nature_spot",
+      "summary": "A small mangrove patch in the middle of Ernakulam where herons, cormorants and kingfishers roost.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Mangalavanam Bird Sanctuary, Kochi",
+      "lat": 9.989,
+      "lon": 76.273
+    },
+    {
+      "id": "pick-cok-lulu-mall",
+      "title": "Lulu Mall",
+      "category": "shopping",
+      "summary": "One of India's largest malls, at Edappally, with a food court, hypermarket and cinema; useful on a rainy day.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Lulu Mall, Kochi",
+      "lat": 10.027,
+      "lon": 76.308
+    },
+    {
+      "id": "pick-cok-cherai-beach",
+      "title": "Cherai Beach",
+      "category": "beach",
+      "summary": "A long sandy beach on Vypin island backed by backwaters and coconut palms, quieter than the city.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cherai Beach, Kochi",
+      "dayTrip": true,
+      "lat": 10.142,
+      "lon": 76.178
+    },
+    {
+      "id": "pick-cok-alappuzha-backwaters",
+      "title": "Alappuzha Backwaters",
+      "category": "nature_spot",
+      "summary": "A network of palm-fringed canals and lakes south of Kochi, explored by houseboat or small country boat.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Alappuzha Backwaters, Kochi",
+      "dayTrip": true,
+      "lat": 9.498,
+      "lon": 76.338
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cok-fort-kochi",
+      "name": "Fort Kochi",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 9.965,
+      "lon": 76.243
+    },
+    {
+      "id": "area-cok-mattancherry",
+      "name": "Mattancherry",
+      "vibes": [
+        "culture",
+        "budget"
+      ],
+      "lat": 9.958,
+      "lon": 76.258
+    },
+    {
+      "id": "area-cok-ernakulam",
+      "name": "Ernakulam (MG Road)",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": 9.976,
+      "lon": 76.283
+    }
+  ]
+}

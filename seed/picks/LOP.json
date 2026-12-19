@@ -18,7 +18,8 @@
       "costCad": 2,
       "mapsQuery": "Islamic Center NTB, Mataram",
       "lat": -8.5815,
-      "lon": 116.1015
+      "lon": 116.1015,
+      "verified": null
     },
     {
       "id": "pick-lop-mayura-water-palace",
@@ -35,8 +36,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Taman Mayura, Mataram",
-      "lat": -8.5869,
-      "lon": 116.1406
+      "lat": -8.58645,
+      "lon": 116.13277,
+      "verified": {
+        "source": "overture",
+        "id": "cf9b7555-52a2-4c1c-8ae8-d6396846c17d",
+        "name": "Taman Mayura",
+        "distanceM": 863,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.5869,
+        "authorLon": 116.1406
+      }
     },
     {
       "id": "pick-lop-pura-meru",
@@ -50,8 +61,18 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Pura Meru, Mataram",
-      "lat": -8.5866,
-      "lon": 116.1415
+      "lat": -8.58765,
+      "lon": 116.13192,
+      "verified": {
+        "source": "overture",
+        "id": "ae2e2c5a-f1d6-4171-8702-2294c16d9508",
+        "name": "Pura Meru",
+        "distanceM": 1060,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.5866,
+        "authorLon": 116.1415
+      }
     },
     {
       "id": "pick-lop-narmada",
@@ -68,8 +89,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Taman Narmada, Lombok",
-      "lat": -8.594,
-      "lon": 116.209
+      "lat": -8.59544,
+      "lon": 116.20438,
+      "verified": {
+        "source": "overture",
+        "id": "dd1c2e5e-9c10-4cf0-81ef-840b98da1855",
+        "name": "Narmada Park",
+        "distanceM": 533,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.594,
+        "authorLon": 116.209
+      }
     },
     {
       "id": "pick-lop-pura-lingsar",
@@ -86,8 +117,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Pura Lingsar, Lombok",
-      "lat": -8.575,
-      "lon": 116.195
+      "lat": -8.57589,
+      "lon": 116.18105,
+      "verified": {
+        "source": "overture",
+        "id": "abba9e1e-0b70-4136-8250-20264a39d023",
+        "name": "Pura Lingsar",
+        "distanceM": 1537,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.575,
+        "authorLon": 116.195
+      }
     },
     {
       "id": "pick-lop-museum-ntb",
@@ -105,7 +146,8 @@
       "costCad": 1,
       "mapsQuery": "Museum Negeri NTB, Mataram",
       "lat": -8.5835,
-      "lon": 116.087
+      "lon": 116.087,
+      "verified": null
     },
     {
       "id": "pick-lop-ampenan",
@@ -122,8 +164,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Kota Tua Ampenan, Mataram",
-      "lat": -8.573,
-      "lon": 116.072
+      "lat": -8.57073,
+      "lon": 116.07628,
+      "verified": {
+        "source": "overture",
+        "id": "1f6dd14f-fded-43e8-8cd2-1a8bd433e4c3",
+        "name": "Kota Tua Ampenan",
+        "distanceM": 534,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.573,
+        "authorLon": 116.072
+      }
     },
     {
       "id": "pick-lop-pura-batu-bolong",
@@ -139,8 +191,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Pura Batu Bolong, Senggigi",
-      "lat": -8.505,
-      "lon": 116.045
+      "lat": -8.50969,
+      "lon": 116.05691,
+      "verified": {
+        "source": "overture",
+        "id": "c7780698-f2ac-4f2d-b430-0c4c7eac9168",
+        "name": "Pura Batu Bolong",
+        "distanceM": 1410,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.505,
+        "authorLon": 116.045
+      }
     },
     {
       "id": "pick-lop-senggigi-beach",
@@ -158,8 +220,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pantai Senggigi, Lombok",
-      "lat": -8.49,
-      "lon": 116.04
+      "lat": -8.49861,
+      "lon": 116.04524,
+      "verified": {
+        "source": "overture",
+        "id": "cea15691-a6b6-4adb-af1a-920b93e45957",
+        "name": "Senggigi Beach",
+        "distanceM": 1118,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.49,
+        "authorLon": 116.04
+      }
     },
     {
       "id": "pick-lop-malimbu",
@@ -176,8 +248,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bukit Malimbu, Lombok",
-      "lat": -8.441,
-      "lon": 116.035
+      "lat": -8.43632,
+      "lon": 116.03781,
+      "verified": {
+        "source": "overture",
+        "id": "3ece8b37-cbf5-4579-a54a-dca0652bc92a",
+        "name": "Puri Malimbu Hill Hotel",
+        "distanceM": 606,
+        "score": 0.846,
+        "release": "2026-12-16.0",
+        "authorLat": -8.441,
+        "authorLon": 116.035
+      }
     },
     {
       "id": "pick-lop-banyumulek",
@@ -192,7 +274,8 @@
       "goodFor": [],
       "mapsQuery": "Desa Banyumulek, Lombok",
       "lat": -8.635,
-      "lon": 116.08
+      "lon": 116.08,
+      "verified": null
     },
     {
       "id": "pick-lop-sukarara",
@@ -208,7 +291,8 @@
       "costCad": 0,
       "mapsQuery": "Desa Sukarara, Lombok",
       "lat": -8.73,
-      "lon": 116.25
+      "lon": 116.25,
+      "verified": null
     },
     {
       "id": "pick-lop-sade-village",
@@ -226,7 +310,8 @@
       "mapsQuery": "Desa Sade, Lombok",
       "lat": -8.838,
       "lon": 116.292,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lop-tanjung-aan",
@@ -242,9 +327,19 @@
         "families"
       ],
       "mapsQuery": "Pantai Tanjung Aan, Lombok",
-      "lat": -8.907,
-      "lon": 116.32,
-      "dayTrip": true
+      "lat": -8.90931,
+      "lon": 116.32116,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "db08a4b4-0b95-4f2d-95dd-98c26495aaa0",
+        "name": "Tanjung Aan Beach",
+        "distanceM": 286,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.907,
+        "authorLon": 116.32
+      }
     },
     {
       "id": "pick-lop-bukit-merese",
@@ -259,9 +354,19 @@
         "views"
       ],
       "mapsQuery": "Bukit Merese, Lombok",
-      "lat": -8.913,
-      "lon": 116.326,
-      "dayTrip": true
+      "lat": -8.91389,
+      "lon": 116.31895,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fbe7ef6f-aa83-4d61-b07d-72151a2544d2",
+        "name": "Bukit Merese",
+        "distanceM": 781,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.913,
+        "authorLon": 116.326
+      }
     },
     {
       "id": "pick-lop-gili-trawangan",
@@ -276,9 +381,19 @@
         "nightlife"
       ],
       "mapsQuery": "Gili Trawangan, Lombok",
-      "lat": -8.351,
-      "lon": 116.038,
-      "dayTrip": true
+      "lat": -8.35173,
+      "lon": 116.04103,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "67455674-17e2-49bf-863d-bcba09e7b666",
+        "name": "Gili trawangan",
+        "distanceM": 343,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -8.351,
+        "authorLon": 116.038
+      }
     },
     {
       "id": "pick-lop-sendang-gile",
@@ -294,7 +409,8 @@
       "mapsQuery": "Air Terjun Sendang Gile, Senaru",
       "lat": -8.306,
       "lon": 116.404,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lop-benang-kelambu",
@@ -310,7 +426,8 @@
       "mapsQuery": "Air Terjun Benang Kelambu, Lombok",
       "lat": -8.542,
       "lon": 116.347,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lop-sate-rembiga",
@@ -324,7 +441,8 @@
       "goodFor": [],
       "mapsQuery": "Sate Rembiga, Mataram",
       "lat": -8.56,
-      "lon": 116.098
+      "lon": 116.098,
+      "verified": null
     },
     {
       "id": "pick-lop-ayam-taliwang",
@@ -339,8 +457,18 @@
         "families"
       ],
       "mapsQuery": "Ayam Taliwang Irama, Mataram",
-      "lat": -8.585,
-      "lon": 116.12
+      "lat": -8.58856,
+      "lon": 116.12263,
+      "verified": {
+        "source": "overture",
+        "id": "8634bd14-02f8-4194-ae83-803fc587a0d4",
+        "name": "Ayam Taliwang",
+        "distanceM": 490,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": -8.585,
+        "authorLon": 116.12
+      }
     },
     {
       "id": "pick-lop-udayana-night-food",
@@ -356,7 +484,8 @@
       ],
       "mapsQuery": "Jalan Udayana, Mataram",
       "lat": -8.57,
-      "lon": 116.098
+      "lon": 116.098,
+      "verified": null
     },
     {
       "id": "pick-lop-kebon-roek",
@@ -371,7 +500,8 @@
       "goodFor": [],
       "mapsQuery": "Pasar Kebon Roek, Ampenan",
       "lat": -8.576,
-      "lon": 116.078
+      "lon": 116.078,
+      "verified": null
     }
   ],
   "areas": [
