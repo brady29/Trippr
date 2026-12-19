@@ -74,6 +74,7 @@
     {
       "id": "pick-kdy-udawattakele",
       "title": "Udawattakele Forest Reserve",
+      "nameLocal": "උඩවත්තකැලේ",
       "category": "hike",
       "summary": "A forest reserve right behind the temple with trails, monkeys and birds; the old royal pleasure garden of the Kandyan kings.",
       "durationMin": 120,
@@ -84,9 +85,19 @@
         "families"
       ],
       "mapsQuery": "Udawattakele Forest Reserve, Kandy",
-      "lat": 7.299,
-      "lon": 80.641,
-      "verified": null
+      "lat": 7.29954,
+      "lon": 80.6408,
+      "verified": {
+        "source": "overture",
+        "id": "195693d7-6ea9-448e-9420-2b06dd9854c9",
+        "name": "Udawaththa Kelle Forest Reserve",
+        "distanceM": 64,
+        "score": 0.766,
+        "release": "2026-12-16.0",
+        "authorLat": 7.299,
+        "authorLon": 80.641,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kdy-bahirawakanda",
@@ -198,6 +209,7 @@
     {
       "id": "pick-kdy-embekke-devalaya",
       "title": "Embekke Devalaya",
+      "nameLocal": "ඇඹැක්කේ දේවාලය",
       "category": "temple_shrine",
       "summary": "A 14th-century shrine famous for its wooden pillars carved with dancers, wrestlers and mythical beasts.",
       "durationMin": 45,
@@ -206,9 +218,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Embekke Devalaya, Kandy",
-      "lat": 7.216,
-      "lon": 80.565,
-      "verified": null
+      "lat": 7.21796,
+      "lon": 80.56772,
+      "verified": {
+        "source": "overture",
+        "id": "4e06c914-329a-457e-9f0c-e7456e79288c",
+        "name": "Embekka Dewalaya",
+        "distanceM": 371,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 7.216,
+        "authorLon": 80.565,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kdy-kandy-market",

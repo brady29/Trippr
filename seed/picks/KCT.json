@@ -71,9 +71,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Flag Rock, Galle",
-      "lat": 6.024,
-      "lon": 80.216,
-      "verified": null
+      "lat": 6.0237,
+      "lon": 80.21748,
+      "verified": {
+        "source": "overture",
+        "id": "03a37498-b836-4798-9884-1bd024e8e73a",
+        "name": "Flag Rock Bastion",
+        "distanceM": 167,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 6.024,
+        "authorLon": 80.216,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kct-dutch-reformed-church",
@@ -136,9 +146,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Pedlar Street, Galle",
-      "lat": 6.027,
-      "lon": 80.217,
-      "verified": null
+      "lat": 6.02618,
+      "lon": 80.21716,
+      "verified": {
+        "source": "overture",
+        "id": "80f75949-7078-44b2-8e4b-a64cc2beed62",
+        "name": "Pedlar St.",
+        "distanceM": 93,
+        "score": 0.795,
+        "release": "2026-12-16.0",
+        "authorLat": 6.027,
+        "authorLon": 80.217,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kct-dutch-market",

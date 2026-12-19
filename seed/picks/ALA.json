@@ -43,9 +43,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Panfilov Park, Almaty",
-      "lat": 43.258,
-      "lon": 76.955,
-      "verified": null
+      "lat": 43.25879,
+      "lon": 76.95369,
+      "verified": {
+        "source": "overture",
+        "id": "9684cd52-94b9-4e61-a088-aa4e2ae80ff3",
+        "name": "28 гвардиялық-панфиловшылар а-ғы саябақ / Парк им. 28 гвардейцев-панфиловцев",
+        "distanceM": 138,
+        "score": 0.614,
+        "release": "2026-12-16.0",
+        "authorLat": 43.258,
+        "authorLon": 76.955,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ala-green-bazaar",
@@ -295,9 +305,19 @@
         "rain"
       ],
       "mapsQuery": "Arasan Baths, Almaty",
-      "lat": 43.26,
-      "lon": 76.951,
-      "verified": null
+      "lat": 43.25872,
+      "lon": 76.94859,
+      "verified": {
+        "source": "overture",
+        "id": "fea184db-d5d4-4d41-b211-46d51be14eb6",
+        "name": "Баня Арасан",
+        "distanceM": 242,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 43.26,
+        "authorLon": 76.951,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ala-central-mosque",
@@ -422,7 +442,6 @@
     {
       "id": "pick-ala-esentai-mall",
       "title": "Esentai Mall",
-      "nameLocal": "Esentai Mall",
       "category": "shopping",
       "summary": "The city's upscale mall on Al-Farabi Avenue, with designer shops, a food court and cafés.",
       "durationMin": 90,
@@ -461,9 +480,19 @@
       ],
       "mapsQuery": "Charyn Canyon, Almaty Region",
       "dayTrip": true,
-      "lat": 43.353,
-      "lon": 79.08,
-      "verified": null
+      "lat": 43.35014,
+      "lon": 79.06962,
+      "verified": {
+        "source": "overture",
+        "id": "71a7ad47-d715-4c13-9855-932c2ac2f7aa",
+        "name": "Charyn Canyon National Park",
+        "distanceM": 898,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 43.353,
+        "authorLon": 79.08,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ala-tamgaly",

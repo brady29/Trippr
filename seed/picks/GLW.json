@@ -394,9 +394,19 @@
         "rain"
       ],
       "mapsQuery": "Druid Theatre, Galway",
-      "lat": 53.271,
-      "lon": -9.055,
-      "verified": null
+      "lat": 53.27087,
+      "lon": -9.05317,
+      "verified": {
+        "source": "overture",
+        "id": "dc87a852-30bb-4ff5-8e96-57fd31f0c8d8",
+        "name": "Druid Theatre Company",
+        "distanceM": 122,
+        "score": 0.774,
+        "release": "2026-12-16.0",
+        "authorLat": 53.271,
+        "authorLon": -9.055,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-glw-charlie-byrnes",

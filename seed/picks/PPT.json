@@ -137,7 +137,6 @@
     {
       "id": "pick-ppt-toata",
       "title": "Place To'ata",
-      "nameLocal": "Place To'ata",
       "category": "performance",
       "summary": "The open-air stage where the Heiva festival's dance and singing contests are held each July, with events year-round.",
       "durationMin": 150,
@@ -183,7 +182,6 @@
     {
       "id": "pick-ppt-marae-arahurahu",
       "title": "Marae Arahurahu",
-      "nameLocal": "Marae Arahurahu",
       "category": "historic_site",
       "summary": "A restored stone marae in a green valley at Paea, the best place on the island to see an ancient Polynesian temple.",
       "durationMin": 45,
@@ -365,7 +363,6 @@
     {
       "id": "pick-ppt-teahupoo",
       "title": "Teahupo'o",
-      "nameLocal": "Teahupo'o",
       "category": "viewpoint",
       "summary": "The end of the road on Tahiti Iti and home of a famous heavy reef wave; boats take visitors out to watch surfers.",
       "durationMin": 480,

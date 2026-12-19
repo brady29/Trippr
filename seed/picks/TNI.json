@@ -85,7 +85,6 @@
     {
       "id": "pick-tni-bunkart-2",
       "title": "Bunk'Art 2",
-      "nameLocal": "Bunk'Art 2",
       "category": "museum",
       "summary": "A Ministry of Interior bunker off Skanderbeg Square, turned into a museum on the communist secret police.",
       "durationMin": 75,
@@ -113,7 +112,6 @@
     {
       "id": "pick-tni-bunkart-1",
       "title": "Bunk'Art 1",
-      "nameLocal": "Bunk'Art 1",
       "category": "museum",
       "summary": "Enver Hoxha's five-storey nuclear bunker on the city's edge, with 100 rooms of history and art.",
       "durationMin": 120,
@@ -197,7 +195,6 @@
     {
       "id": "pick-tni-blloku",
       "title": "Blloku",
-      "nameLocal": "Blloku",
       "category": "nightlife",
       "summary": "The once-forbidden communist elite quarter, now packed with bars, cafés and clubs; Hoxha's villa sits at its heart.",
       "durationMin": 150,
@@ -279,7 +276,6 @@
     {
       "id": "pick-tni-dajti-ekspres",
       "title": "Dajti Ekspres",
-      "nameLocal": "Dajti Ekspres",
       "category": "viewpoint",
       "summary": "A long cable car up Mount Dajti, with views over the city to the sea and meadows for walks at the top.",
       "durationMin": 180,
@@ -333,7 +329,6 @@
     {
       "id": "pick-tni-oda",
       "title": "Oda",
-      "nameLocal": "Oda",
       "category": "restaurant",
       "summary": "A long-running family restaurant near the New Bazaar serving Albanian home dishes like fërgesë in a traditional house.",
       "durationMin": 75,

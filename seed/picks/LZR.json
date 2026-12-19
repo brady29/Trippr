@@ -227,7 +227,6 @@
     {
       "id": "pick-lzr-kkl",
       "title": "KKL Luzern",
-      "nameLocal": "KKL Luzern",
       "category": "performance",
       "summary": "Jean Nouvel's lakeside culture centre with a concert hall famed for its acoustics and a dramatic flat roof.",
       "durationMin": 150,
@@ -273,7 +272,6 @@
     {
       "id": "pick-lzr-lido",
       "title": "Lido Luzern",
-      "nameLocal": "Lido Luzern",
       "category": "beach",
       "summary": "A lakeside lido beside the Transport Museum with a sandy beach, pools and views of Pilatus and Rigi.",
       "durationMin": 120,
@@ -318,7 +316,6 @@
     {
       "id": "pick-lzr-rathaus-brauerei",
       "title": "Rathaus Brauerei",
-      "nameLocal": "Rathaus Brauerei",
       "category": "bar",
       "summary": "A brewpub with copper kettles in the old town hall arcade, with a riverside terrace looking at the Chapel Bridge.",
       "durationMin": 75,

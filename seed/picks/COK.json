@@ -236,9 +236,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dhobi Khana, Kochi",
-      "lat": 9.962,
-      "lon": 76.247,
-      "verified": null
+      "lat": 9.95191,
+      "lon": 76.24419,
+      "verified": {
+        "source": "overture",
+        "id": "75224139-03c9-470f-936d-08195fa90e8e",
+        "name": "Dhoby Khana (Laundry)",
+        "distanceM": 1163,
+        "score": 0.624,
+        "release": "2026-12-16.0",
+        "authorLat": 9.962,
+        "authorLon": 76.247,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cok-kerala-kathakali-centre",
@@ -360,9 +370,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mangalavanam Bird Sanctuary, Kochi",
-      "lat": 9.989,
-      "lon": 76.273,
-      "verified": null
+      "lat": 9.98877,
+      "lon": 76.27226,
+      "verified": {
+        "source": "overture",
+        "id": "00eb88a8-72b0-4c2b-988e-61c1ca4ba962",
+        "name": "Mangalavanam",
+        "distanceM": 85,
+        "score": 0.649,
+        "release": "2026-12-16.0",
+        "authorLat": 9.989,
+        "authorLon": 76.273,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cok-lulu-mall",

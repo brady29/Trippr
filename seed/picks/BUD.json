@@ -410,7 +410,6 @@
     {
       "id": "pick-bud-normafa",
       "title": "Normafa",
-      "nameLocal": "Normafa",
       "category": "hike",
       "summary": "A forested Buda Hills meadow with trails, strudel at the kiosk, and the Children's Railway run by kids nearby.",
       "durationMin": 180,
@@ -494,7 +493,6 @@
     {
       "id": "pick-bud-szimpla-kert",
       "title": "Szimpla Kert",
-      "nameLocal": "Szimpla Kert",
       "category": "nightlife",
       "summary": "The original ruin bar, a warren of rooms filled with junk furniture, and a farmers' market on Sunday mornings.",
       "durationMin": 120,
@@ -620,7 +618,6 @@
     {
       "id": "pick-bud-szentendre",
       "title": "Szentendre",
-      "nameLocal": "Szentendre",
       "category": "historic_site",
       "summary": "A riverside artists' town of Serbian churches and cobbled lanes, 40 minutes on the HÉV suburban train.",
       "durationMin": 360,

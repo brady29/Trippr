@@ -240,9 +240,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Fountains Square and Nizami Street, Baku",
-      "lat": 40.37,
-      "lon": 49.837,
-      "verified": null
+      "lat": 40.3709,
+      "lon": 49.83665,
+      "verified": {
+        "source": "overture",
+        "id": "8aa9fbe1-febb-495c-90b9-448ef72b3bdc",
+        "name": "Fountains Square",
+        "distanceM": 104,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 40.37,
+        "authorLon": 49.837,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gyd-taza-bazaar",
@@ -332,9 +342,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Azerbaijan National Museum of Art, Baku",
-      "lat": 40.365,
-      "lon": 49.843,
-      "verified": null
+      "lat": 40.36349,
+      "lon": 49.83198,
+      "verified": {
+        "source": "overture",
+        "id": "5356c825-22a1-495a-b081-00ba7fa6d934",
+        "name": "Azərbaycan Milli İncəsənət Muzeyi - Azerbaijan National Museum of Art",
+        "distanceM": 948,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 40.365,
+        "authorLon": 49.843,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gyd-sehrli-tendir",

@@ -457,9 +457,19 @@
         "nightlife"
       ],
       "mapsQuery": "Raj Mandir Cinema, Jaipur",
-      "lat": 26.916,
-      "lon": 75.81,
-      "verified": null
+      "lat": 26.91596,
+      "lon": 75.80994,
+      "verified": {
+        "source": "overture",
+        "id": "9a55d346-87b6-4c37-91fd-b6587872d309",
+        "name": "Rajmandir Cinema",
+        "distanceM": 7,
+        "score": 0.784,
+        "release": "2026-12-16.0",
+        "authorLat": 26.916,
+        "authorLon": 75.81,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-jai-chokhi-dhani",
@@ -481,6 +491,7 @@
     {
       "id": "pick-jai-chand-baori",
       "title": "Chand Baori",
+      "nameLocal": "चाँद बावड़ी",
       "category": "historic_site",
       "summary": "A 9th-century stepwell at Abhaneri with 3,500 steps zigzagging thirteen storeys down; about two hours' drive east.",
       "durationMin": 360,
@@ -492,9 +503,19 @@
       ],
       "mapsQuery": "Chand Baori, Jaipur",
       "dayTrip": true,
-      "lat": 27.007,
-      "lon": 76.607,
-      "verified": null
+      "lat": 27.00737,
+      "lon": 76.60647,
+      "verified": {
+        "source": "overture",
+        "id": "131255f3-a60b-4450-8dec-a136cd70c167",
+        "name": "Chand Baori Step Well",
+        "distanceM": 67,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 27.007,
+        "authorLon": 76.607,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

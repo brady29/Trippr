@@ -5,7 +5,6 @@
     {
       "id": "pick-ayt-kaleici",
       "title": "Kaleiçi",
-      "nameLocal": "Kaleiçi",
       "category": "historic_site",
       "summary": "The walled old town of Ottoman timber houses, boutique hotels and bougainvillea lanes sloping down to the harbour.",
       "durationMin": 120,
@@ -67,9 +66,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Yivli Minaret, Antalya",
-      "lat": 36.887,
-      "lon": 30.705,
-      "verified": null
+      "lat": 36.88659,
+      "lon": 30.70464,
+      "verified": {
+        "source": "overture",
+        "id": "5be4c34f-ac98-4c87-bec5-703976cb5a08",
+        "name": "Yivli Minare Mosque",
+        "distanceM": 56,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 36.887,
+        "authorLon": 30.705,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ayt-old-harbour",
@@ -430,9 +439,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Kurşunlu Waterfall, Aksu",
-      "lat": 37.075,
-      "lon": 30.844,
-      "verified": null
+      "lat": 37.00297,
+      "lon": 30.82177,
+      "verified": {
+        "source": "overture",
+        "id": "966b194e-1394-42e3-bdd6-d2f0ff394f36",
+        "name": "Kurşunlu Waterfall",
+        "distanceM": 8249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 37.075,
+        "authorLon": 30.844,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ayt-aspendos",
@@ -493,7 +512,6 @@
     {
       "id": "pick-ayt-land-of-legends",
       "title": "The Land of Legends",
-      "nameLocal": "The Land of Legends",
       "category": "theme_park",
       "summary": "A large theme and water park in Belek with coasters, slides and a nightly show, built for families.",
       "durationMin": 480,
@@ -505,8 +523,8 @@
       ],
       "mapsQuery": "The Land of Legends, Belek",
       "dayTrip": true,
-      "lat": 36.86,
-      "lon": 31.057,
+      "lat": 36.877,
+      "lon": 31.004,
       "verified": null
     }
   ],

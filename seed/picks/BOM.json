@@ -255,9 +255,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mahalaxmi Dhobi Ghat, Mumbai",
-      "lat": 18.983,
-      "lon": 72.825,
-      "verified": null
+      "lat": 18.98256,
+      "lon": 72.82542,
+      "verified": {
+        "source": "overture",
+        "id": "33d537ed-e4e2-401b-8021-1a79ccc06329",
+        "name": "Dhobi Ghat",
+        "distanceM": 66,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 18.983,
+        "authorLon": 72.825,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bom-crawford-market",
@@ -337,9 +347,19 @@
         "rain"
       ],
       "mapsQuery": "Britannia & Co., Mumbai",
-      "lat": 18.934,
-      "lon": 72.84,
-      "verified": null
+      "lat": 18.93459,
+      "lon": 72.84029,
+      "verified": {
+        "source": "overture",
+        "id": "f147feff-4c66-4561-a500-46333f2f8861",
+        "name": "Britannia and Company",
+        "distanceM": 72,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 18.934,
+        "authorLon": 72.84,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bom-kyani",

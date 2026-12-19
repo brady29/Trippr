@@ -431,7 +431,6 @@
     {
       "id": "pick-waw-hala-koszyki",
       "title": "Hala Koszyki",
-      "nameLocal": "Hala Koszyki",
       "category": "street_food",
       "summary": "A restored 1909 market hall turned food hall with dozens of counters and bars, buzzing in the evening.",
       "durationMin": 75,
@@ -459,7 +458,6 @@
     {
       "id": "pick-waw-hala-gwardii",
       "title": "Hala Gwardii",
-      "nameLocal": "Hala Gwardii",
       "category": "street_food",
       "summary": "A former boxing hall and market near Mirów with produce stalls by day and street-food stands at weekends.",
       "durationMin": 60,
@@ -616,7 +614,6 @@
     {
       "id": "pick-waw-zelazowa-wola",
       "title": "Żelazowa Wola",
-      "nameLocal": "Żelazowa Wola",
       "category": "museum",
       "summary": "Chopin's birthplace, a manor house in a landscaped park west of Warsaw, with piano recitals on summer Sundays.",
       "durationMin": 360,

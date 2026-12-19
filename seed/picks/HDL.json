@@ -354,9 +354,19 @@
         "rain"
       ],
       "mapsQuery": "Zum Roten Ochsen, Heidelberg",
-      "lat": 49.411,
-      "lon": 8.712,
-      "verified": null
+      "lat": 49.41274,
+      "lon": 8.71346,
+      "verified": {
+        "source": "overture",
+        "id": "eee667be-c51f-408b-986a-b49113b8d076",
+        "name": "Gasthaus Zum Roten Ochsen",
+        "distanceM": 221,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 49.411,
+        "authorLon": 8.712,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hdl-vetters",

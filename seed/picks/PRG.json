@@ -162,7 +162,6 @@
     {
       "id": "pick-prg-vysehrad",
       "title": "Vyšehrad",
-      "nameLocal": "Vyšehrad",
       "category": "historic_site",
       "summary": "A hilltop fortress above the Vltava with ramparts to walk, a basilica and the cemetery where Dvořák and Mucha lie.",
       "durationMin": 120,
@@ -383,7 +382,6 @@
     {
       "id": "pick-prg-stromovka",
       "title": "Stromovka",
-      "nameLocal": "Stromovka",
       "category": "park_garden",
       "summary": "Prague's largest park, a former royal game reserve with ponds and long avenues, next to the Výstaviště grounds.",
       "durationMin": 90,
@@ -440,7 +438,6 @@
     {
       "id": "pick-prg-u-fleku",
       "title": "U Fleků",
-      "nameLocal": "U Fleků",
       "category": "bar",
       "summary": "A brewery tavern pouring its own dark lager since 1499, with beer halls, a garden and an accordion player.",
       "durationMin": 90,
@@ -467,7 +464,6 @@
     {
       "id": "pick-prg-lokal-dlouha",
       "title": "Lokál Dlouhááá",
-      "nameLocal": "Lokál Dlouhááá",
       "category": "restaurant",
       "summary": "A long canteen-style pub serving tank Pilsner Urquell with Czech classics like svíčková and fried cheese.",
       "durationMin": 75,
@@ -549,7 +545,6 @@
     {
       "id": "pick-prg-cafe-louvre",
       "title": "Café Louvre",
-      "nameLocal": "Café Louvre",
       "category": "cafe",
       "summary": "A first-floor coffee house on Národní třída open since 1902, once frequented by Kafka and Einstein, with a billiards room.",
       "durationMin": 60,
@@ -576,7 +571,6 @@
     {
       "id": "pick-prg-cross-club",
       "title": "Cross Club",
-      "nameLocal": "Cross Club",
       "category": "nightlife",
       "summary": "A Holešovice club and café built from scrap-metal sculptures and moving machinery, with several stages.",
       "durationMin": 180,

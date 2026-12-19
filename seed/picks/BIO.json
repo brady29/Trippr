@@ -303,6 +303,7 @@
     {
       "id": "pick-bio-algorta-puerto-viejo",
       "title": "Puerto Viejo de Algorta",
+      "nameLocal": "Portu Zaharra",
       "category": "viewpoint",
       "summary": "A steep cluster of whitewashed fishermen's houses above the sea in Getxo, reached by metro, with clifftop walks nearby.",
       "durationMin": 120,
@@ -314,9 +315,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Puerto Viejo de Algorta, Bilbao",
-      "lat": 43.348,
-      "lon": -3.015,
-      "verified": null
+      "lat": 43.349,
+      "lon": -3.01511,
+      "verified": {
+        "source": "overture",
+        "id": "f993221f-173b-4008-b2f7-00617b37a644",
+        "name": "Puerto Viejo",
+        "distanceM": 111,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": 43.348,
+        "authorLon": -3.015,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bio-gaztelugatxe",
@@ -378,6 +389,7 @@
     {
       "id": "pick-bio-mercado-ribera",
       "title": "Mercado de la Ribera",
+      "nameLocal": "Erriberako Merkatua",
       "category": "market",
       "summary": "A riverside art deco market hall with fish and produce stalls below and a pintxo food court on the ground floor.",
       "durationMin": 60,

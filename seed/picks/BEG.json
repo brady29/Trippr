@@ -294,9 +294,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kalenić Market, Belgrade",
-      "lat": 44.799,
-      "lon": 20.478,
-      "verified": null
+      "lat": 44.80143,
+      "lon": 20.47603,
+      "verified": {
+        "source": "overture",
+        "id": "a11b873c-05a7-4f88-b43b-88647e91fa9e",
+        "name": "Kalenic",
+        "distanceM": 312,
+        "score": 0.7,
+        "release": "2026-12-16.0",
+        "authorLat": 44.799,
+        "authorLon": 20.478,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-beg-zeleni-venac",
@@ -328,9 +338,19 @@
         "rain"
       ],
       "mapsQuery": "Znak Pitanja Kafana, Belgrade",
-      "lat": 44.818,
-      "lon": 20.453,
-      "verified": null
+      "lat": 44.81773,
+      "lon": 20.45244,
+      "verified": {
+        "source": "overture",
+        "id": "0ccf1d38-f478-4b32-b166-5f72d4080d8c",
+        "name": "Znak Pitanja",
+        "distanceM": 53,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 44.818,
+        "authorLon": 20.453,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-beg-cetinjska",

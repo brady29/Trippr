@@ -77,7 +77,6 @@
     {
       "id": "pick-buh-caru-cu-bere",
       "title": "Caru' cu Bere",
-      "nameLocal": "Caru' cu Bere",
       "category": "restaurant",
       "summary": "A Gothic-revival beer hall serving since 1879, with stained glass and Romanian classics like sarmale.",
       "durationMin": 90,
@@ -104,7 +103,6 @@
     {
       "id": "pick-buh-hanul-lui-manuc",
       "title": "Hanul lui Manuc",
-      "nameLocal": "Hanul lui Manuc",
       "category": "historic_site",
       "summary": "Bucharest's oldest working inn, from 1808, with wooden galleries around a courtyard restaurant.",
       "durationMin": 60,
@@ -129,7 +127,6 @@
     {
       "id": "pick-buh-carturesti-carusel",
       "title": "Cărturești Carusel",
-      "nameLocal": "Cărturești Carusel",
       "category": "shopping",
       "summary": "A bookshop in a restored 19th-century building whose white spiralling balconies rise to a rooftop café.",
       "durationMin": 45,
@@ -238,7 +235,6 @@
     {
       "id": "pick-buh-calea-victoriei",
       "title": "Calea Victoriei",
-      "nameLocal": "Calea Victoriei",
       "category": "shopping",
       "summary": "The city's grand avenue of palaces, theatres and shops, best walked from the Old Town north to Piața Victoriei.",
       "durationMin": 75,
@@ -332,14 +328,23 @@
       ],
       "costCad": 6,
       "mapsQuery": "National Village Museum, Bucharest",
-      "lat": 44.473,
-      "lon": 26.077,
-      "verified": null
+      "lat": 44.47234,
+      "lon": 26.07646,
+      "verified": {
+        "source": "overture",
+        "id": "f1050e25-70a9-48eb-be9a-18e8877e30e5",
+        "name": "Dimitrie Gusti National Village Museum",
+        "distanceM": 85,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 44.473,
+        "authorLon": 26.077,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-buh-arc-de-triomphe",
       "title": "Arcul de Triumf",
-      "nameLocal": "Arcul de Triumf",
       "category": "monument",
       "summary": "Bucharest's triumphal arch on Kiseleff Avenue, commemorating Romania's independence and World War I.",
       "durationMin": 15,
@@ -477,7 +482,6 @@
     {
       "id": "pick-buh-therme",
       "title": "Therme București",
-      "nameLocal": "Therme București",
       "category": "onsen_spa",
       "summary": "A huge thermal spa just north of the city with palm-filled pools, saunas and slides; plan a full half-day.",
       "durationMin": 300,
@@ -489,9 +493,19 @@
         "families"
       ],
       "mapsQuery": "Therme București, Bucharest",
-      "lat": 44.539,
-      "lon": 26.043,
-      "verified": null
+      "lat": 44.60237,
+      "lon": 26.07104,
+      "verified": {
+        "source": "overture",
+        "id": "feeb6938-9a00-47c2-86d9-64ce3476022d",
+        "name": "Therme Bucuresti",
+        "distanceM": 7388,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 44.539,
+        "authorLon": 26.043,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-buh-mogosoaia",

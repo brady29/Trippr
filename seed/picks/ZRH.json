@@ -5,7 +5,6 @@
     {
       "id": "pick-zrh-grossmuenster",
       "title": "Grossmünster",
-      "nameLocal": "Grossmünster",
       "category": "place_of_worship",
       "summary": "The twin-towered Romanesque church where Zwingli started the Swiss Reformation; climb the Karl tower for the lake view.",
       "durationMin": 45,
@@ -33,7 +32,6 @@
     {
       "id": "pick-zrh-fraumuenster",
       "title": "Fraumünster",
-      "nameLocal": "Fraumünster",
       "category": "place_of_worship",
       "summary": "A slim-spired church famous for its five stained-glass windows by Marc Chagall in the choir.",
       "durationMin": 30,
@@ -61,7 +59,6 @@
     {
       "id": "pick-zrh-lindenhof",
       "title": "Lindenhof",
-      "nameLocal": "Lindenhof",
       "category": "viewpoint",
       "summary": "A linden-shaded terrace on the site of a Roman fort, looking across the Limmat to the old town and the university.",
       "durationMin": 30,
@@ -117,7 +114,6 @@
     {
       "id": "pick-zrh-kunsthaus",
       "title": "Kunsthaus Zürich",
-      "nameLocal": "Kunsthaus Zürich",
       "category": "gallery",
       "summary": "Switzerland's biggest art museum, with Giacometti, Munch and Monet, and a large David Chipperfield extension.",
       "durationMin": 150,
@@ -174,7 +170,6 @@
     {
       "id": "pick-zrh-rietberg",
       "title": "Museum Rietberg",
-      "nameLocal": "Museum Rietberg",
       "category": "museum",
       "summary": "Art from Asia, Africa and the Americas in villas set in a hilltop park above the lake, partly in an underground wing.",
       "durationMin": 120,
@@ -202,7 +197,6 @@
     {
       "id": "pick-zrh-fifa-museum",
       "title": "FIFA Museum",
-      "nameLocal": "FIFA Museum",
       "category": "museum",
       "summary": "Three floors of football history and interactive games, with the World Cup trophy on display in Enge.",
       "durationMin": 120,
@@ -231,7 +225,6 @@
     {
       "id": "pick-zrh-uetliberg",
       "title": "Uetliberg",
-      "nameLocal": "Uetliberg",
       "category": "hike",
       "summary": "Zürich's own mountain, 20 minutes by S10 train, with a lookout tower and the Planetenweg trail along the ridge to Felsenegg.",
       "durationMin": 180,
@@ -259,7 +252,6 @@
     {
       "id": "pick-zrh-zuerichhorn",
       "title": "Zürichhorn",
-      "nameLocal": "Zürichhorn",
       "category": "park_garden",
       "summary": "A lakeside park with lawns, the Chinese Garden and the Heidi Weber Le Corbusier pavilion along the east shore.",
       "durationMin": 90,
@@ -288,7 +280,6 @@
     {
       "id": "pick-zrh-oberer-letten",
       "title": "Flussbad Oberer Letten",
-      "nameLocal": "Flussbad Oberer Letten",
       "category": "beach",
       "summary": "A free river bath on the Limmat where swimmers float downstream and climb out on the ladders, with a bar on the bank.",
       "durationMin": 120,
@@ -314,7 +305,6 @@
     {
       "id": "pick-zrh-zoo",
       "title": "Zoo Zürich",
-      "nameLocal": "Zoo Zürich",
       "category": "aquarium_zoo",
       "summary": "A hillside zoo with a Masoala rainforest hall from Madagascar and an elephant park with a big glass-domed barn.",
       "durationMin": 240,
@@ -342,7 +332,6 @@
     {
       "id": "pick-zrh-bahnhofstrasse",
       "title": "Bahnhofstrasse",
-      "nameLocal": "Bahnhofstrasse",
       "category": "shopping",
       "summary": "A tree-lined street of watchmakers, banks and department stores from the main station down to the lake.",
       "durationMin": 60,
@@ -367,7 +356,6 @@
     {
       "id": "pick-zrh-im-viadukt",
       "title": "Im Viadukt",
-      "nameLocal": "Im Viadukt",
       "category": "shopping",
       "summary": "Shops, workshops and a covered food market built into the arches of a 19th-century railway viaduct in Zürich West.",
       "durationMin": 75,
@@ -421,7 +409,6 @@
     {
       "id": "pick-zrh-frau-gerolds-garten",
       "title": "Frau Gerolds Garten",
-      "nameLocal": "Frau Gerolds Garten",
       "category": "bar",
       "summary": "An urban garden bar built from containers beside the Freitag tower, with a rooftop terrace and a winter fondue tent.",
       "durationMin": 120,
@@ -448,7 +435,6 @@
     {
       "id": "pick-zrh-spruengli",
       "title": "Confiserie Sprüngli",
-      "nameLocal": "Confiserie Sprüngli",
       "category": "dessert_bakery",
       "summary": "The chocolatier's original café on Paradeplatz, best known for its small Luxemburgerli macarons.",
       "durationMin": 30,
@@ -475,7 +461,6 @@
     {
       "id": "pick-zrh-zeughauskeller",
       "title": "Zeughauskeller",
-      "nameLocal": "Zeughauskeller",
       "category": "restaurant",
       "summary": "A 15th-century armoury turned beer hall serving Zürcher Geschnetzeltes with rösti under old halberds and crossbows.",
       "durationMin": 90,

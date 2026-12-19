@@ -5,7 +5,6 @@
     {
       "id": "pick-sjj-bascarsija",
       "title": "Baščaršija",
-      "nameLocal": "Baščaršija",
       "category": "historic_site",
       "summary": "The Ottoman bazaar quarter around the Sebilj fountain, with lanes of workshops, mosques and ćevapi grills.",
       "durationMin": 120,
@@ -31,7 +30,6 @@
     {
       "id": "pick-sjj-kazandziluk",
       "title": "Kazandžiluk",
-      "nameLocal": "Kazandžiluk",
       "category": "shopping",
       "summary": "The coppersmiths' lane, where artisans still hammer coffee sets and trays by hand.",
       "durationMin": 30,
@@ -99,7 +97,6 @@
     {
       "id": "pick-sjj-zeljo",
       "title": "Ćevabdžinica Željo",
-      "nameLocal": "Ćevabdžinica Željo",
       "category": "restaurant",
       "summary": "A long-running ćevapi spot in Baščaršija serving grilled minced meat in somun flatbread with onions.",
       "durationMin": 45,
@@ -150,7 +147,6 @@
     {
       "id": "pick-sjj-vijecnica",
       "title": "Vijećnica",
-      "nameLocal": "Vijećnica",
       "category": "landmark",
       "summary": "The striped neo-Moorish city hall and former national library, burned in 1992 and restored with an exhibition inside.",
       "durationMin": 45,
@@ -256,7 +252,6 @@
     {
       "id": "pick-sjj-gallery-110795",
       "title": "Galerija 11/07/95",
-      "nameLocal": "Galerija 11/07/95",
       "category": "gallery",
       "summary": "A memorial gallery on the Srebrenica genocide, with photographs, documentaries and testimonies.",
       "durationMin": 60,
@@ -414,7 +409,6 @@
     {
       "id": "pick-sjj-vrelo-bosne",
       "title": "Vrelo Bosne",
-      "nameLocal": "Vrelo Bosne",
       "category": "park_garden",
       "summary": "The source of the Bosna River, a park of springs, ponds and wooden bridges reached along a long avenue of trees.",
       "durationMin": 120,
@@ -442,7 +436,6 @@
     {
       "id": "pick-sjj-jahorina",
       "title": "Jahorina",
-      "nameLocal": "Jahorina",
       "category": "sport_activity",
       "summary": "The 1984 Olympic ski mountain, with ski slopes in winter and hiking and a summer gondola less than an hour away.",
       "durationMin": 480,

@@ -437,9 +437,19 @@
         "rain"
       ],
       "mapsQuery": "Horseshoe Bar, Glasgow",
-      "lat": 55.861,
-      "lon": -4.257,
-      "verified": null
+      "lat": 55.86088,
+      "lon": -4.25631,
+      "verified": {
+        "source": "overture",
+        "id": "c76d4240-0665-4835-a708-f63b617e1624",
+        "name": "Horseshoe Bar Glasgow",
+        "distanceM": 45,
+        "score": 0.746,
+        "release": "2026-12-16.0",
+        "authorLat": 55.861,
+        "authorLon": -4.257,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-gla-barrowland-ballroom",

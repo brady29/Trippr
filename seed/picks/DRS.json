@@ -33,6 +33,7 @@
     {
       "id": "pick-drs-zwinger",
       "title": "Zwinger",
+      "nameLocal": "Dresdner Zwinger",
       "category": "castle_palace",
       "summary": "A baroque palace complex of pavilions and fountains, home to the Old Masters Picture Gallery with Raphael's Sistine Madonna.",
       "durationMin": 150,
@@ -44,9 +45,19 @@
       ],
       "costCad": 22,
       "mapsQuery": "Zwinger, Dresden",
-      "lat": 51.053,
-      "lon": 13.734,
-      "verified": null
+      "lat": 51.05298,
+      "lon": 13.73392,
+      "verified": {
+        "source": "overture",
+        "id": "b9ee87dd-0630-48f7-b7cc-aef628bb904d",
+        "name": "Dresden Zwinger",
+        "distanceM": 6,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 51.053,
+        "authorLon": 13.734,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-drs-semperoper",
@@ -61,9 +72,19 @@
         "rain"
       ],
       "mapsQuery": "Semperoper, Dresden",
-      "lat": 51.054,
-      "lon": 13.735,
-      "verified": null
+      "lat": 51.05448,
+      "lon": 13.73527,
+      "verified": {
+        "source": "overture",
+        "id": "c48c4892-2bc6-48b0-bcc8-648c6d50b876",
+        "name": "Semperoper Dresden",
+        "distanceM": 57,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 51.054,
+        "authorLon": 13.735,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-drs-green-vault",

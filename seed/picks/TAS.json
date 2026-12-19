@@ -395,7 +395,6 @@
     {
       "id": "pick-tas-magic-city",
       "title": "Magic City",
-      "nameLocal": "Magic City",
       "category": "theme_park",
       "summary": "A fairy-tale themed park of castles, shops, cafés and a musical fountain; free to wander, with paid rides.",
       "durationMin": 90,

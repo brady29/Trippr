@@ -61,7 +61,6 @@
     {
       "id": "pick-ber-neues-museum",
       "title": "Neues Museum",
-      "nameLocal": "Neues Museum",
       "category": "museum",
       "summary": "Nefertiti's bust and Egyptian treasures in a war-scarred building that David Chipperfield rebuilt around its wounds on Museum Island.",
       "durationMin": 150,
@@ -89,7 +88,6 @@
     {
       "id": "pick-ber-east-side-gallery",
       "title": "East Side Gallery",
-      "nameLocal": "East Side Gallery",
       "category": "landmark",
       "summary": "The longest surviving stretch of the Wall, 1.3 km of murals along the Spree including the Brezhnev-Honecker kiss.",
       "durationMin": 60,
@@ -308,7 +306,6 @@
     {
       "id": "pick-ber-tempelhofer-feld",
       "title": "Tempelhofer Feld",
-      "nameLocal": "Tempelhofer Feld",
       "category": "park_garden",
       "summary": "A former airport turned public park: cycle or skate the old runways, fly a kite, and see the huge 1930s terminal.",
       "durationMin": 120,
@@ -356,7 +353,6 @@
     {
       "id": "pick-ber-strandbad-wannsee",
       "title": "Strandbad Wannsee",
-      "nameLocal": "Strandbad Wannsee",
       "category": "beach",
       "summary": "A long sandy lido on the Wannsee lake, open since 1907 with wicker beach chairs to rent; reached by S-Bahn from the centre.",
       "durationMin": 240,
@@ -384,7 +380,6 @@
     {
       "id": "pick-ber-teufelsberg",
       "title": "Teufelsberg",
-      "nameLocal": "Teufelsberg",
       "category": "viewpoint",
       "summary": "A rubble hill in the Grunewald topped by the domes of a Cold War listening station, now covered in graffiti and city views.",
       "durationMin": 120,
@@ -412,7 +407,6 @@
     {
       "id": "pick-ber-markthalle-neun",
       "title": "Markthalle Neun",
-      "nameLocal": "Markthalle Neun",
       "category": "market",
       "summary": "An 1891 Kreuzberg market hall with local producers, bakers and coffee; Thursday evening is its Street Food Thursday.",
       "durationMin": 75,
@@ -439,7 +433,6 @@
     {
       "id": "pick-ber-curry-36",
       "title": "Curry 36",
-      "nameLocal": "Curry 36",
       "category": "street_food",
       "summary": "A Mehringdamm currywurst stand serving the city's signature sausage with curry ketchup and fries since 1981.",
       "durationMin": 20,
@@ -464,7 +457,6 @@
     {
       "id": "pick-ber-konnopkes-imbiss",
       "title": "Konnopke's Imbiss",
-      "nameLocal": "Konnopke's Imbiss",
       "category": "street_food",
       "summary": "Family-run currywurst kiosk under the elevated U2 tracks at Eberswalder Straße, frying sausages since 1930.",
       "durationMin": 20,
@@ -505,7 +497,6 @@
     {
       "id": "pick-ber-prater-garten",
       "title": "Prater Garten",
-      "nameLocal": "Prater Garten",
       "category": "bar",
       "summary": "Berlin's oldest beer garden, under chestnut trees on Kastanienallee since 1837, with self-service beer and pretzels.",
       "durationMin": 90,
@@ -587,7 +578,6 @@
     {
       "id": "pick-ber-berghain",
       "title": "Berghain",
-      "nameLocal": "Berghain",
       "category": "nightlife",
       "summary": "Techno club in a former power station in Friedrichshain, running nonstop from Saturday night; the door policy is notoriously strict.",
       "durationMin": 240,

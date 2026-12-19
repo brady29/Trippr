@@ -65,9 +65,19 @@
       ],
       "costCad": 7,
       "mapsQuery": "Matenadaran, Yerevan",
-      "lat": 40.192,
-      "lon": 44.521,
-      "verified": null
+      "lat": 40.19191,
+      "lon": 44.5208,
+      "verified": {
+        "source": "overture",
+        "id": "813b92c2-3c05-46bc-9ccb-e6aff2cd9e94",
+        "name": "Մատենադարան - Matenadaran",
+        "distanceM": 19,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 40.192,
+        "authorLon": 44.521,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-evn-genocide-memorial",
@@ -84,9 +94,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Armenian Genocide Memorial, Yerevan",
-      "lat": 40.186,
-      "lon": 44.49,
-      "verified": null
+      "lat": 40.18578,
+      "lon": 44.4905,
+      "verified": {
+        "source": "overture",
+        "id": "ee61cb0d-4db6-405a-8d02-cb2beaa089ee",
+        "name": "Tsitsernakaberd Armenian Genocide Memorial Complex",
+        "distanceM": 49,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 40.186,
+        "authorLon": 44.49,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-evn-history-museum",
@@ -103,9 +123,19 @@
       ],
       "costCad": 7,
       "mapsQuery": "History Museum of Armenia, Yerevan",
-      "lat": 40.179,
-      "lon": 44.514,
-      "verified": null
+      "lat": 40.17867,
+      "lon": 44.51405,
+      "verified": {
+        "source": "overture",
+        "id": "6c8f8448-eadf-44cb-b94b-36267ea75e83",
+        "name": "Հայաստանի պատմության թանգարան/History Museum of Armenia",
+        "distanceM": 37,
+        "score": 0.794,
+        "release": "2026-12-16.0",
+        "authorLat": 40.179,
+        "authorLon": 44.514,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-evn-vernissage",
@@ -119,9 +149,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Vernissage, Yerevan",
-      "lat": 40.176,
-      "lon": 44.519,
-      "verified": null
+      "lat": 40.17556,
+      "lon": 44.51896,
+      "verified": {
+        "source": "overture",
+        "id": "969d0d06-838d-41ae-9703-8a3a0fb036d6",
+        "name": "Vernissage Armenia",
+        "distanceM": 49,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 40.176,
+        "authorLon": 44.519,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-evn-gum-market",

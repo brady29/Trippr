@@ -120,9 +120,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dragon Bridge, Ljubljana",
-      "lat": 46.052,
-      "lon": 14.51,
-      "verified": null
+      "lat": 46.05194,
+      "lon": 14.51028,
+      "verified": {
+        "source": "overture",
+        "id": "37d6fd05-5c1c-4c34-a526-4041689338f9",
+        "name": "Zmajski most / Dragon Bridge",
+        "distanceM": 23,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 46.052,
+        "authorLon": 14.51,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ljb-cathedral",
@@ -197,7 +207,6 @@
     {
       "id": "pick-ljb-gostilna-sokol",
       "title": "Gostilna Sokol",
-      "nameLocal": "Gostilna Sokol",
       "category": "restaurant",
       "summary": "A traditional inn near the market serving Slovenian classics like štruklji, sausages and game in wood-panelled rooms.",
       "durationMin": 75,
@@ -224,7 +233,6 @@
     {
       "id": "pick-ljb-neboticnik",
       "title": "Nebotičnik",
-      "nameLocal": "Nebotičnik",
       "category": "viewpoint",
       "summary": "A 1933 skyscraper with a rooftop café terrace looking over the old town to the Alps.",
       "durationMin": 45,
@@ -235,9 +243,19 @@
         "views"
       ],
       "mapsQuery": "Nebotičnik, Ljubljana",
-      "lat": 46.053,
-      "lon": 14.503,
-      "verified": null
+      "lat": 46.05328,
+      "lon": 14.50365,
+      "verified": {
+        "source": "overture",
+        "id": "402cad59-7806-4669-bb92-faca4e6fb22c",
+        "name": "Nebotičnik Skyscraper",
+        "distanceM": 59,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 46.053,
+        "authorLon": 14.503,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ljb-tivoli",
@@ -301,9 +319,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "National Gallery of Slovenia, Ljubljana",
-      "lat": 46.053,
-      "lon": 14.501,
-      "verified": null
+      "lat": 46.05437,
+      "lon": 14.50046,
+      "verified": {
+        "source": "overture",
+        "id": "af9909b6-0e57-4f02-b7c6-34bfcd8e3d29",
+        "name": "Narodna galerija, Ljubljana",
+        "distanceM": 158,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 46.053,
+        "authorLon": 14.501,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ljb-national-museum",

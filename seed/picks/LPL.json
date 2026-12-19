@@ -218,9 +218,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "St George's Hall, Liverpool",
-      "lat": 53.409,
-      "lon": -2.98,
-      "verified": null
+      "lat": 53.40836,
+      "lon": -2.98024,
+      "verified": {
+        "source": "overture",
+        "id": "a9c69fb1-0e25-47ec-988b-fb2238368811",
+        "name": "St George's Hall Liverpool",
+        "distanceM": 73,
+        "score": 0.744,
+        "release": "2026-12-16.0",
+        "authorLat": 53.409,
+        "authorLon": -2.98,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpl-cavern-club",
@@ -371,9 +381,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Crosby Beach and Another Place, Liverpool",
-      "lat": 53.483,
-      "lon": -3.046,
-      "verified": null
+      "lat": 53.48098,
+      "lon": -3.04689,
+      "verified": {
+        "source": "overture",
+        "id": "d01e909f-f4e2-4360-bd1b-560b124845e5",
+        "name": "Another Place",
+        "distanceM": 232,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 53.483,
+        "authorLon": -3.046,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpl-formby",
@@ -388,9 +408,19 @@
         "families"
       ],
       "mapsQuery": "Formby Beach and Red Squirrel Reserve, Liverpool",
-      "lat": 53.553,
-      "lon": -3.091,
-      "verified": null
+      "lat": 53.56507,
+      "lon": -3.09646,
+      "verified": {
+        "source": "overture",
+        "id": "d2ee5a3f-21af-40ed-a929-28abe619d26b",
+        "name": "Formby Red Squirrel Reserve",
+        "distanceM": 1390,
+        "score": 0.906,
+        "release": "2026-12-16.0",
+        "authorLat": 53.553,
+        "authorLon": -3.091,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpl-port-sunlight",

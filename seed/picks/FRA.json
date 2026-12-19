@@ -5,7 +5,6 @@
     {
       "id": "pick-fra-roemerberg",
       "title": "Römerberg",
-      "nameLocal": "Römerberg",
       "category": "historic_site",
       "summary": "The old-town square under the stepped gables of the Römer, Frankfurt's city hall since 1405, with the Justice fountain.",
       "durationMin": 45,
@@ -78,7 +77,6 @@
     {
       "id": "pick-fra-staedel",
       "title": "Städel Museum",
-      "nameLocal": "Städel Museum",
       "category": "museum",
       "summary": "Seven centuries of European art on the Museumsufer, from Botticelli and Vermeer to Monet and an underground modern wing.",
       "durationMin": 180,
@@ -192,7 +190,6 @@
     {
       "id": "pick-fra-alte-oper",
       "title": "Alte Oper",
-      "nameLocal": "Alte Oper",
       "category": "performance",
       "summary": "A 19th-century opera house left a ruin after the war and rebuilt as a concert hall; the square outside is lively in summer.",
       "durationMin": 150,
@@ -219,7 +216,6 @@
     {
       "id": "pick-fra-main-tower",
       "title": "Main Tower",
-      "nameLocal": "Main Tower",
       "category": "viewpoint",
       "summary": "The only skyscraper in the city with a public roof terrace, 200 m above the banks' towers and the river Main.",
       "durationMin": 60,
@@ -266,7 +262,6 @@
     {
       "id": "pick-fra-palmengarten",
       "title": "Palmengarten",
-      "nameLocal": "Palmengarten",
       "category": "park_garden",
       "summary": "A botanic garden from 1871 with tropical glasshouses, rose gardens and rowing boats on a small lake in the Westend.",
       "durationMin": 150,
@@ -351,7 +346,6 @@
     {
       "id": "pick-fra-grosser-feldberg",
       "title": "Großer Feldberg",
-      "nameLocal": "Großer Feldberg",
       "category": "hike",
       "summary": "The Taunus's highest summit, with forest trails, a lookout tower and wide views over the Rhine-Main plain.",
       "durationMin": 300,
@@ -379,7 +373,6 @@
     {
       "id": "pick-fra-kleinmarkthalle",
       "title": "Kleinmarkthalle",
-      "nameLocal": "Kleinmarkthalle",
       "category": "market",
       "summary": "The city's covered market for fresh produce, Hessian sausages and green sauce herbs, with a wine terrace upstairs.",
       "durationMin": 60,
@@ -407,7 +400,6 @@
     {
       "id": "pick-fra-adolf-wagner",
       "title": "Apfelwein Wagner",
-      "nameLocal": "Apfelwein Wagner",
       "category": "restaurant",
       "summary": "A traditional Sachsenhausen apple-wine tavern on Schweizer Straße, serving Ebbelwoi in a Bembel jug with Frankfurt green sauce.",
       "durationMin": 90,
@@ -457,7 +449,6 @@
     {
       "id": "pick-fra-berger-strasse",
       "title": "Berger Straße",
-      "nameLocal": "Berger Straße",
       "category": "shopping",
       "summary": "A long Nordend and Bornheim street of independent shops, cafés and old apple-wine pubs, livelier than the Zeil.",
       "durationMin": 90,
@@ -482,7 +473,6 @@
     {
       "id": "pick-fra-zeil",
       "title": "Zeil",
-      "nameLocal": "Zeil",
       "category": "shopping",
       "summary": "Frankfurt's main pedestrian shopping street; the MyZeil mall's glass vortex facade is worth a look from inside.",
       "durationMin": 90,
@@ -509,7 +499,6 @@
     {
       "id": "pick-fra-deutsche-bank-park",
       "title": "Deutsche Bank Park",
-      "nameLocal": "Deutsche Bank Park",
       "category": "sports_venue",
       "summary": "Eintracht Frankfurt's stadium in the city forest, known for loud match days; tours include the club museum.",
       "durationMin": 150,

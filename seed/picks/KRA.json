@@ -293,7 +293,6 @@
     {
       "id": "pick-kra-zakrzowek",
       "title": "Zakrzówek",
-      "nameLocal": "Zakrzówek",
       "category": "nature_spot",
       "summary": "A flooded limestone quarry with turquoise water and cliffs, now a public swimming park with floating pools.",
       "durationMin": 150,
@@ -350,7 +349,6 @@
     {
       "id": "pick-kra-plac-nowy",
       "title": "Plac Nowy",
-      "nameLocal": "Plac Nowy",
       "category": "street_food",
       "summary": "Kazimierz's square around a round market hall whose windows sell zapiekanki, long open-faced baguettes, late into the night.",
       "durationMin": 45,
@@ -377,7 +375,6 @@
     {
       "id": "pick-kra-stary-kleparz",
       "title": "Stary Kleparz",
-      "nameLocal": "Stary Kleparz",
       "category": "market",
       "summary": "The city's oldest market, just north of the Old Town, with farmers' cheese, cured meats and pickles.",
       "durationMin": 45,
@@ -427,7 +424,6 @@
     {
       "id": "pick-kra-alchemia",
       "title": "Alchemia",
-      "nameLocal": "Alchemia",
       "category": "bar",
       "summary": "A candle-lit Kazimierz bar of mismatched furniture on Plac Nowy, with a cellar for jazz and concerts.",
       "durationMin": 120,

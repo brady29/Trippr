@@ -113,9 +113,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Fish Market, Bergen",
-      "lat": 60.395,
-      "lon": 5.325,
-      "verified": null
+      "lat": 60.3946,
+      "lon": 5.32417,
+      "verified": {
+        "source": "overture",
+        "id": "d6045c4c-19d3-413f-8af7-97ba225c7813",
+        "name": "Bergen Fisketorget",
+        "distanceM": 64,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 60.395,
+        "authorLon": 5.325,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bgo-kode",
@@ -534,10 +544,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Steinsdalsfossen, Bergen",
-      "lat": 60.371,
-      "lon": 6.126,
+      "lat": 60.37055,
+      "lon": 6.10539,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "d936b9cb-af11-453f-ab81-41ac4a2861cf",
+        "name": "Steinsdalsfossen Waterfall",
+        "distanceM": 1134,
+        "score": 0.78,
+        "release": "2026-12-16.0",
+        "authorLat": 60.371,
+        "authorLon": 6.126,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

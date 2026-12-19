@@ -146,7 +146,6 @@
     {
       "id": "pick-vie-albertina",
       "title": "Albertina",
-      "nameLocal": "Albertina",
       "category": "gallery",
       "summary": "A palace museum with Habsburg state rooms and a strong modern collection from Monet to Picasso, plus major print shows.",
       "durationMin": 120,
@@ -174,7 +173,6 @@
     {
       "id": "pick-vie-leopold-museum",
       "title": "Leopold Museum",
-      "nameLocal": "Leopold Museum",
       "category": "museum",
       "summary": "The largest Egon Schiele collection anywhere, with Klimt and Viennese design, in the MuseumsQuartier courtyard.",
       "durationMin": 120,
@@ -258,7 +256,6 @@
     {
       "id": "pick-vie-karlskirche",
       "title": "Karlskirche",
-      "nameLocal": "Karlskirche",
       "category": "place_of_worship",
       "summary": "A baroque church with twin columns and a green dome; a lift takes visitors up to the frescoes inside the cupola.",
       "durationMin": 45,
@@ -286,7 +283,6 @@
     {
       "id": "pick-vie-hundertwasserhaus",
       "title": "Hundertwasserhaus",
-      "nameLocal": "Hundertwasserhaus",
       "category": "landmark",
       "summary": "Friedensreich Hundertwasser's wavy, multicoloured council housing with trees on the roofs; the Kunst Haus Wien is nearby.",
       "durationMin": 30,
@@ -371,7 +367,6 @@
     {
       "id": "pick-vie-kahlenberg",
       "title": "Kahlenberg",
-      "nameLocal": "Kahlenberg",
       "category": "viewpoint",
       "summary": "A Vienna Woods hilltop with a terrace overlooking the city and the Danube; take bus 38A from Heiligenstadt and walk down.",
       "durationMin": 90,
@@ -427,7 +422,6 @@
     {
       "id": "pick-vie-naschmarkt",
       "title": "Naschmarkt",
-      "nameLocal": "Naschmarkt",
       "category": "market",
       "summary": "A long market of spice, cheese and olive stalls and small restaurants along the Wienzeile; a flea market runs on Saturdays.",
       "durationMin": 75,
@@ -452,7 +446,6 @@
     {
       "id": "pick-vie-cafe-central",
       "title": "Café Central",
-      "nameLocal": "Café Central",
       "category": "cafe",
       "summary": "A vaulted coffee house in Palais Ferstel, once Trotsky's and Freud's haunt; order a Melange with apple strudel.",
       "durationMin": 60,
@@ -549,7 +542,6 @@
     {
       "id": "pick-vie-mayer-am-pfarrplatz",
       "title": "Mayer am Pfarrplatz",
-      "nameLocal": "Mayer am Pfarrplatz",
       "category": "bar",
       "summary": "A Heuriger wine tavern in a house where Beethoven lived, serving the estate's own Gemischter Satz in a vine-covered courtyard.",
       "durationMin": 120,
@@ -574,7 +566,6 @@
     {
       "id": "pick-vie-mariahilfer-strasse",
       "title": "Mariahilfer Straße",
-      "nameLocal": "Mariahilfer Straße",
       "category": "shopping",
       "summary": "Vienna's longest shopping street, mostly pedestrianised between the MuseumsQuartier and the Westbahnhof.",
       "durationMin": 90,
@@ -599,7 +590,6 @@
     {
       "id": "pick-vie-therme-wien",
       "title": "Therme Wien",
-      "nameLocal": "Therme Wien",
       "category": "onsen_spa",
       "summary": "Austria's largest city thermal spa in Oberlaa, with indoor and outdoor pools and a sauna world, at the end of the U1.",
       "durationMin": 240,

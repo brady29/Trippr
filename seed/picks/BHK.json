@@ -88,9 +88,19 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Samanid Mausoleum, Bukhara",
-      "lat": 39.777,
-      "lon": 64.403,
-      "verified": null
+      "lat": 39.7768,
+      "lon": 64.40054,
+      "verified": {
+        "source": "overture",
+        "id": "ee378dc7-e635-477a-96cc-e8188bc79d88",
+        "name": "Ismoil Samoniy Maqbarasi",
+        "distanceM": 212,
+        "score": 0.771,
+        "release": "2026-12-16.0",
+        "authorLat": 39.777,
+        "authorLon": 64.403,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bhk-samanid-park",
@@ -107,9 +117,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Samanid Park, Bukhara",
-      "lat": 39.776,
-      "lon": 64.4,
-      "verified": null
+      "lat": 39.7758,
+      "lon": 64.39945,
+      "verified": {
+        "source": "overture",
+        "id": "3a2f6eed-f566-4943-98d2-5d9805f6cba9",
+        "name": "Somoniylar parki",
+        "distanceM": 52,
+        "score": 0.69,
+        "release": "2026-12-16.0",
+        "authorLat": 39.776,
+        "authorLon": 64.4,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bhk-chashma-ayub",
@@ -170,7 +190,6 @@
     {
       "id": "pick-bhk-chor-minor",
       "title": "Chor Minor",
-      "nameLocal": "Chor Minor",
       "category": "historic_site",
       "summary": "A gatehouse with four blue-domed turrets tucked into a residential lane east of the centre; climb to the roof for a small fee.",
       "durationMin": 20,
@@ -224,9 +243,19 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Magoki Attori Mosque, Bukhara",
-      "lat": 39.774,
-      "lon": 64.418,
-      "verified": null
+      "lat": 39.77305,
+      "lon": 64.41833,
+      "verified": {
+        "source": "overture",
+        "id": "2a12cb5f-0f92-4f76-abb6-9a5c6435c325",
+        "name": "Magʻoki Attori masjidi",
+        "distanceM": 109,
+        "score": 0.632,
+        "release": "2026-12-16.0",
+        "authorLat": 39.774,
+        "authorLon": 64.418,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bhk-nadir-divan-begi",
@@ -336,9 +365,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Bahouddin Naqshband Complex, Bukhara",
-      "lat": 39.802,
-      "lon": 64.53,
-      "verified": null
+      "lat": 39.80117,
+      "lon": 64.5372,
+      "verified": {
+        "source": "overture",
+        "id": "7aff9a27-9d04-45dc-9731-bbfc18875172",
+        "name": "Bahouddin Naqshband Qabri",
+        "distanceM": 622,
+        "score": 0.777,
+        "release": "2026-12-16.0",
+        "authorLat": 39.802,
+        "authorLon": 64.53,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bhk-chor-bakr",
@@ -353,9 +392,19 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Chor-Bakr Necropolis, Bukhara",
-      "lat": 39.766,
-      "lon": 64.356,
-      "verified": null
+      "lat": 39.7738,
+      "lon": 64.33357,
+      "verified": {
+        "source": "overture",
+        "id": "32c88a30-16f5-4bb8-bd2f-ac7e6b11a295",
+        "name": "Chor Bakr Memorial Complex",
+        "distanceM": 2104,
+        "score": 0.617,
+        "release": "2026-12-16.0",
+        "authorLat": 39.766,
+        "authorLon": 64.356,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

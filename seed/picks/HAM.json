@@ -33,7 +33,6 @@
     {
       "id": "pick-ham-speicherstadt",
       "title": "Speicherstadt",
-      "nameLocal": "Speicherstadt",
       "category": "historic_site",
       "summary": "The world's largest warehouse district, red-brick Gothic stores on oak piles over canals; the Wasserschloss view is best lit.",
       "durationMin": 75,
@@ -52,7 +51,6 @@
     {
       "id": "pick-ham-miniatur-wunderland",
       "title": "Miniatur Wunderland",
-      "nameLocal": "Miniatur Wunderland",
       "category": "museum",
       "summary": "The world's largest model railway, with miniature airports, Alps and Venice in a Speicherstadt warehouse; book a time slot.",
       "durationMin": 180,
@@ -110,7 +108,6 @@
     {
       "id": "pick-ham-kunsthalle",
       "title": "Hamburger Kunsthalle",
-      "nameLocal": "Hamburger Kunsthalle",
       "category": "museum",
       "summary": "A big art museum by the main station, strongest on Caspar David Friedrich, the Old Masters and German modernism.",
       "durationMin": 150,
@@ -241,7 +238,6 @@
     {
       "id": "pick-ham-planten-un-blomen",
       "title": "Planten un Blomen",
-      "nameLocal": "Planten un Blomen",
       "category": "park_garden",
       "summary": "A central park with a Japanese garden, rose garden and evening water-light concerts on summer nights.",
       "durationMin": 90,
@@ -397,7 +393,6 @@
     {
       "id": "pick-ham-bruecke-10",
       "title": "Brücke 10",
-      "nameLocal": "Brücke 10",
       "category": "street_food",
       "summary": "A fish-sandwich counter on the Landungsbrücken pontoons; order a Fischbrötchen with Bismarck herring or shrimp.",
       "durationMin": 30,
@@ -422,7 +417,6 @@
     {
       "id": "pick-ham-isemarkt",
       "title": "Isemarkt",
-      "nameLocal": "Isemarkt",
       "category": "market",
       "summary": "Tuesday and Friday market under the elevated U3 tracks in Eppendorf, stretching almost a kilometre.",
       "durationMin": 75,
@@ -449,7 +443,6 @@
     {
       "id": "pick-ham-reeperbahn",
       "title": "Reeperbahn",
-      "nameLocal": "Reeperbahn",
       "category": "nightlife",
       "summary": "St. Pauli's nightlife mile of bars, clubs, theatres and the Beatles-Platz, busiest on weekend nights.",
       "durationMin": 180,
@@ -476,7 +469,6 @@
     {
       "id": "pick-ham-schulterblatt",
       "title": "Schulterblatt",
-      "nameLocal": "Schulterblatt",
       "category": "bar",
       "summary": "The Sternschanze's main street of bars and cafés around the squatted Rote Flora theatre, with crowded pavements at night.",
       "durationMin": 120,
@@ -503,7 +495,6 @@
     {
       "id": "pick-ham-moenckebergstrasse",
       "title": "Mönckebergstraße",
-      "nameLocal": "Mönckebergstraße",
       "category": "shopping",
       "summary": "The main shopping street from the station to City Hall, with department stores and arcades leading off it.",
       "durationMin": 90,

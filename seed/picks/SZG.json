@@ -125,7 +125,6 @@
     {
       "id": "pick-szg-hangar-7",
       "title": "Hangar-7",
-      "nameLocal": "Hangar-7",
       "category": "museum",
       "summary": "Red Bull's glass hangar at the airport, displaying historic aircraft, Formula 1 cars and the Flying Bulls fleet.",
       "durationMin": 75,
@@ -211,7 +210,6 @@
     {
       "id": "pick-szg-moenchsberg",
       "title": "Mönchsberg",
-      "nameLocal": "Mönchsberg",
       "category": "viewpoint",
       "summary": "A forested ridge above the old town; take the MönchsbergAufzug lift and walk the ridge path toward the fortress.",
       "durationMin": 120,
@@ -239,7 +237,6 @@
     {
       "id": "pick-szg-kapuzinerberg",
       "title": "Kapuzinerberg",
-      "nameLocal": "Kapuzinerberg",
       "category": "hike",
       "summary": "Stone steps from Linzer Gasse climb to a Capuchin monastery and forest paths with views back across the old town.",
       "durationMin": 90,
@@ -286,7 +283,6 @@
     {
       "id": "pick-szg-getreidegasse",
       "title": "Getreidegasse",
-      "nameLocal": "Getreidegasse",
       "category": "shopping",
       "summary": "A narrow old-town lane of tall houses whose shops all hang wrought-iron guild signs, linked by passageways to the river.",
       "durationMin": 45,
@@ -338,7 +334,6 @@
     {
       "id": "pick-szg-cafe-tomaselli",
       "title": "Café Tomaselli",
-      "nameLocal": "Café Tomaselli",
       "category": "cafe",
       "summary": "One of Austria's oldest coffee houses, open on the Alter Markt since 1705; waiters carry cake trays between the tables.",
       "durationMin": 45,
@@ -365,7 +360,6 @@
     {
       "id": "pick-szg-gruenmarkt",
       "title": "Grünmarkt",
-      "nameLocal": "Grünmarkt",
       "category": "market",
       "summary": "A daily produce market on Universitätsplatz beside the baroque Collegiate Church, with sausage stands and farmhouse bread.",
       "durationMin": 45,
@@ -390,7 +384,6 @@
     {
       "id": "pick-szg-hallstatt",
       "title": "Hallstatt",
-      "nameLocal": "Hallstatt",
       "category": "nature_spot",
       "summary": "A lakeside village in the Salzkammergut under steep mountains, with a salt mine above; go early to beat the tour buses.",
       "durationMin": 600,

@@ -5,7 +5,6 @@
     {
       "id": "pick-gva-jet-d-eau",
       "title": "Jet d'Eau",
-      "nameLocal": "Jet d'Eau",
       "category": "landmark",
       "summary": "A lake fountain shooting water 140 m into the air; walk out along the jetty from the Eaux-Vives shore to feel the spray.",
       "durationMin": 30,
@@ -61,7 +60,6 @@
     {
       "id": "pick-gva-bourg-de-four",
       "title": "Place du Bourg-de-Four",
-      "nameLocal": "Place du Bourg-de-Four",
       "category": "historic_site",
       "summary": "The old town's sloping central square, once a Roman forum, now ringed by café terraces and antique shops.",
       "durationMin": 45,
@@ -104,7 +102,6 @@
     {
       "id": "pick-gva-palais-des-nations",
       "title": "Palais des Nations",
-      "nameLocal": "Palais des Nations",
       "category": "historic_site",
       "summary": "The UN's European headquarters in the former League of Nations building; guided tours need a passport.",
       "durationMin": 90,
@@ -160,7 +157,6 @@
     {
       "id": "pick-gva-patek-philippe-museum",
       "title": "Patek Philippe Museum",
-      "nameLocal": "Patek Philippe Museum",
       "category": "museum",
       "summary": "Five centuries of watchmaking, automata and enamel miniatures on four floors in Plainpalais.",
       "durationMin": 120,
@@ -216,7 +212,6 @@
     {
       "id": "pick-gva-cern-science-gateway",
       "title": "CERN Science Gateway",
-      "nameLocal": "CERN Science Gateway",
       "category": "science_tech",
       "summary": "CERN's Renzo Piano-designed visitor centre with free exhibitions on particle physics; tram 18 from the centre.",
       "durationMin": 150,
@@ -273,7 +268,6 @@
     {
       "id": "pick-gva-parc-la-grange",
       "title": "Parc La Grange",
-      "nameLocal": "Parc La Grange",
       "category": "park_garden",
       "summary": "A sloping lakeside park with a rose garden of thousands of plants and views of the Jet d'Eau.",
       "durationMin": 75,
@@ -330,7 +324,6 @@
     {
       "id": "pick-gva-bains-des-paquis",
       "title": "Bains des Pâquis",
-      "nameLocal": "Bains des Pâquis",
       "category": "beach",
       "summary": "A public bathing jetty with diving boards and a sauna in winter; the café serves fondue in the cold months.",
       "durationMin": 120,
@@ -387,7 +380,6 @@
     {
       "id": "pick-gva-carouge",
       "title": "Carouge",
-      "nameLocal": "Carouge",
       "category": "historic_site",
       "summary": "A Sardinian-built town south of the river with Italianate squares, artisans' workshops and a Wednesday and Saturday market.",
       "durationMin": 120,
@@ -438,7 +430,6 @@
     {
       "id": "pick-gva-halle-de-rive",
       "title": "Halle de Rive",
-      "nameLocal": "Halle de Rive",
       "category": "market",
       "summary": "A covered food hall in the Rive district with cheese, charcuterie and fish counters, good for picnic supplies.",
       "durationMin": 45,
@@ -465,7 +456,6 @@
     {
       "id": "pick-gva-cafe-du-soleil",
       "title": "Café du Soleil",
-      "nameLocal": "Café du Soleil",
       "category": "restaurant",
       "summary": "A village inn in Petit-Saconnex that has served fondue for decades and is many Genevans' pick for it.",
       "durationMin": 90,
@@ -492,7 +482,6 @@
     {
       "id": "pick-gva-chillon",
       "title": "Château de Chillon",
-      "nameLocal": "Château de Chillon",
       "category": "castle_palace",
       "summary": "A medieval island castle on Lake Geneva near Montreux, an hour by train; continue through the Lavaux vineyard terraces.",
       "durationMin": 480,

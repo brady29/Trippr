@@ -269,6 +269,7 @@
     {
       "id": "pick-dac-liberation-war-museum",
       "title": "Liberation War Museum",
+      "nameLocal": "মুক্তিযুদ্ধ জাদুঘর",
       "category": "museum",
       "summary": "A moving museum at Agargaon telling the story of Bangladesh's 1971 independence war through photographs and artefacts.",
       "durationMin": 90,
@@ -279,13 +280,24 @@
         "rain"
       ],
       "mapsQuery": "Liberation War Museum, Dhaka",
-      "lat": 23.779,
-      "lon": 90.377,
-      "verified": null
+      "lat": 23.77571,
+      "lon": 90.36969,
+      "verified": {
+        "source": "overture",
+        "id": "7ff46781-5b36-4007-a399-864e43a81946",
+        "name": "Liberation War Museum - মুক্তিযুদ্ধ জাদুঘর",
+        "distanceM": 829,
+        "score": 0.683,
+        "release": "2026-12-16.0",
+        "authorLat": 23.779,
+        "authorLon": 90.377,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dac-parliament",
       "title": "Jatiya Sangsad Bhaban",
+      "nameLocal": "জাতীয় সংসদ ভবন",
       "category": "landmark",
       "summary": "Louis Kahn's monumental concrete parliament complex surrounded by an artificial lake; see it from the lawns of Manik Mia Avenue.",
       "durationMin": 45,
@@ -297,9 +309,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jatiya Sangsad Bhaban, Dhaka",
-      "lat": 23.762,
-      "lon": 90.378,
-      "verified": null
+      "lat": 23.7625,
+      "lon": 90.37849,
+      "verified": {
+        "source": "overture",
+        "id": "9361b391-6286-4309-83a2-4e21c378621e",
+        "name": "Jatiyo Sangshad Bhaban",
+        "distanceM": 74,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 23.762,
+        "authorLon": 90.378,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dac-baitul-mukarram",
@@ -433,6 +455,7 @@
     {
       "id": "pick-dac-panam-nagar",
       "title": "Panam Nagar",
+      "nameLocal": "পানাম নগর",
       "category": "historic_site",
       "summary": "A street of crumbling 19th-century merchant mansions at Sonargaon, the old Bengal capital, near the Folk Art Museum.",
       "durationMin": 360,
