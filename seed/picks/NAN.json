@@ -1,0 +1,283 @@
+{
+  "city": "NAN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nan-sri-siva-temple",
+      "title": "Sri Siva Subramaniya Temple",
+      "category": "temple_shrine",
+      "summary": "The largest Hindu temple in the southern hemisphere, painted in vivid Dravidian style; cover shoulders and knees.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 4,
+      "mapsQuery": "Sri Siva Subramaniya Temple, Nadi",
+      "lat": -17.81,
+      "lon": 177.419
+    },
+    {
+      "id": "pick-nan-nadi-market",
+      "title": "Nadi Municipal Market",
+      "category": "market",
+      "summary": "The town's produce market, piled with taro, cassava, tropical fruit and kava root, plus a busy spice section.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Nadi Municipal Market, Nadi",
+      "lat": -17.801,
+      "lon": 177.416
+    },
+    {
+      "id": "pick-nan-handicraft-market",
+      "title": "Nadi Handicraft Market",
+      "category": "market",
+      "summary": "Rows of stalls selling carved bowls, masi cloth, shell jewellery and sulus; bargaining politely is expected.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Nadi Handicraft Market, Nadi",
+      "lat": -17.798,
+      "lon": 177.416
+    },
+    {
+      "id": "pick-nan-jacks-handicrafts",
+      "title": "Jack's of Fiji",
+      "category": "shopping",
+      "summary": "A long-established Fijian souvenir and resort-wear store on Nadi's main street, with fixed prices and wide range.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Jack's of Fiji, Nadi",
+      "lat": -17.801,
+      "lon": 177.417
+    },
+    {
+      "id": "pick-nan-sleeping-giant",
+      "title": "Garden of the Sleeping Giant",
+      "category": "park_garden",
+      "summary": "An orchid garden in the Sabeto foothills, started by actor Raymond Burr, with lily ponds and a jungle boardwalk.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Garden of the Sleeping Giant, Nadi",
+      "lat": -17.738,
+      "lon": 177.461
+    },
+    {
+      "id": "pick-nan-sabeto-mud-pool",
+      "title": "Sabeto Hot Springs and Mud Pool",
+      "category": "onsen_spa",
+      "summary": "Coat yourself in warm volcanic mud, bake dry in the sun, then soak it off in geothermal pools in the Sabeto valley.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Sabeto Hot Springs and Mud Pool, Nadi",
+      "lat": -17.727,
+      "lon": 177.501
+    },
+    {
+      "id": "pick-nan-port-denarau",
+      "title": "Port Denarau Marina",
+      "category": "shopping",
+      "summary": "The marina where island ferries and cruises leave, with waterfront restaurants, bars and shops on Denarau Island.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Port Denarau Marina, Nadi",
+      "lat": -17.774,
+      "lon": 177.384
+    },
+    {
+      "id": "pick-nan-denarau-golf",
+      "title": "Denarau Golf and Racquet Club",
+      "category": "sport_activity",
+      "summary": "An 18-hole resort course on Denarau Island laid out among lakes and coconut palms, with tennis courts beside.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Denarau Golf and Racquet Club, Nadi",
+      "lat": -17.766,
+      "lon": 177.389
+    },
+    {
+      "id": "pick-nan-wailoaloa-beach",
+      "title": "Wailoaloa Beach",
+      "category": "beach",
+      "summary": "Nadi's town beach, lined with backpacker hostels and bars, good for sunsets over the bay and kitesurfing.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Wailoaloa Beach, Nadi",
+      "lat": -17.781,
+      "lon": 177.396
+    },
+    {
+      "id": "pick-nan-viseisei",
+      "title": "Viseisei Village",
+      "category": "historic_site",
+      "summary": "Said to be the oldest settlement in Fiji, where visitors are welcomed with a sevusevu kava ceremony; dress modestly.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Viseisei Village, Nadi",
+      "lat": -17.687,
+      "lon": 177.444
+    },
+    {
+      "id": "pick-nan-momi-battery",
+      "title": "Momi Bay Battery Historical Park",
+      "category": "historic_site",
+      "summary": "Two Second World War coastal guns on a headland overlooking the Mamanuca passage, run by the National Trust of Fiji.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Momi Bay Battery Historical Park, Nadi",
+      "lat": -17.919,
+      "lon": 177.264
+    },
+    {
+      "id": "pick-nan-lautoka-market",
+      "title": "Lautoka Market",
+      "category": "market",
+      "summary": "A large, lively produce and spice market in the sugar city of Lautoka, half an hour up the coast from Nadi.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Lautoka Market, Nadi",
+      "lat": -17.612,
+      "lon": 177.451
+    },
+    {
+      "id": "pick-nan-natadola-beach",
+      "title": "Natadola Beach",
+      "category": "beach",
+      "summary": "A long white-sand bay on the Coral Coast with calm, reef-sheltered swimming, often called Viti Levu's best beach.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Natadola Beach, Nadi",
+      "lat": -18.106,
+      "lon": 177.318,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-nan-sigatoka-dunes",
+      "title": "Sigatoka Sand Dunes National Park",
+      "category": "hike",
+      "summary": "Fiji's first national park, with dune walks up to 60 m high where ancient pottery and burial sites have been found.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Sigatoka Sand Dunes National Park, Nadi",
+      "lat": -18.162,
+      "lon": 177.485,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-nan-monuriki",
+      "title": "Monuriki Island",
+      "category": "nature_spot",
+      "summary": "The uninhabited Mamanuca island where Cast Away was filmed, visited on day cruises with snorkelling off its beach.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Monuriki Island, Nadi",
+      "lat": -17.613,
+      "lon": 177.036,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nan-denarau",
+      "name": "Denarau Island",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -17.773,
+      "lon": 177.383
+    },
+    {
+      "id": "area-nan-wailoaloa",
+      "name": "Wailoaloa Beach",
+      "vibes": [
+        "budget",
+        "beach"
+      ],
+      "lat": -17.781,
+      "lon": 177.398
+    },
+    {
+      "id": "area-nan-nadi-town",
+      "name": "Nadi Town",
+      "vibes": [
+        "central",
+        "budget",
+        "food"
+      ],
+      "lat": -17.803,
+      "lon": 177.417
+    }
+  ]
+}

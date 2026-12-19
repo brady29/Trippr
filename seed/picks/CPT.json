@@ -1,0 +1,470 @@
+{
+  "city": "CPT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cpt-table-mountain-cableway",
+      "title": "Table Mountain Aerial Cableway",
+      "category": "viewpoint",
+      "summary": "A rotating cable car to the flat summit, with short paths along the cliff edge; check the wind status before going up.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Table Mountain Aerial Cableway, Cape Town",
+      "lat": -33.948,
+      "lon": 18.403
+    },
+    {
+      "id": "pick-cpt-platteklip-gorge",
+      "title": "Platteklip Gorge",
+      "category": "hike",
+      "summary": "The steep, direct stone-stepped route up Table Mountain from Tafelberg Road; start early and ride the cableway down.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Platteklip Gorge, Cape Town",
+      "lat": -33.956,
+      "lon": 18.405
+    },
+    {
+      "id": "pick-cpt-lions-head",
+      "title": "Lion's Head",
+      "category": "hike",
+      "summary": "A spiralling trail with chains and ladders near the top, popular at sunrise or full-moon evenings for city and Atlantic views.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lion's Head, Cape Town",
+      "lat": -33.936,
+      "lon": 18.394
+    },
+    {
+      "id": "pick-cpt-kirstenbosch",
+      "title": "Kirstenbosch National Botanical Garden",
+      "category": "park_garden",
+      "summary": "Fynbos and protea gardens on Table Mountain's eastern slopes, crossed by a curving treetop walkway called the Boomslang.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Kirstenbosch National Botanical Garden, Cape Town",
+      "lat": -33.988,
+      "lon": 18.432
+    },
+    {
+      "id": "pick-cpt-robben-island",
+      "title": "Robben Island Museum",
+      "category": "historic_site",
+      "summary": "Ferry out to the prison where Nelson Mandela was held, toured with former political prisoners; book days ahead.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 46,
+      "mapsQuery": "Nelson Mandela Gateway, V&A Waterfront, Cape Town",
+      "lat": -33.907,
+      "lon": 18.419
+    },
+    {
+      "id": "pick-cpt-zeitz-mocaa",
+      "title": "Zeitz MOCAA",
+      "category": "museum",
+      "summary": "Contemporary African art inside a converted grain silo, its cathedral-like atrium carved out of the old concrete tubes.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 23,
+      "mapsQuery": "Zeitz MOCAA, Cape Town",
+      "lat": -33.908,
+      "lon": 18.423
+    },
+    {
+      "id": "pick-cpt-bo-kaap",
+      "title": "Bo-Kaap",
+      "category": "historic_site",
+      "summary": "Brightly painted houses and cobbled lanes of the old Cape Malay quarter on Signal Hill's slopes; the Bo-Kaap Museum explains its history.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bo-Kaap, Cape Town",
+      "lat": -33.921,
+      "lon": 18.415
+    },
+    {
+      "id": "pick-cpt-district-six-museum",
+      "title": "District Six Museum",
+      "category": "museum",
+      "summary": "Memories of a mixed-race neighbourhood razed under apartheid, told through a floor map signed by former residents.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "District Six Museum, Cape Town",
+      "lat": -33.928,
+      "lon": 18.424
+    },
+    {
+      "id": "pick-cpt-castle-of-good-hope",
+      "title": "Castle of Good Hope",
+      "category": "castle_palace",
+      "summary": "A five-pointed Dutch fort from the 1660s, the oldest surviving colonial building in South Africa, with a key ceremony mid-morning.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Castle of Good Hope, Cape Town",
+      "lat": -33.926,
+      "lon": 18.428
+    },
+    {
+      "id": "pick-cpt-companys-garden",
+      "title": "Company's Garden",
+      "category": "park_garden",
+      "summary": "Shady 17th-century garden at the heart of the city, lined by Parliament, the South African Museum and the National Gallery.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Company's Garden, Cape Town",
+      "lat": -33.927,
+      "lon": 18.417
+    },
+    {
+      "id": "pick-cpt-ozcf-market",
+      "title": "Oranjezicht City Farm Market",
+      "category": "market",
+      "summary": "A weekend farmers' market on the Granger Bay waterfront, with local produce, breakfast stalls and views of the harbour.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Oranjezicht City Farm Market, Cape Town",
+      "lat": -33.902,
+      "lon": 18.411
+    },
+    {
+      "id": "pick-cpt-neighbourgoods-market",
+      "title": "Neighbourgoods Market",
+      "category": "market",
+      "summary": "Saturday food and design market in the Old Biscuit Mill in Woodstock, best before the late-morning crowds.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Old Biscuit Mill, Woodstock, Cape Town",
+      "lat": -33.927,
+      "lon": 18.457
+    },
+    {
+      "id": "pick-cpt-kalkys",
+      "title": "Kalky's",
+      "category": "restaurant",
+      "summary": "A no-frills fish-and-chips spot on Kalk Bay harbour serving snoek straight off the boats, with seals waiting on the slipway.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Kalky's, Kalk Bay",
+      "lat": -34.128,
+      "lon": 18.449
+    },
+    {
+      "id": "pick-cpt-groot-constantia",
+      "title": "Groot Constantia",
+      "category": "bar",
+      "summary": "South Africa's oldest wine estate, founded in 1685, with Cape Dutch buildings, a manor museum and tastings in the valley.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Groot Constantia, Cape Town",
+      "lat": -34.027,
+      "lon": 18.424
+    },
+    {
+      "id": "pick-cpt-boulders-beach",
+      "title": "Boulders Beach",
+      "category": "beach",
+      "summary": "Granite boulders and sheltered coves home to a colony of African penguins, watched from boardwalks near Simon's Town.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Boulders Beach, Simon's Town",
+      "lat": -34.197,
+      "lon": 18.451,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cpt-cape-point",
+      "title": "Cape Point",
+      "category": "nature_spot",
+      "summary": "The rugged tip of the Cape Peninsula, with a lighthouse climb, ostriches and baboons along the reserve roads.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Cape Point, Cape Town",
+      "lat": -34.357,
+      "lon": 18.497,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cpt-chapmans-peak-drive",
+      "title": "Chapman's Peak Drive",
+      "category": "viewpoint",
+      "summary": "A toll road cut into the cliffs between Hout Bay and Noordhoek, with pull-outs for sea views; drive it late afternoon.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chapman's Peak Drive, Cape Town",
+      "lat": -34.088,
+      "lon": 18.359
+    },
+    {
+      "id": "pick-cpt-camps-bay-beach",
+      "title": "Camps Bay Beach",
+      "category": "beach",
+      "summary": "Wide white-sand beach under the Twelve Apostles, backed by a strip of cafés; the water is cold, the sunsets are not.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Camps Bay Beach, Cape Town",
+      "lat": -33.951,
+      "lon": 18.377
+    },
+    {
+      "id": "pick-cpt-muizenberg-beach",
+      "title": "Muizenberg Beach",
+      "category": "beach",
+      "summary": "Gentle false-bay waves suited to first surf lessons, lined with striped bathing huts and rental shops by Surfer's Corner.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Muizenberg Beach, Cape Town",
+      "lat": -34.108,
+      "lon": 18.47
+    },
+    {
+      "id": "pick-cpt-signal-hill",
+      "title": "Signal Hill",
+      "category": "viewpoint",
+      "summary": "A drive-up hill over the city and Atlantic, crowded at sunset with picnickers; paragliders launch from its slopes.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Signal Hill, Cape Town",
+      "lat": -33.919,
+      "lon": 18.396
+    },
+    {
+      "id": "pick-cpt-two-oceans-aquarium",
+      "title": "Two Oceans Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "Kelp forest tank, sharks and penguins from the cold and warm currents that meet off the Cape, at the V&A Waterfront.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 24,
+      "mapsQuery": "Two Oceans Aquarium, Cape Town",
+      "lat": -33.908,
+      "lon": 18.418
+    },
+    {
+      "id": "pick-cpt-long-street",
+      "title": "Long Street",
+      "category": "nightlife",
+      "summary": "The city's busiest strip of bars and clubs behind wrought-iron balconies; by day it has bookshops and vintage stores.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Long Street, Cape Town",
+      "lat": -33.924,
+      "lon": 18.416
+    },
+    {
+      "id": "pick-cpt-mzolis",
+      "title": "Mzoli's Place",
+      "category": "restaurant",
+      "summary": "A long-running Gugulethu butchery and shisa nyama: choose meat at the counter, it is braaied for you; go with a local guide.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Mzoli's, Gugulethu, Cape Town",
+      "lat": -33.981,
+      "lon": 18.567
+    },
+    {
+      "id": "pick-cpt-stellenbosch",
+      "title": "Stellenbosch",
+      "category": "historic_site",
+      "summary": "Oak-lined university town of whitewashed Cape Dutch houses, ringed by wine estates offering tastings and cellar tours.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Stellenbosch, Cape Town",
+      "lat": -33.936,
+      "lon": 18.861,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cpt-city-bowl",
+      "name": "City Bowl",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": -33.925,
+      "lon": 18.418
+    },
+    {
+      "id": "area-cpt-va-waterfront",
+      "name": "V&A Waterfront and Green Point",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": -33.906,
+      "lon": 18.412
+    },
+    {
+      "id": "area-cpt-sea-point",
+      "name": "Sea Point",
+      "vibes": [
+        "food",
+        "quiet",
+        "beach"
+      ],
+      "lat": -33.915,
+      "lon": 18.386
+    },
+    {
+      "id": "area-cpt-camps-bay",
+      "name": "Camps Bay",
+      "vibes": [
+        "beach",
+        "nightlife"
+      ],
+      "lat": -33.951,
+      "lon": 18.378
+    },
+    {
+      "id": "area-cpt-woodstock",
+      "name": "Woodstock",
+      "vibes": [
+        "budget",
+        "food",
+        "culture"
+      ],
+      "lat": -33.928,
+      "lon": 18.449
+    }
+  ]
+}

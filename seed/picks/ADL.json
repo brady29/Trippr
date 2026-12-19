@@ -1,0 +1,410 @@
+{
+  "city": "ADL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-adl-art-gallery-sa",
+      "title": "Art Gallery of South Australia",
+      "category": "gallery",
+      "summary": "One of Australia's best collections of colonial and Aboriginal art, on the North Terrace cultural boulevard.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Art Gallery of South Australia, Adelaide",
+      "lat": -34.92,
+      "lon": 138.603
+    },
+    {
+      "id": "pick-adl-sa-museum",
+      "title": "South Australian Museum",
+      "category": "museum",
+      "summary": "Next to the art gallery, with a large Australian Aboriginal cultures gallery, opals and a giant squid model.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "South Australian Museum, Adelaide",
+      "lat": -34.921,
+      "lon": 138.603
+    },
+    {
+      "id": "pick-adl-migration-museum",
+      "title": "Migration Museum",
+      "category": "museum",
+      "summary": "Stories of the people who settled South Australia, told in a former destitute asylum behind North Terrace.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Migration Museum, Adelaide",
+      "lat": -34.919,
+      "lon": 138.6
+    },
+    {
+      "id": "pick-adl-botanic-garden",
+      "title": "Adelaide Botanic Garden",
+      "category": "park_garden",
+      "summary": "City-edge gardens with a Victorian Palm House, the glass Bicentennial Conservatory and an Amazon waterlily pavilion.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Adelaide Botanic Garden, Adelaide",
+      "lat": -34.918,
+      "lon": 138.61
+    },
+    {
+      "id": "pick-adl-adelaide-zoo",
+      "title": "Adelaide Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Australia's second-oldest zoo, a short walk through the parklands from the CBD, with heritage enclosures and native birds.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Adelaide Zoo, Adelaide",
+      "lat": -34.915,
+      "lon": 138.606
+    },
+    {
+      "id": "pick-adl-adelaide-oval",
+      "title": "Adelaide Oval",
+      "category": "sports_venue",
+      "summary": "A handsome cricket and AFL ground by the river; outside match days, tours visit the old scoreboard or climb the roof.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Adelaide Oval, Adelaide",
+      "lat": -34.916,
+      "lon": 138.596
+    },
+    {
+      "id": "pick-adl-festival-centre",
+      "title": "Adelaide Festival Centre",
+      "category": "performance",
+      "summary": "The white-domed arts centre on the Torrens, hub of the March festival season and year-round theatre and music.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Adelaide Festival Centre, Adelaide",
+      "lat": -34.919,
+      "lon": 138.598
+    },
+    {
+      "id": "pick-adl-central-market",
+      "title": "Adelaide Central Market",
+      "category": "market",
+      "summary": "One of the largest undercover produce markets in the southern hemisphere, with cheese, smallgoods and a good breakfast.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Adelaide Central Market, Adelaide",
+      "lat": -34.93,
+      "lon": 138.597
+    },
+    {
+      "id": "pick-adl-gouger-street",
+      "title": "Gouger Street",
+      "category": "restaurant",
+      "summary": "The restaurant street running past the Central Market and Chinatown, known for seafood, Asian kitchens and late eats.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Gouger Street, Adelaide",
+      "lat": -34.93,
+      "lon": 138.595
+    },
+    {
+      "id": "pick-adl-haighs",
+      "title": "Haigh's Chocolates Visitor Centre",
+      "category": "dessert_bakery",
+      "summary": "Adelaide's century-old chocolatier, whose Parkside factory has viewing windows onto the makers and free tastings.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Haigh's Chocolates Visitor Centre, Adelaide",
+      "lat": -34.942,
+      "lon": 138.617
+    },
+    {
+      "id": "pick-adl-national-wine-centre",
+      "title": "National Wine Centre of Australia",
+      "category": "bar",
+      "summary": "A barrel-shaped building at the botanic garden's edge, with an exhibition on Australian wine and a big tasting bar.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Wine Centre of Australia, Adelaide",
+      "lat": -34.92,
+      "lon": 138.613
+    },
+    {
+      "id": "pick-adl-penfolds-magill",
+      "title": "Penfolds Magill Estate",
+      "category": "bar",
+      "summary": "Penfolds' original 1844 vineyard in the suburbs, birthplace of Grange, with a cellar door and heritage winery tours.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Penfolds Magill Estate, Adelaide",
+      "lat": -34.917,
+      "lon": 138.674
+    },
+    {
+      "id": "pick-adl-coopers",
+      "title": "Coopers Brewery",
+      "category": "bar",
+      "summary": "The family-run Coopers brewery in Regency Park, with guided tours finishing in a tasting of its ales.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Coopers Brewery, Adelaide",
+      "lat": -34.873,
+      "lon": 138.574
+    },
+    {
+      "id": "pick-adl-rundle-mall",
+      "title": "Rundle Mall",
+      "category": "shopping",
+      "summary": "The main pedestrian shopping street, known for the bronze Mall's Balls and pig sculptures and the Adelaide Arcade.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Rundle Mall, Adelaide",
+      "lat": -34.922,
+      "lon": 138.602
+    },
+    {
+      "id": "pick-adl-east-end",
+      "title": "Rundle Street East End",
+      "category": "nightlife",
+      "summary": "The east end of Rundle Street, with pubs, small bars and pavement dining, plus Peel and Leigh streets' laneway bars.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Rundle Street East End, Adelaide",
+      "lat": -34.923,
+      "lon": 138.608
+    },
+    {
+      "id": "pick-adl-glenelg",
+      "title": "Glenelg Beach",
+      "category": "beach",
+      "summary": "A bayside beach and jetty at the end of the city tram line, with Jetty Road's cafés running down to the sand.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glenelg Beach, Adelaide",
+      "lat": -34.981,
+      "lon": 138.512
+    },
+    {
+      "id": "pick-adl-maritime-museum",
+      "title": "South Australian Maritime Museum",
+      "category": "museum",
+      "summary": "Ships, a lighthouse climb and migrant stories in Port Adelaide's heritage port, where dolphins live in the river.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "South Australian Maritime Museum, Adelaide",
+      "lat": -34.845,
+      "lon": 138.503
+    },
+    {
+      "id": "pick-adl-mount-lofty",
+      "title": "Mount Lofty Summit",
+      "category": "viewpoint",
+      "summary": "The highest point of the Adelaide Hills, looking over the city to the gulf; the Waterfall Gully hike climbs up from below.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Lofty Summit, Adelaide",
+      "lat": -34.976,
+      "lon": 138.709
+    },
+    {
+      "id": "pick-adl-cleland",
+      "title": "Cleland Wildlife Park",
+      "category": "aquarium_zoo",
+      "summary": "A hillside wildlife park where kangaroos and emus roam free, with koala encounters and walking trails into the forest.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Cleland Wildlife Park, Adelaide",
+      "lat": -34.966,
+      "lon": 138.698
+    },
+    {
+      "id": "pick-adl-hahndorf",
+      "title": "Hahndorf",
+      "category": "historic_site",
+      "summary": "A German-settled village from 1839 in the Adelaide Hills, with a main street of bakeries, smokehouses and craft shops.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hahndorf, Adelaide",
+      "lat": -35.029,
+      "lon": 138.808
+    },
+    {
+      "id": "pick-adl-barossa",
+      "title": "Barossa Valley",
+      "category": "bar",
+      "summary": "South Australia's best-known wine region around Tanunda, famous for Shiraz, with dozens of cellar doors and a Saturday market.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Barossa Valley, Adelaide",
+      "lat": -34.533,
+      "lon": 138.958,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-adl-darenberg-cube",
+      "title": "d'Arenberg Cube",
+      "category": "bar",
+      "summary": "A Rubik's Cube-shaped tasting room above the McLaren Vale vines, with a wine museum and sweeping valley views.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "mapsQuery": "d'Arenberg Cube, Adelaide",
+      "lat": -35.215,
+      "lon": 138.535,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-adl-cbd",
+      "name": "Adelaide CBD",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -34.926,
+      "lon": 138.6
+    },
+    {
+      "id": "area-adl-east-end",
+      "name": "East End",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": -34.923,
+      "lon": 138.608
+    },
+    {
+      "id": "area-adl-north-adelaide",
+      "name": "North Adelaide",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -34.907,
+      "lon": 138.594
+    },
+    {
+      "id": "area-adl-glenelg",
+      "name": "Glenelg",
+      "vibes": [
+        "beach"
+      ],
+      "lat": -34.98,
+      "lon": 138.515
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "city": "CNS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cns-esplanade-lagoon",
+      "title": "Cairns Esplanade Lagoon",
+      "category": "beach",
+      "summary": "A free saltwater swimming lagoon on the waterfront, the safe way to swim in town since the mudflats have no beach.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cairns Esplanade Lagoon, Cairns",
+      "lat": -16.918,
+      "lon": 145.778
+    },
+    {
+      "id": "pick-cns-esplanade-boardwalk",
+      "title": "Cairns Esplanade Boardwalk",
+      "category": "viewpoint",
+      "summary": "A long foreshore boardwalk over the mudflats, good at low tide for spotting pelicans, herons and migratory waders.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cairns Esplanade Boardwalk, Cairns",
+      "lat": -16.913,
+      "lon": 145.776
+    },
+    {
+      "id": "pick-cns-reef-fleet-terminal",
+      "title": "Reef Fleet Terminal",
+      "category": "tour",
+      "summary": "Where most Great Barrier Reef snorkel and dive boats leave each morning for the outer reef and cays.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Reef Fleet Terminal, Cairns",
+      "lat": -16.925,
+      "lon": 145.781
+    },
+    {
+      "id": "pick-cns-green-island",
+      "title": "Green Island",
+      "category": "nature_spot",
+      "summary": "A rainforest coral cay 45 minutes by boat, ringed by sand and reef for snorkelling or a glass-bottom boat.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Green Island, Cairns",
+      "lat": -16.759,
+      "lon": 145.973,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cns-fitzroy-island",
+      "title": "Fitzroy Island",
+      "category": "nature_spot",
+      "summary": "A hilly national park island with a turtle rehabilitation centre, snorkelling off Nudey Beach and a lighthouse walk.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Fitzroy Island, Cairns",
+      "lat": -16.931,
+      "lon": 145.991,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cns-kuranda",
+      "title": "Kuranda",
+      "category": "tour",
+      "summary": "A rainforest village reached by the Kuranda Scenic Railway past Barron Falls, returning on the Skyrail cableway.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Kuranda, Cairns",
+      "lat": -16.819,
+      "lon": 145.637,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cns-skyrail",
+      "title": "Skyrail Rainforest Cableway",
+      "category": "tour",
+      "summary": "A 7.5 km gondola gliding over the Barron Gorge rainforest canopy from Smithfield to Kuranda, with boardwalk stops.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Skyrail Rainforest Cableway, Cairns",
+      "lat": -16.84,
+      "lon": 145.69
+    },
+    {
+      "id": "pick-cns-barron-falls",
+      "title": "Barron Falls Lookout",
+      "category": "viewpoint",
+      "summary": "Boardwalk lookouts over the gorge's big wet-season falls, reachable by road or as a stop on the Skyrail.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barron Falls Lookout, Cairns",
+      "lat": -16.844,
+      "lon": 145.643
+    },
+    {
+      "id": "pick-cns-crystal-cascades",
+      "title": "Crystal Cascades",
+      "category": "nature_spot",
+      "summary": "Freshwater swimming holes and small falls in rainforest twenty minutes from town; a sealed path follows the creek.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Crystal Cascades, Cairns",
+      "lat": -16.959,
+      "lon": 145.682
+    },
+    {
+      "id": "pick-cns-botanic-gardens",
+      "title": "Cairns Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Tropical gardens at Edge Hill with a rainforest boardwalk to the Centenary Lakes and a track up Mount Whitfield.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cairns Botanic Gardens, Cairns",
+      "lat": -16.899,
+      "lon": 145.749
+    },
+    {
+      "id": "pick-cns-cairns-aquarium",
+      "title": "Cairns Aquarium",
+      "category": "aquarium_zoo",
+      "summary": "An aquarium of Far North Queensland's reefs and rivers, a good preview of the reef or a wet-day fallback.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Cairns Aquarium, Cairns",
+      "lat": -16.92,
+      "lon": 145.771
+    },
+    {
+      "id": "pick-cns-cairns-art-gallery",
+      "title": "Cairns Art Gallery",
+      "category": "gallery",
+      "summary": "A regional gallery in the old Public Curator's building, strong on Aboriginal and Torres Strait Islander art.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cairns Art Gallery, Cairns",
+      "lat": -16.923,
+      "lon": 145.78
+    },
+    {
+      "id": "pick-cns-cairns-museum",
+      "title": "Cairns Museum",
+      "category": "museum",
+      "summary": "The city's history from sugar and the railway to the reef, in the 1907 School of Arts building on Lake Street.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Cairns Museum, Cairns",
+      "lat": -16.92,
+      "lon": 145.775
+    },
+    {
+      "id": "pick-cns-rustys-markets",
+      "title": "Rusty's Markets",
+      "category": "market",
+      "summary": "A weekend produce market selling tropical fruit you won't see elsewhere, from mangosteen to black sapote.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Rusty's Markets, Cairns",
+      "lat": -16.924,
+      "lon": 145.775
+    },
+    {
+      "id": "pick-cns-night-markets",
+      "title": "Cairns Night Markets",
+      "category": "street_food",
+      "summary": "An Esplanade food court and souvenir arcade open every evening, with cheap Asian meals and massage stalls.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Cairns Night Markets, Cairns",
+      "lat": -16.921,
+      "lon": 145.779
+    },
+    {
+      "id": "pick-cns-palm-cove",
+      "title": "Palm Cove",
+      "category": "beach",
+      "summary": "A palm-lined beach village north of the city with a jetty and esplanade cafés; swim inside the stinger net in summer.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Palm Cove, Cairns",
+      "lat": -16.746,
+      "lon": 145.672
+    },
+    {
+      "id": "pick-cns-hartleys",
+      "title": "Hartley's Crocodile Adventures",
+      "category": "aquarium_zoo",
+      "summary": "A croc park on the Captain Cook Highway with lagoon boat cruises where saltwater crocodiles leap for food.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hartley's Crocodile Adventures, Cairns",
+      "lat": -16.66,
+      "lon": 145.618,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cns-mossman-gorge",
+      "title": "Mossman Gorge",
+      "category": "nature_spot",
+      "summary": "The Daintree's southern gateway, with a Kuku Yalanji-guided Dreamtime walk and a clear river among granite boulders.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Mossman Gorge, Cairns",
+      "lat": -16.471,
+      "lon": 145.369,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cns-city",
+      "name": "Cairns City and Esplanade",
+      "vibes": [
+        "central",
+        "transit",
+        "nightlife"
+      ],
+      "lat": -16.92,
+      "lon": 145.777
+    },
+    {
+      "id": "area-cns-trinity-beach",
+      "name": "Trinity Beach",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -16.789,
+      "lon": 145.698
+    },
+    {
+      "id": "area-cns-palm-cove",
+      "name": "Palm Cove",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -16.746,
+      "lon": 145.671
+    }
+  ]
+}

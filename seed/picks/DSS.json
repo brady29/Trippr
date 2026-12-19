@@ -1,0 +1,350 @@
+{
+  "city": "DSS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dss-goree-island",
+      "title": "Gorée Island",
+      "nameLocal": "Île de Gorée",
+      "category": "historic_site",
+      "summary": "A car-free island of pastel colonial houses and bougainvillea, 20 minutes by ferry; the Saturday boats are crowded.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Gorée Island, Dakar",
+      "lat": 14.667,
+      "lon": -17.398
+    },
+    {
+      "id": "pick-dss-house-of-slaves",
+      "title": "House of Slaves",
+      "nameLocal": "Maison des Esclaves",
+      "category": "museum",
+      "summary": "A slave house on Gorée with the Door of No Return, a memorial to the Atlantic trade.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Maison des Esclaves, Gorée",
+      "lat": 14.667,
+      "lon": -17.399
+    },
+    {
+      "id": "pick-dss-african-renaissance-monument",
+      "title": "African Renaissance Monument",
+      "nameLocal": "Monument de la Renaissance africaine",
+      "category": "monument",
+      "summary": "A 49-metre bronze statue on one of the Mamelles hills; climb the steps for views over the peninsula.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "African Renaissance Monument, Dakar",
+      "lat": 14.722,
+      "lon": -17.495
+    },
+    {
+      "id": "pick-dss-museum-black-civilizations",
+      "title": "Museum of Black Civilizations",
+      "nameLocal": "Musée des Civilisations noires",
+      "category": "museum",
+      "summary": "A round modern museum tracing African history and the diaspora through art and artefacts.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museum of Black Civilizations, Dakar",
+      "lat": 14.677,
+      "lon": -17.434
+    },
+    {
+      "id": "pick-dss-ifan-museum",
+      "title": "Théodore Monod Museum of African Art",
+      "nameLocal": "Musée Théodore Monod d'Art africain",
+      "category": "museum",
+      "summary": "Masks, textiles and statues from across West Africa in a colonial building on Place Soweto.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Théodore Monod Museum of African Art, Dakar",
+      "lat": 14.664,
+      "lon": -17.434
+    },
+    {
+      "id": "pick-dss-grand-mosque",
+      "title": "Grand Mosque of Dakar",
+      "nameLocal": "Grande Mosquée de Dakar",
+      "category": "place_of_worship",
+      "summary": "A 1960s mosque with a 67-metre minaret, the centre of the busy Médina district.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Grand Mosque of Dakar, Dakar",
+      "lat": 14.678,
+      "lon": -17.444
+    },
+    {
+      "id": "pick-dss-mosquee-divinite",
+      "title": "Mosque of the Divinity",
+      "nameLocal": "Mosquée de la Divinité",
+      "category": "place_of_worship",
+      "summary": "A white twin-minaret mosque on the Ouakam seafront, built by a local imam after a dream; lovely at sunset.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mosque of the Divinity, Dakar",
+      "lat": 14.722,
+      "lon": -17.508
+    },
+    {
+      "id": "pick-dss-kermel-market",
+      "title": "Kermel Market",
+      "nameLocal": "Marché Kermel",
+      "category": "market",
+      "summary": "A restored 1910 circular market hall in the Plateau, selling fish, fruit and flowers with craft stalls outside.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kermel Market, Dakar",
+      "lat": 14.669,
+      "lon": -17.432
+    },
+    {
+      "id": "pick-dss-soumbedioune",
+      "title": "Soumbédioune",
+      "category": "market",
+      "summary": "The corniche beach where pirogues land the catch in late afternoon, beside a crafts village of carvers and weavers.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Village Artisanal de Soumbédioune, Dakar",
+      "lat": 14.682,
+      "lon": -17.461
+    },
+    {
+      "id": "pick-dss-chez-loutcha",
+      "title": "Chez Loutcha",
+      "category": "restaurant",
+      "summary": "A long-running Plateau restaurant serving generous plates of thiéboudienne and Cape Verdean dishes at lunch.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chez Loutcha, Dakar",
+      "lat": 14.672,
+      "lon": -17.437
+    },
+    {
+      "id": "pick-dss-theatre-sorano",
+      "title": "Daniel Sorano National Theatre",
+      "nameLocal": "Théâtre national Daniel Sorano",
+      "category": "performance",
+      "summary": "Senegal's national theatre, home to the national ballet and griot music performances.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Daniel Sorano National Theatre, Dakar",
+      "lat": 14.668,
+      "lon": -17.438
+    },
+    {
+      "id": "pick-dss-village-des-arts",
+      "title": "Village des Arts",
+      "category": "gallery",
+      "summary": "Studios of some 50 painters and sculptors near the Léopold Senghor stadium, open to visitors.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Village des Arts, Dakar",
+      "lat": 14.735,
+      "lon": -17.452
+    },
+    {
+      "id": "pick-dss-corniche-ouest",
+      "title": "Corniche Ouest",
+      "category": "park_garden",
+      "summary": "The cliff-top seaside road where Dakar comes to jog and work out on outdoor gyms, best at dusk.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Corniche Ouest, Dakar",
+      "lat": 14.7,
+      "lon": -17.474
+    },
+    {
+      "id": "pick-dss-mamelles-lighthouse",
+      "title": "Mamelles Lighthouse",
+      "nameLocal": "Phare des Mamelles",
+      "category": "viewpoint",
+      "summary": "A 19th-century lighthouse on the higher Mamelles hill with a café terrace and wide ocean views.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mamelles Lighthouse, Dakar",
+      "lat": 14.725,
+      "lon": -17.499
+    },
+    {
+      "id": "pick-dss-pointe-des-almadies",
+      "title": "Pointe des Almadies",
+      "category": "viewpoint",
+      "summary": "The westernmost point of mainland Africa, a rocky shore lined with seafood grills serving oysters at sunset.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Pointe des Almadies, Dakar",
+      "lat": 14.744,
+      "lon": -17.531
+    },
+    {
+      "id": "pick-dss-ngor-island",
+      "title": "Ngor Island",
+      "nameLocal": "Île de Ngor",
+      "category": "beach",
+      "summary": "A short pirogue hop from Ngor village to small beaches and the famous Ngor Right surf wave.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Ngor Island, Dakar",
+      "lat": 14.759,
+      "lon": -17.516
+    },
+    {
+      "id": "pick-dss-lac-rose",
+      "title": "Lac Rose",
+      "category": "nature_spot",
+      "summary": "Lake Retba turns pink in the dry season; watch salt collectors at work and ride through the dunes.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lac Rose, Dakar",
+      "lat": 14.84,
+      "lon": -17.235,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dss-bandia-reserve",
+      "title": "Bandia Reserve",
+      "nameLocal": "Réserve de Bandia",
+      "category": "nature_spot",
+      "summary": "A fenced reserve among baobabs with giraffes, rhinos and antelope, seen on guided drives.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Réserve de Bandia, Senegal",
+      "lat": 14.583,
+      "lon": -17.012,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dss-plateau",
+      "name": "Plateau",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 14.668,
+      "lon": -17.437
+    },
+    {
+      "id": "area-dss-almadies",
+      "name": "Almadies",
+      "vibes": [
+        "nightlife",
+        "food",
+        "beach"
+      ],
+      "lat": 14.745,
+      "lon": -17.515
+    },
+    {
+      "id": "area-dss-ngor",
+      "name": "Ngor",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 14.754,
+      "lon": -17.515
+    },
+    {
+      "id": "area-dss-point-e",
+      "name": "Point E",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 14.695,
+      "lon": -17.46
+    }
+  ]
+}

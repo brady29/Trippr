@@ -1,0 +1,373 @@
+{
+  "city": "OOL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ool-surfers-paradise-beach",
+      "title": "Surfers Paradise Beach",
+      "category": "beach",
+      "summary": "A patrolled surf beach in front of the high-rises; swim between the flags and walk the Esplanade at sunset.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Surfers Paradise Beach, Gold Coast",
+      "lat": -28.003,
+      "lon": 153.432
+    },
+    {
+      "id": "pick-ool-skypoint",
+      "title": "SkyPoint Observation Deck",
+      "category": "viewpoint",
+      "summary": "A deck near the top of the Q1 tower, looking along the whole coastline and hinterland, with an outdoor climb for the brave.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 30,
+      "mapsQuery": "SkyPoint Observation Deck, Gold Coast",
+      "lat": -28.006,
+      "lon": 153.43
+    },
+    {
+      "id": "pick-ool-burleigh-heads",
+      "title": "Burleigh Head National Park",
+      "category": "hike",
+      "summary": "A rainforest headland with a coastal track around volcanic boulders; watch surfers and, in winter, passing whales.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Burleigh Head National Park, Gold Coast",
+      "lat": -28.089,
+      "lon": 153.455
+    },
+    {
+      "id": "pick-ool-burleigh-beach",
+      "title": "Burleigh Heads Beach",
+      "category": "beach",
+      "summary": "A relaxed surf beach under the headland, with a grassy park, picnic tables and James Street's cafés close by.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Burleigh Heads Beach, Gold Coast",
+      "lat": -28.093,
+      "lon": 153.452
+    },
+    {
+      "id": "pick-ool-snapper-rocks",
+      "title": "Snapper Rocks",
+      "category": "sport_activity",
+      "summary": "A world-famous surf point at Rainbow Bay in Coolangatta, home of the Superbank; take a lesson on the gentler beach beside.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Snapper Rocks, Gold Coast",
+      "lat": -28.163,
+      "lon": 153.55
+    },
+    {
+      "id": "pick-ool-the-spit",
+      "title": "The Spit",
+      "category": "park_garden",
+      "summary": "A sandy peninsula park at Main Beach with the Federation Walk, a dog beach and calm water at the seaway.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Spit, Gold Coast",
+      "lat": -27.957,
+      "lon": 153.428
+    },
+    {
+      "id": "pick-ool-currumbin-wildlife",
+      "title": "Currumbin Wildlife Sanctuary",
+      "category": "aquarium_zoo",
+      "summary": "A long-running native wildlife park with lorikeet feeding, koala holds and a wildlife hospital you can watch at work.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Currumbin Wildlife Sanctuary, Gold Coast",
+      "lat": -28.136,
+      "lon": 153.486
+    },
+    {
+      "id": "pick-ool-sea-world",
+      "title": "Sea World",
+      "category": "theme_park",
+      "summary": "A marine theme park on The Spit with dolphin and seal presentations, a walk-through shark tank and rollercoasters.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sea World, Gold Coast",
+      "lat": -27.957,
+      "lon": 153.425
+    },
+    {
+      "id": "pick-ool-movie-world",
+      "title": "Warner Bros. Movie World",
+      "category": "theme_park",
+      "summary": "A film-themed park at Oxenford with DC rollercoasters, stunt shows and a Looney Tunes area for small children.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Warner Bros. Movie World, Gold Coast",
+      "lat": -27.907,
+      "lon": 153.312
+    },
+    {
+      "id": "pick-ool-dreamworld",
+      "title": "Dreamworld",
+      "category": "theme_park",
+      "summary": "A large theme park in Coomera with thrill rides, a tiger island and Australian wildlife, joined to WhiteWater World.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Dreamworld, Gold Coast",
+      "lat": -27.863,
+      "lon": 153.317
+    },
+    {
+      "id": "pick-ool-wet-n-wild",
+      "title": "Wet'n'Wild Gold Coast",
+      "category": "theme_park",
+      "summary": "Australia's biggest water park, beside Movie World, with steep body slides, a wave pool and a lazy river.",
+      "durationMin": 360,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Wet'n'Wild Gold Coast, Gold Coast",
+      "lat": -27.913,
+      "lon": 153.316
+    },
+    {
+      "id": "pick-ool-hota",
+      "title": "HOTA Home of the Arts",
+      "category": "gallery",
+      "summary": "The city's arts precinct on a lake in Bundall, with a striking gallery building, outdoor stage and Sunday market.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "HOTA Home of the Arts, Gold Coast",
+      "lat": -28.01,
+      "lon": 153.414
+    },
+    {
+      "id": "pick-ool-miami-marketta",
+      "title": "Miami Marketta",
+      "category": "street_food",
+      "summary": "A warehouse night market of street food stalls, bars and live bands in Miami, open several evenings a week.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Miami Marketta, Gold Coast",
+      "lat": -28.071,
+      "lon": 153.441
+    },
+    {
+      "id": "pick-ool-carrara-markets",
+      "title": "Carrara Markets",
+      "category": "market",
+      "summary": "One of the biggest permanent weekend markets in Queensland, with produce, food stalls and bargain clothing.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Carrara Markets, Gold Coast",
+      "lat": -28.021,
+      "lon": 153.366
+    },
+    {
+      "id": "pick-ool-cavill-avenue",
+      "title": "Cavill Avenue",
+      "category": "nightlife",
+      "summary": "Surfers Paradise's pedestrian mall of bars and clubs running down to the beach; busiest late on weekends.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cavill Avenue, Gold Coast",
+      "lat": -28.0,
+      "lon": 153.43
+    },
+    {
+      "id": "pick-ool-pacific-fair",
+      "title": "Pacific Fair",
+      "category": "shopping",
+      "summary": "A huge open-air shopping centre in Broadbeach, handy on a rainy day or for an air-conditioned break.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pacific Fair, Gold Coast",
+      "lat": -28.036,
+      "lon": 153.431
+    },
+    {
+      "id": "pick-ool-springbrook",
+      "title": "Natural Bridge Springbrook",
+      "category": "nature_spot",
+      "summary": "A waterfall plunging through a basalt cave roof in Springbrook National Park; after dark glow-worms light the cave.",
+      "durationMin": 360,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Natural Bridge Springbrook, Gold Coast",
+      "lat": -28.229,
+      "lon": 153.271,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ool-tamborine",
+      "title": "Tamborine Mountain",
+      "category": "nature_spot",
+      "summary": "A hinterland plateau with the Gallery Walk's shops, rainforest skywalks, wineries and a distillery.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Tamborine Mountain, Gold Coast",
+      "lat": -27.92,
+      "lon": 153.195,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ool-lamington",
+      "title": "O'Reilly's Rainforest Retreat",
+      "category": "hike",
+      "summary": "The gateway to Lamington National Park's subtropical rainforest, with a tree-top walk and parrots that land on your arm.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "O'Reilly's Rainforest Retreat, Gold Coast",
+      "lat": -28.23,
+      "lon": 153.135,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ool-surfers-paradise",
+      "name": "Surfers Paradise",
+      "vibes": [
+        "central",
+        "nightlife",
+        "beach"
+      ],
+      "lat": -28.001,
+      "lon": 153.43
+    },
+    {
+      "id": "area-ool-broadbeach",
+      "name": "Broadbeach",
+      "vibes": [
+        "food",
+        "beach"
+      ],
+      "lat": -28.031,
+      "lon": 153.433
+    },
+    {
+      "id": "area-ool-burleigh-heads",
+      "name": "Burleigh Heads",
+      "vibes": [
+        "beach",
+        "food",
+        "quiet"
+      ],
+      "lat": -28.09,
+      "lon": 153.45
+    },
+    {
+      "id": "area-ool-coolangatta",
+      "name": "Coolangatta",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -28.168,
+      "lon": 153.537
+    }
+  ]
+}

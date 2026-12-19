@@ -1,0 +1,326 @@
+{
+  "city": "KGL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-kgl-genocide-memorial",
+      "title": "Kigali Genocide Memorial",
+      "category": "monument",
+      "summary": "The resting place of over 250,000 victims of the 1994 genocide, with a museum that explains how it happened; allow time.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kigali Genocide Memorial, Kigali",
+      "lat": -1.931,
+      "lon": 30.061
+    },
+    {
+      "id": "pick-kgl-campaign-against-genocide-museum",
+      "title": "Campaign Against Genocide Museum",
+      "category": "museum",
+      "summary": "Inside the Parliament building, still marked by shell holes, telling how the RPF halted the genocide.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Campaign Against Genocide Museum, Kigali",
+      "lat": -1.952,
+      "lon": 30.095
+    },
+    {
+      "id": "pick-kgl-camp-kigali",
+      "title": "Camp Kigali Memorial",
+      "category": "monument",
+      "summary": "Ten stone columns mark the ten Belgian peacekeepers killed here on the first day of the genocide.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Camp Kigali Memorial, Kigali",
+      "lat": -1.952,
+      "lon": 30.061
+    },
+    {
+      "id": "pick-kgl-kandt-house",
+      "title": "Kandt House Museum",
+      "category": "museum",
+      "summary": "The home of Kigali's German founder Richard Kandt, now a museum of the city's colonial history, with hilltop views.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kandt House Museum, Kigali",
+      "lat": -1.947,
+      "lon": 30.058
+    },
+    {
+      "id": "pick-kgl-rwanda-art-museum",
+      "title": "Rwanda Art Museum",
+      "category": "museum",
+      "summary": "The former presidential palace in Kanombe, now an art museum; the wreckage of the 1994 presidential plane lies in the grounds.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Rwanda Art Museum, Kigali",
+      "lat": -1.966,
+      "lon": 30.14
+    },
+    {
+      "id": "pick-kgl-inema-arts-center",
+      "title": "Inema Arts Center",
+      "category": "gallery",
+      "summary": "An artist-run gallery in Kacyiru showing bold contemporary Rwandan painting, with artists often at work on site.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Inema Arts Center, Kigali",
+      "lat": -1.945,
+      "lon": 30.092
+    },
+    {
+      "id": "pick-kgl-nyamirambo-womens-center",
+      "title": "Nyamirambo Women's Center",
+      "category": "tour",
+      "summary": "Runs walking tours of Nyamirambo, Kigali's most lively district, ending with a home-cooked Rwandan lunch.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Nyamirambo Women's Center, Kigali",
+      "lat": -1.978,
+      "lon": 30.043
+    },
+    {
+      "id": "pick-kgl-kimironko-market",
+      "title": "Kimironko Market",
+      "category": "market",
+      "summary": "Kigali's largest market, with tailors who sew kitenge outfits in a day, plus produce, baskets and spices.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Kimironko Market, Kigali",
+      "lat": -1.95,
+      "lon": 30.126
+    },
+    {
+      "id": "pick-kgl-question-coffee",
+      "title": "Question Coffee",
+      "category": "cafe",
+      "summary": "A café and roastery run with Rwandan women farmers' cooperatives, offering cuppings and barista classes.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Question Coffee, Gishushu, Kigali",
+      "lat": -1.953,
+      "lon": 30.102
+    },
+    {
+      "id": "pick-kgl-car-free-zone",
+      "title": "Car Free Zone",
+      "category": "landmark",
+      "summary": "A pedestrian boulevard in the city centre with benches, Wi-Fi and food kiosks, busy with office workers at lunch.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Imbuga City Walk, Kigali",
+      "lat": -1.946,
+      "lon": 30.06
+    },
+    {
+      "id": "pick-kgl-kigali-convention-centre",
+      "title": "Kigali Convention Centre",
+      "category": "landmark",
+      "summary": "A domed landmark lit up in changing colours at night, inspired by the royal palace at Nyanza.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kigali Convention Centre, Kigali",
+      "lat": -1.954,
+      "lon": 30.093
+    },
+    {
+      "id": "pick-kgl-bk-arena",
+      "title": "BK Arena",
+      "category": "sports_venue",
+      "summary": "Kigali's 10,000-seat indoor arena, home of the Basketball Africa League finals and big concerts.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "BK Arena, Kigali",
+      "lat": -1.955,
+      "lon": 30.117
+    },
+    {
+      "id": "pick-kgl-mount-kigali",
+      "title": "Mount Kigali",
+      "category": "hike",
+      "summary": "The city's highest hill, walked or ridden up through eucalyptus for wide views over Kigali's ridges.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Kigali, Kigali",
+      "lat": -1.973,
+      "lon": 30.025
+    },
+    {
+      "id": "pick-kgl-nyandungu-eco-park",
+      "title": "Nyandungu Eco-Park",
+      "category": "park_garden",
+      "summary": "A restored wetland with walking and cycling paths, a medicinal garden and birdlife on the city's eastern edge.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nyandungu Eco-Park, Kigali",
+      "lat": -1.946,
+      "lon": 30.147
+    },
+    {
+      "id": "pick-kgl-nyamata-church",
+      "title": "Nyamata Genocide Memorial",
+      "category": "monument",
+      "summary": "A church where thousands were killed in 1994, kept as it was found, with bullet holes in the roof.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Nyamata Genocide Memorial, Kigali",
+      "lat": -2.148,
+      "lon": 30.091
+    },
+    {
+      "id": "pick-kgl-lake-muhazi",
+      "title": "Lake Muhazi",
+      "category": "nature_spot",
+      "summary": "A long, winding lake north-east of the city, good for a lakeside lunch, a boat trip and birdwatching.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Muhazi, Kigali",
+      "lat": -1.851,
+      "lon": 30.3,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-kgl-akagera",
+      "title": "Akagera National Park",
+      "category": "nature_spot",
+      "summary": "Rwanda's savanna park with the Big Five; a boat trip on Lake Ihema shows hippos and crocodiles up close.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Akagera National Park, Kigali",
+      "lat": -1.877,
+      "lon": 30.716,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-kgl-kiyovu",
+      "name": "Kiyovu",
+      "vibes": [
+        "central",
+        "quiet"
+      ],
+      "lat": -1.948,
+      "lon": 30.063
+    },
+    {
+      "id": "area-kgl-kimihurura",
+      "name": "Kimihurura",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -1.952,
+      "lon": 30.09
+    },
+    {
+      "id": "area-kgl-nyamirambo",
+      "name": "Nyamirambo",
+      "vibes": [
+        "budget",
+        "culture",
+        "food"
+      ],
+      "lat": -1.978,
+      "lon": 30.045
+    },
+    {
+      "id": "area-kgl-kacyiru",
+      "name": "Kacyiru",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -1.94,
+      "lon": 30.082
+    }
+  ]
+}

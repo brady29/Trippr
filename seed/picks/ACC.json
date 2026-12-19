@@ -1,0 +1,334 @@
+{
+  "city": "ACC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-acc-kwame-nkrumah-memorial-park",
+      "title": "Kwame Nkrumah Memorial Park",
+      "category": "monument",
+      "summary": "The marble mausoleum of Ghana's first president, on the spot where he declared independence, with a museum of his life.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Kwame Nkrumah Memorial Park and Mausoleum, Accra",
+      "lat": 5.544,
+      "lon": -0.2
+    },
+    {
+      "id": "pick-acc-independence-square",
+      "title": "Independence Square",
+      "category": "landmark",
+      "summary": "A huge parade ground facing the sea, with the Black Star Gate arch built for Ghana's 1957 independence.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Black Star Square, Accra",
+      "lat": 5.548,
+      "lon": -0.192
+    },
+    {
+      "id": "pick-acc-jamestown-lighthouse",
+      "title": "Jamestown Lighthouse",
+      "category": "historic_site",
+      "summary": "Climb the red-and-white lighthouse for views over the fishing harbour and the old Ga neighbourhood of Jamestown.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Jamestown Lighthouse, Accra",
+      "lat": 5.533,
+      "lon": -0.213
+    },
+    {
+      "id": "pick-acc-du-bois-centre",
+      "title": "W.E.B. Du Bois Centre",
+      "category": "museum",
+      "summary": "The home and resting place of the Pan-African scholar, who moved to Ghana at Nkrumah's invitation.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "W.E.B. Du Bois Centre, Accra",
+      "lat": 5.578,
+      "lon": -0.181
+    },
+    {
+      "id": "pick-acc-national-theatre",
+      "title": "National Theatre of Ghana",
+      "category": "performance",
+      "summary": "A Chinese-built theatre shaped like a ship's prow, staging concerts, drama and the national dance company.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Theatre of Ghana, Accra",
+      "lat": 5.555,
+      "lon": -0.202
+    },
+    {
+      "id": "pick-acc-artists-alliance-gallery",
+      "title": "Artists Alliance Gallery",
+      "category": "gallery",
+      "summary": "Three floors of Ghanaian painting, sculpture and furniture in Omanye House near La, by artist Ablade Glover.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Artists Alliance Gallery, Accra",
+      "lat": 5.563,
+      "lon": -0.141
+    },
+    {
+      "id": "pick-acc-nubuke-foundation",
+      "title": "Nubuke Foundation",
+      "category": "gallery",
+      "summary": "A gallery and cultural space in East Legon showing contemporary Ghanaian artists and archival exhibitions.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nubuke Foundation, Accra",
+      "lat": 5.635,
+      "lon": -0.155
+    },
+    {
+      "id": "pick-acc-makola-market",
+      "title": "Makola Market",
+      "category": "market",
+      "summary": "Accra's crowded central market of wax-print fabric, beads, fish and produce run by market queens.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Makola Market, Accra",
+      "lat": 5.548,
+      "lon": -0.209
+    },
+    {
+      "id": "pick-acc-osu-night-market",
+      "title": "Osu Night Market",
+      "category": "street_food",
+      "summary": "Food stalls by Osu serving kelewele, waakye, grilled tilapia and banku late into the evening.",
+      "durationMin": 75,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Osu Night Market, Accra",
+      "lat": 5.557,
+      "lon": -0.179
+    },
+    {
+      "id": "pick-acc-republic-bar",
+      "title": "Republic Bar & Grill",
+      "category": "bar",
+      "summary": "A busy Osu corner bar known for sobolo and local-spirit cocktails, with live highlife on some nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Republic Bar & Grill, Osu, Accra",
+      "lat": 5.556,
+      "lon": -0.182
+    },
+    {
+      "id": "pick-acc-oxford-street",
+      "title": "Oxford Street, Osu",
+      "category": "shopping",
+      "summary": "Osu's main commercial street of shops, banks and fast food by day, then restaurants and bars at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Oxford Street, Osu, Accra",
+      "lat": 5.556,
+      "lon": -0.182
+    },
+    {
+      "id": "pick-acc-accra-sports-stadium",
+      "title": "Accra Sports Stadium",
+      "category": "sports_venue",
+      "summary": "Home of Hearts of Oak and a venue for Black Stars matches, loud with brass bands on match days.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Accra Sports Stadium, Accra",
+      "lat": 5.553,
+      "lon": -0.193
+    },
+    {
+      "id": "pick-acc-labadi-beach",
+      "title": "Labadi Beach",
+      "category": "beach",
+      "summary": "The city's busiest beach, with drumming, horse rides and bars on weekends; the currents are strong for swimming.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Labadi Beach, Accra",
+      "lat": 5.56,
+      "lon": -0.148
+    },
+    {
+      "id": "pick-acc-kokrobite-beach",
+      "title": "Kokrobite Beach",
+      "category": "beach",
+      "summary": "A laid-back fishing village beach west of the city with reggae bars and drumming lessons.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kokrobite Beach, Accra",
+      "lat": 5.495,
+      "lon": -0.375
+    },
+    {
+      "id": "pick-acc-legon-botanical-garden",
+      "title": "Legon Botanical Gardens",
+      "category": "park_garden",
+      "summary": "University of Ghana gardens with a canopy walkway, zip lines and paddle boats, popular with families on weekends.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Legon Botanical Gardens, Accra",
+      "lat": 5.661,
+      "lon": -0.188
+    },
+    {
+      "id": "pick-acc-aburi-botanical-gardens",
+      "title": "Aburi Botanical Gardens",
+      "category": "park_garden",
+      "summary": "Cool hillside gardens from 1890 with towering trees and a view over the plains; craft carvers work nearby on the road.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Aburi Botanical Gardens, Aburi",
+      "lat": 5.849,
+      "lon": -0.175,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-acc-shai-hills",
+      "title": "Shai Hills Resource Reserve",
+      "category": "nature_spot",
+      "summary": "Granite hills and caves with baboons, antelope and zebra, explored on guided hikes from the gate.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Shai Hills Resource Reserve, Accra",
+      "lat": 5.89,
+      "lon": 0.05,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-acc-cape-coast-castle",
+      "title": "Cape Coast Castle",
+      "category": "historic_site",
+      "summary": "A whitewashed slave fort with dungeons and the Door of No Return, a long but moving day trip west.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cape Coast Castle, Cape Coast",
+      "lat": 5.103,
+      "lon": -1.241,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-acc-osu",
+      "name": "Osu",
+      "vibes": [
+        "nightlife",
+        "food",
+        "central"
+      ],
+      "lat": 5.556,
+      "lon": -0.18
+    },
+    {
+      "id": "area-acc-airport-residential",
+      "name": "Airport Residential Area",
+      "vibes": [
+        "transit",
+        "quiet"
+      ],
+      "lat": 5.6,
+      "lon": -0.18
+    },
+    {
+      "id": "area-acc-cantonments",
+      "name": "Cantonments",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 5.578,
+      "lon": -0.17
+    },
+    {
+      "id": "area-acc-labadi",
+      "name": "Labadi",
+      "vibes": [
+        "beach"
+      ],
+      "lat": 5.562,
+      "lon": -0.145
+    }
+  ]
+}

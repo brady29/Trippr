@@ -1,0 +1,487 @@
+{
+  "city": "SYD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-syd-opera-house",
+      "title": "Sydney Opera House",
+      "category": "performance",
+      "summary": "Utzon's sail-roofed concert hall on Bennelong Point; take the guided tour by day or catch a show in the Concert Hall at night.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 43,
+      "mapsQuery": "Sydney Opera House, Sydney",
+      "lat": -33.857,
+      "lon": 151.215
+    },
+    {
+      "id": "pick-syd-harbour-bridge",
+      "title": "Sydney Harbour Bridge",
+      "category": "landmark",
+      "summary": "Walk the free eastern footway from The Rocks to Milsons Point for harbour and Opera House views, or pay to climb the arch.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sydney Harbour Bridge, Sydney",
+      "lat": -33.852,
+      "lon": 151.211
+    },
+    {
+      "id": "pick-syd-royal-botanic-garden",
+      "title": "Royal Botanic Garden Sydney",
+      "category": "park_garden",
+      "summary": "Harbourside gardens stretching from the Opera House to Mrs Macquarie's Chair, the classic spot for a bridge-and-Opera-House photo.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Botanic Garden Sydney, Sydney",
+      "lat": -33.864,
+      "lon": 151.217
+    },
+    {
+      "id": "pick-syd-art-gallery-nsw",
+      "title": "Art Gallery of New South Wales",
+      "category": "gallery",
+      "summary": "Australian, Aboriginal and Asian art across two buildings joined by a garden path, including the newer Sydney Modern wing.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Art Gallery of New South Wales, Sydney",
+      "lat": -33.869,
+      "lon": 151.217
+    },
+    {
+      "id": "pick-syd-australian-museum",
+      "title": "Australian Museum",
+      "category": "museum",
+      "summary": "Australia's oldest museum, strong on dinosaurs, minerals and First Nations collections; good for a hot or wet afternoon too.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Australian Museum, Sydney",
+      "lat": -33.874,
+      "lon": 151.213
+    },
+    {
+      "id": "pick-syd-the-rocks",
+      "title": "The Rocks",
+      "category": "historic_site",
+      "summary": "Sandstone lanes, colonial pubs and terraces from the convict era beside Circular Quay; weekend stalls fill George Street.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "The Rocks, Sydney",
+      "lat": -33.859,
+      "lon": 151.208
+    },
+    {
+      "id": "pick-syd-mca",
+      "title": "Museum of Contemporary Art Australia",
+      "category": "gallery",
+      "summary": "Contemporary Australian and international art on Circular Quay, with a rooftop café looking straight across to the Opera House.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum of Contemporary Art Australia, Sydney",
+      "lat": -33.86,
+      "lon": 151.209
+    },
+    {
+      "id": "pick-syd-hyde-park-barracks",
+      "title": "Hyde Park Barracks",
+      "category": "museum",
+      "summary": "A UNESCO-listed convict barracks from 1819, told through an audio tour and objects found under the floorboards.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Hyde Park Barracks, Sydney",
+      "lat": -33.869,
+      "lon": 151.213
+    },
+    {
+      "id": "pick-syd-cockatoo-island",
+      "title": "Cockatoo Island",
+      "category": "historic_site",
+      "summary": "A former prison and shipyard island in the harbour, reached by ferry, with tunnels, workshops and a waterfront campground.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cockatoo Island, Sydney",
+      "lat": -33.847,
+      "lon": 151.172
+    },
+    {
+      "id": "pick-syd-bondi-coogee-walk",
+      "title": "Bondi to Coogee Coastal Walk",
+      "category": "hike",
+      "summary": "Six kilometres of cliff path from Bondi Icebergs past Tamarama, Bronte and Clovelly to Coogee; bring swimmers for the rock pools.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bondi to Coogee Coastal Walk, Sydney",
+      "lat": -33.895,
+      "lon": 151.274
+    },
+    {
+      "id": "pick-syd-bondi-beach",
+      "title": "Bondi Beach",
+      "category": "beach",
+      "summary": "Sydney's best-known surf beach, with patrolled flags, a long promenade and the Icebergs ocean pool at its southern end.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bondi Beach, Sydney",
+      "lat": -33.891,
+      "lon": 151.277
+    },
+    {
+      "id": "pick-syd-manly",
+      "title": "Manly Beach",
+      "category": "beach",
+      "summary": "Ride the ferry from Circular Quay to Manly, then walk the Corso to the ocean beach or round to sheltered Shelly Beach.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Manly Beach, Sydney",
+      "lat": -33.797,
+      "lon": 151.288
+    },
+    {
+      "id": "pick-syd-taronga-zoo",
+      "title": "Taronga Zoo",
+      "category": "aquarium_zoo",
+      "summary": "Hillside zoo reached by ferry, with koalas, platypus and giraffes posing in front of a city skyline backdrop.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 47,
+      "mapsQuery": "Taronga Zoo, Sydney",
+      "lat": -33.843,
+      "lon": 151.241
+    },
+    {
+      "id": "pick-syd-watsons-bay",
+      "title": "Watsons Bay",
+      "category": "viewpoint",
+      "summary": "A harbour village reached by ferry; walk up to The Gap's ocean cliffs, then eat fish and chips on the beach lawn.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Watsons Bay, Sydney",
+      "lat": -33.843,
+      "lon": 151.283
+    },
+    {
+      "id": "pick-syd-barangaroo-reserve",
+      "title": "Barangaroo Reserve",
+      "category": "park_garden",
+      "summary": "A rebuilt sandstone headland park with harbour foreshore walks, good for sunset over Balmain and the bridge.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barangaroo Reserve, Sydney",
+      "lat": -33.857,
+      "lon": 151.202
+    },
+    {
+      "id": "pick-syd-fish-market",
+      "title": "Sydney Fish Market",
+      "category": "market",
+      "summary": "The southern hemisphere's biggest seafood market at Blackwattle Bay; buy oysters, sashimi or fried fish and eat by the water.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Sydney Fish Market, Sydney",
+      "lat": -33.873,
+      "lon": 151.19
+    },
+    {
+      "id": "pick-syd-chinatown",
+      "title": "Chinatown Dixon Street",
+      "category": "street_food",
+      "summary": "Pedestrian Dixon Street and the lanes around Haymarket, packed with dumpling houses, noodle bars and late food courts.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chinatown Dixon Street, Sydney",
+      "lat": -33.879,
+      "lon": 151.204
+    },
+    {
+      "id": "pick-syd-paddys-markets",
+      "title": "Paddy's Markets Haymarket",
+      "category": "market",
+      "summary": "A large indoor market under Market City selling fresh produce, souvenirs and cheap clothing, trading since the 1830s.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Paddy's Markets Haymarket, Sydney",
+      "lat": -33.88,
+      "lon": 151.203
+    },
+    {
+      "id": "pick-syd-carriageworks-market",
+      "title": "Carriageworks Farmers Market",
+      "category": "market",
+      "summary": "A Saturday-morning farmers market inside old railway workshops in Eveleigh, with growers, bakers and coffee carts.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Carriageworks Farmers Market, Sydney",
+      "lat": -33.894,
+      "lon": 151.19
+    },
+    {
+      "id": "pick-syd-harrys-cafe-de-wheels",
+      "title": "Harry's Cafe de Wheels",
+      "category": "street_food",
+      "summary": "A Woolloomooloo pie cart serving meat pies with mushy peas and gravy to taxi drivers and night owls since 1945.",
+      "durationMin": 30,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Harry's Cafe de Wheels, Sydney",
+      "lat": -33.869,
+      "lon": 151.222
+    },
+    {
+      "id": "pick-syd-qvb",
+      "title": "Queen Victoria Building",
+      "category": "shopping",
+      "summary": "A Romanesque 1898 market hall turned shopping arcade, with stained glass, a central dome and hanging clocks.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Queen Victoria Building, Sydney",
+      "lat": -33.872,
+      "lon": 151.207
+    },
+    {
+      "id": "pick-syd-newtown",
+      "title": "King Street Newtown",
+      "category": "nightlife",
+      "summary": "Newtown's long main street of pubs, live-music venues, Thai restaurants, bookshops and vintage stores; liveliest after dark.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "King Street Newtown, Sydney",
+      "lat": -33.897,
+      "lon": 151.179
+    },
+    {
+      "id": "pick-syd-scg",
+      "title": "Sydney Cricket Ground",
+      "category": "sports_venue",
+      "summary": "The historic home of Sydney cricket and AFL; see a summer Test or Swans game, or take a ground tour in the off-season.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Sydney Cricket Ground, Sydney",
+      "lat": -33.892,
+      "lon": 151.225
+    },
+    {
+      "id": "pick-syd-blue-mountains",
+      "title": "Three Sisters Echo Point",
+      "category": "viewpoint",
+      "summary": "Train to Katoomba for the Three Sisters lookout, then walk the Prince Henry Cliff Walk or descend the Giant Stairway.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Three Sisters Echo Point, Sydney",
+      "lat": -33.732,
+      "lon": 150.312,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-syd-hunter-valley",
+      "title": "Hunter Valley Wine Country",
+      "category": "bar",
+      "summary": "Australia's oldest wine region, around Pokolbin; book a tour so nobody drives, and taste the local Semillon.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Hunter Valley Wine Country, Sydney",
+      "lat": -32.77,
+      "lon": 151.29,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-syd-circular-quay",
+      "name": "The Rocks and Circular Quay",
+      "vibes": [
+        "central",
+        "transit",
+        "culture"
+      ],
+      "lat": -33.86,
+      "lon": 151.209
+    },
+    {
+      "id": "area-syd-surry-hills",
+      "name": "Surry Hills",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -33.886,
+      "lon": 151.211
+    },
+    {
+      "id": "area-syd-bondi",
+      "name": "Bondi Beach",
+      "vibes": [
+        "beach",
+        "food"
+      ],
+      "lat": -33.891,
+      "lon": 151.274
+    },
+    {
+      "id": "area-syd-manly",
+      "name": "Manly",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -33.797,
+      "lon": 151.285
+    },
+    {
+      "id": "area-syd-newtown",
+      "name": "Newtown",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "food"
+      ],
+      "lat": -33.897,
+      "lon": 151.179
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "city": "MEL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mel-federation-square",
+      "title": "Federation Square",
+      "category": "landmark",
+      "summary": "The city's angular public square opposite Flinders Street Station, home to ACMI's screen museum and the Ian Potter Centre.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Federation Square, Melbourne",
+      "lat": -37.818,
+      "lon": 144.969
+    },
+    {
+      "id": "pick-mel-ngv-international",
+      "title": "NGV International",
+      "category": "gallery",
+      "summary": "The National Gallery of Victoria's international wing on St Kilda Road; lie on the floor under its stained-glass Great Hall ceiling.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "NGV International, Melbourne",
+      "lat": -37.823,
+      "lon": 144.969
+    },
+    {
+      "id": "pick-mel-hosier-lane",
+      "title": "Hosier Lane",
+      "category": "landmark",
+      "summary": "A cobbled laneway covered floor to roof in constantly changing street art, just across Flinders Street from Fed Square.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Hosier Lane, Melbourne",
+      "lat": -37.816,
+      "lon": 144.969
+    },
+    {
+      "id": "pick-mel-state-library",
+      "title": "State Library Victoria",
+      "category": "cultural_centre",
+      "summary": "A grand public library whose domed La Trobe Reading Room has a viewing gallery on the upper floors; free to wander.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "State Library Victoria, Melbourne",
+      "lat": -37.81,
+      "lon": 144.965
+    },
+    {
+      "id": "pick-mel-melbourne-museum",
+      "title": "Melbourne Museum",
+      "category": "museum",
+      "summary": "Natural history, First Peoples galleries and an indoor forest in Carlton Gardens, next to the World Heritage exhibition hall.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Melbourne Museum, Melbourne",
+      "lat": -37.803,
+      "lon": 144.972
+    },
+    {
+      "id": "pick-mel-royal-exhibition-building",
+      "title": "Royal Exhibition Building",
+      "category": "historic_site",
+      "summary": "A UNESCO-listed 1880 exhibition palace set in Carlton Gardens; admire the dome from the gardens or join a guided tour inside.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Royal Exhibition Building, Melbourne",
+      "lat": -37.805,
+      "lon": 144.972
+    },
+    {
+      "id": "pick-mel-old-melbourne-gaol",
+      "title": "Old Melbourne Gaol",
+      "category": "historic_site",
+      "summary": "A bluestone Victorian prison where Ned Kelly was hanged, with cells, death masks and an evening ghost tour.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 33,
+      "mapsQuery": "Old Melbourne Gaol, Melbourne",
+      "lat": -37.808,
+      "lon": 144.965
+    },
+    {
+      "id": "pick-mel-shrine-of-remembrance",
+      "title": "Shrine of Remembrance",
+      "category": "monument",
+      "summary": "A huge war memorial on St Kilda Road; climb to the balconies for a view straight up Swanston Street to the city.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Shrine of Remembrance, Melbourne",
+      "lat": -37.831,
+      "lon": 144.973
+    },
+    {
+      "id": "pick-mel-royal-botanic-gardens",
+      "title": "Royal Botanic Gardens Victoria",
+      "category": "park_garden",
+      "summary": "Sweeping lawns, lakes and fern gullies beside the Yarra, with the Tan running track looping around the outside.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Royal Botanic Gardens Victoria, Melbourne",
+      "lat": -37.83,
+      "lon": 144.98
+    },
+    {
+      "id": "pick-mel-eureka-skydeck",
+      "title": "Melbourne Skydeck",
+      "category": "viewpoint",
+      "summary": "The observation deck near the top of Eureka Tower in Southbank, with a glass cube that slides out over the edge.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 32,
+      "mapsQuery": "Melbourne Skydeck, Melbourne",
+      "lat": -37.821,
+      "lon": 144.964
+    },
+    {
+      "id": "pick-mel-st-kilda-beach",
+      "title": "St Kilda Beach",
+      "category": "beach",
+      "summary": "The city's bayside beach and pier; at dusk little penguins come ashore at the breakwater, watched from a boardwalk.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "St Kilda Beach, Melbourne",
+      "lat": -37.866,
+      "lon": 144.974
+    },
+    {
+      "id": "pick-mel-luna-park",
+      "title": "Luna Park Melbourne",
+      "category": "theme_park",
+      "summary": "A 1912 amusement park entered through a giant laughing face, with a heritage scenic railway rollercoaster still running.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Luna Park Melbourne, Melbourne",
+      "lat": -37.868,
+      "lon": 144.977
+    },
+    {
+      "id": "pick-mel-mcg",
+      "title": "Melbourne Cricket Ground",
+      "category": "sports_venue",
+      "summary": "The 100,000-seat home of AFL and Boxing Day Test cricket; tours run on non-event days and include the sports museum.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 32,
+      "mapsQuery": "Melbourne Cricket Ground, Melbourne",
+      "lat": -37.82,
+      "lon": 144.983
+    },
+    {
+      "id": "pick-mel-arts-centre",
+      "title": "Arts Centre Melbourne",
+      "category": "performance",
+      "summary": "The spire-topped home of the opera, ballet and big touring shows, with a Sunday artists' market alongside.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Arts Centre Melbourne, Melbourne",
+      "lat": -37.821,
+      "lon": 144.968
+    },
+    {
+      "id": "pick-mel-queen-victoria-market",
+      "title": "Queen Victoria Market",
+      "category": "market",
+      "summary": "A sprawling 19th-century market with a deli hall, produce sheds and general stalls; grab a hot jam doughnut from the van.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Queen Victoria Market, Melbourne",
+      "lat": -37.807,
+      "lon": 144.957
+    },
+    {
+      "id": "pick-mel-south-melbourne-market",
+      "title": "South Melbourne Market",
+      "category": "market",
+      "summary": "A neighbourhood market known for its dim sims and fresh oysters, less touristy than Queen Vic and open Wednesday to Sunday.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "South Melbourne Market, Melbourne",
+      "lat": -37.832,
+      "lon": 144.956
+    },
+    {
+      "id": "pick-mel-degraves-street",
+      "title": "Degraves Street",
+      "category": "cafe",
+      "summary": "A narrow lane of espresso bars and tables leading into Centre Place, the spot to sample Melbourne's coffee culture.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Degraves Street, Melbourne",
+      "lat": -37.817,
+      "lon": 144.965
+    },
+    {
+      "id": "pick-mel-pellegrinis",
+      "title": "Pellegrini's Espresso Bar",
+      "category": "cafe",
+      "summary": "An espresso bar on Bourke Street serving pasta and granita at a long counter since the 1950s, barely changed inside.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pellegrini's Espresso Bar, Melbourne",
+      "lat": -37.811,
+      "lon": 144.971
+    },
+    {
+      "id": "pick-mel-lygon-street",
+      "title": "Lygon Street",
+      "category": "restaurant",
+      "summary": "Carlton's Italian quarter, lined with trattorias, gelaterias and cake shops that arrived with post-war migrants.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Lygon Street, Melbourne",
+      "lat": -37.799,
+      "lon": 144.967
+    },
+    {
+      "id": "pick-mel-chinatown",
+      "title": "Chinatown Little Bourke Street",
+      "category": "street_food",
+      "summary": "One of the oldest continuous Chinatowns in the Western world, with dumpling and noodle houses under red archways.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Chinatown Little Bourke Street, Melbourne",
+      "lat": -37.811,
+      "lon": 144.968
+    },
+    {
+      "id": "pick-mel-brunswick-street",
+      "title": "Brunswick Street Fitzroy",
+      "category": "nightlife",
+      "summary": "Fitzroy's strip of bars, band rooms, vintage shops and cafés; Gertrude and Smith streets nearby continue the scene.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Brunswick Street Fitzroy, Melbourne",
+      "lat": -37.799,
+      "lon": 144.978
+    },
+    {
+      "id": "pick-mel-puffing-billy",
+      "title": "Puffing Billy Railway",
+      "category": "tour",
+      "summary": "A century-old steam train running through the Dandenong Ranges' fern forests from Belgrave, legs dangling out the windows.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Puffing Billy Railway, Melbourne",
+      "lat": -37.909,
+      "lon": 145.357,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-mel-phillip-island-penguins",
+      "title": "Penguin Parade Phillip Island",
+      "category": "nature_spot",
+      "summary": "Hundreds of little penguins waddle ashore at Summerland Beach after sunset, a two-hour drive south of the city.",
+      "durationMin": 480,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Penguin Parade Phillip Island, Melbourne",
+      "lat": -38.51,
+      "lon": 145.149,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-mel-peninsula-hot-springs",
+      "title": "Peninsula Hot Springs",
+      "category": "onsen_spa",
+      "summary": "Geothermal pools on the Mornington Peninsula, with a hilltop pool looking out over the farmland and bay.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Peninsula Hot Springs, Melbourne",
+      "lat": -38.367,
+      "lon": 144.876,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-mel-twelve-apostles",
+      "title": "Twelve Apostles",
+      "category": "viewpoint",
+      "summary": "Limestone stacks off the Great Ocean Road; a long but classic day trip via Torquay, Lorne and the Otways rainforest.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Twelve Apostles, Melbourne",
+      "lat": -38.665,
+      "lon": 143.105,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mel-cbd",
+      "name": "Melbourne CBD",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": -37.814,
+      "lon": 144.963
+    },
+    {
+      "id": "area-mel-southbank",
+      "name": "Southbank",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": -37.823,
+      "lon": 144.963
+    },
+    {
+      "id": "area-mel-fitzroy",
+      "name": "Fitzroy",
+      "vibes": [
+        "food",
+        "nightlife",
+        "culture"
+      ],
+      "lat": -37.8,
+      "lon": 144.978
+    },
+    {
+      "id": "area-mel-st-kilda",
+      "name": "St Kilda",
+      "vibes": [
+        "beach",
+        "nightlife",
+        "budget"
+      ],
+      "lat": -37.864,
+      "lon": 144.981
+    }
+  ]
+}

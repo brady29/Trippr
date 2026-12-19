@@ -1,0 +1,278 @@
+{
+  "city": "WDH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-wdh-christuskirche",
+      "title": "Christuskirche",
+      "category": "place_of_worship",
+      "summary": "A 1910 Lutheran church of local sandstone with a pointed spire, standing on a roundabout above the centre.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Christuskirche, Windhoek",
+      "lat": -22.567,
+      "lon": 17.088
+    },
+    {
+      "id": "pick-wdh-independence-memorial-museum",
+      "title": "Independence Memorial Museum",
+      "category": "museum",
+      "summary": "A tall museum of Namibia's liberation struggle, with a top-floor restaurant giving a view over the city.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Independence Memorial Museum, Windhoek",
+      "lat": -22.567,
+      "lon": 17.087
+    },
+    {
+      "id": "pick-wdh-tintenpalast",
+      "title": "Tintenpalast",
+      "category": "park_garden",
+      "summary": "Namibia's parliament, nicknamed the Ink Palace, surrounded by terraced public gardens with statues.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Tintenpalast, Windhoek",
+      "lat": -22.565,
+      "lon": 17.09
+    },
+    {
+      "id": "pick-wdh-national-art-gallery",
+      "title": "National Art Gallery of Namibia",
+      "category": "gallery",
+      "summary": "A gallery of Namibian painting, sculpture and photography, with changing shows by contemporary artists.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Art Gallery of Namibia, Windhoek",
+      "lat": -22.569,
+      "lon": 17.087
+    },
+    {
+      "id": "pick-wdh-gibeon-meteorites",
+      "title": "Gibeon Meteorites",
+      "category": "landmark",
+      "summary": "Thirty fragments of a meteorite shower that fell in southern Namibia, mounted on a pillar in Post Street Mall.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Post Street Mall, Windhoek",
+      "lat": -22.567,
+      "lon": 17.083
+    },
+    {
+      "id": "pick-wdh-zoo-park",
+      "title": "Zoo Park",
+      "category": "park_garden",
+      "summary": "A shady downtown park with lawns and a war memorial, a lunchtime escape between Independence Avenue's shops.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Zoo Park, Windhoek",
+      "lat": -22.569,
+      "lon": 17.085
+    },
+    {
+      "id": "pick-wdh-heinitzburg",
+      "title": "Heinitzburg Castle",
+      "category": "castle_palace",
+      "summary": "One of three early-1900s castles on a hill above the city, now a hotel with a terrace for sundowners.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Heinitzburg Castle, Windhoek",
+      "lat": -22.573,
+      "lon": 17.093
+    },
+    {
+      "id": "pick-wdh-craft-centre",
+      "title": "Namibia Craft Centre",
+      "category": "shopping",
+      "summary": "Stalls in the Old Breweries building selling baskets, carvings, leatherwork and San jewellery made around the country.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Namibia Craft Centre, Windhoek",
+      "lat": -22.57,
+      "lon": 17.083
+    },
+    {
+      "id": "pick-wdh-joes-beerhouse",
+      "title": "Joe's Beerhouse",
+      "category": "restaurant",
+      "summary": "A rambling, decor-crammed beer hall known for game meat platters such as kudu, oryx and zebra; book ahead.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Joe's Beerhouse, Windhoek",
+      "lat": -22.551,
+      "lon": 17.092
+    },
+    {
+      "id": "pick-wdh-single-quarters-market",
+      "title": "Single Quarters Market",
+      "category": "street_food",
+      "summary": "A Katutura market where vendors grill kapana, spiced beef strips eaten from the grill with salsa; go with a guide.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Single Quarters, Katutura, Windhoek",
+      "lat": -22.518,
+      "lon": 17.054
+    },
+    {
+      "id": "pick-wdh-maerua-mall",
+      "title": "Maerua Mall",
+      "category": "shopping",
+      "summary": "The city's main mall, with outdoor-gear shops for stocking up before a road trip, plus a cinema.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Maerua Mall, Windhoek",
+      "lat": -22.585,
+      "lon": 17.091
+    },
+    {
+      "id": "pick-wdh-heroes-acre",
+      "title": "Heroes' Acre",
+      "category": "monument",
+      "summary": "A hillside war memorial south of the city with a tall obelisk and a bronze Unknown Soldier.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Heroes' Acre, Windhoek",
+      "lat": -22.667,
+      "lon": 17.058
+    },
+    {
+      "id": "pick-wdh-avis-dam",
+      "title": "Avis Dam",
+      "category": "hike",
+      "summary": "A reservoir on the eastern edge of town with dirt trails for walking, running and mountain biking.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Avis Dam, Windhoek",
+      "lat": -22.583,
+      "lon": 17.132
+    },
+    {
+      "id": "pick-wdh-daan-viljoen",
+      "title": "Daan Viljoen Game Park",
+      "category": "nature_spot",
+      "summary": "Hilly bush reserve west of the city where walking trails pass zebra, oryx and wildebeest.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Daan Viljoen Game Park, Windhoek",
+      "lat": -22.543,
+      "lon": 16.96
+    },
+    {
+      "id": "pick-wdh-okahandja-craft-market",
+      "title": "Okahandja Craft Market",
+      "category": "market",
+      "summary": "Two roadside markets of wood carvers at the entrance to Okahandja, on the way north to Etosha.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Okahandja Mbangura Woodcarvers Market",
+      "lat": -21.99,
+      "lon": 16.92,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-wdh-central",
+      "name": "Central Windhoek",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -22.566,
+      "lon": 17.084
+    },
+    {
+      "id": "area-wdh-klein-windhoek",
+      "name": "Klein Windhoek",
+      "vibes": [
+        "food",
+        "quiet"
+      ],
+      "lat": -22.568,
+      "lon": 17.1
+    },
+    {
+      "id": "area-wdh-eros",
+      "name": "Eros",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -22.546,
+      "lon": 17.09
+    }
+  ]
+}

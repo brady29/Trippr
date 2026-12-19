@@ -1,0 +1,347 @@
+{
+  "city": "PPT",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ppt-papeete-market",
+      "title": "Papeete Market",
+      "nameLocal": "Marché de Papeete",
+      "category": "market",
+      "summary": "The two-storey covered market for fruit, fish, flower crowns, vanilla and pareos; busiest early on Sunday mornings.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Papeete Market, Papeete",
+      "lat": -17.536,
+      "lon": -149.567
+    },
+    {
+      "id": "pick-ppt-roulottes",
+      "title": "Roulottes at Place Vaiete",
+      "nameLocal": "Place Vaiete",
+      "category": "street_food",
+      "summary": "Food trucks parked on the waterfront square serving poisson cru, chow mein, crêpes and grilled fish after dark.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Roulottes at Place Vaiete, Papeete",
+      "lat": -17.534,
+      "lon": -149.568
+    },
+    {
+      "id": "pick-ppt-cathedral",
+      "title": "Notre-Dame Cathedral of Papeete",
+      "nameLocal": "Cathédrale Notre-Dame de Papeete",
+      "category": "place_of_worship",
+      "summary": "A modest 19th-century cathedral in the town centre; come on Sunday morning to hear the Tahitian hymns.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Notre-Dame Cathedral of Papeete, Papeete",
+      "lat": -17.537,
+      "lon": -149.566
+    },
+    {
+      "id": "pick-ppt-bougainville-park",
+      "title": "Bougainville Park",
+      "nameLocal": "Parc Bougainville",
+      "category": "park_garden",
+      "summary": "A shady town-centre park with banyan trees and a statue of the French explorer, a calm break from the traffic.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Bougainville Park, Papeete",
+      "lat": -17.538,
+      "lon": -149.569
+    },
+    {
+      "id": "pick-ppt-paofai-gardens",
+      "title": "Paofai Gardens",
+      "nameLocal": "Jardins de Paofai",
+      "category": "park_garden",
+      "summary": "A waterfront park facing Moorea, with pirogue racing crews training at dusk and paths along the shore.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paofai Gardens, Papeete",
+      "lat": -17.54,
+      "lon": -149.574
+    },
+    {
+      "id": "pick-ppt-toata",
+      "title": "Place To'ata",
+      "nameLocal": "Place To'ata",
+      "category": "performance",
+      "summary": "The open-air stage where the Heiva festival's dance and singing contests are held each July, with events year-round.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Place To'ata, Papeete",
+      "lat": -17.541,
+      "lon": -149.576
+    },
+    {
+      "id": "pick-ppt-musee-de-tahiti",
+      "title": "Museum of Tahiti and the Islands",
+      "nameLocal": "Musée de Tahiti et des Îles",
+      "category": "museum",
+      "summary": "Polynesian navigation, tiki and tapa collections in a renovated hall on the Punaauia coast, facing Moorea.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museum of Tahiti and the Islands, Papeete",
+      "lat": -17.588,
+      "lon": -149.62
+    },
+    {
+      "id": "pick-ppt-marae-arahurahu",
+      "title": "Marae Arahurahu",
+      "nameLocal": "Marae Arahurahu",
+      "category": "historic_site",
+      "summary": "A restored stone marae in a green valley at Paea, the best place on the island to see an ancient Polynesian temple.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Marae Arahurahu, Papeete",
+      "lat": -17.692,
+      "lon": -149.576
+    },
+    {
+      "id": "pick-ppt-maraa-grotto",
+      "title": "Maraa Grotto",
+      "nameLocal": "Grottes de Maraa",
+      "category": "nature_spot",
+      "summary": "Fern-hung caves with cool freshwater pools beside the coast road on the island's south-west side.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Maraa Grotto, Papeete",
+      "lat": -17.75,
+      "lon": -149.575,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ppt-vaiava-beach",
+      "title": "Vaiava Beach",
+      "nameLocal": "Plage de Vaiava",
+      "category": "beach",
+      "summary": "Known as PK18, a white-sand public beach in Punaauia with good lagoon snorkelling and sunset views of Moorea.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vaiava Beach, Papeete",
+      "lat": -17.633,
+      "lon": -149.609
+    },
+    {
+      "id": "pick-ppt-point-venus",
+      "title": "Point Venus",
+      "nameLocal": "Pointe Vénus",
+      "category": "beach",
+      "summary": "A black-sand point with a lighthouse at Matavai Bay, where Captain Cook observed the transit of Venus in 1769.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Point Venus, Papeete",
+      "lat": -17.495,
+      "lon": -149.494
+    },
+    {
+      "id": "pick-ppt-arahoho-blowhole",
+      "title": "Arahoho Blowhole",
+      "nameLocal": "Trou du Souffleur",
+      "category": "viewpoint",
+      "summary": "A lava-tube blowhole on the north coast road that spouts with the swell, next to a small black-sand beach.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Arahoho Blowhole, Papeete",
+      "lat": -17.517,
+      "lon": -149.394
+    },
+    {
+      "id": "pick-ppt-faarumai-falls",
+      "title": "Faarumai Waterfalls",
+      "nameLocal": "Cascades de Faarumai",
+      "category": "nature_spot",
+      "summary": "Three waterfalls in a lush valley at Tiarei; the first, Vaimahutu, is a short walk from the car park.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Faarumai Waterfalls, Papeete",
+      "lat": -17.534,
+      "lon": -149.398
+    },
+    {
+      "id": "pick-ppt-taharuu-beach",
+      "title": "Taharuu Beach",
+      "nameLocal": "Plage de Taharuu",
+      "category": "sport_activity",
+      "summary": "A black-sand surf beach at Papara with beginner-friendly waves and surf schools; strong currents, so swim with care.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Taharuu Beach, Papeete",
+      "lat": -17.773,
+      "lon": -149.517,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ppt-teahupoo",
+      "title": "Teahupo'o",
+      "nameLocal": "Teahupo'o",
+      "category": "viewpoint",
+      "summary": "The end of the road on Tahiti Iti and home of a famous heavy reef wave; boats take visitors out to watch surfers.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Teahupo'o, Papeete",
+      "lat": -17.847,
+      "lon": -149.267,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ppt-vaipahi",
+      "title": "Vaipahi Water Gardens",
+      "nameLocal": "Jardin d'eau de Vaipahi",
+      "category": "park_garden",
+      "summary": "Tropical water gardens and a small waterfall on the south coast, with a walking loop up into the forest.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vaipahi Water Gardens, Papeete",
+      "lat": -17.736,
+      "lon": -149.327,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ppt-moorea",
+      "title": "Belvedere Lookout Moorea",
+      "nameLocal": "Belvédère de Moorea",
+      "category": "viewpoint",
+      "summary": "Take the 40-minute ferry to Moorea for this lookout over Cook's and Opunohu bays, then swim the island's lagoon.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Belvedere Lookout Moorea, Papeete",
+      "lat": -17.54,
+      "lon": -149.827,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ppt-centre",
+      "name": "Papeete Centre",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": -17.537,
+      "lon": -149.567
+    },
+    {
+      "id": "area-ppt-punaauia",
+      "name": "Punaauia",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -17.62,
+      "lon": -149.61
+    },
+    {
+      "id": "area-ppt-arue",
+      "name": "Arue and Mahina",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": -17.517,
+      "lon": -149.52
+    }
+  ]
+}

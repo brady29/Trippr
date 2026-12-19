@@ -1,0 +1,365 @@
+{
+  "city": "ADD",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-add-national-museum",
+      "title": "National Museum of Ethiopia",
+      "category": "museum",
+      "summary": "Home of the 3.2-million-year-old Lucy skeleton (a cast is on show) plus imperial thrones and Ethiopian painting.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "National Museum of Ethiopia, Addis Ababa",
+      "lat": 9.039,
+      "lon": 38.761
+    },
+    {
+      "id": "pick-add-holy-trinity-cathedral",
+      "title": "Holy Trinity Cathedral",
+      "category": "place_of_worship",
+      "summary": "Ethiopia's grandest Orthodox cathedral, with stained glass and the tombs of Emperor Haile Selassie and his empress.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Holy Trinity Cathedral, Addis Ababa",
+      "lat": 9.03,
+      "lon": 38.766
+    },
+    {
+      "id": "pick-add-st-georges-cathedral",
+      "title": "St George's Cathedral",
+      "category": "place_of_worship",
+      "summary": "An octagonal 1896 church built after the victory at Adwa, with a small museum of church treasures.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "St George's Cathedral, Addis Ababa",
+      "lat": 9.037,
+      "lon": 38.75
+    },
+    {
+      "id": "pick-add-ethnological-museum",
+      "title": "Ethnological Museum",
+      "category": "museum",
+      "summary": "Haile Selassie's former palace on the university campus, showing the lives of Ethiopia's peoples and his bedroom.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ethnological Museum, Addis Ababa University",
+      "lat": 9.047,
+      "lon": 38.761
+    },
+    {
+      "id": "pick-add-red-terror-museum",
+      "title": "Red Terror Martyrs' Memorial Museum",
+      "category": "museum",
+      "summary": "A sobering museum of the Derg regime's killings in the late 1970s, often guided by survivors.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Red Terror Martyrs' Memorial Museum, Addis Ababa",
+      "lat": 9.012,
+      "lon": 38.76
+    },
+    {
+      "id": "pick-add-unity-park",
+      "title": "Unity Park",
+      "category": "park_garden",
+      "summary": "Menelik II's palace compound, opened to the public with throne halls, regional pavilions and a small zoo of black-maned lions.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Unity Park, Addis Ababa",
+      "lat": 9.02,
+      "lon": 38.763
+    },
+    {
+      "id": "pick-add-friendship-park",
+      "title": "Friendship Park",
+      "category": "park_garden",
+      "summary": "A landscaped park with lakes, fountains and lawns beside the Economic Commission for Africa, lit up in the evening.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Friendship Square Park, Addis Ababa",
+      "lat": 9.016,
+      "lon": 38.761
+    },
+    {
+      "id": "pick-add-meskel-square",
+      "title": "Meskel Square",
+      "category": "landmark",
+      "summary": "A vast tiered square used for the Meskel bonfire festival in September and for morning runners the rest of the year.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Meskel Square, Addis Ababa",
+      "lat": 9.01,
+      "lon": 38.761
+    },
+    {
+      "id": "pick-add-entoto-park",
+      "title": "Entoto Park",
+      "category": "park_garden",
+      "summary": "Forest trails, viewpoints and cafés on the eucalyptus-covered hills above the city, cooler than the streets below.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Entoto Park, Addis Ababa",
+      "lat": 9.085,
+      "lon": 38.762
+    },
+    {
+      "id": "pick-add-entoto-maryam",
+      "title": "Entoto Maryam Church",
+      "category": "place_of_worship",
+      "summary": "The hilltop church where Menelik II was crowned, with a small museum, beside the town's original palace site.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Entoto Maryam Church, Addis Ababa",
+      "lat": 9.097,
+      "lon": 38.758
+    },
+    {
+      "id": "pick-add-merkato",
+      "title": "Merkato",
+      "category": "market",
+      "summary": "One of Africa's largest open-air markets, a city of its own selling everything from spices to recycled tin; go with a guide.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Merkato, Addis Ababa",
+      "lat": 9.035,
+      "lon": 38.737
+    },
+    {
+      "id": "pick-add-shola-market",
+      "title": "Shola Market",
+      "category": "market",
+      "summary": "A spice-and-grain market where berbere and mitmita chilli blends, coffee beans and butter are sold by weight.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shola Market, Addis Ababa",
+      "lat": 9.019,
+      "lon": 38.792
+    },
+    {
+      "id": "pick-add-shiro-meda",
+      "title": "Shiro Meda Market",
+      "category": "shopping",
+      "summary": "A street of weavers' shops selling handwoven cotton scarves, shawls and traditional dresses below Entoto.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Shiro Meda Market, Addis Ababa",
+      "lat": 9.068,
+      "lon": 38.762
+    },
+    {
+      "id": "pick-add-tomoca",
+      "title": "Tomoca Coffee",
+      "category": "cafe",
+      "summary": "A standing-room Piazza café roasting since 1953, serving strong macchiato and beans to take home.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Tomoca Coffee, Addis Ababa",
+      "lat": 9.035,
+      "lon": 38.752
+    },
+    {
+      "id": "pick-add-yod-abyssinia",
+      "title": "Yod Abyssinia",
+      "category": "restaurant",
+      "summary": "A large traditional restaurant serving injera platters and tej while dancers from different regions perform nightly.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Yod Abyssinia, Addis Ababa",
+      "lat": 8.995,
+      "lon": 38.785
+    },
+    {
+      "id": "pick-add-fendika",
+      "title": "Fendika Cultural Center",
+      "category": "performance",
+      "summary": "Azmari music and eskista shoulder-dancing in a small Kazanchis venue run by dancer Melaku Belay.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Fendika Cultural Center, Addis Ababa",
+      "lat": 9.018,
+      "lon": 38.767
+    },
+    {
+      "id": "pick-add-bole-road",
+      "title": "Bole Road",
+      "category": "nightlife",
+      "summary": "The city's main avenue of lounges, bars and cafés, running from the airport towards Meskel Square.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bole Road, Addis Ababa",
+      "lat": 8.996,
+      "lon": 38.787
+    },
+    {
+      "id": "pick-add-lake-hora",
+      "title": "Lake Hora",
+      "category": "nature_spot",
+      "summary": "A crater lake in Bishoftu with lakeside resorts for lunch and boating; it hosts the Irreecha festival each autumn.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Lake Hora, Bishoftu",
+      "lat": 8.77,
+      "lon": 38.993,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-add-debre-libanos",
+      "title": "Debre Libanos",
+      "category": "place_of_worship",
+      "summary": "A 13th-century monastery on the edge of a gorge, near a stone bridge and gelada monkeys on the cliff tops.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Debre Libanos, Addis Ababa",
+      "lat": 9.708,
+      "lon": 38.852,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-add-wenchi-crater-lake",
+      "title": "Wenchi Crater Lake",
+      "category": "nature_spot",
+      "summary": "A green crater with a lake and an island monastery, reached on foot or horseback down the rim.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Wenchi Crater Lake, Addis Ababa",
+      "lat": 8.783,
+      "lon": 37.913,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-add-bole",
+      "name": "Bole",
+      "vibes": [
+        "nightlife",
+        "food",
+        "transit"
+      ],
+      "lat": 8.995,
+      "lon": 38.788
+    },
+    {
+      "id": "area-add-kazanchis",
+      "name": "Kazanchis",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 9.017,
+      "lon": 38.765
+    },
+    {
+      "id": "area-add-piazza",
+      "name": "Piazza",
+      "vibes": [
+        "budget",
+        "culture"
+      ],
+      "lat": 9.035,
+      "lon": 38.752
+    },
+    {
+      "id": "area-add-old-airport",
+      "name": "Old Airport",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 8.983,
+      "lon": 38.738
+    }
+  ]
+}

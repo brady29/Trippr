@@ -1,0 +1,325 @@
+{
+  "city": "ZNZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-znz-stone-town",
+      "title": "Stone Town",
+      "category": "historic_site",
+      "summary": "A maze of coral-stone houses and carved wooden doors; wander without a map, then follow the sound of the call to prayer.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Stone Town, Zanzibar",
+      "lat": -6.162,
+      "lon": 39.19
+    },
+    {
+      "id": "pick-znz-old-fort",
+      "title": "Old Fort",
+      "category": "historic_site",
+      "summary": "A 17th-century Omani fort on the seafront with craft stalls inside and an amphitheatre used for music festivals.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Fort, Stone Town",
+      "lat": -6.162,
+      "lon": 39.188
+    },
+    {
+      "id": "pick-znz-forodhani-gardens",
+      "title": "Forodhani Gardens",
+      "category": "street_food",
+      "summary": "A seafront park that fills with food stalls after dusk, grilling seafood skewers and folding Zanzibar pizza.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Forodhani Gardens, Stone Town",
+      "lat": -6.159,
+      "lon": 39.188
+    },
+    {
+      "id": "pick-znz-darajani-market",
+      "title": "Darajani Market",
+      "category": "market",
+      "summary": "Stone Town's main market, with fish and meat halls, mountains of spices and tropical fruit; busiest in the morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Darajani Market, Stone Town",
+      "lat": -6.162,
+      "lon": 39.196
+    },
+    {
+      "id": "pick-znz-anglican-cathedral",
+      "title": "Christ Church Cathedral and Slave Market",
+      "category": "place_of_worship",
+      "summary": "A cathedral built on the site of the last open slave market, with a memorial and an exhibition in the underground holding cells.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Anglican Cathedral, Stone Town",
+      "lat": -6.165,
+      "lon": 39.193
+    },
+    {
+      "id": "pick-znz-palace-museum",
+      "title": "Palace Museum",
+      "category": "museum",
+      "summary": "The sultan's seafront palace, Beit al-Sahel, displaying royal furniture and the history of Zanzibar's ruling family.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Palace Museum, Stone Town",
+      "lat": -6.158,
+      "lon": 39.189
+    },
+    {
+      "id": "pick-znz-hamamni-persian-baths",
+      "title": "Hamamni Persian Baths",
+      "category": "historic_site",
+      "summary": "Restored 1870s public baths built for Sultan Barghash, with domed chambers and plunge pools.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Hamamni Persian Baths, Stone Town",
+      "lat": -6.164,
+      "lon": 39.192
+    },
+    {
+      "id": "pick-znz-old-dispensary",
+      "title": "Old Dispensary",
+      "category": "historic_site",
+      "summary": "A 19th-century seafront building with carved balconies and stained glass, now a cultural centre.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Old Dispensary, Stone Town",
+      "lat": -6.157,
+      "lon": 39.191
+    },
+    {
+      "id": "pick-znz-freddie-mercury-museum",
+      "title": "Freddie Mercury Museum",
+      "category": "museum",
+      "summary": "A small museum in the house where the Queen singer spent his early childhood, with photos and memorabilia.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Freddie Mercury Museum, Stone Town",
+      "lat": -6.161,
+      "lon": 39.188
+    },
+    {
+      "id": "pick-znz-lukmaan",
+      "title": "Lukmaan Restaurant",
+      "category": "restaurant",
+      "summary": "A busy Stone Town canteen serving biryani, pilau and curries from a counter; point at what looks good.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Lukmaan Restaurant, Stone Town",
+      "lat": -6.163,
+      "lon": 39.191
+    },
+    {
+      "id": "pick-znz-africa-house",
+      "title": "Africa House Hotel",
+      "category": "bar",
+      "summary": "A former English club whose terrace is a long-standing spot for sundowners over the harbour.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "mapsQuery": "Africa House Hotel, Stone Town",
+      "lat": -6.16,
+      "lon": 39.186
+    },
+    {
+      "id": "pick-znz-prison-island",
+      "title": "Prison Island",
+      "category": "nature_spot",
+      "summary": "A short boat ride to Changuu, home to giant Aldabra tortoises, a never-used prison and snorkelling off the beach.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Changuu Island, Zanzibar",
+      "lat": -6.113,
+      "lon": 39.174
+    },
+    {
+      "id": "pick-znz-maruhubi-palace",
+      "title": "Maruhubi Palace Ruins",
+      "category": "historic_site",
+      "summary": "The ruined pillars and baths of a sultan's palace by the sea north of town, burned in 1899.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Maruhubi Palace Ruins, Zanzibar",
+      "lat": -6.135,
+      "lon": 39.21
+    },
+    {
+      "id": "pick-znz-mangapwani-slave-chamber",
+      "title": "Mangapwani Slave Chamber",
+      "category": "historic_site",
+      "summary": "An underground chamber cut into coral rock where enslaved people were hidden after the trade was banned.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mangapwani Slave Chamber, Zanzibar",
+      "lat": -5.997,
+      "lon": 39.189
+    },
+    {
+      "id": "pick-znz-jozani-forest",
+      "title": "Jozani Chwaka Bay National Park",
+      "category": "nature_spot",
+      "summary": "Forest trails to see the rare red colobus monkey found only on Zanzibar, plus a boardwalk through mangroves.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Jozani Chwaka Bay National Park, Zanzibar",
+      "lat": -6.258,
+      "lon": 39.414,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-znz-nungwi-beach",
+      "title": "Nungwi Beach",
+      "category": "beach",
+      "summary": "A white-sand beach at the island's northern tip where the tide barely retreats, with dhow builders and sunset cruises.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Nungwi Beach, Zanzibar",
+      "lat": -5.727,
+      "lon": 39.296,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-znz-paje-beach",
+      "title": "Paje Beach",
+      "category": "sport_activity",
+      "summary": "A wide east-coast lagoon with steady trade winds, the island's kitesurfing centre; lessons from several schools.",
+      "durationMin": 480,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Paje Beach, Zanzibar",
+      "lat": -6.266,
+      "lon": 39.536,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-znz-the-rock",
+      "title": "The Rock Restaurant",
+      "category": "restaurant",
+      "summary": "A seafood restaurant on a rock off Michamvi, walked to at low tide and reached by boat at high tide; book ahead.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "The Rock Restaurant, Michamvi Pingwe, Zanzibar",
+      "lat": -6.272,
+      "lon": 39.54,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-znz-stone-town",
+      "name": "Stone Town",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": -6.162,
+      "lon": 39.19
+    },
+    {
+      "id": "area-znz-shangani",
+      "name": "Shangani",
+      "vibes": [
+        "central",
+        "nightlife"
+      ],
+      "lat": -6.159,
+      "lon": 39.187
+    },
+    {
+      "id": "area-znz-mbweni",
+      "name": "Mbweni",
+      "vibes": [
+        "quiet",
+        "beach"
+      ],
+      "lat": -6.212,
+      "lon": 39.208
+    }
+  ]
+}

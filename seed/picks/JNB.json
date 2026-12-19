@@ -1,0 +1,405 @@
+{
+  "city": "JNB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-jnb-apartheid-museum",
+      "title": "Apartheid Museum",
+      "category": "museum",
+      "summary": "A powerful, chronological walk through racial segregation and the struggle against it; allow at least two hours.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Apartheid Museum, Johannesburg",
+      "lat": -26.237,
+      "lon": 28.009
+    },
+    {
+      "id": "pick-jnb-constitution-hill",
+      "title": "Constitution Hill",
+      "category": "historic_site",
+      "summary": "A former prison complex where Gandhi and Mandela were held, now home to the Constitutional Court and guided tours.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Constitution Hill, Johannesburg",
+      "lat": -26.189,
+      "lon": 28.042
+    },
+    {
+      "id": "pick-jnb-vilakazi-street",
+      "title": "Vilakazi Street",
+      "category": "historic_site",
+      "summary": "A Soweto street once home to two Nobel laureates, Mandela and Tutu; Mandela's small house is now a museum.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Vilakazi Street, Soweto",
+      "lat": -26.238,
+      "lon": 27.908
+    },
+    {
+      "id": "pick-jnb-hector-pieterson-memorial",
+      "title": "Hector Pieterson Memorial and Museum",
+      "category": "museum",
+      "summary": "Tells the story of the 1976 Soweto student uprising, a few blocks from where 12-year-old Hector Pieterson was shot.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Hector Pieterson Museum, Soweto",
+      "lat": -26.235,
+      "lon": 27.908
+    },
+    {
+      "id": "pick-jnb-origins-centre",
+      "title": "Origins Centre",
+      "category": "museum",
+      "summary": "A museum of human origins and southern African San rock art on the Wits University campus, with fossils and stone tools.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Origins Centre, Johannesburg",
+      "lat": -26.193,
+      "lon": 28.03
+    },
+    {
+      "id": "pick-jnb-maboneng",
+      "title": "Maboneng Precinct",
+      "category": "cultural_centre",
+      "summary": "Converted warehouses east of the CBD with galleries, murals and rooftop bars; liveliest on weekends, best explored with a guide.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Maboneng Precinct, Johannesburg",
+      "lat": -26.204,
+      "lon": 28.058
+    },
+    {
+      "id": "pick-jnb-44-stanley",
+      "title": "44 Stanley",
+      "category": "shopping",
+      "summary": "Old industrial buildings in Milpark turned into a courtyard of local designers, bookshops and cafés.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "44 Stanley, Johannesburg",
+      "lat": -26.186,
+      "lon": 28.015
+    },
+    {
+      "id": "pick-jnb-rosebank-sunday-market",
+      "title": "Rosebank Sunday Market",
+      "category": "market",
+      "summary": "A weekly rooftop market at Rosebank Mall with African crafts, clothing and food stalls, a short walk from the Gautrain station.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Rosebank Sunday Market, Johannesburg",
+      "lat": -26.146,
+      "lon": 28.042
+    },
+    {
+      "id": "pick-jnb-cyrildene-chinatown",
+      "title": "Cyrildene Chinatown",
+      "category": "street_food",
+      "summary": "Derrick Avenue's row of Chinese restaurants, bakeries and grocers, the city's go-to for dumplings and hotpot.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Derrick Avenue, Cyrildene, Johannesburg",
+      "lat": -26.18,
+      "lon": 28.093
+    },
+    {
+      "id": "pick-jnb-oriental-plaza",
+      "title": "Oriental Plaza",
+      "category": "market",
+      "summary": "A sprawling Fordsburg bazaar of fabric, spices and samosa counters, run by Indian South African traders since the 1970s.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Oriental Plaza, Johannesburg",
+      "lat": -26.202,
+      "lon": 28.02
+    },
+    {
+      "id": "pick-jnb-sakhumzi",
+      "title": "Sakhumzi Restaurant",
+      "category": "restaurant",
+      "summary": "A buffet of township dishes such as pap, chakalaka and tripe on Vilakazi Street, with terrace tables facing the crowds.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Sakhumzi Restaurant, Vilakazi Street, Soweto",
+      "lat": -26.238,
+      "lon": 27.909
+    },
+    {
+      "id": "pick-jnb-seventh-street-melville",
+      "title": "7th Street, Melville",
+      "category": "nightlife",
+      "summary": "A compact strip of pubs, bars and small restaurants near the University of Johannesburg, busy most evenings.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "7th Street, Melville, Johannesburg",
+      "lat": -26.176,
+      "lon": 28.009
+    },
+    {
+      "id": "pick-jnb-johannesburg-botanical-garden",
+      "title": "Johannesburg Botanical Garden",
+      "category": "park_garden",
+      "summary": "Rose gardens and lawns running down to Emmarentia Dam, where locals paddle, picnic and walk dogs.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Johannesburg Botanical Garden, Johannesburg",
+      "lat": -26.158,
+      "lon": 27.999
+    },
+    {
+      "id": "pick-jnb-melville-koppies",
+      "title": "Melville Koppies",
+      "category": "hike",
+      "summary": "A rocky ridge reserve with indigenous bush, Iron Age remains and sunset views; walk on the guided Sunday tours.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Melville Koppies, Johannesburg",
+      "lat": -26.17,
+      "lon": 28.003
+    },
+    {
+      "id": "pick-jnb-johannesburg-zoo",
+      "title": "Johannesburg Zoo",
+      "category": "aquarium_zoo",
+      "summary": "A leafy century-old zoo in Parkview with big cats, elephants and a farmyard section, next to Zoo Lake.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Johannesburg Zoo, Johannesburg",
+      "lat": -26.166,
+      "lon": 28.038
+    },
+    {
+      "id": "pick-jnb-gold-reef-city",
+      "title": "Gold Reef City",
+      "category": "theme_park",
+      "summary": "A theme park built around an old gold mine, with roller coasters, a mine shaft tour and the casino next door.",
+      "durationMin": 300,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gold Reef City, Johannesburg",
+      "lat": -26.236,
+      "lon": 28.012
+    },
+    {
+      "id": "pick-jnb-orlando-towers",
+      "title": "Orlando Towers",
+      "category": "sport_activity",
+      "summary": "Two painted cooling towers of a former Soweto power station, now used for bungee jumps and a sky walk.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Orlando Towers, Soweto",
+      "lat": -26.258,
+      "lon": 27.926
+    },
+    {
+      "id": "pick-jnb-fnb-stadium",
+      "title": "FNB Stadium",
+      "category": "sports_venue",
+      "summary": "Africa's largest stadium, shaped like a calabash pot, home of the 2010 World Cup final and Kaizer Chiefs matches.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "FNB Stadium, Johannesburg",
+      "lat": -26.235,
+      "lon": 27.982
+    },
+    {
+      "id": "pick-jnb-nelson-mandela-square",
+      "title": "Nelson Mandela Square",
+      "category": "shopping",
+      "summary": "A piazza in Sandton with a six-metre bronze of Mandela, linked to the Sandton City mall and lined with restaurants.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nelson Mandela Square, Johannesburg",
+      "lat": -26.107,
+      "lon": 28.054
+    },
+    {
+      "id": "pick-jnb-walter-sisulu-garden",
+      "title": "Walter Sisulu National Botanical Garden",
+      "category": "park_garden",
+      "summary": "Indigenous gardens below the Witpoortjie Waterfall, where a pair of Verreaux's eagles nests on the cliff.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Walter Sisulu National Botanical Garden, Johannesburg",
+      "lat": -26.088,
+      "lon": 27.845
+    },
+    {
+      "id": "pick-jnb-sterkfontein-caves",
+      "title": "Sterkfontein Caves",
+      "category": "nature_spot",
+      "summary": "Guided underground tours of the cave system where Mrs Ples and Little Foot were found, in the Cradle of Humankind.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Sterkfontein Caves, Cradle of Humankind",
+      "lat": -26.016,
+      "lon": 27.734,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-jnb-union-buildings",
+      "title": "Union Buildings",
+      "category": "landmark",
+      "summary": "Pretoria's sandstone seat of government, with terraced gardens and a nine-metre statue of Mandela on the lawns.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Union Buildings, Pretoria",
+      "lat": -25.74,
+      "lon": 28.212,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-jnb-rosebank",
+      "name": "Rosebank",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": -26.146,
+      "lon": 28.041
+    },
+    {
+      "id": "area-jnb-sandton",
+      "name": "Sandton",
+      "vibes": [
+        "transit",
+        "central"
+      ],
+      "lat": -26.107,
+      "lon": 28.056
+    },
+    {
+      "id": "area-jnb-melville",
+      "name": "Melville",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": -26.176,
+      "lon": 28.008
+    },
+    {
+      "id": "area-jnb-parkhurst",
+      "name": "Parkhurst",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -26.139,
+      "lon": 28.018
+    }
+  ]
+}

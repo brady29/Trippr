@@ -1,0 +1,374 @@
+{
+  "city": "NBO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-nbo-nairobi-national-park",
+      "title": "Nairobi National Park",
+      "category": "nature_spot",
+      "summary": "Lions, rhinos and giraffes grazing against a backdrop of city skyscrapers; take an early game drive from the main gate.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Nairobi National Park, Nairobi",
+      "lat": -1.355,
+      "lon": 36.83
+    },
+    {
+      "id": "pick-nbo-sheldrick-elephant-orphanage",
+      "title": "Sheldrick Wildlife Trust",
+      "category": "aquarium_zoo",
+      "summary": "Watch orphaned baby elephants being fed and mud-bathed during the late-morning visiting hour; book ahead online.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Sheldrick Wildlife Trust Elephant Orphanage, Nairobi",
+      "lat": -1.376,
+      "lon": 36.773
+    },
+    {
+      "id": "pick-nbo-giraffe-centre",
+      "title": "Giraffe Centre",
+      "category": "aquarium_zoo",
+      "summary": "Feed endangered Rothschild's giraffes from a raised platform in Langata, then walk the short nature trail opposite.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 16,
+      "mapsQuery": "Giraffe Centre, Nairobi",
+      "lat": -1.376,
+      "lon": 36.744
+    },
+    {
+      "id": "pick-nbo-karen-blixen-museum",
+      "title": "Karen Blixen Museum",
+      "category": "museum",
+      "summary": "The farmhouse of the Out of Africa author below the Ngong Hills, with period furniture and guided tours of the grounds.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Karen Blixen Museum, Nairobi",
+      "lat": -1.353,
+      "lon": 36.712
+    },
+    {
+      "id": "pick-nbo-nairobi-national-museum",
+      "title": "Nairobi National Museum",
+      "category": "museum",
+      "summary": "Kenya's main museum of early humans, birds and cultures, with a botanic garden and snake park in the grounds.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 13,
+      "mapsQuery": "Nairobi National Museum, Nairobi",
+      "lat": -1.274,
+      "lon": 36.814
+    },
+    {
+      "id": "pick-nbo-nairobi-gallery",
+      "title": "Nairobi Gallery",
+      "category": "gallery",
+      "summary": "The 1913 colonial administration building in the city centre, now showing East African art and changing exhibitions.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Nairobi Gallery, Nairobi",
+      "lat": -1.286,
+      "lon": 36.82
+    },
+    {
+      "id": "pick-nbo-nairobi-railway-museum",
+      "title": "Nairobi Railway Museum",
+      "category": "museum",
+      "summary": "Old steam locomotives and carriages from the Uganda Railway, including the 'man-eaters of Tsavo' carriage.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nairobi Railway Museum, Nairobi",
+      "lat": -1.291,
+      "lon": 36.826
+    },
+    {
+      "id": "pick-nbo-bomas-of-kenya",
+      "title": "Bomas of Kenya",
+      "category": "performance",
+      "summary": "Traditional homesteads of Kenya's communities and a daily afternoon show of dances from across the country.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Bomas of Kenya, Nairobi",
+      "lat": -1.344,
+      "lon": 36.768
+    },
+    {
+      "id": "pick-nbo-kazuri-beads",
+      "title": "Kazuri Beads",
+      "category": "shopping",
+      "summary": "A Karen workshop where women hand-shape and paint ceramic beads; free tours end in the factory shop.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kazuri Beads, Nairobi",
+      "lat": -1.336,
+      "lon": 36.719
+    },
+    {
+      "id": "pick-nbo-kicc-helipad",
+      "title": "KICC Rooftop Helipad",
+      "category": "viewpoint",
+      "summary": "The rooftop helipad of the Kenyatta International Convention Centre gives a 360-degree view across the city.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Kenyatta International Convention Centre, Nairobi",
+      "lat": -1.288,
+      "lon": 36.823
+    },
+    {
+      "id": "pick-nbo-karura-forest",
+      "title": "Karura Forest",
+      "category": "park_garden",
+      "summary": "A large urban forest with marked walking and cycling trails to a waterfall and Mau Mau caves; bikes can be hired at the gate.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Karura Forest, Nairobi",
+      "lat": -1.244,
+      "lon": 36.835
+    },
+    {
+      "id": "pick-nbo-nairobi-arboretum",
+      "title": "Nairobi Arboretum",
+      "category": "park_garden",
+      "summary": "A shady century-old tree collection near State House, popular for weekend picnics, jogging and spotting monkeys.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Nairobi Arboretum, Nairobi",
+      "lat": -1.274,
+      "lon": 36.806
+    },
+    {
+      "id": "pick-nbo-city-market",
+      "title": "City Market",
+      "category": "market",
+      "summary": "A 1930s market hall downtown with flower and fruit stalls, plus curio and woodcarving sellers; bargain firmly.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "City Market, Nairobi",
+      "lat": -1.283,
+      "lon": 36.822
+    },
+    {
+      "id": "pick-nbo-carnivore",
+      "title": "Carnivore",
+      "category": "restaurant",
+      "summary": "Langata's long-running meat restaurant where waiters carve grilled cuts from Maasai swords at your table.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Carnivore, Nairobi",
+      "lat": -1.329,
+      "lon": 36.805
+    },
+    {
+      "id": "pick-nbo-mama-oliech",
+      "title": "Mama Oliech Restaurant",
+      "category": "restaurant",
+      "summary": "A Kilimani favourite for whole fried tilapia from Lake Victoria served with ugali and greens.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mama Oliech Restaurant, Nairobi",
+      "lat": -1.293,
+      "lon": 36.792
+    },
+    {
+      "id": "pick-nbo-westlands",
+      "title": "Westlands",
+      "category": "nightlife",
+      "summary": "Nairobi's busiest nightlife district, with rooftop bars, clubs and live music around Mpaka and Woodvale roads.",
+      "durationMin": 240,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Westlands, Nairobi",
+      "lat": -1.264,
+      "lon": 36.803
+    },
+    {
+      "id": "pick-nbo-village-market",
+      "title": "Village Market",
+      "category": "shopping",
+      "summary": "An open-air mall in Gigiri with waterfalls, a food court and the Tuesday Maasai Market in the car park.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Village Market, Nairobi",
+      "lat": -1.229,
+      "lon": 36.805
+    },
+    {
+      "id": "pick-nbo-ngong-hills",
+      "title": "Ngong Hills",
+      "category": "hike",
+      "summary": "A ridge walk over the knuckle-shaped Ngong Hills, with views of the Rift Valley on one side and Nairobi on the other.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ngong Hills Forest Reserve, Ngong",
+      "lat": -1.405,
+      "lon": 36.64,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-nbo-kiambethu-tea-farm",
+      "title": "Kiambethu Tea Farm",
+      "category": "tour",
+      "summary": "A family tea estate in Limuru, run since 1910, with a tea tasting, garden lunch and forest walk among colobus monkeys.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kiambethu Tea Farm, Limuru",
+      "lat": -1.103,
+      "lon": 36.651,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-nbo-hells-gate",
+      "title": "Hell's Gate National Park",
+      "category": "nature_spot",
+      "summary": "Cycle among zebras and giraffes past red cliffs, then walk through the gorge; pair it with a boat ride on Lake Naivasha.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Hell's Gate National Park, Naivasha",
+      "lat": -0.904,
+      "lon": 36.316,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-nbo-westlands",
+      "name": "Westlands",
+      "vibes": [
+        "nightlife",
+        "food",
+        "transit"
+      ],
+      "lat": -1.265,
+      "lon": 36.805
+    },
+    {
+      "id": "area-nbo-kilimani",
+      "name": "Kilimani",
+      "vibes": [
+        "central",
+        "food"
+      ],
+      "lat": -1.29,
+      "lon": 36.785
+    },
+    {
+      "id": "area-nbo-karen",
+      "name": "Karen",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -1.32,
+      "lon": 36.71
+    },
+    {
+      "id": "area-nbo-gigiri",
+      "name": "Gigiri",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -1.232,
+      "lon": 36.806
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "city": "CHC",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-chc-botanic-gardens",
+      "title": "Christchurch Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Gardens in a loop of the Avon River within Hagley Park, with a rose garden, glasshouses and grand old trees.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Christchurch Botanic Gardens, Christchurch",
+      "lat": -43.53,
+      "lon": 172.622
+    },
+    {
+      "id": "pick-chc-hagley-park",
+      "title": "Hagley Park",
+      "category": "park_garden",
+      "summary": "A huge inner-city park of playing fields and tree-lined paths, best in spring when the cherry blossoms flower.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Hagley Park, Christchurch",
+      "lat": -43.528,
+      "lon": 172.618
+    },
+    {
+      "id": "pick-chc-art-gallery",
+      "title": "Christchurch Art Gallery",
+      "nameLocal": "Te Puna o Waiwhetū",
+      "category": "gallery",
+      "summary": "The city's glass-fronted public gallery, with New Zealand and international art and changing contemporary shows.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Christchurch Art Gallery, Christchurch",
+      "lat": -43.531,
+      "lon": 172.631
+    },
+    {
+      "id": "pick-chc-cardboard-cathedral",
+      "title": "Transitional Cathedral",
+      "category": "place_of_worship",
+      "summary": "Shigeru Ban's A-frame church built from cardboard tubes after the 2011 earthquake, with a coloured glass window.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Transitional Cathedral, Christchurch",
+      "lat": -43.534,
+      "lon": 172.643
+    },
+    {
+      "id": "pick-chc-185-empty-chairs",
+      "title": "185 Empty Chairs",
+      "category": "monument",
+      "summary": "A memorial of 185 painted white chairs, one for each person killed in the 2011 earthquake, each a different style.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "185 Empty Chairs, Christchurch",
+      "lat": -43.533,
+      "lon": 172.642
+    },
+    {
+      "id": "pick-chc-earthquake-memorial",
+      "title": "Canterbury Earthquake National Memorial",
+      "category": "monument",
+      "summary": "A marble wall along the Avon engraved with the names of the people killed in the February 2011 earthquake.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Canterbury Earthquake National Memorial, Christchurch",
+      "lat": -43.53,
+      "lon": 172.632
+    },
+    {
+      "id": "pick-chc-turanga",
+      "title": "Tūranga",
+      "category": "cultural_centre",
+      "summary": "The central library on Cathedral Square, with a big children's floor, interactive walls and terraces over the square.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tūranga, Christchurch",
+      "lat": -43.532,
+      "lon": 172.636
+    },
+    {
+      "id": "pick-chc-punting",
+      "title": "Punting on the Avon",
+      "category": "tour",
+      "summary": "A gentle ride by flat-bottomed punt along the Avon through the Botanic Gardens, leaving from the Antigua Boat Sheds.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Punting on the Avon, Christchurch",
+      "lat": -43.535,
+      "lon": 172.627
+    },
+    {
+      "id": "pick-chc-tram",
+      "title": "Christchurch Tram",
+      "category": "tour",
+      "summary": "Restored heritage trams looping the central city with a driver's commentary on the rebuild; hop on and off all day.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Christchurch Tram, Christchurch",
+      "lat": -43.531,
+      "lon": 172.636
+    },
+    {
+      "id": "pick-chc-riverside-market",
+      "title": "Riverside Market",
+      "category": "market",
+      "summary": "An indoor market hall by the Avon with butchers, bakers, food stalls and a bar, part of the post-quake rebuild.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Riverside Market, Christchurch",
+      "lat": -43.533,
+      "lon": 172.633
+    },
+    {
+      "id": "pick-chc-farmers-market",
+      "title": "Christchurch Farmers' Market",
+      "category": "market",
+      "summary": "A Saturday market in the grounds of historic Riccarton House, with Canterbury produce, bread and breakfast stalls.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Christchurch Farmers' Market, Christchurch",
+      "lat": -43.528,
+      "lon": 172.598
+    },
+    {
+      "id": "pick-chc-new-regent-street",
+      "title": "New Regent Street",
+      "category": "shopping",
+      "summary": "A pastel Spanish Mission-style street from 1932 of small shops and cafés, with the heritage tram running down the middle.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "New Regent Street, Christchurch",
+      "lat": -43.53,
+      "lon": 172.64
+    },
+    {
+      "id": "pick-chc-the-terrace",
+      "title": "The Terrace",
+      "category": "nightlife",
+      "summary": "A rebuilt strip of bars and restaurants on Oxford Terrace overlooking the Avon, the heart of the central nightlife.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Terrace, Christchurch",
+      "lat": -43.533,
+      "lon": 172.632
+    },
+    {
+      "id": "pick-chc-the-tannery",
+      "title": "The Tannery",
+      "category": "shopping",
+      "summary": "A restored Victorian tannery in Woolston with boutiques, a craft brewery and cafés under a glass-roofed arcade.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "The Tannery, Christchurch",
+      "lat": -43.554,
+      "lon": 172.681
+    },
+    {
+      "id": "pick-chc-gondola",
+      "title": "Christchurch Gondola",
+      "category": "viewpoint",
+      "summary": "A cable car up the Port Hills to a summit station overlooking the city, Lyttelton Harbour and the Southern Alps.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 31,
+      "mapsQuery": "Christchurch Gondola, Christchurch",
+      "lat": -43.59,
+      "lon": 172.73
+    },
+    {
+      "id": "pick-chc-lyttelton",
+      "title": "Lyttelton",
+      "category": "historic_site",
+      "summary": "A harbour town over the Port Hills with a Saturday farmers' market, independent cafés and walks along the old port.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lyttelton, Christchurch",
+      "lat": -43.603,
+      "lon": 172.72
+    },
+    {
+      "id": "pick-chc-antarctic-centre",
+      "title": "International Antarctic Centre",
+      "category": "science_tech",
+      "summary": "Next to the airport, with a storm room at minus 18°C, Hägglund rides and rescued little blue penguins.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "International Antarctic Centre, Christchurch",
+      "lat": -43.489,
+      "lon": 172.548
+    },
+    {
+      "id": "pick-chc-orana",
+      "title": "Orana Wildlife Park",
+      "category": "aquarium_zoo",
+      "summary": "New Zealand's only open-range zoo, with lions, giraffes and rhinos alongside a native kiwi house.",
+      "durationMin": 210,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Orana Wildlife Park, Christchurch",
+      "lat": -43.464,
+      "lon": 172.585
+    },
+    {
+      "id": "pick-chc-sumner-beach",
+      "title": "Sumner Beach",
+      "category": "beach",
+      "summary": "A seaside suburb beach with Cave Rock, a surf club and cafés, twenty minutes from the city at the foot of the Port Hills.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Sumner Beach, Christchurch",
+      "lat": -43.568,
+      "lon": 172.759
+    },
+    {
+      "id": "pick-chc-akaroa",
+      "title": "Akaroa",
+      "category": "historic_site",
+      "summary": "A French-founded village in a volcanic harbour on Banks Peninsula, for harbour cruises to see rare Hector's dolphins.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Akaroa, Christchurch",
+      "lat": -43.804,
+      "lon": 172.968,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-chc-hanmer-springs",
+      "title": "Hanmer Springs Thermal Pools",
+      "category": "onsen_spa",
+      "summary": "Alpine-village hot pools two hours north, with sulphur and mineral pools, waterslides and a spa.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Hanmer Springs Thermal Pools, Christchurch",
+      "lat": -42.523,
+      "lon": 172.829,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-chc-central-city",
+      "name": "Central City",
+      "vibes": [
+        "central",
+        "nightlife",
+        "food"
+      ],
+      "lat": -43.532,
+      "lon": 172.636
+    },
+    {
+      "id": "area-chc-riccarton",
+      "name": "Riccarton",
+      "vibes": [
+        "budget",
+        "transit"
+      ],
+      "lat": -43.53,
+      "lon": 172.6
+    },
+    {
+      "id": "area-chc-merivale",
+      "name": "Merivale",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -43.516,
+      "lon": 172.618
+    },
+    {
+      "id": "area-chc-sumner",
+      "name": "Sumner",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -43.568,
+      "lon": 172.758
+    }
+  ]
+}

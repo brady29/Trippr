@@ -1,0 +1,462 @@
+{
+  "city": "BNE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bne-south-bank",
+      "title": "South Bank Parklands",
+      "category": "park_garden",
+      "summary": "Riverside parkland with a bougainvillea arbour, rainforest walk and the Wheel of Brisbane, facing the city across the river.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "South Bank Parklands, Brisbane",
+      "lat": -27.476,
+      "lon": 153.023
+    },
+    {
+      "id": "pick-bne-streets-beach",
+      "title": "Streets Beach",
+      "category": "beach",
+      "summary": "A free, patrolled man-made lagoon beach in South Bank with white sand and lifeguards, looking onto the CBD skyline.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Streets Beach, Brisbane",
+      "lat": -27.479,
+      "lon": 153.023
+    },
+    {
+      "id": "pick-bne-goma",
+      "title": "Gallery of Modern Art",
+      "category": "gallery",
+      "summary": "GOMA's riverside halls of contemporary Australian, Asian and Pacific art, with a strong children's art centre.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Gallery of Modern Art, Brisbane",
+      "lat": -27.47,
+      "lon": 153.017
+    },
+    {
+      "id": "pick-bne-queensland-art-gallery",
+      "title": "Queensland Art Gallery",
+      "category": "gallery",
+      "summary": "The older half of QAGOMA, with Australian and Indigenous collections around a calm indoor water mall.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Queensland Art Gallery, Brisbane",
+      "lat": -27.471,
+      "lon": 153.018
+    },
+    {
+      "id": "pick-bne-queensland-museum",
+      "title": "Queensland Museum",
+      "category": "museum",
+      "summary": "Dinosaurs, Queensland wildlife and the Sciencentre in the Cultural Centre at South Bank; general entry costs nothing.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Queensland Museum, Brisbane",
+      "lat": -27.472,
+      "lon": 153.018
+    },
+    {
+      "id": "pick-bne-museum-of-brisbane",
+      "title": "Museum of Brisbane",
+      "category": "museum",
+      "summary": "City-history exhibitions inside City Hall, plus tours up the clock tower in its old cage lift for views over King George Square.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museum of Brisbane, Brisbane",
+      "lat": -27.469,
+      "lon": 153.024
+    },
+    {
+      "id": "pick-bne-lone-pine",
+      "title": "Lone Pine Koala Sanctuary",
+      "category": "aquarium_zoo",
+      "summary": "The world's oldest koala sanctuary, with kangaroos to feed and platypus to spot; the river cruise from the city is a scenic way in.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 49,
+      "mapsQuery": "Lone Pine Koala Sanctuary, Brisbane",
+      "lat": -27.533,
+      "lon": 152.968
+    },
+    {
+      "id": "pick-bne-mount-coot-tha",
+      "title": "Mount Coot-tha Lookout",
+      "category": "viewpoint",
+      "summary": "A summit lookout over the whole city to Moreton Bay; walking trails lead up through bushland from the botanic gardens.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mount Coot-tha Lookout, Brisbane",
+      "lat": -27.484,
+      "lon": 152.958
+    },
+    {
+      "id": "pick-bne-botanic-gardens-coot-tha",
+      "title": "Brisbane Botanic Gardens Mount Coot-tha",
+      "category": "park_garden",
+      "summary": "Themed gardens of arid, tropical and Japanese plants under the mountain, with a tropical dome and the planetarium beside.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brisbane Botanic Gardens Mount Coot-tha, Brisbane",
+      "lat": -27.476,
+      "lon": 152.975
+    },
+    {
+      "id": "pick-bne-city-botanic-gardens",
+      "title": "City Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Heritage gardens on a river bend at the tip of the CBD, with mangrove boardwalks, old fig trees and resident water dragons.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "City Botanic Gardens, Brisbane",
+      "lat": -27.475,
+      "lon": 153.03
+    },
+    {
+      "id": "pick-bne-kangaroo-point-cliffs",
+      "title": "Kangaroo Point Cliffs",
+      "category": "sport_activity",
+      "summary": "Floodlit volcanic cliffs above the river used for rock climbing and abseiling; the clifftop park gives a fine skyline view.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kangaroo Point Cliffs, Brisbane",
+      "lat": -27.477,
+      "lon": 153.035
+    },
+    {
+      "id": "pick-bne-story-bridge",
+      "title": "Story Bridge",
+      "category": "landmark",
+      "summary": "A 1940 steel cantilever bridge you can walk across for free or climb on a guided bridge climb at dusk.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Story Bridge, Brisbane",
+      "lat": -27.464,
+      "lon": 153.036
+    },
+    {
+      "id": "pick-bne-howard-smith-wharves",
+      "title": "Howard Smith Wharves",
+      "category": "bar",
+      "summary": "Restored riverside wharf sheds under the Story Bridge holding a brewery, beer garden and waterside restaurants.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "views"
+      ],
+      "mapsQuery": "Howard Smith Wharves, Brisbane",
+      "lat": -27.463,
+      "lon": 153.035
+    },
+    {
+      "id": "pick-bne-eat-street",
+      "title": "Eat Street Northshore",
+      "category": "street_food",
+      "summary": "A weekend night market built from shipping containers in Hamilton, with global street food and live music.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "mapsQuery": "Eat Street Northshore, Brisbane",
+      "lat": -27.444,
+      "lon": 153.084
+    },
+    {
+      "id": "pick-bne-davies-park-market",
+      "title": "Davies Park Market",
+      "category": "market",
+      "summary": "West End's Saturday market under giant fig trees, with produce, breakfast stalls and buskers.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Davies Park Market, Brisbane",
+      "lat": -27.481,
+      "lon": 153.008
+    },
+    {
+      "id": "pick-bne-fortitude-valley",
+      "title": "Fortitude Valley",
+      "category": "nightlife",
+      "summary": "Brisbane's nightlife district, with live-music venues, clubs and rooftop bars around Brunswick Street Mall and Chinatown.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Fortitude Valley, Brisbane",
+      "lat": -27.457,
+      "lon": 153.034
+    },
+    {
+      "id": "pick-bne-james-street",
+      "title": "James Street",
+      "category": "shopping",
+      "summary": "A leafy lane of Australian designer boutiques, homewares and cafés on the edge of Fortitude Valley and New Farm.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "James Street, Brisbane",
+      "lat": -27.457,
+      "lon": 153.044
+    },
+    {
+      "id": "pick-bne-queen-street-mall",
+      "title": "Queen Street Mall",
+      "category": "shopping",
+      "summary": "The CBD's pedestrian shopping street of department stores and arcades, linking to the Brisbane Arcade's heritage shops.",
+      "durationMin": 60,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Queen Street Mall, Brisbane",
+      "lat": -27.47,
+      "lon": 153.025
+    },
+    {
+      "id": "pick-bne-powerhouse",
+      "title": "Brisbane Powerhouse",
+      "category": "performance",
+      "summary": "A converted power station in New Farm Park staging theatre, comedy and music, with a Saturday farmers market outside.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Brisbane Powerhouse, Brisbane",
+      "lat": -27.468,
+      "lon": 153.054
+    },
+    {
+      "id": "pick-bne-gabba",
+      "title": "The Gabba",
+      "category": "sports_venue",
+      "summary": "Brisbane's cricket and AFL ground in Woolloongabba; summer Tests and Lions games draw loud crowds.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "The Gabba, Brisbane",
+      "lat": -27.486,
+      "lon": 153.038
+    },
+    {
+      "id": "pick-bne-xxxx-brewery",
+      "title": "XXXX Brewery",
+      "category": "bar",
+      "summary": "The Milton home of Queensland's best-known beer, with brewery tours ending in tastings at the Alehouse.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "XXXX Brewery, Brisbane",
+      "lat": -27.469,
+      "lon": 153.001
+    },
+    {
+      "id": "pick-bne-tangalooma",
+      "title": "Moreton Island Tangalooma",
+      "category": "beach",
+      "summary": "A sand island reached by ferry, for snorkelling the Tangalooma Wrecks, sandboarding and turquoise water.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Moreton Island Tangalooma, Brisbane",
+      "lat": -27.18,
+      "lon": 153.37,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bne-point-lookout",
+      "title": "Point Lookout North Stradbroke Island",
+      "category": "viewpoint",
+      "summary": "Straddie's headland gorge walk, where turtles, rays and migrating whales are often seen from the clifftop path.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Point Lookout North Stradbroke Island, Brisbane",
+      "lat": -27.428,
+      "lon": 153.54,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bne-australia-zoo",
+      "title": "Australia Zoo",
+      "category": "aquarium_zoo",
+      "summary": "The Irwin family's large wildlife park in Beerwah, with crocodile shows in the Crocoseum and wandering kangaroos.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Australia Zoo, Brisbane",
+      "lat": -26.836,
+      "lon": 152.962,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bne-cbd",
+      "name": "Brisbane CBD",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -27.47,
+      "lon": 153.025
+    },
+    {
+      "id": "area-bne-south-bank",
+      "name": "South Bank",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": -27.479,
+      "lon": 153.021
+    },
+    {
+      "id": "area-bne-fortitude-valley",
+      "name": "Fortitude Valley",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": -27.457,
+      "lon": 153.035
+    },
+    {
+      "id": "area-bne-west-end",
+      "name": "West End",
+      "vibes": [
+        "food",
+        "budget"
+      ],
+      "lat": -27.482,
+      "lon": 153.006
+    },
+    {
+      "id": "area-bne-new-farm",
+      "name": "New Farm",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -27.467,
+      "lon": 153.05
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "city": "DUR",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-dur-ushaka-marine-world",
+      "title": "uShaka Marine World",
+      "category": "aquarium_zoo",
+      "summary": "An aquarium built inside a replica shipwreck, joined to a water park with slides on Durban's southern beachfront.",
+      "durationMin": 240,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "uShaka Marine World, Durban",
+      "lat": -29.868,
+      "lon": 31.046
+    },
+    {
+      "id": "pick-dur-golden-mile",
+      "title": "Golden Mile",
+      "category": "beach",
+      "summary": "A long beachfront promenade of piers and swimming beaches from uShaka to Suncoast, good for a sunrise walk or bike ride.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Golden Mile, Durban",
+      "lat": -29.85,
+      "lon": 31.037
+    },
+    {
+      "id": "pick-dur-north-beach-surf",
+      "title": "North Beach",
+      "category": "sport_activity",
+      "summary": "Consistent warm-water waves off the piers, with surf schools renting boards and teaching beginners year-round.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "North Beach, Durban",
+      "lat": -29.847,
+      "lon": 31.038
+    },
+    {
+      "id": "pick-dur-moses-mabhida-stadium",
+      "title": "Moses Mabhida Stadium",
+      "category": "sports_venue",
+      "summary": "A 2010 World Cup stadium whose arch can be climbed or ridden by SkyCar for views along the coast.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Moses Mabhida Stadium, Durban",
+      "lat": -29.829,
+      "lon": 31.03
+    },
+    {
+      "id": "pick-dur-victoria-street-market",
+      "title": "Victoria Street Market",
+      "category": "market",
+      "summary": "Spice stalls piled with mother-in-law masala and curry mixes, plus crafts, in the heart of the Indian quarter.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Victoria Street Market, Durban",
+      "lat": -29.856,
+      "lon": 31.015
+    },
+    {
+      "id": "pick-dur-goundens",
+      "title": "Gounden's",
+      "category": "restaurant",
+      "summary": "A family-run Umbilo café known for its mutton bunny chow, a hollowed-out quarter loaf filled with Durban curry.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Gounden's, Durban",
+      "lat": -29.866,
+      "lon": 31.004
+    },
+    {
+      "id": "pick-dur-juma-masjid",
+      "title": "Juma Masjid",
+      "category": "place_of_worship",
+      "summary": "A gold-domed 1880s mosque on Grey Street, among the largest in the southern hemisphere; visitors welcome outside prayer times.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Juma Masjid, Durban",
+      "lat": -29.857,
+      "lon": 31.02
+    },
+    {
+      "id": "pick-dur-durban-botanic-gardens",
+      "title": "Durban Botanic Gardens",
+      "category": "park_garden",
+      "summary": "Africa's oldest surviving botanic garden, with a cycad collection, an orchid house and a lake for picnics.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Durban Botanic Gardens, Durban",
+      "lat": -29.847,
+      "lon": 31.008
+    },
+    {
+      "id": "pick-dur-durban-art-gallery",
+      "title": "Durban Art Gallery",
+      "category": "gallery",
+      "summary": "A free gallery upstairs in the Edwardian City Hall, strong on KwaZulu-Natal beadwork and contemporary South African art.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Durban Art Gallery, Durban",
+      "lat": -29.858,
+      "lon": 31.025
+    },
+    {
+      "id": "pick-dur-temple-of-understanding",
+      "title": "Temple of Understanding",
+      "category": "temple_shrine",
+      "summary": "A Hare Krishna temple in Chatsworth shaped like a lotus, set in a moat, with a vegetarian restaurant downstairs.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Sri Sri Radha Radhanath Temple of Understanding, Chatsworth",
+      "lat": -29.909,
+      "lon": 30.888
+    },
+    {
+      "id": "pick-dur-umhlanga-promenade",
+      "title": "Umhlanga Promenade",
+      "category": "beach",
+      "summary": "A paved seafront walk past the red-and-white Umhlanga lighthouse and tidal pools, north of the city.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Umhlanga Lighthouse, Umhlanga",
+      "lat": -29.727,
+      "lon": 31.089
+    },
+    {
+      "id": "pick-dur-krantzkloof",
+      "title": "Krantzkloof Nature Reserve",
+      "category": "hike",
+      "summary": "A forested gorge in Kloof with trails to the Kloof Falls viewpoint and nesting crowned eagles.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Krantzkloof Nature Reserve, Durban",
+      "lat": -29.773,
+      "lon": 30.834
+    },
+    {
+      "id": "pick-dur-phezulu-safari-park",
+      "title": "PheZulu Safari Park",
+      "category": "cultural_centre",
+      "summary": "A Zulu cultural village and crocodile park perched over the Valley of a Thousand Hills, with dancing shows.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "PheZulu Safari Park, Botha's Hill",
+      "lat": -29.773,
+      "lon": 30.785,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-dur-florida-road",
+      "title": "Florida Road",
+      "category": "nightlife",
+      "summary": "Morningside's main strip of restored Victorian houses turned into bars and restaurants, busiest on weekend nights.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Florida Road, Durban",
+      "lat": -29.833,
+      "lon": 31.016
+    },
+    {
+      "id": "pick-dur-essenwood-market",
+      "title": "Essenwood Market",
+      "category": "market",
+      "summary": "A Saturday craft and food market under the trees of a school field on the Berea ridge.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Essenwood Market, Durban",
+      "lat": -29.842,
+      "lon": 31.006
+    },
+    {
+      "id": "pick-dur-kings-park-stadium",
+      "title": "Kings Park Stadium",
+      "category": "sports_venue",
+      "summary": "Home of the Sharks rugby team; arrive early to join the car-park braais before kickoff.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Kings Park Stadium, Durban",
+      "lat": -29.826,
+      "lon": 31.029
+    },
+    {
+      "id": "pick-dur-mitchell-park",
+      "title": "Mitchell Park",
+      "category": "park_garden",
+      "summary": "A small Morningside park with a free mini zoo, rose garden and a café; easy to pair with Florida Road.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mitchell Park, Durban",
+      "lat": -29.83,
+      "lon": 31.012
+    },
+    {
+      "id": "pick-dur-suncoast-casino",
+      "title": "Suncoast Casino",
+      "category": "nightlife",
+      "summary": "An Art Deco-style casino and entertainment complex on the beachfront with cinemas, restaurants and its own beach.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Suncoast Casino, Durban",
+      "lat": -29.834,
+      "lon": 31.039
+    },
+    {
+      "id": "pick-dur-gateway",
+      "title": "Gateway Theatre of Shopping",
+      "category": "shopping",
+      "summary": "One of the country's largest malls, in Umhlanga, with a wave pool and climbing wall alongside the shops.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "mapsQuery": "Gateway Theatre of Shopping, Durban",
+      "lat": -29.727,
+      "lon": 31.067
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-dur-umhlanga",
+      "name": "Umhlanga",
+      "vibes": [
+        "beach",
+        "quiet",
+        "food"
+      ],
+      "lat": -29.726,
+      "lon": 31.085
+    },
+    {
+      "id": "area-dur-morningside",
+      "name": "Morningside and Florida Road",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -29.832,
+      "lon": 31.013
+    },
+    {
+      "id": "area-dur-north-beach",
+      "name": "North Beach",
+      "vibes": [
+        "beach",
+        "central",
+        "budget"
+      ],
+      "lat": -29.848,
+      "lon": 31.036
+    },
+    {
+      "id": "area-dur-glenwood",
+      "name": "Glenwood",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": -29.869,
+      "lon": 31.0
+    }
+  ]
+}
