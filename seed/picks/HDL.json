@@ -1,0 +1,324 @@
+{
+  "city": "HDL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-hdl-schloss",
+      "title": "Heidelberg Castle",
+      "nameLocal": "Schloss Heidelberg",
+      "category": "castle_palace",
+      "summary": "A red sandstone Renaissance ruin above the old town, with the giant Heidelberg Tun wine barrel and a pharmacy museum inside.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Schloss Heidelberg, Heidelberg",
+      "lat": 49.411,
+      "lon": 8.715
+    },
+    {
+      "id": "pick-hdl-alte-bruecke",
+      "title": "Old Bridge",
+      "nameLocal": "Alte Brücke",
+      "category": "landmark",
+      "summary": "An 18th-century stone bridge over the Neckar with a twin-towered gate and a bronze monkey to rub for luck.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Alte Brücke, Heidelberg",
+      "lat": 49.414,
+      "lon": 8.71
+    },
+    {
+      "id": "pick-hdl-philosophenweg",
+      "title": "Philosophenweg",
+      "category": "hike",
+      "summary": "A path across the river on the Heiligenberg slope, with gardens and the classic view of castle, bridge and old town.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Philosophenweg, Heidelberg",
+      "lat": 49.417,
+      "lon": 8.705
+    },
+    {
+      "id": "pick-hdl-koenigstuhl",
+      "title": "Königstuhl",
+      "category": "viewpoint",
+      "summary": "The summit above the castle, reached by an old wooden funicular, with forest trails and a view down the Neckar valley.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Bergbahn Königstuhl, Heidelberg",
+      "lat": 49.399,
+      "lon": 8.725
+    },
+    {
+      "id": "pick-hdl-heiliggeistkirche",
+      "title": "Church of the Holy Spirit",
+      "nameLocal": "Heiliggeistkirche",
+      "category": "place_of_worship",
+      "summary": "The Gothic market church of the old town, once home to the Palatine library; climb the tower for rooftop views.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Heiliggeistkirche, Heidelberg",
+      "lat": 49.412,
+      "lon": 8.71
+    },
+    {
+      "id": "pick-hdl-studentenkarzer",
+      "title": "Student Prison",
+      "nameLocal": "Studentenkarzer",
+      "category": "historic_site",
+      "summary": "Cells where unruly students were locked up until 1914, their walls covered in graffiti and silhouettes.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Studentenkarzer, Heidelberg",
+      "lat": 49.41,
+      "lon": 8.706
+    },
+    {
+      "id": "pick-hdl-kurpfaelzisches-museum",
+      "title": "Kurpfälzisches Museum",
+      "category": "museum",
+      "summary": "The city museum in a baroque palace, with a cast of the Heidelberg Man jaw and Riemenschneider's carved altarpiece.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Kurpfälzisches Museum, Heidelberg",
+      "lat": 49.411,
+      "lon": 8.699
+    },
+    {
+      "id": "pick-hdl-thingstaette",
+      "title": "Thingstätte",
+      "category": "historic_site",
+      "summary": "An eerie Nazi-era amphitheatre in the woods atop the Heiligenberg, near ruined monastery walls and a lookout tower.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Thingstätte, Heidelberg",
+      "lat": 49.422,
+      "lon": 8.705
+    },
+    {
+      "id": "pick-hdl-neckarwiese",
+      "title": "Neckarwiese",
+      "category": "park_garden",
+      "summary": "A riverside meadow on the Neuenheim bank where students picnic and barbecue with views of the old town.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Neckarwiese, Heidelberg",
+      "lat": 49.416,
+      "lon": 8.696
+    },
+    {
+      "id": "pick-hdl-schwetzingen",
+      "title": "Schwetzingen Palace",
+      "nameLocal": "Schloss Schwetzingen",
+      "category": "castle_palace",
+      "summary": "An electoral summer residence with vast formal gardens, a mosque folly and a bathhouse, a short train ride west.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 20,
+      "mapsQuery": "Schloss Schwetzingen, Heidelberg",
+      "lat": 49.384,
+      "lon": 8.569
+    },
+    {
+      "id": "pick-hdl-speyer-cathedral",
+      "title": "Speyer Cathedral",
+      "nameLocal": "Speyerer Dom",
+      "category": "place_of_worship",
+      "summary": "The world's largest surviving Romanesque church, burial place of Salian emperors, on the Rhine half an hour away.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Speyerer Dom, Heidelberg",
+      "lat": 49.317,
+      "lon": 8.442
+    },
+    {
+      "id": "pick-hdl-hauptstrasse",
+      "title": "Hauptstraße",
+      "category": "shopping",
+      "summary": "A 1.6 km pedestrian street running the length of the old town from Bismarckplatz to Karlstor, with shops and cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Hauptstraße, Heidelberg",
+      "lat": 49.41,
+      "lon": 8.7
+    },
+    {
+      "id": "pick-hdl-cafe-knoesel",
+      "title": "Café Knösel",
+      "category": "cafe",
+      "summary": "The 1863 café that created the Heidelberger Studentenkuss, a praline once passed to young women as a chaperone-proof kiss.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Knösel, Heidelberg",
+      "lat": 49.412,
+      "lon": 8.711
+    },
+    {
+      "id": "pick-hdl-zum-roten-ochsen",
+      "title": "Zum Roten Ochsen",
+      "category": "restaurant",
+      "summary": "A tavern run by the same family since 1839, its dark panels carved with initials of generations of students.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Zum Roten Ochsen, Heidelberg",
+      "lat": 49.411,
+      "lon": 8.712
+    },
+    {
+      "id": "pick-hdl-vetters",
+      "title": "Vetter's Alt Heidelberger Brauhaus",
+      "category": "bar",
+      "summary": "A brewpub by the Church of the Holy Spirit brewing its own beers, including a famously strong Vetter 33.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife",
+        "rain"
+      ],
+      "mapsQuery": "Vetter's Alt Heidelberger Brauhaus, Heidelberg",
+      "lat": 49.412,
+      "lon": 8.71
+    },
+    {
+      "id": "pick-hdl-untere-strasse",
+      "title": "Untere Straße",
+      "category": "nightlife",
+      "summary": "The old town's bar street, a narrow lane parallel to Hauptstraße full of student pubs that stay busy late.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Untere Straße, Heidelberg",
+      "lat": 49.412,
+      "lon": 8.708
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-hdl-altstadt",
+      "name": "Altstadt",
+      "vibes": [
+        "central",
+        "culture",
+        "nightlife"
+      ],
+      "lat": 49.411,
+      "lon": 8.706
+    },
+    {
+      "id": "area-hdl-bergheim",
+      "name": "Bergheim",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 49.408,
+      "lon": 8.688
+    },
+    {
+      "id": "area-hdl-neuenheim",
+      "name": "Neuenheim",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 49.417,
+      "lon": 8.697
+    },
+    {
+      "id": "area-hdl-weststadt",
+      "name": "Weststadt",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 49.402,
+      "lon": 8.69
+    }
+  ]
+}

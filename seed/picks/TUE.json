@@ -1,0 +1,387 @@
+{
+  "city": "TUE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tue-basilique-saint-sernin",
+      "title": "Basilique Saint-Sernin",
+      "category": "place_of_worship",
+      "summary": "The largest surviving Romanesque church in Europe, a brick pilgrimage stop on the way to Santiago with a five-tiered octagonal tower.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilique Saint-Sernin, Toulouse",
+      "lat": 43.609,
+      "lon": 1.442
+    },
+    {
+      "id": "pick-tue-capitole",
+      "title": "Capitole de Toulouse",
+      "category": "landmark",
+      "summary": "The pink-brick city hall on its huge square; inside, the Salle des Illustres is lined with murals of the city's history.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Capitole de Toulouse, Toulouse",
+      "lat": 43.604,
+      "lon": 1.444
+    },
+    {
+      "id": "pick-tue-couvent-des-jacobins",
+      "title": "Couvent des Jacobins",
+      "nameLocal": "Les Jacobins",
+      "category": "place_of_worship",
+      "summary": "A Gothic convent church whose 'palm tree' column fans its ribs across the vault, with a quiet cloister alongside.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Les Jacobins, Toulouse",
+      "lat": 43.604,
+      "lon": 1.44
+    },
+    {
+      "id": "pick-tue-musee-saint-raymond",
+      "title": "Musée Saint-Raymond",
+      "category": "museum",
+      "summary": "Toulouse's archaeology museum beside Saint-Sernin, with Roman marble portraits from the Chiragan villa.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Musée Saint-Raymond, Toulouse",
+      "lat": 43.608,
+      "lon": 1.441
+    },
+    {
+      "id": "pick-tue-les-abattoirs",
+      "title": "Les Abattoirs",
+      "category": "gallery",
+      "summary": "A modern and contemporary art museum in a former slaughterhouse, home to Picasso's huge stage curtain from 1936.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Les Abattoirs, Toulouse",
+      "lat": 43.6,
+      "lon": 1.43
+    },
+    {
+      "id": "pick-tue-cite-de-l-espace",
+      "title": "Cité de l'espace",
+      "category": "science_tech",
+      "summary": "A space park in Europe's aerospace capital, with a full-size Ariane 5 rocket, a Mir space station mockup and a planetarium.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 40,
+      "mapsQuery": "Cité de l'espace, Toulouse",
+      "lat": 43.587,
+      "lon": 1.493
+    },
+    {
+      "id": "pick-tue-aeroscopia",
+      "title": "Aeroscopia",
+      "category": "science_tech",
+      "summary": "An aviation museum beside the Airbus plant in Blagnac, where you can walk through two Concordes and an Airbus A380.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Aeroscopia, Toulouse",
+      "lat": 43.66,
+      "lon": 1.365
+    },
+    {
+      "id": "pick-tue-halle-de-la-machine",
+      "title": "Halle de la Machine",
+      "category": "museum",
+      "summary": "A workshop hall of giant mechanical creatures, home to the 14-metre Minotaur that walks visitors along the old airfield runway.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Halle de la Machine, Toulouse",
+      "lat": 43.577,
+      "lon": 1.48
+    },
+    {
+      "id": "pick-tue-quai-de-la-daurade",
+      "title": "Quai de la Daurade",
+      "category": "viewpoint",
+      "summary": "Riverside steps under the Pont Neuf where locals gather to watch the sunset turn the brick riverfront pink.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Quai de la Daurade, Toulouse",
+      "lat": 43.601,
+      "lon": 1.439
+    },
+    {
+      "id": "pick-tue-prairie-des-filtres",
+      "title": "Prairie des Filtres",
+      "category": "park_garden",
+      "summary": "A broad lawn on the left bank of the Garonne for picnics and evening strolls, with views of the Dôme de La Grave.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Prairie des Filtres, Toulouse",
+      "lat": 43.598,
+      "lon": 1.437
+    },
+    {
+      "id": "pick-tue-jardin-japonais",
+      "title": "Jardin japonais Pierre Baudis",
+      "category": "park_garden",
+      "summary": "A Japanese garden in Compans-Caffarelli park, with a red bridge, koi pond, raked gravel and a tea pavilion.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin japonais Pierre Baudis, Toulouse",
+      "lat": 43.611,
+      "lon": 1.433
+    },
+    {
+      "id": "pick-tue-canal-du-midi",
+      "title": "Canal du Midi",
+      "category": "hike",
+      "summary": "A plane-tree-lined UNESCO canal; walk or cycle its towpath from Port Saint-Sauveur past moored barges.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Port Saint-Sauveur, Toulouse",
+      "lat": 43.595,
+      "lon": 1.455
+    },
+    {
+      "id": "pick-tue-cite-de-carcassonne",
+      "title": "Cité de Carcassonne",
+      "category": "castle_palace",
+      "summary": "A restored double-walled medieval citadel with 52 towers, an easy train day trip with the château comtal and ramparts to walk.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Cité de Carcassonne, Toulouse",
+      "dayTrip": true,
+      "lat": 43.206,
+      "lon": 2.364
+    },
+    {
+      "id": "pick-tue-albi-cathedral",
+      "title": "Albi Cathedral",
+      "nameLocal": "Cathédrale Sainte-Cécile d'Albi",
+      "category": "place_of_worship",
+      "summary": "A fortress-like brick cathedral with a painted Last Judgement, near the Toulouse-Lautrec Museum in Albi's old town.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Cathédrale Sainte-Cécile d'Albi, Toulouse",
+      "dayTrip": true,
+      "lat": 43.929,
+      "lon": 2.143
+    },
+    {
+      "id": "pick-tue-marche-victor-hugo",
+      "title": "Marché Victor Hugo",
+      "category": "market",
+      "summary": "A covered market of butchers, cheesemongers and fishmongers, with small restaurants upstairs serving market lunches.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Marché Victor Hugo, Toulouse",
+      "lat": 43.605,
+      "lon": 1.448
+    },
+    {
+      "id": "pick-tue-marche-des-carmes",
+      "title": "Marché des Carmes",
+      "category": "market",
+      "summary": "A neighbourhood covered market under a car park, good for duck, Toulouse sausage and cheese to take on a picnic.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Marché des Carmes, Toulouse",
+      "lat": 43.598,
+      "lon": 1.445
+    },
+    {
+      "id": "pick-tue-le-colombier",
+      "title": "Le Colombier",
+      "category": "restaurant",
+      "summary": "A long-established restaurant near the station known for cassoulet, the white-bean, duck and sausage stew of the region.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Le Colombier, Toulouse",
+      "lat": 43.609,
+      "lon": 1.451
+    },
+    {
+      "id": "pick-tue-maison-de-la-violette",
+      "title": "La Maison de la Violette",
+      "category": "shopping",
+      "summary": "A barge moored on the Canal du Midi selling violet sweets, perfumes and liqueurs, Toulouse's emblem flower.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "La Maison de la Violette, Toulouse",
+      "lat": 43.61,
+      "lon": 1.45
+    },
+    {
+      "id": "pick-tue-place-saint-pierre",
+      "title": "Place Saint-Pierre",
+      "category": "nightlife",
+      "summary": "A riverside square of student bars where the crowd spills out onto the quay on warm nights.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Place Saint-Pierre, Toulouse",
+      "lat": 43.603,
+      "lon": 1.438
+    },
+    {
+      "id": "pick-tue-stade-ernest-wallon",
+      "title": "Stade Ernest-Wallon",
+      "category": "sports_venue",
+      "summary": "Home ground of Stade Toulousain, Europe's most decorated rugby club; a match is the best way to see the city's sporting passion.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Stade Ernest-Wallon, Toulouse",
+      "lat": 43.621,
+      "lon": 1.415
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tue-capitole",
+      "name": "Capitole",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 43.604,
+      "lon": 1.444
+    },
+    {
+      "id": "area-tue-carmes",
+      "name": "Carmes",
+      "vibes": [
+        "food",
+        "culture",
+        "quiet"
+      ],
+      "lat": 43.598,
+      "lon": 1.446
+    },
+    {
+      "id": "area-tue-saint-cyprien",
+      "name": "Saint-Cyprien",
+      "vibes": [
+        "budget",
+        "food"
+      ],
+      "lat": 43.598,
+      "lon": 1.432
+    },
+    {
+      "id": "area-tue-matabiau",
+      "name": "Matabiau",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 43.611,
+      "lon": 1.453
+    }
+  ]
+}

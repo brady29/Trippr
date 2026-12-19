@@ -1,0 +1,339 @@
+{
+  "city": "VEE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-vee-arena",
+      "title": "Verona Arena",
+      "nameLocal": "Arena di Verona",
+      "category": "historic_site",
+      "summary": "A Roman amphitheatre from the 1st century still used for a summer opera festival; climb the upper tiers for views over Piazza Bra.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Arena di Verona, Verona",
+      "lat": 45.439,
+      "lon": 10.994
+    },
+    {
+      "id": "pick-vee-casa-di-giulietta",
+      "title": "Juliet's House",
+      "nameLocal": "Casa di Giulietta",
+      "category": "historic_site",
+      "summary": "A medieval house dressed up as Juliet's home, with the famous balcony over a courtyard of love notes; come early to beat the crush.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 18,
+      "mapsQuery": "Casa di Giulietta, Verona",
+      "lat": 45.442,
+      "lon": 10.999
+    },
+    {
+      "id": "pick-vee-piazza-delle-erbe",
+      "title": "Piazza delle Erbe",
+      "category": "market",
+      "summary": "The old Roman forum, now a long square of frescoed palaces, market stalls and café terraces under the Torre dei Lamberti.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Piazza delle Erbe, Verona",
+      "lat": 45.443,
+      "lon": 10.998
+    },
+    {
+      "id": "pick-vee-torre-dei-lamberti",
+      "title": "Torre dei Lamberti",
+      "category": "viewpoint",
+      "summary": "An 84-metre medieval tower above Piazza delle Erbe, with a lift most of the way up and a sweeping view of the river bend.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Torre dei Lamberti, Verona",
+      "lat": 45.443,
+      "lon": 10.998
+    },
+    {
+      "id": "pick-vee-arche-scaligere",
+      "title": "Scaliger Tombs",
+      "nameLocal": "Arche Scaligere",
+      "category": "monument",
+      "summary": "Gothic canopied tombs of the della Scala lords, crowned with equestrian statues, beside the elegant Piazza dei Signori.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Arche Scaligere, Verona",
+      "lat": 45.444,
+      "lon": 10.999
+    },
+    {
+      "id": "pick-vee-castelvecchio",
+      "title": "Castelvecchio",
+      "nameLocal": "Museo di Castelvecchio",
+      "category": "museum",
+      "summary": "A 14th-century Scaliger castle reworked by Carlo Scarpa into a museum of Veronese art, joined to a fortified bridge over the Adige.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo di Castelvecchio, Verona",
+      "lat": 45.44,
+      "lon": 10.988
+    },
+    {
+      "id": "pick-vee-ponte-pietra",
+      "title": "Ponte Pietra",
+      "category": "landmark",
+      "summary": "A Roman stone bridge over the Adige, rebuilt from its own stones after 1945, leading to the Roman theatre side.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte Pietra, Verona",
+      "lat": 45.448,
+      "lon": 11.0
+    },
+    {
+      "id": "pick-vee-san-zeno",
+      "title": "Basilica of San Zeno",
+      "nameLocal": "Basilica di San Zeno Maggiore",
+      "category": "place_of_worship",
+      "summary": "A Romanesque basilica with bronze-panelled doors, a rose window and Mantegna's altarpiece, a 20-minute walk west of the centre.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Basilica di San Zeno Maggiore, Verona",
+      "lat": 45.443,
+      "lon": 10.979
+    },
+    {
+      "id": "pick-vee-sant-anastasia",
+      "title": "Sant'Anastasia",
+      "nameLocal": "Basilica di Santa Anastasia",
+      "category": "place_of_worship",
+      "summary": "Verona's largest church, a Gothic interior with hunchback holy-water stoups and Pisanello's fresco of St George.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Basilica di Santa Anastasia, Verona",
+      "lat": 45.445,
+      "lon": 11.0
+    },
+    {
+      "id": "pick-vee-teatro-romano",
+      "title": "Roman Theatre",
+      "nameLocal": "Teatro Romano e Museo Archeologico",
+      "category": "historic_site",
+      "summary": "A Roman theatre carved into the hillside across the Adige, with an archaeological museum in the former convent above.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Teatro Romano e Museo Archeologico, Verona",
+      "lat": 45.448,
+      "lon": 11.002
+    },
+    {
+      "id": "pick-vee-castel-san-pietro",
+      "title": "Castel San Pietro",
+      "category": "viewpoint",
+      "summary": "A hilltop terrace above the Roman theatre, reached by steps or a short funicular, with the best sunset view of the city's rooftops.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Castel San Pietro, Verona",
+      "lat": 45.449,
+      "lon": 11.003
+    },
+    {
+      "id": "pick-vee-giardino-giusti",
+      "title": "Giardino Giusti",
+      "category": "park_garden",
+      "summary": "A Renaissance garden of box hedges, cypress avenues and grottoes climbing to a belvedere with a mask-carved tower.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Giardino Giusti, Verona",
+      "lat": 45.443,
+      "lon": 11.006
+    },
+    {
+      "id": "pick-vee-via-mazzini",
+      "title": "Via Mazzini",
+      "category": "shopping",
+      "summary": "The marble-paved shopping street linking Piazza Bra with Piazza delle Erbe, lined with fashion boutiques.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Via Mazzini, Verona",
+      "lat": 45.441,
+      "lon": 10.997
+    },
+    {
+      "id": "pick-vee-antica-bottega-del-vino",
+      "title": "Antica Bottega del Vino",
+      "category": "bar",
+      "summary": "A historic wine bar and osteria off Via Mazzini with a huge cellar, good for Amarone and Valpolicella by the glass.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Antica Bottega del Vino, Verona",
+      "lat": 45.442,
+      "lon": 10.997
+    },
+    {
+      "id": "pick-vee-borghetto",
+      "title": "Borghetto sul Mincio",
+      "category": "landmark",
+      "summary": "A tiny medieval mill village on the Mincio river below the Visconti bridge, known for hand-made tortellini in nearby Valeggio.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Borghetto sul Mincio, Verona",
+      "lat": 45.351,
+      "lon": 10.721
+    },
+    {
+      "id": "pick-vee-gardaland",
+      "title": "Gardaland",
+      "category": "theme_park",
+      "summary": "Italy's largest theme park, near the southeast shore of Lake Garda, with roller coasters and a Sea Life aquarium.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Gardaland, Verona",
+      "lat": 45.455,
+      "lon": 10.714
+    },
+    {
+      "id": "pick-vee-sirmione",
+      "title": "Scaliger Castle of Sirmione",
+      "nameLocal": "Castello Scaligero di Sirmione",
+      "category": "castle_palace",
+      "summary": "A moated castle at the gate of Sirmione's lakeside peninsula, start of a day by Lake Garda with the Grottoes of Catullus.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Castello Scaligero, Sirmione",
+      "dayTrip": true,
+      "lat": 45.492,
+      "lon": 10.608
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-vee-citta-antica",
+      "name": "Città Antica",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 45.442,
+      "lon": 10.998
+    },
+    {
+      "id": "area-vee-veronetta",
+      "name": "Veronetta",
+      "vibes": [
+        "budget",
+        "nightlife",
+        "culture"
+      ],
+      "lat": 45.443,
+      "lon": 11.005
+    },
+    {
+      "id": "area-vee-san-zeno",
+      "name": "San Zeno",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 45.442,
+      "lon": 10.982
+    },
+    {
+      "id": "area-vee-porta-nuova",
+      "name": "Porta Nuova",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 45.431,
+      "lon": 10.986
+    }
+  ]
+}

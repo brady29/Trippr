@@ -1,0 +1,430 @@
+{
+  "city": "TII",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-tii-museo-egizio",
+      "title": "Egyptian Museum",
+      "nameLocal": "Museo Egizio",
+      "category": "museum",
+      "summary": "The world's oldest museum devoted to ancient Egypt, with statue galleries, papyri and a complete tomb of the architect Kha.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 28,
+      "mapsQuery": "Museo Egizio, Turin",
+      "lat": 45.068,
+      "lon": 7.684
+    },
+    {
+      "id": "pick-tii-mole-antonelliana",
+      "title": "Mole Antonelliana",
+      "nameLocal": "Museo Nazionale del Cinema",
+      "category": "museum",
+      "summary": "The city's soaring spire houses the National Cinema Museum; a glass lift rises through the hall to a viewing deck.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Museo Nazionale del Cinema, Turin",
+      "lat": 45.069,
+      "lon": 7.693
+    },
+    {
+      "id": "pick-tii-musei-reali",
+      "title": "Royal Palace of Turin",
+      "nameLocal": "Musei Reali Torino",
+      "category": "castle_palace",
+      "summary": "The Savoy palace with gilded state rooms, the royal armoury, the Sabauda gallery and gardens, all on one ticket.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 23,
+      "mapsQuery": "Musei Reali Torino, Turin",
+      "lat": 45.073,
+      "lon": 7.686
+    },
+    {
+      "id": "pick-tii-palazzo-madama",
+      "title": "Palazzo Madama",
+      "category": "castle_palace",
+      "summary": "A Roman gate turned medieval castle and baroque palace in Piazza Castello, now the civic museum of ancient art.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Palazzo Madama, Turin",
+      "lat": 45.071,
+      "lon": 7.686
+    },
+    {
+      "id": "pick-tii-duomo",
+      "title": "Turin Cathedral",
+      "nameLocal": "Duomo di Torino",
+      "category": "place_of_worship",
+      "summary": "A Renaissance cathedral beside the royal palace, keeper of the Shroud of Turin, shown only in a copy except during rare expositions.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Duomo di Torino, Turin",
+      "lat": 45.073,
+      "lon": 7.685
+    },
+    {
+      "id": "pick-tii-venaria-reale",
+      "title": "Reggia di Venaria Reale",
+      "nameLocal": "Reggia di Venaria",
+      "category": "castle_palace",
+      "summary": "A vast Savoy hunting palace north of the city, with the white stucco Galleria Grande and restored baroque gardens.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Reggia di Venaria, Turin",
+      "lat": 45.137,
+      "lon": 7.623
+    },
+    {
+      "id": "pick-tii-pinacoteca-agnelli",
+      "title": "Pinacoteca Agnelli",
+      "category": "gallery",
+      "summary": "A small gallery atop the old Lingotto Fiat factory, next to the rooftop test track now planted as a garden walk.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Pinacoteca Agnelli, Turin",
+      "lat": 45.033,
+      "lon": 7.667
+    },
+    {
+      "id": "pick-tii-mauto",
+      "title": "National Automobile Museum",
+      "nameLocal": "Museo Nazionale dell'Automobile",
+      "category": "museum",
+      "summary": "Italy's car museum on the Po, tracing the automobile from early steam carriages to Ferraris and Fiat classics.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Museo Nazionale dell'Automobile, Turin",
+      "lat": 45.032,
+      "lon": 7.673
+    },
+    {
+      "id": "pick-tii-superga",
+      "title": "Basilica of Superga",
+      "nameLocal": "Basilica di Superga",
+      "category": "viewpoint",
+      "summary": "A baroque basilica on a hilltop reached from Sassi by road or rack tramway, with Alps-wide views and the Savoy royal tombs.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di Superga, Turin",
+      "lat": 45.08,
+      "lon": 7.767
+    },
+    {
+      "id": "pick-tii-monte-dei-cappuccini",
+      "title": "Monte dei Cappuccini",
+      "category": "viewpoint",
+      "summary": "A church terrace across the Po with the classic view of the Mole rising over the rooftops and the Alps behind.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Monte dei Cappuccini, Turin",
+      "lat": 45.06,
+      "lon": 7.698
+    },
+    {
+      "id": "pick-tii-parco-del-valentino",
+      "title": "Parco del Valentino",
+      "category": "park_garden",
+      "summary": "A riverside park with a Savoy château, a botanical garden and the Borgo Medievale, a mock 15th-century village.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parco del Valentino, Turin",
+      "lat": 45.054,
+      "lon": 7.686
+    },
+    {
+      "id": "pick-tii-piazza-vittorio-veneto",
+      "title": "Piazza Vittorio Veneto",
+      "category": "landmark",
+      "summary": "One of Europe's largest arcaded squares, opening onto the Po, the Gran Madre church and an evening aperitivo crowd.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazza Vittorio Veneto, Turin",
+      "lat": 45.065,
+      "lon": 7.695
+    },
+    {
+      "id": "pick-tii-porta-palazzo",
+      "title": "Porta Palazzo",
+      "nameLocal": "Mercato di Porta Palazzo",
+      "category": "market",
+      "summary": "Europe's largest open-air market, with fruit, cheese and fish halls and a stall-crowded piazza most mornings.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercato di Porta Palazzo, Turin",
+      "lat": 45.077,
+      "lon": 7.683
+    },
+    {
+      "id": "pick-tii-eataly-lingotto",
+      "title": "Eataly Lingotto",
+      "category": "street_food",
+      "summary": "The first Eataly, in a former vermouth factory, with Piedmontese produce counters and casual restaurants under one roof.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Eataly Lingotto, Turin",
+      "lat": 45.035,
+      "lon": 7.667
+    },
+    {
+      "id": "pick-tii-al-bicerin",
+      "title": "Caffè Al Bicerin",
+      "category": "cafe",
+      "summary": "A tiny café from 1763 opposite the Consolata church, birthplace of the bicerin, layered coffee, chocolate and cream.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caffè Al Bicerin, Turin",
+      "lat": 45.077,
+      "lon": 7.68
+    },
+    {
+      "id": "pick-tii-caffe-mulassano",
+      "title": "Caffè Mulassano",
+      "category": "cafe",
+      "summary": "A wood-and-marble café under the arcades of Piazza Castello that claims to have invented the tramezzino sandwich.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Caffè Mulassano, Turin",
+      "lat": 45.071,
+      "lon": 7.684
+    },
+    {
+      "id": "pick-tii-quadrilatero-romano",
+      "title": "Quadrilatero Romano",
+      "category": "bar",
+      "summary": "The old Roman grid of lanes northwest of Piazza Castello, packed with wine bars for the city's aperitivo hour.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Quadrilatero Romano, Turin",
+      "lat": 45.075,
+      "lon": 7.681
+    },
+    {
+      "id": "pick-tii-murazzi",
+      "title": "Murazzi del Po",
+      "category": "nightlife",
+      "summary": "Vaulted arches under the riverside embankment by Ponte Vittorio Emanuele I, home to bars and clubs facing the water.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Murazzi del Po, Turin",
+      "lat": 45.064,
+      "lon": 7.694
+    },
+    {
+      "id": "pick-tii-via-garibaldi",
+      "title": "Via Garibaldi",
+      "category": "shopping",
+      "summary": "A long pedestrian street from Piazza Castello to Piazza Statuto, lined with chain stores and old churches.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Garibaldi, Turin",
+      "lat": 45.073,
+      "lon": 7.68
+    },
+    {
+      "id": "pick-tii-allianz-stadium",
+      "title": "Allianz Stadium",
+      "category": "sports_venue",
+      "summary": "Juventus' home ground on the city's northwest edge, with the club museum and stadium tours on non-match days.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Allianz Stadium, Turin",
+      "lat": 45.11,
+      "lon": 7.641
+    },
+    {
+      "id": "pick-tii-sacra-di-san-michele",
+      "title": "Sacra di San Michele",
+      "category": "historic_site",
+      "summary": "A 10th-century abbey perched on a rocky peak at the mouth of the Susa Valley, with a steep stone staircase inside.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Sacra di San Michele, Turin",
+      "dayTrip": true,
+      "lat": 45.098,
+      "lon": 7.344
+    },
+    {
+      "id": "pick-tii-wimu-barolo",
+      "title": "WiMu Wine Museum",
+      "nameLocal": "WiMu Museo del Vino a Barolo",
+      "category": "museum",
+      "summary": "A wine museum inside the castle of Barolo, heart of a day among the vineyards and tasting cellars of the Langhe hills.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "WiMu, Castello Falletti, Barolo",
+      "dayTrip": true,
+      "lat": 44.611,
+      "lon": 7.943
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-tii-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "culture",
+        "transit"
+      ],
+      "lat": 45.068,
+      "lon": 7.683
+    },
+    {
+      "id": "area-tii-quadrilatero-romano",
+      "name": "Quadrilatero Romano",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 45.075,
+      "lon": 7.681
+    },
+    {
+      "id": "area-tii-san-salvario",
+      "name": "San Salvario",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 45.057,
+      "lon": 7.68
+    },
+    {
+      "id": "area-tii-crocetta",
+      "name": "Crocetta",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": 45.059,
+      "lon": 7.668
+    }
+  ]
+}

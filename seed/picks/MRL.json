@@ -1,0 +1,430 @@
+{
+  "city": "MRL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mrl-notre-dame-de-la-garde",
+      "title": "Notre-Dame de la Garde",
+      "nameLocal": "Basilique Notre-Dame-de-la-Garde",
+      "category": "place_of_worship",
+      "summary": "The gilded Virgin atop the city's highest hill watches over a basilica full of ship votives, with a 360° view of the port and islands.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilique Notre-Dame-de-la-Garde, Marseille",
+      "lat": 43.284,
+      "lon": 5.371
+    },
+    {
+      "id": "pick-mrl-mucem",
+      "title": "MuCEM",
+      "nameLocal": "Musée des civilisations de l'Europe et de la Méditerranée",
+      "category": "museum",
+      "summary": "A lace-concrete museum of Mediterranean civilisations linked by footbridge to Fort Saint-Jean, whose ramparts and gardens are free to roam.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 17,
+      "mapsQuery": "Musée des civilisations de l'Europe et de la Méditerranée, Marseille",
+      "lat": 43.297,
+      "lon": 5.361
+    },
+    {
+      "id": "pick-mrl-vieux-port",
+      "title": "Vieux-Port",
+      "category": "landmark",
+      "summary": "The old harbour at the heart of the city, framed by forts and cafés; stand under Norman Foster's mirrored canopy to see yourself upside down.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vieux-Port, Marseille",
+      "lat": 43.295,
+      "lon": 5.374
+    },
+    {
+      "id": "pick-mrl-le-panier",
+      "title": "Le Panier",
+      "category": "landmark",
+      "summary": "Marseille's oldest quarter climbs above the port in stairways, street art and laundry-strung lanes lined with small soap and craft shops.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Le Panier, Marseille",
+      "lat": 43.299,
+      "lon": 5.368
+    },
+    {
+      "id": "pick-mrl-vieille-charite",
+      "title": "La Vieille Charité",
+      "nameLocal": "Centre de la Vieille Charité",
+      "category": "cultural_centre",
+      "summary": "A 17th-century almshouse around an arcaded courtyard and domed chapel, now home to archaeology and African, Oceanic and Amerindian art museums.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Centre de la Vieille Charité, Marseille",
+      "lat": 43.3,
+      "lon": 5.367
+    },
+    {
+      "id": "pick-mrl-la-major",
+      "title": "Marseille Cathedral",
+      "nameLocal": "Cathédrale La Major",
+      "category": "place_of_worship",
+      "summary": "A huge striped Romano-Byzantine cathedral on the waterfront beside the MuCEM, its interior banded in green and white marble.",
+      "durationMin": 40,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cathédrale La Major, Marseille",
+      "lat": 43.3,
+      "lon": 5.364
+    },
+    {
+      "id": "pick-mrl-abbaye-saint-victor",
+      "title": "Abbaye Saint-Victor",
+      "category": "place_of_worship",
+      "summary": "A fortress-like abbey above the port whose crypts hold sarcophagi and chapels dating back to the 5th century.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Abbaye Saint-Victor, Marseille",
+      "lat": 43.29,
+      "lon": 5.366
+    },
+    {
+      "id": "pick-mrl-palais-longchamp",
+      "title": "Palais Longchamp",
+      "category": "landmark",
+      "summary": "A grand colonnaded water palace built to celebrate a canal, with a cascading fountain, the fine arts museum and a hilly park behind.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Palais Longchamp, Marseille",
+      "lat": 43.304,
+      "lon": 5.394
+    },
+    {
+      "id": "pick-mrl-chateau-d-if",
+      "title": "Château d'If",
+      "category": "castle_palace",
+      "summary": "The island fortress-prison of The Count of Monte Cristo, a short ferry ride from the Vieux-Port; boats stop running in strong mistral.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Château d'If, Marseille",
+      "lat": 43.28,
+      "lon": 5.325
+    },
+    {
+      "id": "pick-mrl-cite-radieuse",
+      "title": "Cité Radieuse",
+      "nameLocal": "Cité radieuse Le Corbusier",
+      "category": "landmark",
+      "summary": "Le Corbusier's raised concrete housing block, with a shopping street inside and a rooftop terrace by the architect open to visitors.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cité radieuse Le Corbusier, Marseille",
+      "lat": 43.261,
+      "lon": 5.396
+    },
+    {
+      "id": "pick-mrl-calanque-de-sugiton",
+      "title": "Calanque de Sugiton",
+      "category": "hike",
+      "summary": "A rocky walk from the Luminy campus down to a turquoise cove in the Calanques National Park; check summer fire-risk closures first.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Calanque de Sugiton, Marseille",
+      "lat": 43.214,
+      "lon": 5.451
+    },
+    {
+      "id": "pick-mrl-vallon-des-auffes",
+      "title": "Vallon des Auffes",
+      "category": "viewpoint",
+      "summary": "A tiny fishing harbour of painted boats and cabanons tucked under a viaduct on the Corniche, best at sunset from the bridge.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Vallon des Auffes, Marseille",
+      "lat": 43.285,
+      "lon": 5.35
+    },
+    {
+      "id": "pick-mrl-plage-des-catalans",
+      "title": "Plage des Catalans",
+      "category": "beach",
+      "summary": "The sandy beach closest to the centre, a short walk from the Vieux-Port, with volleyball and views out to the Frioul islands.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plage des Catalans, Marseille",
+      "lat": 43.29,
+      "lon": 5.358
+    },
+    {
+      "id": "pick-mrl-parc-borely",
+      "title": "Parc Borély",
+      "category": "park_garden",
+      "summary": "A large park by the Prado beaches with a lake, rose garden, botanical garden and an 18th-century château housing a decorative arts museum.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc Borély, Marseille",
+      "lat": 43.259,
+      "lon": 5.381
+    },
+    {
+      "id": "pick-mrl-iles-du-frioul",
+      "title": "Frioul Islands",
+      "nameLocal": "Îles du Frioul",
+      "category": "nature_spot",
+      "summary": "Bare limestone islands reached by shuttle boat from the Vieux-Port, with swimming coves, walking paths and an old quarantine hospital.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Îles du Frioul, Marseille",
+      "lat": 43.279,
+      "lon": 5.308
+    },
+    {
+      "id": "pick-mrl-port-de-cassis",
+      "title": "Port de Cassis",
+      "category": "landmark",
+      "summary": "A pastel fishing port under Cap Canaille, a short trip east, where boats leave to tour the Calanques and white wine is made on the hills.",
+      "durationMin": 300,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Port de Cassis, Marseille",
+      "lat": 43.214,
+      "lon": 5.538
+    },
+    {
+      "id": "pick-mrl-cours-mirabeau",
+      "title": "Cours Mirabeau",
+      "category": "landmark",
+      "summary": "Aix-en-Provence's plane-shaded main avenue of fountains and café terraces, the start of a day among the hôtels particuliers and markets.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Cours Mirabeau, Aix-en-Provence",
+      "dayTrip": true,
+      "lat": 43.527,
+      "lon": 5.447
+    },
+    {
+      "id": "pick-mrl-marche-des-capucins",
+      "title": "Marché des Capucins",
+      "category": "market",
+      "summary": "Noailles' daily street market of North African spices, fruit, fish and flatbreads, the liveliest food shopping in the city.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Marché des Capucins, Marseille",
+      "lat": 43.297,
+      "lon": 5.381
+    },
+    {
+      "id": "pick-mrl-marche-aux-poissons",
+      "title": "Vieux-Port Fish Market",
+      "nameLocal": "Marché aux poissons du Vieux-Port",
+      "category": "market",
+      "summary": "Fishing families sell the morning's catch from stalls on the Quai des Belges, including the rockfish that go into bouillabaisse.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Quai des Belges, Marseille",
+      "lat": 43.295,
+      "lon": 5.375
+    },
+    {
+      "id": "pick-mrl-four-des-navettes",
+      "title": "Four des Navettes",
+      "category": "dessert_bakery",
+      "summary": "Marseille's oldest bakery, making boat-shaped orange-flower navette biscuits from the same oven since 1781.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Four des Navettes, Marseille",
+      "lat": 43.29,
+      "lon": 5.367
+    },
+    {
+      "id": "pick-mrl-chez-fonfon",
+      "title": "Chez Fonfon",
+      "category": "restaurant",
+      "summary": "A family restaurant in the Vallon des Auffes serving bouillabaisse the traditional way, fish presented whole before the broth is poured.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Chez Fonfon, Marseille",
+      "lat": 43.285,
+      "lon": 5.35
+    },
+    {
+      "id": "pick-mrl-cours-julien",
+      "title": "Cours Julien",
+      "category": "nightlife",
+      "summary": "A graffiti-covered square and terraced street of bars, cafés, concert venues and vintage shops that fills up after dark.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Cours Julien, Marseille",
+      "lat": 43.294,
+      "lon": 5.383
+    },
+    {
+      "id": "pick-mrl-orange-velodrome",
+      "title": "Orange Vélodrome",
+      "category": "sports_venue",
+      "summary": "Olympique de Marseille's wave-roofed stadium, where a home match is one of the loudest football atmospheres in France.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Orange Vélodrome, Marseille",
+      "lat": 43.27,
+      "lon": 5.396
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mrl-vieux-port",
+      "name": "Vieux-Port",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "nightlife"
+      ],
+      "lat": 43.295,
+      "lon": 5.374
+    },
+    {
+      "id": "area-mrl-le-panier",
+      "name": "Le Panier",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 43.299,
+      "lon": 5.368
+    },
+    {
+      "id": "area-mrl-cours-julien",
+      "name": "Cours Julien and Notre-Dame-du-Mont",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 43.293,
+      "lon": 5.384
+    },
+    {
+      "id": "area-mrl-prado",
+      "name": "Prado and the beaches",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 43.267,
+      "lon": 5.38
+    }
+  ]
+}

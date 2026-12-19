@@ -1,0 +1,337 @@
+{
+  "city": "PBI",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-pbi-leaning-tower",
+      "title": "Leaning Tower of Pisa",
+      "nameLocal": "Torre di Pisa",
+      "category": "landmark",
+      "summary": "The tilting white marble bell tower of the cathedral; book a timed slot to climb its 251 steps to the bells.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Torre di Pisa, Pisa",
+      "lat": 43.723,
+      "lon": 10.397
+    },
+    {
+      "id": "pick-pbi-duomo",
+      "title": "Pisa Cathedral",
+      "nameLocal": "Duomo di Pisa",
+      "category": "place_of_worship",
+      "summary": "A Romanesque marble cathedral with bronze doors, Giovanni Pisano's carved pulpit and a gilded coffered ceiling.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Duomo di Pisa, Pisa",
+      "lat": 43.723,
+      "lon": 10.396
+    },
+    {
+      "id": "pick-pbi-battistero",
+      "title": "Pisa Baptistery",
+      "nameLocal": "Battistero di San Giovanni",
+      "category": "place_of_worship",
+      "summary": "Italy's largest baptistery, where a custodian regularly sings a few notes to show off the echo under the dome.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Battistero di San Giovanni, Pisa",
+      "lat": 43.723,
+      "lon": 10.394
+    },
+    {
+      "id": "pick-pbi-camposanto",
+      "title": "Camposanto Monumentale",
+      "category": "historic_site",
+      "summary": "A cloistered cemetery on the Piazza dei Miracoli, its walls painted with restored frescoes of the Triumph of Death.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Camposanto Monumentale, Pisa",
+      "lat": 43.724,
+      "lon": 10.395
+    },
+    {
+      "id": "pick-pbi-piazza-dei-cavalieri",
+      "title": "Piazza dei Cavalieri",
+      "category": "landmark",
+      "summary": "The square of the Knights of St Stephen, with the sgraffito-decorated Palazzo della Carovana of the Scuola Normale.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Piazza dei Cavalieri, Pisa",
+      "lat": 43.719,
+      "lon": 10.401
+    },
+    {
+      "id": "pick-pbi-santa-maria-della-spina",
+      "title": "Santa Maria della Spina",
+      "category": "place_of_worship",
+      "summary": "A tiny Gothic church on the Arno embankment, covered in spires and pinnacles like a stone reliquary.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Santa Maria della Spina, Pisa",
+      "lat": 43.714,
+      "lon": 10.4
+    },
+    {
+      "id": "pick-pbi-museo-san-matteo",
+      "title": "Museo Nazionale di San Matteo",
+      "category": "museum",
+      "summary": "A former convent on the Lungarno holding Pisan painting and sculpture, with Simone Martini, Masaccio and Donatello.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Museo Nazionale di San Matteo, Pisa",
+      "lat": 43.716,
+      "lon": 10.409
+    },
+    {
+      "id": "pick-pbi-palazzo-blu",
+      "title": "Palazzo Blu",
+      "category": "gallery",
+      "summary": "A blue-painted palace on the Arno hosting art exhibitions and a permanent collection of Pisan art.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Palazzo Blu, Pisa",
+      "lat": 43.716,
+      "lon": 10.399
+    },
+    {
+      "id": "pick-pbi-certosa-di-calci",
+      "title": "Certosa di Calci",
+      "category": "historic_site",
+      "summary": "A baroque Carthusian monastery under Monte Pisano, also home to the university's natural history museum.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Certosa di Calci, Pisa",
+      "lat": 43.724,
+      "lon": 10.518
+    },
+    {
+      "id": "pick-pbi-orto-botanico",
+      "title": "Orto Botanico di Pisa",
+      "category": "park_garden",
+      "summary": "One of the world's oldest university botanical gardens, founded in 1544, a short walk from the Leaning Tower.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Orto Botanico di Pisa, Pisa",
+      "lat": 43.719,
+      "lon": 10.396
+    },
+    {
+      "id": "pick-pbi-ponte-di-mezzo",
+      "title": "Ponte di Mezzo",
+      "category": "viewpoint",
+      "summary": "The central bridge over the Arno, with views along the curving Lungarni, beautiful as the palazzi light up at dusk.",
+      "durationMin": 20,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte di Mezzo, Pisa",
+      "lat": 43.716,
+      "lon": 10.402
+    },
+    {
+      "id": "pick-pbi-san-rossore",
+      "title": "San Rossore Park",
+      "nameLocal": "Tenuta di San Rossore",
+      "category": "nature_spot",
+      "summary": "Pine forests and wetlands between Pisa and the sea, explored on foot, by bike or on horseback.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Tenuta di San Rossore, Pisa",
+      "lat": 43.716,
+      "lon": 10.315
+    },
+    {
+      "id": "pick-pbi-marina-di-pisa",
+      "title": "Marina di Pisa",
+      "category": "beach",
+      "summary": "The city's seaside village at the mouth of the Arno, with pebble beaches, bathing establishments and fish restaurants.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Marina di Pisa, Pisa",
+      "lat": 43.673,
+      "lon": 10.275
+    },
+    {
+      "id": "pick-pbi-mura-di-lucca",
+      "title": "Walls of Lucca",
+      "nameLocal": "Mura di Lucca",
+      "category": "park_garden",
+      "summary": "Lucca's Renaissance ramparts are a tree-lined 4 km loop to walk or cycle, half an hour away by train.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mura di Lucca, Pisa",
+      "dayTrip": true,
+      "lat": 43.843,
+      "lon": 10.505
+    },
+    {
+      "id": "pick-pbi-borgo-stretto",
+      "title": "Borgo Stretto",
+      "category": "shopping",
+      "summary": "An arcaded shopping street running north from the Ponte di Mezzo, with cafés, boutiques and student crowds.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Borgo Stretto, Pisa",
+      "lat": 43.718,
+      "lon": 10.404
+    },
+    {
+      "id": "pick-pbi-piazza-delle-vettovaglie",
+      "title": "Piazza delle Vettovaglie",
+      "category": "market",
+      "summary": "A porticoed market square selling fruit and vegetables by morning that turns into a bar-filled student hangout at night.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Piazza delle Vettovaglie, Pisa",
+      "lat": 43.717,
+      "lon": 10.403
+    },
+    {
+      "id": "pick-pbi-il-montino",
+      "title": "Il Montino",
+      "category": "restaurant",
+      "summary": "An old pizzeria near Piazza dei Cavalieri known for cecina, the chickpea flatbread Pisans eat with pizza.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Il Montino, Pisa",
+      "lat": 43.718,
+      "lon": 10.401
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-pbi-santa-maria",
+      "name": "Santa Maria",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 43.721,
+      "lon": 10.398
+    },
+    {
+      "id": "area-pbi-centro",
+      "name": "Borgo Stretto and Centro",
+      "vibes": [
+        "central",
+        "food",
+        "nightlife"
+      ],
+      "lat": 43.718,
+      "lon": 10.403
+    },
+    {
+      "id": "area-pbi-stazione",
+      "name": "Stazione and Corso Italia",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 43.71,
+      "lon": 10.4
+    },
+    {
+      "id": "area-pbi-san-martino",
+      "name": "San Martino",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 43.713,
+      "lon": 10.405
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "city": "STF",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-stf-auditorio",
+      "title": "Auditorio de Tenerife",
+      "nameLocal": "Auditorio de Tenerife Adán Martín",
+      "category": "performance",
+      "summary": "Santiago Calatrava's white concrete concert hall curling over the seafront like a wave, home to the symphony orchestra.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "mapsQuery": "Auditorio de Tenerife Adán Martín, Santa Cruz de Tenerife",
+      "lat": 28.456,
+      "lon": -16.252
+    },
+    {
+      "id": "pick-stf-plaza-de-espana",
+      "title": "Plaza de España",
+      "category": "landmark",
+      "summary": "The harbourfront main square, with a reflecting lake, a war memorial and the remains of the old San Cristóbal castle beneath it.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de España, Santa Cruz de Tenerife",
+      "lat": 28.468,
+      "lon": -16.248
+    },
+    {
+      "id": "pick-stf-iglesia-concepcion",
+      "title": "Iglesia de la Concepción",
+      "category": "place_of_worship",
+      "summary": "The city's oldest church, with a tall bell tower and relics of the island's conquest kept inside.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Iglesia de la Concepción, Santa Cruz de Tenerife",
+      "lat": 28.466,
+      "lon": -16.25
+    },
+    {
+      "id": "pick-stf-muna",
+      "title": "Museo de la Naturaleza y Arqueología",
+      "category": "museum",
+      "summary": "A natural history and archaeology museum in an old hospital, best known for its Guanche mummies.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo de la Naturaleza y Arqueología, Santa Cruz de Tenerife",
+      "lat": 28.465,
+      "lon": -16.249
+    },
+    {
+      "id": "pick-stf-tea",
+      "title": "TEA Tenerife Espacio de las Artes",
+      "category": "gallery",
+      "summary": "A contemporary art centre by Herzog & de Meuron beside the ravine, with exhibitions and a large public library.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "TEA Tenerife Espacio de las Artes, Santa Cruz de Tenerife",
+      "lat": 28.463,
+      "lon": -16.253
+    },
+    {
+      "id": "pick-stf-garcia-sanabria",
+      "title": "Parque García Sanabria",
+      "category": "park_garden",
+      "summary": "A central park of tropical trees, a flower clock and modern sculptures, the green heart of the city.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque García Sanabria, Santa Cruz de Tenerife",
+      "lat": 28.473,
+      "lon": -16.251
+    },
+    {
+      "id": "pick-stf-palmetum",
+      "title": "Palmetum",
+      "category": "park_garden",
+      "summary": "A botanical garden of palms from around the world built on a former rubbish dump by the sea, with views to the port.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 9,
+      "mapsQuery": "Palmetum, Santa Cruz de Tenerife",
+      "lat": 28.456,
+      "lon": -16.256
+    },
+    {
+      "id": "pick-stf-la-laguna",
+      "title": "San Cristóbal de La Laguna",
+      "category": "landmark",
+      "summary": "The island's UNESCO-listed old capital up the hill by tram, with colonial mansions, a cathedral and student bars.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza del Adelantado, La Laguna",
+      "lat": 28.487,
+      "lon": -16.315
+    },
+    {
+      "id": "pick-stf-las-teresitas",
+      "title": "Las Teresitas",
+      "nameLocal": "Playa de Las Teresitas",
+      "category": "beach",
+      "summary": "A palm-fringed beach of golden Saharan sand behind a breakwater near San Andrés, with calm water for swimming.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de Las Teresitas, Santa Cruz de Tenerife",
+      "lat": 28.509,
+      "lon": -16.186
+    },
+    {
+      "id": "pick-stf-anaga-cruz-del-carmen",
+      "title": "Cruz del Carmen",
+      "nameLocal": "Mirador Cruz del Carmen",
+      "category": "hike",
+      "summary": "A viewpoint and visitor centre in the Anaga mountains, starting point for laurel-forest trails such as the Sendero de los Sentidos.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador Cruz del Carmen, Santa Cruz de Tenerife",
+      "lat": 28.531,
+      "lon": -16.28
+    },
+    {
+      "id": "pick-stf-playa-de-benijo",
+      "title": "Playa de Benijo",
+      "category": "beach",
+      "summary": "A wild black-sand beach below the Anaga cliffs with sea stacks offshore; strong currents make it better for watching sunsets.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de Benijo, Santa Cruz de Tenerife",
+      "lat": 28.573,
+      "lon": -16.187
+    },
+    {
+      "id": "pick-stf-teide-cable-car",
+      "title": "Teide Cable Car",
+      "nameLocal": "Teleférico del Teide",
+      "category": "viewpoint",
+      "summary": "A cable car up Spain's highest mountain across the lava fields of Teide National Park; book ahead and bring layers.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 60,
+      "mapsQuery": "Teleférico del Teide, Santa Cruz de Tenerife",
+      "dayTrip": true,
+      "lat": 28.255,
+      "lon": -16.623
+    },
+    {
+      "id": "pick-stf-loro-parque",
+      "title": "Loro Parque",
+      "category": "aquarium_zoo",
+      "summary": "A large zoo and aquarium in Puerto de la Cruz with parrots, penguins and gorillas on the island's north coast.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Loro Parque, Santa Cruz de Tenerife",
+      "dayTrip": true,
+      "lat": 28.409,
+      "lon": -16.564
+    },
+    {
+      "id": "pick-stf-mercado-nuestra-senora-de-africa",
+      "title": "Mercado de Nuestra Señora de África",
+      "category": "market",
+      "summary": "A colonial-style market around courtyards with fish, island fruit and cheese stalls, and bars serving tapas.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado de Nuestra Señora de África, Santa Cruz de Tenerife",
+      "lat": 28.464,
+      "lon": -16.257
+    },
+    {
+      "id": "pick-stf-calle-la-noria",
+      "title": "Calle La Noria",
+      "category": "bar",
+      "summary": "A colourful old street by the Concepción church lined with tapas bars and restaurants, busiest at night.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle La Noria, Santa Cruz de Tenerife",
+      "lat": 28.465,
+      "lon": -16.251
+    },
+    {
+      "id": "pick-stf-calle-del-castillo",
+      "title": "Calle del Castillo",
+      "category": "shopping",
+      "summary": "The pedestrian main shopping street running uphill from Plaza de España to Plaza Weyler.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Calle del Castillo, Santa Cruz de Tenerife",
+      "lat": 28.469,
+      "lon": -16.252
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-stf-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 28.467,
+      "lon": -16.251
+    },
+    {
+      "id": "area-stf-el-toscal",
+      "name": "El Toscal",
+      "vibes": [
+        "culture",
+        "food",
+        "quiet"
+      ],
+      "lat": 28.472,
+      "lon": -16.248
+    },
+    {
+      "id": "area-stf-la-laguna",
+      "name": "La Laguna",
+      "vibes": [
+        "culture",
+        "nightlife",
+        "budget"
+      ],
+      "lat": 28.488,
+      "lon": -16.315
+    },
+    {
+      "id": "area-stf-san-andres",
+      "name": "San Andrés",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": 28.505,
+      "lon": -16.192
+    }
+  ]
+}

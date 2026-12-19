@@ -1,0 +1,376 @@
+{
+  "city": "SXB",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-sxb-cathedral",
+      "title": "Strasbourg Cathedral",
+      "nameLocal": "Cathédrale Notre-Dame de Strasbourg",
+      "category": "place_of_worship",
+      "summary": "A pink sandstone Gothic cathedral with a single 142 m spire, an astronomical clock and a 332-step climb to the viewing platform.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Cathédrale Notre-Dame de Strasbourg, Strasbourg",
+      "lat": 48.582,
+      "lon": 7.751
+    },
+    {
+      "id": "pick-sxb-petite-france",
+      "title": "Petite France",
+      "category": "landmark",
+      "summary": "The old tanners' and millers' quarter of half-timbered houses, locks and canals on the Ill, quietest early in the morning.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Petite France, Strasbourg",
+      "lat": 48.581,
+      "lon": 7.741
+    },
+    {
+      "id": "pick-sxb-barrage-vauban",
+      "title": "Barrage Vauban",
+      "category": "viewpoint",
+      "summary": "A 17th-century covered dam with a free rooftop terrace looking straight down the Ill over the Ponts Couverts towers to the cathedral.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barrage Vauban, Strasbourg",
+      "lat": 48.579,
+      "lon": 7.737
+    },
+    {
+      "id": "pick-sxb-ponts-couverts",
+      "title": "Ponts Couverts",
+      "category": "landmark",
+      "summary": "Three bridges and four medieval towers guarding the old city's entry on the Ill, at the far end of Petite France.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponts Couverts, Strasbourg",
+      "lat": 48.58,
+      "lon": 7.739
+    },
+    {
+      "id": "pick-sxb-palais-rohan",
+      "title": "Palais Rohan",
+      "category": "museum",
+      "summary": "The prince-bishops' riverside palace by the cathedral, housing the decorative arts, fine arts and archaeology museums.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Palais Rohan, Strasbourg",
+      "lat": 48.581,
+      "lon": 7.752
+    },
+    {
+      "id": "pick-sxb-musee-alsacien",
+      "title": "Musée Alsacien",
+      "category": "museum",
+      "summary": "Rooms of painted furniture, costumes and toys in linked Renaissance houses, a good picture of traditional Alsatian life.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Musée Alsacien, Strasbourg",
+      "lat": 48.58,
+      "lon": 7.75
+    },
+    {
+      "id": "pick-sxb-mamcs",
+      "title": "Museum of Modern and Contemporary Art",
+      "nameLocal": "Musée d'Art moderne et contemporain",
+      "category": "museum",
+      "summary": "A glass-fronted museum on the Ill with Arp, Kandinsky and Doré, and a rooftop terrace café facing the Barrage Vauban.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Musée d'Art moderne et contemporain, Strasbourg",
+      "lat": 48.58,
+      "lon": 7.736
+    },
+    {
+      "id": "pick-sxb-european-parliament",
+      "title": "European Parliament",
+      "nameLocal": "Parlement européen",
+      "category": "landmark",
+      "summary": "The EU's glass Louise Weiss building, with a free interactive visitor centre and public galleries open during plenary weeks.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parlement européen, Strasbourg",
+      "lat": 48.597,
+      "lon": 7.769
+    },
+    {
+      "id": "pick-sxb-eglise-saint-thomas",
+      "title": "Église Saint-Thomas",
+      "category": "place_of_worship",
+      "summary": "The city's great Protestant church, where Mozart played the Silbermann organ, with a theatrical baroque mausoleum of Marshal de Saxe.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Église Saint-Thomas, Strasbourg",
+      "lat": 48.58,
+      "lon": 7.745
+    },
+    {
+      "id": "pick-sxb-parc-de-l-orangerie",
+      "title": "Parc de l'Orangerie",
+      "category": "park_garden",
+      "summary": "The oldest park in Strasbourg, opposite the EU institutions, with a boating lake, nesting storks and a small free zoo.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parc de l'Orangerie, Strasbourg",
+      "lat": 48.592,
+      "lon": 7.775
+    },
+    {
+      "id": "pick-sxb-jardin-des-deux-rives",
+      "title": "Jardin des Deux Rives",
+      "category": "park_garden",
+      "summary": "A riverside park straddling the Rhine, with a footbridge across to Kehl so you can walk from France into Germany.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardin des Deux Rives, Strasbourg",
+      "lat": 48.568,
+      "lon": 7.799
+    },
+    {
+      "id": "pick-sxb-batorama",
+      "title": "Batorama",
+      "category": "tour",
+      "summary": "Glass-roofed boat tours from the Palais Rohan quay that loop through Petite France's locks and out to the European quarter.",
+      "durationMin": 75,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Batorama, Strasbourg",
+      "lat": 48.581,
+      "lon": 7.752
+    },
+    {
+      "id": "pick-sxb-maison-kammerzell",
+      "title": "Maison Kammerzell",
+      "category": "restaurant",
+      "summary": "A carved 15th-century timber house on the cathedral square, serving fish choucroute and Alsatian classics in painted rooms.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Maison Kammerzell, Strasbourg",
+      "lat": 48.582,
+      "lon": 7.75
+    },
+    {
+      "id": "pick-sxb-chez-yvonne",
+      "title": "Chez Yvonne",
+      "category": "restaurant",
+      "summary": "A wood-panelled winstub, S'Burjerstuewel, serving choucroute, baeckeoffe and local wine in a lane near the cathedral.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Chez Yvonne, Strasbourg",
+      "lat": 48.583,
+      "lon": 7.749
+    },
+    {
+      "id": "pick-sxb-cave-des-hospices",
+      "title": "Cave Historique des Hospices de Strasbourg",
+      "category": "bar",
+      "summary": "A vaulted wine cellar under the city hospital, still selling Alsace wine and home to a cask from 1472.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cave Historique des Hospices de Strasbourg, Strasbourg",
+      "lat": 48.578,
+      "lon": 7.747
+    },
+    {
+      "id": "pick-sxb-mireille-oster",
+      "title": "Mireille Oster",
+      "category": "dessert_bakery",
+      "summary": "A small Petite France shop baking dozens of kinds of Alsatian pain d'épices, the spiced gingerbread of the region.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mireille Oster, Strasbourg",
+      "lat": 48.581,
+      "lon": 7.744
+    },
+    {
+      "id": "pick-sxb-krutenau",
+      "title": "Krutenau",
+      "category": "nightlife",
+      "summary": "The student quarter across the Ill, full of bars, pubs and late cafés around Rue de Zurich and Place de Zurich.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Krutenau, Strasbourg",
+      "lat": 48.579,
+      "lon": 7.759
+    },
+    {
+      "id": "pick-sxb-colmar-petite-venise",
+      "title": "La Petite Venise",
+      "category": "landmark",
+      "summary": "Colmar's canal quarter of pastel half-timbered houses, the centre of a day trip south along the Alsace wine route.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "La Petite Venise, Colmar",
+      "dayTrip": true,
+      "lat": 48.074,
+      "lon": 7.36
+    },
+    {
+      "id": "pick-sxb-haut-koenigsbourg",
+      "title": "Château du Haut-Kœnigsbourg",
+      "category": "castle_palace",
+      "summary": "A rebuilt red-sandstone mountain castle above the Alsace plain, furnished and armoured as it might have been in the 1500s.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Château du Haut-Kœnigsbourg, Strasbourg",
+      "dayTrip": true,
+      "lat": 48.249,
+      "lon": 7.345
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-sxb-grande-ile",
+      "name": "Grande Île",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 48.582,
+      "lon": 7.749
+    },
+    {
+      "id": "area-sxb-petite-france",
+      "name": "Petite France",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 48.581,
+      "lon": 7.741
+    },
+    {
+      "id": "area-sxb-krutenau",
+      "name": "Krutenau",
+      "vibes": [
+        "nightlife",
+        "budget",
+        "food"
+      ],
+      "lat": 48.579,
+      "lon": 7.759
+    },
+    {
+      "id": "area-sxb-gare",
+      "name": "Gare",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 48.585,
+      "lon": 7.737
+    }
+  ]
+}

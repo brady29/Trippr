@@ -1,0 +1,391 @@
+{
+  "city": "DRS",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-drs-frauenkirche",
+      "title": "Frauenkirche",
+      "category": "place_of_worship",
+      "summary": "The baroque Lutheran church rebuilt from rubble and reconsecrated in 2005; climb the dome for views over the Neumarkt and the Elbe.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Frauenkirche, Dresden",
+      "lat": 51.052,
+      "lon": 13.742
+    },
+    {
+      "id": "pick-drs-zwinger",
+      "title": "Zwinger",
+      "category": "castle_palace",
+      "summary": "A baroque palace complex of pavilions and fountains, home to the Old Masters Picture Gallery with Raphael's Sistine Madonna.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 22,
+      "mapsQuery": "Zwinger, Dresden",
+      "lat": 51.053,
+      "lon": 13.734
+    },
+    {
+      "id": "pick-drs-semperoper",
+      "title": "Semperoper",
+      "category": "performance",
+      "summary": "The Saxon State Opera's grand house on Theaterplatz; guided tours run by day and tickets for opera and ballet sell well ahead.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Semperoper, Dresden",
+      "lat": 51.054,
+      "lon": 13.735
+    },
+    {
+      "id": "pick-drs-green-vault",
+      "title": "Historic Green Vault",
+      "nameLocal": "Historisches Grünes Gewölbe",
+      "category": "museum",
+      "summary": "The Saxon electors' treasure chambers in the Residenzschloss, room after room of gilded jewels and ivory; timed tickets required.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 35,
+      "mapsQuery": "Historisches Grünes Gewölbe, Dresden",
+      "lat": 51.053,
+      "lon": 13.737
+    },
+    {
+      "id": "pick-drs-fuerstenzug",
+      "title": "Fürstenzug",
+      "category": "monument",
+      "summary": "A 102-metre procession of Saxon rulers on horseback made of Meissen porcelain tiles, along Augustusstraße.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Fürstenzug, Dresden",
+      "lat": 51.053,
+      "lon": 13.739
+    },
+    {
+      "id": "pick-drs-albertinum",
+      "title": "Albertinum",
+      "category": "gallery",
+      "summary": "The New Masters gallery, with Caspar David Friedrich, the German Romantics and a large Gerhard Richter collection.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Albertinum, Dresden",
+      "lat": 51.051,
+      "lon": 13.745
+    },
+    {
+      "id": "pick-drs-hofkirche",
+      "title": "Dresden Cathedral",
+      "nameLocal": "Kathedrale Sanctissimae Trinitatis",
+      "category": "place_of_worship",
+      "summary": "The baroque Catholic court church by the Elbe, holding a Silbermann organ and the crypt of the Wettin rulers.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Kathedrale Sanctissimae Trinitatis, Dresden",
+      "lat": 51.054,
+      "lon": 13.737
+    },
+    {
+      "id": "pick-drs-military-history-museum",
+      "title": "Military History Museum",
+      "nameLocal": "Militärhistorisches Museum der Bundeswehr",
+      "category": "museum",
+      "summary": "An arsenal split by Daniel Libeskind's steel wedge, a thoughtful museum on war and violence with a view toward the bombed old town.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Militärhistorisches Museum der Bundeswehr, Dresden",
+      "lat": 51.081,
+      "lon": 13.765
+    },
+    {
+      "id": "pick-drs-kunsthofpassage",
+      "title": "Kunsthofpassage",
+      "category": "landmark",
+      "summary": "Linked Neustadt courtyards with whimsical façades, including drainpipes that play music when it rains.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Kunsthofpassage, Dresden",
+      "lat": 51.068,
+      "lon": 13.754
+    },
+    {
+      "id": "pick-drs-bruehlsche-terrasse",
+      "title": "Brühl's Terrace",
+      "nameLocal": "Brühlsche Terrasse",
+      "category": "viewpoint",
+      "summary": "The 'balcony of Europe', a raised promenade on the old fortifications above the Elbe with views to the Neustadt bank.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Brühlsche Terrasse, Dresden",
+      "lat": 51.053,
+      "lon": 13.743
+    },
+    {
+      "id": "pick-drs-grosser-garten",
+      "title": "Großer Garten",
+      "category": "park_garden",
+      "summary": "A large baroque park with a summer palace, a botanical garden, the zoo and a miniature park railway.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Großer Garten, Dresden",
+      "lat": 51.038,
+      "lon": 13.763
+    },
+    {
+      "id": "pick-drs-blaues-wunder",
+      "title": "Blue Wonder",
+      "nameLocal": "Blaues Wunder",
+      "category": "landmark",
+      "summary": "A 19th-century steel bridge across the Elbe to Loschwitz, where a funicular climbs to villas and views.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Blaues Wunder, Dresden",
+      "lat": 51.053,
+      "lon": 13.809
+    },
+    {
+      "id": "pick-drs-pillnitz",
+      "title": "Pillnitz Palace and Park",
+      "nameLocal": "Schloss & Park Pillnitz",
+      "category": "castle_palace",
+      "summary": "An Elbe-side summer palace in chinoiserie style, with a park holding a 230-year-old camellia; arrive by paddle steamer.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Schloss & Park Pillnitz, Dresden",
+      "lat": 51.009,
+      "lon": 13.87
+    },
+    {
+      "id": "pick-drs-moritzburg",
+      "title": "Moritzburg Castle",
+      "nameLocal": "Schloss Moritzburg",
+      "category": "castle_palace",
+      "summary": "A baroque hunting lodge sitting in the middle of a lake, filled with antlers and the feather room of Augustus the Strong.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Schloss Moritzburg, Dresden",
+      "lat": 51.165,
+      "lon": 13.68
+    },
+    {
+      "id": "pick-drs-meissen-albrechtsburg",
+      "title": "Albrechtsburg Meissen",
+      "category": "castle_palace",
+      "summary": "The Gothic castle where European porcelain was first made, on a crag above Meissen's old town; combine with the porcelain works.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 18,
+      "mapsQuery": "Albrechtsburg, Meissen",
+      "dayTrip": true,
+      "lat": 51.166,
+      "lon": 13.471
+    },
+    {
+      "id": "pick-drs-bastei",
+      "title": "Bastei Bridge",
+      "nameLocal": "Basteibrücke",
+      "category": "hike",
+      "summary": "A sandstone bridge among the rock towers of Saxon Switzerland high above the Elbe, reached by trail from Kurort Rathen.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basteibrücke, Lohmen",
+      "dayTrip": true,
+      "lat": 50.962,
+      "lon": 14.073
+    },
+    {
+      "id": "pick-drs-pfunds-molkerei",
+      "title": "Pfunds Molkerei",
+      "category": "shopping",
+      "summary": "A dairy shop from 1880 covered floor to ceiling in hand-painted Villeroy & Boch tiles; try the buttermilk at the counter.",
+      "durationMin": 20,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Pfunds Molkerei, Dresden",
+      "lat": 51.065,
+      "lon": 13.756
+    },
+    {
+      "id": "pick-drs-neustaedter-markthalle",
+      "title": "Neustädter Markthalle",
+      "category": "market",
+      "summary": "A restored 1899 market hall in the Inner Neustadt with food stalls, a grocer and small shops under the iron roof.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Neustädter Markthalle, Dresden",
+      "lat": 51.062,
+      "lon": 13.747
+    },
+    {
+      "id": "pick-drs-waldschloesschen",
+      "title": "Brauhaus am Waldschlösschen",
+      "category": "bar",
+      "summary": "A brewpub with a big beer garden on the Elbe slopes, serving house beer and Saxon dishes with a view of the old town.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Brauhaus am Waldschlösschen, Dresden",
+      "lat": 51.064,
+      "lon": 13.77
+    },
+    {
+      "id": "pick-drs-aeussere-neustadt",
+      "title": "Alaunstraße",
+      "category": "nightlife",
+      "summary": "The main street of the Äußere Neustadt, a grid of bars, cheap eats and late cafés that is the city's nightlife hub.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Alaunstraße, Dresden",
+      "lat": 51.066,
+      "lon": 13.754
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-drs-altstadt",
+      "name": "Altstadt",
+      "vibes": [
+        "central",
+        "culture"
+      ],
+      "lat": 51.051,
+      "lon": 13.74
+    },
+    {
+      "id": "area-drs-aeussere-neustadt",
+      "name": "Äußere Neustadt",
+      "vibes": [
+        "nightlife",
+        "food",
+        "budget"
+      ],
+      "lat": 51.066,
+      "lon": 13.754
+    },
+    {
+      "id": "area-drs-innere-neustadt",
+      "name": "Innere Neustadt",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 51.059,
+      "lon": 13.745
+    },
+    {
+      "id": "area-drs-seevorstadt",
+      "name": "Seevorstadt and Hauptbahnhof",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 51.043,
+      "lon": 13.735
+    }
+  ]
+}

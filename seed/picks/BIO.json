@@ -1,0 +1,371 @@
+{
+  "city": "BIO",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bio-guggenheim",
+      "title": "Guggenheim Museum Bilbao",
+      "nameLocal": "Museo Guggenheim Bilbao",
+      "category": "museum",
+      "summary": "Frank Gehry's titanium-clad riverside museum of modern art, guarded by Jeff Koons' flower Puppy and Louise Bourgeois' spider Maman.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 30,
+      "mapsQuery": "Museo Guggenheim Bilbao, Bilbao",
+      "lat": 43.269,
+      "lon": -2.934
+    },
+    {
+      "id": "pick-bio-bellas-artes",
+      "title": "Bilbao Fine Arts Museum",
+      "nameLocal": "Museo de Bellas Artes de Bilbao",
+      "category": "museum",
+      "summary": "A broad collection from Flemish masters and El Greco to Basque painters, set on the edge of Doña Casilda park.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo de Bellas Artes de Bilbao, Bilbao",
+      "lat": 43.266,
+      "lon": -2.939
+    },
+    {
+      "id": "pick-bio-casco-viejo",
+      "title": "Casco Viejo",
+      "category": "landmark",
+      "summary": "The old town's Siete Calles, seven parallel medieval streets packed with pintxo bars, old shops and Basque flags on the balconies.",
+      "durationMin": 120,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Casco Viejo, Bilbao",
+      "lat": 43.258,
+      "lon": -2.923
+    },
+    {
+      "id": "pick-bio-catedral-santiago",
+      "title": "Santiago Cathedral",
+      "nameLocal": "Catedral de Santiago de Bilbao",
+      "category": "place_of_worship",
+      "summary": "A Gothic cathedral at the centre of the Casco Viejo, with a quiet cloister and a pilgrim's scallop shell over the door.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Catedral de Santiago de Bilbao, Bilbao",
+      "lat": 43.257,
+      "lon": -2.924
+    },
+    {
+      "id": "pick-bio-teatro-arriaga",
+      "title": "Teatro Arriaga",
+      "category": "performance",
+      "summary": "A neo-baroque riverside opera house modelled on the Paris Opéra, staging theatre, dance and concerts.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Arriaga, Bilbao",
+      "lat": 43.26,
+      "lon": -2.925
+    },
+    {
+      "id": "pick-bio-azkuna-zentroa",
+      "title": "Azkuna Zentroa",
+      "category": "cultural_centre",
+      "summary": "A former wine warehouse remade by Philippe Starck, with 43 differently styled columns, a cinema and a glass-bottomed rooftop pool.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Azkuna Zentroa, Bilbao",
+      "lat": 43.259,
+      "lon": -2.939
+    },
+    {
+      "id": "pick-bio-basilica-begona",
+      "title": "Basilica of Begoña",
+      "nameLocal": "Basílica de Begoña",
+      "category": "place_of_worship",
+      "summary": "The hilltop shrine of Bilbao's patron Virgin, reached by the Mallona stairs or a lift from the old town.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basílica de Begoña, Bilbao",
+      "lat": 43.258,
+      "lon": -2.916
+    },
+    {
+      "id": "pick-bio-puente-bizkaia",
+      "title": "Vizcaya Bridge",
+      "nameLocal": "Puente de Bizkaia",
+      "category": "landmark",
+      "summary": "The world's oldest transporter bridge, swinging a hanging gondola across the river mouth; pay extra to walk the top deck.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Puente de Bizkaia, Bilbao",
+      "lat": 43.323,
+      "lon": -3.017
+    },
+    {
+      "id": "pick-bio-san-mames",
+      "title": "San Mamés",
+      "category": "sports_venue",
+      "summary": "Athletic Club's glowing stadium, home to a team that fields only Basque players; the museum and tour run on non-match days.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "San Mamés, Bilbao",
+      "lat": 43.264,
+      "lon": -2.949
+    },
+    {
+      "id": "pick-bio-artxanda",
+      "title": "Funicular de Artxanda",
+      "category": "viewpoint",
+      "summary": "A funicular climbing from the Campo Volantín side up to Artxanda hill, with a park and the best panorama over the city.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Funicular de Artxanda, Bilbao",
+      "lat": 43.27,
+      "lon": -2.924
+    },
+    {
+      "id": "pick-bio-dona-casilda",
+      "title": "Doña Casilda Park",
+      "nameLocal": "Parque de Doña Casilda Iturrizar",
+      "category": "park_garden",
+      "summary": "An English-style park beside the fine arts museum, with a duck pond and a fountain that dances on summer evenings.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque de Doña Casilda Iturrizar, Bilbao",
+      "lat": 43.265,
+      "lon": -2.94
+    },
+    {
+      "id": "pick-bio-algorta-puerto-viejo",
+      "title": "Puerto Viejo de Algorta",
+      "category": "viewpoint",
+      "summary": "A steep cluster of whitewashed fishermen's houses above the sea in Getxo, reached by metro, with clifftop walks nearby.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Puerto Viejo de Algorta, Bilbao",
+      "lat": 43.348,
+      "lon": -3.015
+    },
+    {
+      "id": "pick-bio-gaztelugatxe",
+      "title": "San Juan de Gaztelugatxe",
+      "category": "hike",
+      "summary": "A hermitage on a rocky islet linked by a winding stone stairway; book the free access slot online in summer.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "San Juan de Gaztelugatxe, Bilbao",
+      "lat": 43.447,
+      "lon": -2.785
+    },
+    {
+      "id": "pick-bio-la-concha",
+      "title": "La Concha Beach",
+      "nameLocal": "Playa de La Concha",
+      "category": "beach",
+      "summary": "San Sebastián's shell-shaped city beach, a day trip by bus that pairs well with pintxos in the Parte Vieja.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa de La Concha, San Sebastián",
+      "dayTrip": true,
+      "lat": 43.318,
+      "lon": -1.986
+    },
+    {
+      "id": "pick-bio-mercado-ribera",
+      "title": "Mercado de la Ribera",
+      "category": "market",
+      "summary": "A riverside art deco market hall with fish and produce stalls below and a pintxo food court on the ground floor.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de la Ribera, Bilbao",
+      "lat": 43.257,
+      "lon": -2.923
+    },
+    {
+      "id": "pick-bio-plaza-nueva",
+      "title": "Plaza Nueva",
+      "category": "street_food",
+      "summary": "An arcaded neoclassical square ringed with pintxo bars; locals hop from counter to counter on Sunday mornings.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza Nueva, Bilbao",
+      "lat": 43.26,
+      "lon": -2.923
+    },
+    {
+      "id": "pick-bio-cafe-iruna",
+      "title": "Café Iruña",
+      "category": "cafe",
+      "summary": "A café opened in 1903 with Mudéjar tiles and painted ceilings, known for lamb skewer pintxos at the bar.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Iruña, Bilbao",
+      "lat": 43.263,
+      "lon": -2.929
+    },
+    {
+      "id": "pick-bio-calle-ledesma",
+      "title": "Calle Ledesma",
+      "category": "street_food",
+      "summary": "A narrow street behind Gran Vía lined with pintxo bars, busy with office workers at aperitivo time.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle Ledesma, Bilbao",
+      "lat": 43.264,
+      "lon": -2.932
+    },
+    {
+      "id": "pick-bio-gran-via",
+      "title": "Gran Vía",
+      "nameLocal": "Gran Vía de Don Diego López de Haro",
+      "category": "shopping",
+      "summary": "Bilbao's main shopping avenue, running from Plaza Circular to Plaza Moyúa and on to Sagrado Corazón.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Gran Vía de Don Diego López de Haro, Bilbao",
+      "lat": 43.263,
+      "lon": -2.935
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bio-casco-viejo",
+      "name": "Casco Viejo",
+      "vibes": [
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": 43.258,
+      "lon": -2.923
+    },
+    {
+      "id": "area-bio-abando",
+      "name": "Abando",
+      "vibes": [
+        "central",
+        "transit",
+        "food"
+      ],
+      "lat": 43.262,
+      "lon": -2.932
+    },
+    {
+      "id": "area-bio-indautxu",
+      "name": "Indautxu",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 43.261,
+      "lon": -2.94
+    },
+    {
+      "id": "area-bio-bilbao-la-vieja",
+      "name": "Bilbao La Vieja",
+      "vibes": [
+        "budget",
+        "nightlife"
+      ],
+      "lat": 43.254,
+      "lon": -2.926
+    }
+  ]
+}

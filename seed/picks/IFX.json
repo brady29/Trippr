@@ -1,0 +1,299 @@
+{
+  "city": "IFX",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ifx-piazza-del-campo",
+      "title": "Piazza del Campo",
+      "category": "landmark",
+      "summary": "A shell-shaped sloping piazza in nine sections, scene of the Palio horse race; sit on the brick and watch the evening crowd.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Piazza del Campo, Siena",
+      "lat": 43.319,
+      "lon": 11.332
+    },
+    {
+      "id": "pick-ifx-torre-del-mangia",
+      "title": "Torre del Mangia",
+      "category": "viewpoint",
+      "summary": "A slender brick tower rising over the Campo; around 400 steps lead to a view of the Tuscan hills and the cathedral.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Torre del Mangia, Siena",
+      "lat": 43.318,
+      "lon": 11.332
+    },
+    {
+      "id": "pick-ifx-museo-civico",
+      "title": "Museo Civico",
+      "category": "museum",
+      "summary": "The rooms of the Palazzo Pubblico, holding Lorenzetti's Allegory of Good and Bad Government and Simone Martini's Maestà.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Civico, Siena",
+      "lat": 43.318,
+      "lon": 11.332
+    },
+    {
+      "id": "pick-ifx-duomo",
+      "title": "Siena Cathedral",
+      "nameLocal": "Duomo di Siena",
+      "category": "place_of_worship",
+      "summary": "A striped marble cathedral with an inlaid floor of 56 scenes and the frescoed Piccolomini Library inside.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Duomo di Siena, Siena",
+      "lat": 43.318,
+      "lon": 11.329
+    },
+    {
+      "id": "pick-ifx-museo-opera-duomo",
+      "title": "Museo dell'Opera del Duomo",
+      "nameLocal": "Museo dell'Opera Metropolitana",
+      "category": "viewpoint",
+      "summary": "Duccio's Maestà inside and, at the top, the Facciatone, an unfinished cathedral wall with a view over the Campo.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo dell'Opera Metropolitana, Siena",
+      "lat": 43.317,
+      "lon": 11.33
+    },
+    {
+      "id": "pick-ifx-santa-maria-della-scala",
+      "title": "Santa Maria della Scala",
+      "category": "museum",
+      "summary": "A medieval hospital opposite the cathedral, now a museum with frescoed pilgrims' wards and underground chapels.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Santa Maria della Scala, Siena",
+      "lat": 43.317,
+      "lon": 11.328
+    },
+    {
+      "id": "pick-ifx-san-domenico",
+      "title": "Basilica di San Domenico",
+      "category": "place_of_worship",
+      "summary": "A large brick church holding relics and a portrait of St Catherine of Siena, with a view across to the cathedral.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Basilica di San Domenico, Siena",
+      "lat": 43.32,
+      "lon": 11.327
+    },
+    {
+      "id": "pick-ifx-fortezza-medicea",
+      "title": "Fortezza Medicea",
+      "category": "park_garden",
+      "summary": "A Medici fortress whose ramparts are now a tree-lined walk, with views over the city and local jogging loops.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Fortezza Medicea, Siena",
+      "lat": 43.322,
+      "lon": 11.323
+    },
+    {
+      "id": "pick-ifx-via-banchi-di-sopra",
+      "title": "Via Banchi di Sopra",
+      "category": "shopping",
+      "summary": "The main street running north from the Campo, lined with shops and palazzi including Monte dei Paschi's headquarters.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Banchi di Sopra, Siena",
+      "lat": 43.321,
+      "lon": 11.331
+    },
+    {
+      "id": "pick-ifx-nannini",
+      "title": "Pasticceria Nannini",
+      "category": "dessert_bakery",
+      "summary": "Siena's best-known pastry shop on Banchi di Sopra, for panforte, ricciarelli almond biscuits and an espresso at the bar.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pasticceria Nannini, Siena",
+      "lat": 43.32,
+      "lon": 11.332
+    },
+    {
+      "id": "pick-ifx-antica-drogheria-manganelli",
+      "title": "Antica Drogheria Manganelli",
+      "category": "shopping",
+      "summary": "A wood-panelled grocery from 1879 on Via di Città selling cured meats, cheeses, wine and local sweets.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Antica Drogheria Manganelli, Siena",
+      "lat": 43.318,
+      "lon": 11.33
+    },
+    {
+      "id": "pick-ifx-monteriggioni",
+      "title": "Monteriggioni",
+      "category": "historic_site",
+      "summary": "A walled hill village with 14 towers, mentioned by Dante; walk the ramparts for views over the Chianti hills.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Monteriggioni, Siena",
+      "lat": 43.39,
+      "lon": 11.223
+    },
+    {
+      "id": "pick-ifx-san-galgano",
+      "title": "Abbazia di San Galgano",
+      "category": "historic_site",
+      "summary": "A roofless Gothic abbey open to the sky in a field southwest of Siena, with the sword-in-the-stone chapel above.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Abbazia di San Galgano, Siena",
+      "lat": 43.151,
+      "lon": 11.153
+    },
+    {
+      "id": "pick-ifx-san-gimignano",
+      "title": "San Gimignano",
+      "category": "landmark",
+      "summary": "A medieval hill town of stone towers known for Vernaccia wine, a day trip by bus with a view from the Torre Grossa.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Piazza della Cisterna, San Gimignano",
+      "dayTrip": true,
+      "lat": 43.468,
+      "lon": 11.043
+    },
+    {
+      "id": "pick-ifx-pienza",
+      "title": "Pienza",
+      "category": "landmark",
+      "summary": "A Renaissance model town in the Val d'Orcia, with pecorino cheese shops and a view over the cypress-dotted valley.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Piazza Pio II, Pienza",
+      "dayTrip": true,
+      "lat": 43.077,
+      "lon": 11.679
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ifx-il-campo",
+      "name": "Il Campo",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": 43.318,
+      "lon": 11.332
+    },
+    {
+      "id": "area-ifx-terzo-di-citta",
+      "name": "Terzo di Città",
+      "vibes": [
+        "culture",
+        "quiet"
+      ],
+      "lat": 43.316,
+      "lon": 11.329
+    },
+    {
+      "id": "area-ifx-camollia",
+      "name": "Camollia",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": 43.324,
+      "lon": 11.327
+    },
+    {
+      "id": "area-ifx-stazione",
+      "name": "Stazione",
+      "vibes": [
+        "transit",
+        "budget"
+      ],
+      "lat": 43.33,
+      "lon": 11.318
+    }
+  ]
+}
