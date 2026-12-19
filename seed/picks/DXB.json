@@ -18,8 +18,18 @@
       ],
       "costCad": 63,
       "mapsQuery": "Burj Khalifa, Dubai",
-      "lat": 25.197,
-      "lon": 55.274
+      "lat": 25.19721,
+      "lon": 55.27415,
+      "verified": {
+        "source": "overture",
+        "id": "725b5558-d364-4a5a-93d9-fb1c1877995a",
+        "name": "Burj Khalifa",
+        "distanceM": 28,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.197,
+        "authorLon": 55.274
+      }
     },
     {
       "id": "pick-dxb-dubai-fountain",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dubai Fountain, Dubai",
-      "lat": 25.195,
-      "lon": 55.275
+      "lat": 25.19573,
+      "lon": 55.27618,
+      "verified": {
+        "source": "overture",
+        "id": "127d1e15-6b31-4a4d-9005-d45448593219",
+        "name": "The Dubai Fountain",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.195,
+        "authorLon": 55.275
+      }
     },
     {
       "id": "pick-dxb-dubai-mall",
@@ -53,8 +73,18 @@
         "families"
       ],
       "mapsQuery": "Dubai Mall, Dubai",
-      "lat": 25.198,
-      "lon": 55.279
+      "lat": 25.19698,
+      "lon": 55.27925,
+      "verified": {
+        "source": "overture",
+        "id": "7dfdfce9-50e7-49ca-8016-be63b0c7dcb4",
+        "name": "Dubai Mall",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.198,
+        "authorLon": 55.279
+      }
     },
     {
       "id": "pick-dxb-al-fahidi",
@@ -69,8 +99,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Al Fahidi Historical Neighbourhood, Dubai",
-      "lat": 25.263,
-      "lon": 55.3
+      "lat": 25.26399,
+      "lon": 55.30031,
+      "verified": {
+        "source": "overture",
+        "id": "d82b9662-13c8-4c52-8f95-795b72f530af",
+        "name": "Al Fahidi Historical Neighborhood",
+        "distanceM": 114,
+        "score": 0.98,
+        "release": "2026-12-16.0",
+        "authorLat": 25.263,
+        "authorLon": 55.3
+      }
     },
     {
       "id": "pick-dxb-al-shindagha-museum",
@@ -88,8 +128,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Al Shindagha Museum, Dubai",
-      "lat": 25.268,
-      "lon": 55.289
+      "lat": 25.2664,
+      "lon": 55.28944,
+      "verified": {
+        "source": "overture",
+        "id": "82648bc2-14a6-485c-bec5-3f5683caf0ef",
+        "name": "Al Shindagha Museum",
+        "distanceM": 183,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.268,
+        "authorLon": 55.289
+      }
     },
     {
       "id": "pick-dxb-abra-crossing",
@@ -105,8 +155,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Bur Dubai Abra Station, Dubai",
-      "lat": 25.263,
-      "lon": 55.297
+      "lat": 25.25729,
+      "lon": 55.3006,
+      "verified": {
+        "source": "overture",
+        "id": "ce3522bd-3815-40cd-b6f4-c4c37b1ded87",
+        "name": "Dubai Creek - Abra station.",
+        "distanceM": 731,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.263,
+        "authorLon": 55.297
+      }
     },
     {
       "id": "pick-dxb-gold-souk",
@@ -120,8 +180,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Dubai Gold Souk, Dubai",
-      "lat": 25.27,
-      "lon": 55.297
+      "lat": 25.27258,
+      "lon": 55.29745,
+      "verified": {
+        "source": "overture",
+        "id": "bcee18ad-752f-4c21-b0b6-ca24a40be67c",
+        "name": "Dubai Gold Souk",
+        "distanceM": 290,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.27,
+        "authorLon": 55.297
+      }
     },
     {
       "id": "pick-dxb-spice-souk",
@@ -136,7 +206,8 @@
       "goodFor": [],
       "mapsQuery": "Deira Spice Souk, Dubai",
       "lat": 25.268,
-      "lon": 55.298
+      "lon": 55.298,
+      "verified": null
     },
     {
       "id": "pick-dxb-museum-of-the-future",
@@ -154,8 +225,18 @@
       ],
       "costCad": 56,
       "mapsQuery": "Museum of the Future, Dubai",
-      "lat": 25.219,
-      "lon": 55.282
+      "lat": 25.21915,
+      "lon": 55.28191,
+      "verified": {
+        "source": "overture",
+        "id": "543ce37f-5228-4950-be33-539dace5a0ac",
+        "name": "The Museum of the Future",
+        "distanceM": 19,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.219,
+        "authorLon": 55.282
+      }
     },
     {
       "id": "pick-dxb-dubai-frame",
@@ -173,8 +254,18 @@
       ],
       "costCad": 19,
       "mapsQuery": "Dubai Frame, Dubai",
-      "lat": 25.235,
-      "lon": 55.3
+      "lat": 25.23551,
+      "lon": 55.30037,
+      "verified": {
+        "source": "overture",
+        "id": "ff3d117a-a49a-422b-978c-b3601bcb4ef6",
+        "name": "Dubai Frame",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.235,
+        "authorLon": 55.3
+      }
     },
     {
       "id": "pick-dxb-etihad-museum",
@@ -191,8 +282,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Etihad Museum, Dubai",
-      "lat": 25.239,
-      "lon": 55.255
+      "lat": 25.24133,
+      "lon": 55.26957,
+      "verified": {
+        "source": "overture",
+        "id": "6e40f892-7a29-42b7-8cad-7513ffe9b8f1",
+        "name": "Etihad Museum",
+        "distanceM": 1488,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.239,
+        "authorLon": 55.255
+      }
     },
     {
       "id": "pick-dxb-alserkal-avenue",
@@ -208,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Alserkal Avenue, Dubai",
-      "lat": 25.141,
-      "lon": 55.226
+      "lat": 25.1431,
+      "lon": 55.22466,
+      "verified": {
+        "source": "overture",
+        "id": "9d828ab5-3f45-447d-a045-071bbf3886c2",
+        "name": "Alserkal Avenue",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.141,
+        "authorLon": 55.226
+      }
     },
     {
       "id": "pick-dxb-ras-al-khor",
@@ -226,8 +337,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ras Al Khor Wildlife Sanctuary, Dubai",
-      "lat": 25.193,
-      "lon": 55.33
+      "lat": 25.18567,
+      "lon": 55.32905,
+      "verified": {
+        "source": "overture",
+        "id": "306ec8a0-089f-4e53-a3e4-9456c49d3374",
+        "name": "Ras Al Khor Wildlife Sanctuary",
+        "distanceM": 821,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.193,
+        "authorLon": 55.33
+      }
     },
     {
       "id": "pick-dxb-kite-beach",
@@ -245,7 +366,8 @@
       "costCad": 0,
       "mapsQuery": "Kite Beach, Dubai",
       "lat": 25.159,
-      "lon": 55.199
+      "lon": 55.199,
+      "verified": null
     },
     {
       "id": "pick-dxb-jbr-beach",
@@ -262,7 +384,8 @@
       "costCad": 0,
       "mapsQuery": "JBR Beach, Dubai",
       "lat": 25.078,
-      "lon": 55.133
+      "lon": 55.133,
+      "verified": null
     },
     {
       "id": "pick-dxb-souk-madinat-jumeirah",
@@ -278,8 +401,18 @@
         "views"
       ],
       "mapsQuery": "Souk Madinat Jumeirah, Dubai",
-      "lat": 25.133,
-      "lon": 55.185
+      "lat": 25.13318,
+      "lon": 55.18631,
+      "verified": {
+        "source": "overture",
+        "id": "aeb82883-78c4-4d50-ac87-32413d0100c0",
+        "name": "Souk Madinat Jumeirah",
+        "distanceM": 133,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.133,
+        "authorLon": 55.185
+      }
     },
     {
       "id": "pick-dxb-ski-dubai",
@@ -295,8 +428,18 @@
         "rain"
       ],
       "mapsQuery": "Ski Dubai, Dubai",
-      "lat": 25.118,
-      "lon": 55.199
+      "lat": 25.11717,
+      "lon": 55.19834,
+      "verified": {
+        "source": "overture",
+        "id": "fb7f1721-1fd8-407e-82c1-05c25be9f40b",
+        "name": "Ski Dubai",
+        "distanceM": 114,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.118,
+        "authorLon": 55.199
+      }
     },
     {
       "id": "pick-dxb-dubai-opera",
@@ -312,8 +455,18 @@
         "rain"
       ],
       "mapsQuery": "Dubai Opera, Dubai",
-      "lat": 25.196,
-      "lon": 55.272
+      "lat": 25.19557,
+      "lon": 55.27196,
+      "verified": {
+        "source": "overture",
+        "id": "b0eba558-2ccf-4865-be70-d6f5525d9158",
+        "name": "Dubai Opera",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.196,
+        "authorLon": 55.272
+      }
     },
     {
       "id": "pick-dxb-global-village",
@@ -331,8 +484,18 @@
       ],
       "costCad": 9,
       "mapsQuery": "Global Village, Dubai",
-      "lat": 25.071,
-      "lon": 55.309
+      "lat": 25.07161,
+      "lon": 55.3084,
+      "verified": {
+        "source": "overture",
+        "id": "ad750254-711e-4bb5-90c9-29767409c381",
+        "name": "Global Village",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.071,
+        "authorLon": 55.309
+      }
     },
     {
       "id": "pick-dxb-ravi-restaurant",
@@ -345,8 +508,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Ravi Restaurant, Dubai",
-      "lat": 25.232,
-      "lon": 55.278
+      "lat": 25.23352,
+      "lon": 55.27909,
+      "verified": {
+        "source": "overture",
+        "id": "a3271cc1-15e8-4be9-bab3-48ae3a3fae41",
+        "name": "Ravi Restaurant",
+        "distanceM": 202,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.232,
+        "authorLon": 55.278
+      }
     },
     {
       "id": "pick-dxb-al-ustad-special-kebab",
@@ -359,8 +532,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Al Ustad Special Kebab, Dubai",
-      "lat": 25.254,
-      "lon": 55.298
+      "lat": 25.25986,
+      "lon": 55.29881,
+      "verified": {
+        "source": "overture",
+        "id": "41bc9380-42c5-47a8-bb8a-038bb44feaa2",
+        "name": "Al Ustad Special Kebab",
+        "distanceM": 657,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.254,
+        "authorLon": 55.298
+      }
     },
     {
       "id": "pick-dxb-arabian-tea-house",
@@ -373,8 +556,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Arabian Tea House, Dubai",
-      "lat": 25.264,
-      "lon": 55.301
+      "lat": 25.26323,
+      "lon": 55.29987,
+      "verified": {
+        "source": "overture",
+        "id": "9ca9d449-a90c-4dce-87bb-2f29a129202d",
+        "name": "Arabian Tea House Restaurant and Cafe",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.264,
+        "authorLon": 55.301
+      }
     },
     {
       "id": "pick-dxb-barasti",
@@ -389,8 +582,18 @@
         "nightlife"
       ],
       "mapsQuery": "Barasti Beach Bar, Dubai",
-      "lat": 25.091,
-      "lon": 55.148
+      "lat": 25.09238,
+      "lon": 55.14551,
+      "verified": {
+        "source": "overture",
+        "id": "2c9b6187-00b6-405e-ade5-085d491b89be",
+        "name": "Barasti Beach",
+        "distanceM": 294,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.091,
+        "authorLon": 55.148
+      }
     },
     {
       "id": "pick-dxb-hatta-dam",
@@ -408,8 +611,18 @@
       ],
       "mapsQuery": "Hatta Dam, Dubai",
       "dayTrip": true,
-      "lat": 24.818,
-      "lon": 56.135
+      "lat": 24.78433,
+      "lon": 56.11607,
+      "verified": {
+        "source": "overture",
+        "id": "6f70f0e7-b777-47e8-bcf4-d5f8ee1518e6",
+        "name": "Hatta Dam",
+        "distanceM": 4204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.818,
+        "authorLon": 56.135
+      }
     },
     {
       "id": "pick-dxb-al-qudra-lakes",
@@ -428,8 +641,18 @@
       "costCad": 0,
       "mapsQuery": "Al Qudra Lakes, Dubai",
       "dayTrip": true,
-      "lat": 24.836,
-      "lon": 55.37
+      "lat": 24.83714,
+      "lon": 55.3714,
+      "verified": {
+        "source": "overture",
+        "id": "a2bbf247-fb16-4031-9bf0-25e0d55f12fb",
+        "name": "Al Qudra Lakes",
+        "distanceM": 189,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.836,
+        "authorLon": 55.37
+      }
     }
   ],
   "areas": [

@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Grande Quito",
-      "lat": -0.22,
-      "lon": -78.512
+      "lat": -0.22012,
+      "lon": -78.51208,
+      "verified": {
+        "source": "overture",
+        "id": "f799638c-2bcc-452d-bef4-bd48a74cdd9a",
+        "name": "Plaza Grande",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.512
+      }
     },
     {
       "id": "pick-uio-la-compania",
@@ -33,8 +43,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Iglesia de la Compañía de Jesús Quito",
-      "lat": -0.221,
-      "lon": -78.513
+      "lat": -0.22082,
+      "lon": -78.51383,
+      "verified": {
+        "source": "overture",
+        "id": "a10a20cc-7c26-41b5-8ab2-f1c1a043227e",
+        "name": "Iglesia de la Compañía de Jesús",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.513
+      }
     },
     {
       "id": "pick-uio-san-francisco",
@@ -51,8 +71,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Iglesia de San Francisco Quito",
-      "lat": -0.22,
-      "lon": -78.516
+      "lat": -0.22028,
+      "lon": -78.51556,
+      "verified": {
+        "source": "overture",
+        "id": "6ab52f7d-043e-4c9c-a916-fa5a171f2bbe",
+        "name": "Iglesia de San francisco",
+        "distanceM": 58,
+        "score": 0.884,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.516
+      }
     },
     {
       "id": "pick-uio-basilica",
@@ -69,8 +99,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Basílica del Voto Nacional, Quito",
-      "lat": -0.215,
-      "lon": -78.507
+      "lat": -0.21494,
+      "lon": -78.50752,
+      "verified": {
+        "source": "overture",
+        "id": "ba680a0c-6375-484f-b828-45d296058fc9",
+        "name": "Basílica del Voto Nacional",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.215,
+        "authorLon": -78.507
+      }
     },
     {
       "id": "pick-uio-la-ronda",
@@ -87,8 +127,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Calle La Ronda Quito",
-      "lat": -0.225,
-      "lon": -78.513
+      "lat": -0.2241,
+      "lon": -78.51374,
+      "verified": {
+        "source": "overture",
+        "id": "bbfe5496-17d0-4e6b-a273-5e085147addc",
+        "name": "La Ronda",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.225,
+        "authorLon": -78.513
+      }
     },
     {
       "id": "pick-uio-casa-del-alabado",
@@ -105,8 +155,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo Casa del Alabado, Quito",
-      "lat": -0.221,
-      "lon": -78.515
+      "lat": -0.22146,
+      "lon": -78.51583,
+      "verified": {
+        "source": "overture",
+        "id": "dc5f99a8-af00-4db9-a2ee-4d56a9815f93",
+        "name": "Casa del Alabado",
+        "distanceM": 106,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.515
+      }
     },
     {
       "id": "pick-uio-capilla-del-hombre",
@@ -123,8 +183,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "La Capilla del Hombre, Quito",
-      "lat": -0.184,
-      "lon": -78.472
+      "lat": -0.19047,
+      "lon": -78.46941,
+      "verified": {
+        "source": "overture",
+        "id": "72e5868c-9557-4736-9357-5ee14a0efab1",
+        "name": "Capilla del Hombre",
+        "distanceM": 775,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.184,
+        "authorLon": -78.472
+      }
     },
     {
       "id": "pick-uio-panecillo",
@@ -140,8 +210,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "El Panecillo Quito",
-      "lat": -0.229,
-      "lon": -78.518
+      "lat": -0.22882,
+      "lon": -78.51862,
+      "verified": {
+        "source": "overture",
+        "id": "3c31ec17-35d5-4753-a9b9-ff68aa3eed44",
+        "name": "Panecillo Quito",
+        "distanceM": 71,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -0.229,
+        "authorLon": -78.518
+      }
     },
     {
       "id": "pick-uio-teleferiqo",
@@ -157,8 +237,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "TelefériQo Quito",
-      "lat": -0.193,
-      "lon": -78.519
+      "lat": -0.19217,
+      "lon": -78.5195,
+      "verified": {
+        "source": "overture",
+        "id": "3d04072d-720f-40fb-a1d2-2796771cc30d",
+        "name": "Telefériqo Quito",
+        "distanceM": 108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.193,
+        "authorLon": -78.519
+      }
     },
     {
       "id": "pick-uio-itchimbia",
@@ -176,8 +266,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Itchimbía, Quito",
-      "lat": -0.221,
-      "lon": -78.501
+      "lat": -0.21965,
+      "lon": -78.50101,
+      "verified": {
+        "source": "overture",
+        "id": "41387969-25bd-4f9b-a7e5-b9f325c76ef2",
+        "name": "Parque Itchimbía",
+        "distanceM": 150,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.221,
+        "authorLon": -78.501
+      }
     },
     {
       "id": "pick-uio-la-carolina",
@@ -194,8 +294,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque La Carolina, Quito",
-      "lat": -0.182,
-      "lon": -78.485
+      "lat": -0.18446,
+      "lon": -78.48457,
+      "verified": {
+        "source": "overture",
+        "id": "981ebdf3-a63c-4094-bcab-dbae3011a0ef",
+        "name": "Parque La Carolina",
+        "distanceM": 278,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.182,
+        "authorLon": -78.485
+      }
     },
     {
       "id": "pick-uio-parque-metropolitano",
@@ -214,7 +324,8 @@
       "costCad": 0,
       "mapsQuery": "Parque Metropolitano Guangüiltagua, Quito",
       "lat": -0.178,
-      "lon": -78.468
+      "lon": -78.468,
+      "verified": null
     },
     {
       "id": "pick-uio-mercado-central",
@@ -229,8 +340,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Central Quito",
-      "lat": -0.22,
-      "lon": -78.506
+      "lat": -0.2199,
+      "lon": -78.5071,
+      "verified": {
+        "source": "overture",
+        "id": "84d9f8af-067b-4f64-9a67-df46826f90b1",
+        "name": "Mercado Central",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.506
+      }
     },
     {
       "id": "pick-uio-santa-clara",
@@ -246,8 +367,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Santa Clara Quito",
-      "lat": -0.205,
-      "lon": -78.499
+      "lat": -0.1998,
+      "lon": -78.49934,
+      "verified": {
+        "source": "overture",
+        "id": "f6bc8d9e-b0d7-4377-b81e-e7b21157f4aa",
+        "name": "Mercado Santa Clara",
+        "distanceM": 579,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.205,
+        "authorLon": -78.499
+      }
     },
     {
       "id": "pick-uio-heladeria-san-agustin",
@@ -260,8 +391,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Heladería San Agustín Quito",
-      "lat": -0.22,
-      "lon": -78.511
+      "lat": -0.22006,
+      "lon": -78.51052,
+      "verified": {
+        "source": "overture",
+        "id": "92d5b50b-ec8e-445e-a8a9-6364e6d840fb",
+        "name": "Heladeria San Agustin",
+        "distanceM": 54,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.22,
+        "authorLon": -78.511
+      }
     },
     {
       "id": "pick-uio-artisan-market",
@@ -277,8 +418,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Artesanal La Mariscal, Quito",
-      "lat": -0.204,
-      "lon": -78.493
+      "lat": -0.20694,
+      "lon": -78.49521,
+      "verified": {
+        "source": "overture",
+        "id": "430d13ee-c84a-40b3-a7d5-b227308b884a",
+        "name": "Mercado Artesanal La Mariscal",
+        "distanceM": 409,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.204,
+        "authorLon": -78.493
+      }
     },
     {
       "id": "pick-uio-plaza-foch",
@@ -293,8 +444,18 @@
         "nightlife"
       ],
       "mapsQuery": "Plaza Foch Quito",
-      "lat": -0.203,
-      "lon": -78.491
+      "lat": -0.20253,
+      "lon": -78.49137,
+      "verified": {
+        "source": "overture",
+        "id": "dcbb2e4e-2aa8-4a07-92c7-626705f6bd0b",
+        "name": "Quito - Plaza Foch",
+        "distanceM": 67,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.203,
+        "authorLon": -78.491
+      }
     },
     {
       "id": "pick-uio-mitad-del-mundo",
@@ -311,9 +472,19 @@
       ],
       "costCad": 7,
       "mapsQuery": "Ciudad Mitad del Mundo",
-      "lat": -0.002,
-      "lon": -78.456,
-      "dayTrip": true
+      "lat": -0.00206,
+      "lon": -78.45588,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f4e7b06c-2ddd-44e4-8627-146cd2263c9b",
+        "name": "Mitad del Mundo",
+        "distanceM": 15,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": -0.002,
+        "authorLon": -78.456
+      }
     },
     {
       "id": "pick-uio-mindo",
@@ -330,9 +501,19 @@
         "families"
       ],
       "mapsQuery": "Mindo Ecuador",
-      "lat": -0.052,
-      "lon": -78.775,
-      "dayTrip": true
+      "lat": -0.05236,
+      "lon": -78.77577,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f8f36120-5308-4446-8116-790d42078ae6",
+        "name": "Cafe Mindo",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.052,
+        "authorLon": -78.775
+      }
     },
     {
       "id": "pick-uio-otavalo",
@@ -346,9 +527,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Plaza de los Ponchos Otavalo",
-      "lat": 0.234,
-      "lon": -78.263,
-      "dayTrip": true
+      "lat": 0.22997,
+      "lon": -78.26212,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "c70bf963-df20-42d5-8597-072289650bbd",
+        "name": "Plaza de Ponchos",
+        "distanceM": 459,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 0.234,
+        "authorLon": -78.263
+      }
     },
     {
       "id": "pick-uio-cotopaxi",
@@ -364,9 +555,19 @@
         "views"
       ],
       "mapsQuery": "Parque Nacional Cotopaxi",
-      "lat": -0.684,
-      "lon": -78.437,
-      "dayTrip": true
+      "lat": -0.68417,
+      "lon": -78.43723,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fa7d1ef8-b4cb-44f9-92bc-a59af4bdb7ca",
+        "name": "Cotopaxi National Park",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -0.684,
+        "authorLon": -78.437
+      }
     }
   ],
   "areas": [

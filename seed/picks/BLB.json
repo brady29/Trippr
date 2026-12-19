@@ -17,8 +17,18 @@
       ],
       "costCad": 28,
       "mapsQuery": "Centro de Visitantes de Miraflores, Panama City",
-      "lat": 9.016,
-      "lon": -79.593
+      "lat": 8.99714,
+      "lon": -79.59111,
+      "verified": {
+        "source": "overture",
+        "id": "6a2ce3ef-c224-4289-9335-3454ff79334c",
+        "name": "Centro de Visitantes de Miraflores",
+        "distanceM": 2108,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.016,
+        "authorLon": -79.593
+      }
     },
     {
       "id": "pick-blb-casco-viejo",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de la Independencia Casco Antiguo, Panama City",
-      "lat": 8.953,
-      "lon": -79.534
+      "lat": 8.95263,
+      "lon": -79.53725,
+      "verified": {
+        "source": "overture",
+        "id": "e1b3d43a-ce1f-410c-b1e8-378303732acb",
+        "name": "Casco Viejo",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-iglesia-san-jose",
@@ -53,8 +73,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Iglesia San José Casco Viejo, Panama City",
-      "lat": 8.952,
-      "lon": -79.534
+      "lat": 8.95226,
+      "lon": -79.53324,
+      "verified": {
+        "source": "overture",
+        "id": "c4d59177-c290-422e-8dbc-44181e12b2e6",
+        "name": "Iglesia San José",
+        "distanceM": 88,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.952,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-museo-del-canal",
@@ -71,8 +101,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Museo del Canal Interoceánico, Panama City",
-      "lat": 8.953,
-      "lon": -79.535
+      "lat": 8.95193,
+      "lon": -79.53465,
+      "verified": {
+        "source": "overture",
+        "id": "8ad09466-e026-4477-afba-514f525eadff",
+        "name": "Panama Canal Museum",
+        "distanceM": 125,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.535
+      }
     },
     {
       "id": "pick-blb-paseo-esteban-huertas",
@@ -88,8 +128,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Paseo Esteban Huertas, Panama City",
-      "lat": 8.95,
-      "lon": -79.534
+      "lat": 8.95091,
+      "lon": -79.53192,
+      "verified": {
+        "source": "overture",
+        "id": "503c5435-2ca9-4aaf-9ff9-3188c07adf54",
+        "name": "Paseo Esteban Huertas",
+        "distanceM": 250,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.95,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-teatro-nacional",
@@ -105,8 +155,18 @@
         "rain"
       ],
       "mapsQuery": "Teatro Nacional de Panamá, Panama City",
-      "lat": 8.951,
-      "lon": -79.534
+      "lat": 8.95289,
+      "lon": -79.53312,
+      "verified": {
+        "source": "overture",
+        "id": "b1ecf584-6894-422b-9ad0-01d2c7cfd809",
+        "name": "National Theatre",
+        "distanceM": 231,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.951,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-biomuseo",
@@ -123,8 +183,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Biomuseo Panamá, Panama City",
-      "lat": 8.932,
-      "lon": -79.546
+      "lat": 8.93225,
+      "lon": -79.54464,
+      "verified": {
+        "source": "overture",
+        "id": "adcb5668-c4fe-4f15-bdd8-4d661936f4f9",
+        "name": "Biomuseo",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.932,
+        "authorLon": -79.546
+      }
     },
     {
       "id": "pick-blb-panama-viejo",
@@ -141,7 +211,8 @@
       "costCad": 21,
       "mapsQuery": "Panamá Viejo, Panama City",
       "lat": 9.006,
-      "lon": -79.486
+      "lon": -79.486,
+      "verified": null
     },
     {
       "id": "pick-blb-amador-causeway",
@@ -159,8 +230,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Calzada de Amador, Panama City",
-      "lat": 8.917,
-      "lon": -79.53
+      "lat": 8.92522,
+      "lon": -79.54016,
+      "verified": {
+        "source": "overture",
+        "id": "6c7086b5-ffb3-4ea0-b36b-bee38e9980c7",
+        "name": "Amador Causeway",
+        "distanceM": 1443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.917,
+        "authorLon": -79.53
+      }
     },
     {
       "id": "pick-blb-cinta-costera",
@@ -178,7 +259,8 @@
       "costCad": 0,
       "mapsQuery": "Cinta Costera Panamá, Panama City",
       "lat": 8.975,
-      "lon": -79.525
+      "lon": -79.525,
+      "verified": null
     },
     {
       "id": "pick-blb-parque-metropolitano",
@@ -196,8 +278,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Parque Natural Metropolitano, Panama City",
-      "lat": 8.993,
-      "lon": -79.543
+      "lat": 8.98878,
+      "lon": -79.54489,
+      "verified": {
+        "source": "overture",
+        "id": "02871cb3-ae13-42a7-b6c9-b5659b5b1d07",
+        "name": "Parque Natural Metropolitano",
+        "distanceM": 513,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.993,
+        "authorLon": -79.543
+      }
     },
     {
       "id": "pick-blb-cerro-ancon",
@@ -214,8 +306,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cerro Ancón, Panama City",
-      "lat": 8.96,
-      "lon": -79.549
+      "lat": 8.95763,
+      "lon": -79.54942,
+      "verified": {
+        "source": "overture",
+        "id": "8a3f7577-2ef8-4b5c-a456-b7e553218e28",
+        "name": "Ancón Hill",
+        "distanceM": 267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.96,
+        "authorLon": -79.549
+      }
     },
     {
       "id": "pick-blb-punta-culebra",
@@ -232,8 +334,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Punta Culebra Nature Center, Panama City",
-      "lat": 8.911,
-      "lon": -79.53
+      "lat": 8.91189,
+      "lon": -79.52877,
+      "verified": {
+        "source": "overture",
+        "id": "56a27b18-c252-49fe-8e49-d5c577de99a1",
+        "name": "Punta Culebra Nature Center / Centro Natural Punta Culebra",
+        "distanceM": 167,
+        "score": 0.806,
+        "release": "2026-12-16.0",
+        "authorLat": 8.911,
+        "authorLon": -79.53
+      }
     },
     {
       "id": "pick-blb-mercado-de-mariscos",
@@ -247,8 +359,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado de Mariscos Panamá, Panama City",
-      "lat": 8.959,
-      "lon": -79.539
+      "lat": 8.95876,
+      "lon": -79.53753,
+      "verified": {
+        "source": "overture",
+        "id": "e93e476d-90fb-4a40-81b4-f85d1f6cd1ca",
+        "name": "Mercado de Marisco",
+        "distanceM": 164,
+        "score": 0.965,
+        "release": "2026-12-16.0",
+        "authorLat": 8.959,
+        "authorLon": -79.539
+      }
     },
     {
       "id": "pick-blb-cafe-unido",
@@ -261,8 +383,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Café Unido Casco Viejo, Panama City",
-      "lat": 8.954,
-      "lon": -79.534
+      "lat": 8.95244,
+      "lon": -79.5365,
+      "verified": {
+        "source": "overture",
+        "id": "9e51c5dd-ed6e-4b31-b84a-4cc0b38bfc96",
+        "name": "Café Unido Casco Viejo",
+        "distanceM": 325,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.954,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-granclement",
@@ -277,8 +409,18 @@
         "families"
       ],
       "mapsQuery": "Granclement Casco Viejo, Panama City",
-      "lat": 8.953,
-      "lon": -79.534
+      "lat": 8.95225,
+      "lon": -79.53362,
+      "verified": {
+        "source": "overture",
+        "id": "fd4b689f-8228-4c96-9e86-8ceda7e855df",
+        "name": "Granclément",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.953,
+        "authorLon": -79.534
+      }
     },
     {
       "id": "pick-blb-albrook-mall",
@@ -294,8 +436,18 @@
         "families"
       ],
       "mapsQuery": "Albrook Mall, Panama City",
-      "lat": 8.973,
-      "lon": -79.551
+      "lat": 8.97437,
+      "lon": -79.55253,
+      "verified": {
+        "source": "overture",
+        "id": "b67991ee-e316-4c17-b2f1-e0ed34299172",
+        "name": "Albrook Mall",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 8.973,
+        "authorLon": -79.551
+      }
     },
     {
       "id": "pick-blb-gamboa",
@@ -313,7 +465,8 @@
       "mapsQuery": "Gamboa Panama",
       "lat": 9.117,
       "lon": -79.695,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-blb-pipeline-road",
@@ -332,7 +485,8 @@
       "mapsQuery": "Pipeline Road Soberanía",
       "lat": 9.135,
       "lon": -79.717,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-blb-taboga",
@@ -350,7 +504,8 @@
       "mapsQuery": "Isla Taboga",
       "lat": 8.79,
       "lon": -79.556,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-blb-san-blas",
@@ -368,7 +523,8 @@
       "mapsQuery": "Guna Yala San Blas",
       "lat": 9.55,
       "lon": -78.85,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

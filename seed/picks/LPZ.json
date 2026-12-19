@@ -17,8 +17,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Mi Teleférico Estación Central, La Paz",
-      "lat": -16.494,
-      "lon": -68.144
+      "lat": -16.4912,
+      "lon": -68.14438,
+      "verified": {
+        "source": "overture",
+        "id": "5e0d9b11-36da-41ae-b3ee-e1822bf89a0b",
+        "name": "Estacion Teleferico Central",
+        "distanceM": 314,
+        "score": 0.962,
+        "release": "2026-12-16.0",
+        "authorLat": -16.494,
+        "authorLon": -68.144
+      }
     },
     {
       "id": "pick-lpz-witches-market",
@@ -32,8 +42,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado de las Brujas La Paz",
-      "lat": -16.497,
-      "lon": -68.138
+      "lat": -16.49626,
+      "lon": -68.13908,
+      "verified": {
+        "source": "overture",
+        "id": "7b7bc33a-c896-4a19-bc6b-af25a9c380a2",
+        "name": "The Witches Market",
+        "distanceM": 141,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.497,
+        "authorLon": -68.138
+      }
     },
     {
       "id": "pick-lpz-san-francisco",
@@ -52,7 +72,8 @@
       "costCad": 4,
       "mapsQuery": "Basílica de San Francisco La Paz",
       "lat": -16.496,
-      "lon": -68.137
+      "lon": -68.137,
+      "verified": null
     },
     {
       "id": "pick-lpz-plaza-murillo",
@@ -66,8 +87,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Murillo, La Paz",
-      "lat": -16.496,
-      "lon": -68.133
+      "lat": -16.49571,
+      "lon": -68.13353,
+      "verified": {
+        "source": "overture",
+        "id": "b506d89d-f44a-4e39-9ec6-3b4c6a16aceb",
+        "name": "Plaza Murillo",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.496,
+        "authorLon": -68.133
+      }
     },
     {
       "id": "pick-lpz-calle-jaen",
@@ -81,7 +112,8 @@
       "goodFor": [],
       "mapsQuery": "Calle Jaén La Paz",
       "lat": -16.494,
-      "lon": -68.135
+      "lon": -68.135,
+      "verified": null
     },
     {
       "id": "pick-lpz-musef",
@@ -98,8 +130,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "MUSEF La Paz",
-      "lat": -16.496,
-      "lon": -68.135
+      "lat": -16.4945,
+      "lon": -68.13506,
+      "verified": {
+        "source": "overture",
+        "id": "99bca700-86e0-42fc-91c5-60fb081ebb76",
+        "name": "National Museum of Ethnography and Folklore",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.496,
+        "authorLon": -68.135
+      }
     },
     {
       "id": "pick-lpz-coca-museum",
@@ -116,8 +158,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Museo de la Coca La Paz",
-      "lat": -16.497,
-      "lon": -68.138
+      "lat": -16.49758,
+      "lon": -68.1383,
+      "verified": {
+        "source": "overture",
+        "id": "fb6053ca-f971-41be-b65a-17778bf39e63",
+        "name": "Coca Museum",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.497,
+        "authorLon": -68.138
+      }
     },
     {
       "id": "pick-lpz-teatro-municipal",
@@ -133,8 +185,18 @@
         "rain"
       ],
       "mapsQuery": "Teatro Municipal Alberto Saavedra Pérez, La Paz",
-      "lat": -16.494,
-      "lon": -68.132
+      "lat": -16.49361,
+      "lon": -68.13477,
+      "verified": {
+        "source": "overture",
+        "id": "cc0bbf29-8b3d-4980-886c-b87d4d8b77cb",
+        "name": "Teatro Municipal Alberto Saavedra Perez",
+        "distanceM": 299,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.494,
+        "authorLon": -68.132
+      }
     },
     {
       "id": "pick-lpz-killi-killi",
@@ -151,8 +213,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mirador Killi Killi, La Paz",
-      "lat": -16.488,
-      "lon": -68.126
+      "lat": -16.49375,
+      "lon": -68.12645,
+      "verified": {
+        "source": "overture",
+        "id": "88a1d6d1-3970-4130-88f6-ea0545c489ac",
+        "name": "Mirador Killi Killi",
+        "distanceM": 642,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.488,
+        "authorLon": -68.126
+      }
     },
     {
       "id": "pick-lpz-monticulo",
@@ -169,8 +241,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque El Montículo Sopocachi, La Paz",
-      "lat": -16.51,
-      "lon": -68.13
+      "lat": -16.51336,
+      "lon": -68.12717,
+      "verified": {
+        "source": "overture",
+        "id": "7cbe22bf-1984-441a-bf2b-cf5d57ed2598",
+        "name": "Montículo",
+        "distanceM": 480,
+        "score": 0.9,
+        "release": "2026-12-16.0",
+        "authorLat": -16.51,
+        "authorLon": -68.13
+      }
     },
     {
       "id": "pick-lpz-valle-de-la-luna",
@@ -188,8 +270,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Valle de la Luna La Paz",
-      "lat": -16.568,
-      "lon": -68.094
+      "lat": -16.56741,
+      "lon": -68.09383,
+      "verified": {
+        "source": "overture",
+        "id": "1b0e6cf6-8381-4a2b-bd01-d878be6e4431",
+        "name": "Valle de la Luna",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.568,
+        "authorLon": -68.094
+      }
     },
     {
       "id": "pick-lpz-muela-del-diablo",
@@ -206,8 +298,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Muela del Diablo, La Paz",
-      "lat": -16.555,
-      "lon": -68.087
+      "lat": -16.545,
+      "lon": -68.07918,
+      "verified": {
+        "source": "overture",
+        "id": "5c8c200d-c7ef-4502-bd4e-db1bddbd91ec",
+        "name": "Muela Del Diablo",
+        "distanceM": 1390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.555,
+        "authorLon": -68.087
+      }
     },
     {
       "id": "pick-lpz-chacaltaya",
@@ -222,8 +324,18 @@
         "views"
       ],
       "mapsQuery": "Chacaltaya, La Paz",
-      "lat": -16.353,
-      "lon": -68.131
+      "lat": -16.35215,
+      "lon": -68.13165,
+      "verified": {
+        "source": "overture",
+        "id": "d7e18b27-14f5-4168-aac9-cad5f3da94d7",
+        "name": "Chacaltaya",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.353,
+        "authorLon": -68.131
+      }
     },
     {
       "id": "pick-lpz-mercado-rodriguez",
@@ -237,8 +349,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado Rodríguez La Paz",
-      "lat": -16.503,
-      "lon": -68.138
+      "lat": -16.50049,
+      "lon": -68.13882,
+      "verified": {
+        "source": "overture",
+        "id": "5147376b-e5e8-45d5-a86e-4482e61b83b1",
+        "name": "Mercado Rodríguez",
+        "distanceM": 292,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.503,
+        "authorLon": -68.138
+      }
     },
     {
       "id": "pick-lpz-mercado-lanza",
@@ -254,8 +376,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Lanza, La Paz",
-      "lat": -16.495,
-      "lon": -68.136
+      "lat": -16.49503,
+      "lon": -68.13721,
+      "verified": {
+        "source": "overture",
+        "id": "a9d8b19c-6bca-4c0c-a042-832b22b36cd1",
+        "name": "Mercado Lanza",
+        "distanceM": 129,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.495,
+        "authorLon": -68.136
+      }
     },
     {
       "id": "pick-lpz-mercado-camacho",
@@ -269,8 +401,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado Camacho La Paz",
-      "lat": -16.5,
-      "lon": -68.13
+      "lat": -16.50055,
+      "lon": -68.13126,
+      "verified": {
+        "source": "overture",
+        "id": "63ddcb6b-1209-4b76-9ae0-d7aa66000821",
+        "name": "Mercado Camacho",
+        "distanceM": 147,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.5,
+        "authorLon": -68.13
+      }
     },
     {
       "id": "pick-lpz-pacena-la-saltena",
@@ -283,8 +425,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Paceña La Salteña Sopocachi, La Paz",
-      "lat": -16.509,
-      "lon": -68.127
+      "lat": -16.50931,
+      "lon": -68.12742,
+      "verified": {
+        "source": "overture",
+        "id": "ffa70a71-9ed8-4d74-839a-8c99fa6e5131",
+        "name": "Paceña La Salteña",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.509,
+        "authorLon": -68.127
+      }
     },
     {
       "id": "pick-lpz-feria-16-de-julio",
@@ -299,7 +451,8 @@
       "goodFor": [],
       "mapsQuery": "Feria 16 de Julio El Alto, La Paz",
       "lat": -16.497,
-      "lon": -68.17
+      "lon": -68.17,
+      "verified": null
     },
     {
       "id": "pick-lpz-death-road",
@@ -317,7 +470,8 @@
       "mapsQuery": "La Cumbre, Camino a los Yungas",
       "lat": -16.367,
       "lon": -68.04,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lpz-tiwanaku",
@@ -333,7 +487,8 @@
       "mapsQuery": "Tiwanaku",
       "lat": -16.555,
       "lon": -68.673,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-lpz-copacabana",
@@ -349,9 +504,19 @@
         "views"
       ],
       "mapsQuery": "Copacabana Bolivia",
-      "lat": -16.166,
-      "lon": -69.086,
-      "dayTrip": true
+      "lat": -16.16527,
+      "lon": -69.08897,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "cfd05329-72ed-4b9a-bb59-98f53c0195f8",
+        "name": "Coffee Shop Copacabana",
+        "distanceM": 328,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.166,
+        "authorLon": -69.086
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Cataratas do Iguaçu, Parque Nacional do Iguaçu",
-      "lat": -25.695,
-      "lon": -54.437
+      "lat": -25.69528,
+      "lon": -54.43667,
+      "verified": {
+        "source": "overture",
+        "id": "4320e5e2-4c4e-4fc7-8830-efed3f5f8c0a",
+        "name": "Cataratas do Iguaçu",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.695,
+        "authorLon": -54.437
+      }
     },
     {
       "id": "pick-igu-iguazu-falls-argentina",
@@ -36,8 +46,18 @@
         "families"
       ],
       "mapsQuery": "Parque Nacional Iguazú, Misiones, Argentina",
-      "lat": -25.685,
-      "lon": -54.452
+      "lat": -25.68367,
+      "lon": -54.45499,
+      "verified": {
+        "source": "overture",
+        "id": "1aa0ccb4-0a57-4e3f-8b4d-68be57b05822",
+        "name": "Parque Nacional Iguazú",
+        "distanceM": 334,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.685,
+        "authorLon": -54.452
+      }
     },
     {
       "id": "pick-igu-macuco-safari",
@@ -52,8 +72,18 @@
         "views"
       ],
       "mapsQuery": "Macuco Safari, Foz do Iguaçu",
-      "lat": -25.66,
-      "lon": -54.45
+      "lat": -25.65125,
+      "lon": -54.43806,
+      "verified": {
+        "source": "overture",
+        "id": "b14c354d-eabf-4e67-b526-613a2a93dfbf",
+        "name": "Macuco Safari",
+        "distanceM": 1542,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.66,
+        "authorLon": -54.45
+      }
     },
     {
       "id": "pick-igu-parque-das-aves",
@@ -70,8 +100,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Parque das Aves, Foz do Iguaçu",
-      "lat": -25.617,
-      "lon": -54.481
+      "lat": -25.61393,
+      "lon": -54.48257,
+      "verified": {
+        "source": "overture",
+        "id": "6230c2bf-f22d-4baa-9876-389f965f8573",
+        "name": "Parque das Aves",
+        "distanceM": 376,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.617,
+        "authorLon": -54.481
+      }
     },
     {
       "id": "pick-igu-itaipu-dam",
@@ -89,8 +129,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Itaipu Binacional, Foz do Iguaçu",
-      "lat": -25.408,
-      "lon": -54.589
+      "lat": -25.40814,
+      "lon": -54.58917,
+      "verified": {
+        "source": "overture",
+        "id": "96a238ee-bb46-4349-ba80-71297488435d",
+        "name": "Itaipu Dam",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.408,
+        "authorLon": -54.589
+      }
     },
     {
       "id": "pick-igu-marco-das-tres-fronteiras",
@@ -108,8 +158,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Marco das Três Fronteiras, Foz do Iguaçu",
-      "lat": -25.592,
-      "lon": -54.589
+      "lat": -25.58985,
+      "lon": -54.59023,
+      "verified": {
+        "source": "overture",
+        "id": "1c8345e3-9e1c-4501-9dbe-f7421f8f9432",
+        "name": "Marco das Três Fronteiras",
+        "distanceM": 269,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.592,
+        "authorLon": -54.589
+      }
     },
     {
       "id": "pick-igu-helisul",
@@ -125,8 +185,18 @@
         "views"
       ],
       "mapsQuery": "Helisul, Rodovia das Cataratas, Foz do Iguaçu",
-      "lat": -25.615,
-      "lon": -54.481
+      "lat": -25.61344,
+      "lon": -54.48207,
+      "verified": {
+        "source": "overture",
+        "id": "d0b58ef1-c2d4-4235-8ef7-c36eb65065eb",
+        "name": "Helisul",
+        "distanceM": 204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.615,
+        "authorLon": -54.481
+      }
     },
     {
       "id": "pick-igu-chen-tien-temple",
@@ -144,7 +214,8 @@
       "costCad": 0,
       "mapsQuery": "Templo Budista Chen Tien, Foz do Iguaçu",
       "lat": -25.551,
-      "lon": -54.566
+      "lon": -54.566,
+      "verified": null
     },
     {
       "id": "pick-igu-omar-mosque",
@@ -161,8 +232,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mesquita Omar Ibn Al-Khattab, Foz do Iguaçu",
-      "lat": -25.538,
-      "lon": -54.58
+      "lat": -25.52079,
+      "lon": -54.57849,
+      "verified": {
+        "source": "overture",
+        "id": "72d93586-772c-4497-b3cb-19167ac335e6",
+        "name": "Mesquita Omar Ibn Al-Khatab",
+        "distanceM": 1920,
+        "score": 0.976,
+        "release": "2026-12-16.0",
+        "authorLat": -25.538,
+        "authorLon": -54.58
+      }
     },
     {
       "id": "pick-igu-rafain",
@@ -178,8 +259,18 @@
         "families"
       ],
       "mapsQuery": "Rafain Churrascaria Show, Foz do Iguaçu",
-      "lat": -25.568,
-      "lon": -54.554
+      "lat": -25.55654,
+      "lon": -54.56395,
+      "verified": {
+        "source": "overture",
+        "id": "266c0f7b-8801-4d2c-8dbb-8a4be157d247",
+        "name": "Rafain Churrascaria Show",
+        "distanceM": 1618,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.568,
+        "authorLon": -54.554
+      }
     },
     {
       "id": "pick-igu-la-feirinha",
@@ -194,8 +285,18 @@
         "nightlife"
       ],
       "mapsQuery": "La Feirinha, Puerto Iguazú",
-      "lat": -25.6,
-      "lon": -54.576
+      "lat": -25.59436,
+      "lon": -54.57412,
+      "verified": {
+        "source": "overture",
+        "id": "3e3960b1-b6fe-47e1-811c-4446fe21efda",
+        "name": "La Feirinha",
+        "distanceM": 655,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.6,
+        "authorLon": -54.576
+      }
     },
     {
       "id": "pick-igu-ciudad-del-este",
@@ -208,8 +309,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Ciudad del Este, Paraguay",
-      "lat": -25.51,
-      "lon": -54.611
+      "lat": -25.50917,
+      "lon": -54.60592,
+      "verified": {
+        "source": "overture",
+        "id": "d923276a-d95c-4e14-baa0-7b8d46362c6b",
+        "name": "A.N.N.P. Ciudad Del Este",
+        "distanceM": 518,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": -25.51,
+        "authorLon": -54.611
+      }
     },
     {
       "id": "pick-igu-saltos-del-monday",
@@ -224,8 +335,18 @@
         "views"
       ],
       "mapsQuery": "Saltos del Monday, Presidente Franco, Paraguay",
-      "lat": -25.566,
-      "lon": -54.648
+      "lat": -25.56201,
+      "lon": -54.63248,
+      "verified": {
+        "source": "overture",
+        "id": "4a342709-0f3c-4ecf-9d77-c47b2dae170f",
+        "name": "Saltos del Monday",
+        "distanceM": 1619,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.566,
+        "authorLon": -54.648
+      }
     },
     {
       "id": "pick-igu-wanda-mines",
@@ -241,9 +362,19 @@
         "families"
       ],
       "mapsQuery": "Minas de Wanda, Misiones, Argentina",
-      "lat": -25.968,
-      "lon": -54.567,
-      "dayTrip": true
+      "lat": -25.95794,
+      "lon": -54.59906,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "b5dbed5e-1081-4b2a-86c5-813458bd2830",
+        "name": "Minas de Wanda",
+        "distanceM": 3395,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -25.968,
+        "authorLon": -54.567
+      }
     }
   ],
   "areas": [

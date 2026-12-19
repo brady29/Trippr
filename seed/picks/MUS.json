@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Sultan Qaboos Grand Mosque, Muscat",
-      "lat": 23.584,
-      "lon": 58.389
+      "lat": 23.5838,
+      "lon": 58.38867,
+      "verified": {
+        "source": "overture",
+        "id": "7e8eeddb-861c-47e7-90f9-4432f6f26b4d",
+        "name": "Sultan Qaboos Grand Mosque",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.584,
+        "authorLon": 58.389
+      }
     },
     {
       "id": "pick-mus-royal-opera-house",
@@ -32,8 +42,18 @@
         "rain"
       ],
       "mapsQuery": "Royal Opera House Muscat, Muscat",
-      "lat": 23.614,
-      "lon": 58.466
+      "lat": 23.6138,
+      "lon": 58.46853,
+      "verified": {
+        "source": "overture",
+        "id": "cb72f510-5ff2-4f7e-ba12-bae05b5087b8",
+        "name": "Royal Opera House Muscat",
+        "distanceM": 259,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.466
+      }
     },
     {
       "id": "pick-mus-mutrah-souq",
@@ -47,8 +67,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mutrah Souq, Muscat",
-      "lat": 23.618,
-      "lon": 58.565
+      "lat": 23.62003,
+      "lon": 58.56417,
+      "verified": {
+        "source": "overture",
+        "id": "89dbc9a4-bf78-4b01-807a-61201877c3c1",
+        "name": "Muttrah Souq",
+        "distanceM": 240,
+        "score": 0.935,
+        "release": "2026-12-16.0",
+        "authorLat": 23.618,
+        "authorLon": 58.565
+      }
     },
     {
       "id": "pick-mus-mutrah-corniche",
@@ -66,8 +96,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mutrah Corniche, Muscat",
-      "lat": 23.62,
-      "lon": 58.57
+      "lat": 23.62283,
+      "lon": 58.57293,
+      "verified": {
+        "source": "overture",
+        "id": "ab59021a-968a-4a26-86c2-afb1d1c48702",
+        "name": "Mutrah Corniche",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.62,
+        "authorLon": 58.57
+      }
     },
     {
       "id": "pick-mus-mutrah-fish-market",
@@ -81,8 +121,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mutrah Fish Market, Muscat",
-      "lat": 23.625,
-      "lon": 58.56
+      "lat": 23.62542,
+      "lon": 58.56264,
+      "verified": {
+        "source": "overture",
+        "id": "fe79af30-403e-49a0-9322-742dc6167b35",
+        "name": "Mutrah Fish Market",
+        "distanceM": 273,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.625,
+        "authorLon": 58.56
+      }
     },
     {
       "id": "pick-mus-bait-al-luban",
@@ -98,8 +148,18 @@
         "views"
       ],
       "mapsQuery": "Bait Al Luban, Muscat",
-      "lat": 23.621,
-      "lon": 58.563
+      "lat": 23.6246,
+      "lon": 58.56136,
+      "verified": {
+        "source": "overture",
+        "id": "a3e82c03-3919-47a0-9275-f060ef261498",
+        "name": "Bait Al Luban",
+        "distanceM": 434,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.621,
+        "authorLon": 58.563
+      }
     },
     {
       "id": "pick-mus-riyam-park",
@@ -117,8 +177,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Riyam Park, Muscat",
-      "lat": 23.614,
-      "lon": 58.578
+      "lat": 23.62184,
+      "lon": 58.57769,
+      "verified": {
+        "source": "overture",
+        "id": "8617fb5b-6c3d-44cb-95cb-fcaba49b6262",
+        "name": "Riyam Park",
+        "distanceM": 873,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.578
+      }
     },
     {
       "id": "pick-mus-mutrah-riyam-trail",
@@ -135,7 +205,8 @@
       "costCad": 0,
       "mapsQuery": "Mutrah to Riyam Trail, Muscat",
       "lat": 23.617,
-      "lon": 58.573
+      "lon": 58.573,
+      "verified": null
     },
     {
       "id": "pick-mus-al-alam-palace",
@@ -152,8 +223,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Al Alam Palace, Muscat",
-      "lat": 23.615,
-      "lon": 58.595
+      "lat": 23.616,
+      "lon": 58.5947,
+      "verified": {
+        "source": "overture",
+        "id": "e8043c09-cce7-4d43-8ff8-3ee30dbf5a46",
+        "name": "قصر العلم",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.615,
+        "authorLon": 58.595
+      }
     },
     {
       "id": "pick-mus-national-museum-oman",
@@ -170,8 +251,18 @@
       ],
       "costCad": 19,
       "mapsQuery": "National Museum of Oman, Muscat",
-      "lat": 23.614,
-      "lon": 58.592
+      "lat": 23.61163,
+      "lon": 58.59362,
+      "verified": {
+        "source": "overture",
+        "id": "4bf385df-0833-4499-bd48-a346cfee5dba",
+        "name": "Oman National Museum",
+        "distanceM": 311,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.614,
+        "authorLon": 58.592
+      }
     },
     {
       "id": "pick-mus-bait-al-zubair",
@@ -188,8 +279,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Bait Al Zubair, Muscat",
-      "lat": 23.617,
-      "lon": 58.593
+      "lat": 23.61453,
+      "lon": 58.58958,
+      "verified": {
+        "source": "overture",
+        "id": "485f8cd8-21b8-4059-b186-3f5cff42e565",
+        "name": "Bait Al Zubair Museum",
+        "distanceM": 443,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.617,
+        "authorLon": 58.593
+      }
     },
     {
       "id": "pick-mus-qurum-beach",
@@ -206,8 +307,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Qurum Beach, Muscat",
-      "lat": 23.617,
-      "lon": 58.483
+      "lat": 23.62501,
+      "lon": 58.47929,
+      "verified": {
+        "source": "overture",
+        "id": "13ba8d57-faf2-43e9-a061-2f8cf3d9dbaa",
+        "name": "Qurum Beach",
+        "distanceM": 968,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.617,
+        "authorLon": 58.483
+      }
     },
     {
       "id": "pick-mus-qurum-natural-park",
@@ -224,8 +335,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Qurum Natural Park, Muscat",
-      "lat": 23.609,
-      "lon": 58.475
+      "lat": 23.62156,
+      "lon": 58.49268,
+      "verified": {
+        "source": "overture",
+        "id": "b7423703-f3fb-4bc3-8ba6-7142306c8c64",
+        "name": "Qurum Natural Park",
+        "distanceM": 2280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 23.609,
+        "authorLon": 58.475
+      }
     },
     {
       "id": "pick-mus-kargeen-caffe",
@@ -239,7 +360,8 @@
       "goodFor": [],
       "mapsQuery": "Kargeen Caffe, Muscat",
       "lat": 23.59,
-      "lon": 58.402
+      "lon": 58.402,
+      "verified": null
     },
     {
       "id": "pick-mus-daymaniyat-islands",
@@ -255,7 +377,8 @@
       "mapsQuery": "Daymaniyat Islands, Muscat",
       "dayTrip": true,
       "lat": 23.857,
-      "lon": 58.1
+      "lon": 58.1,
+      "verified": null
     },
     {
       "id": "pick-mus-bimmah-sinkhole",
@@ -274,7 +397,8 @@
       "mapsQuery": "Bimmah Sinkhole, Muscat",
       "dayTrip": true,
       "lat": 23.036,
-      "lon": 59.07
+      "lon": 59.07,
+      "verified": null
     },
     {
       "id": "pick-mus-wadi-shab",
@@ -291,8 +415,18 @@
       ],
       "mapsQuery": "Wadi Shab, Muscat",
       "dayTrip": true,
-      "lat": 22.837,
-      "lon": 59.244
+      "lat": 22.83911,
+      "lon": 59.24604,
+      "verified": {
+        "source": "overture",
+        "id": "67d62798-08a8-4a3a-89a0-7438e5bfce23",
+        "name": "Wadi Shab",
+        "distanceM": 314,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.837,
+        "authorLon": 59.244
+      }
     },
     {
       "id": "pick-mus-nizwa-fort",
@@ -311,8 +445,18 @@
       "costCad": 19,
       "mapsQuery": "Nizwa Fort, Muscat",
       "dayTrip": true,
-      "lat": 22.933,
-      "lon": 57.53
+      "lat": 22.93308,
+      "lon": 57.52988,
+      "verified": {
+        "source": "overture",
+        "id": "4437b342-f64c-45af-a65a-cd75da5fc494",
+        "name": "Nizwa fort cafe",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 22.933,
+        "authorLon": 57.53
+      }
     }
   ],
   "areas": [

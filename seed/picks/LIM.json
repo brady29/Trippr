@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 6,
       "mapsQuery": "Huaca Pucllana, Lima",
-      "lat": -12.111,
-      "lon": -77.034
+      "lat": -12.1126,
+      "lon": -77.03362,
+      "verified": {
+        "source": "overture",
+        "id": "f5cffae5-87be-4eef-9c5d-01dbd58a24d1",
+        "name": "Huaca Pucllana Lodge",
+        "distanceM": 182,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": -12.111,
+        "authorLon": -77.034
+      }
     },
     {
       "id": "pick-lim-museo-larco",
@@ -31,8 +41,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Museo Larco, Lima",
-      "lat": -12.073,
-      "lon": -77.071
+      "lat": -12.07262,
+      "lon": -77.0711,
+      "verified": {
+        "source": "overture",
+        "id": "ed1c8867-bf37-4cf9-9790-77c91a4f71ba",
+        "name": "Museo Larco",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.073,
+        "authorLon": -77.071
+      }
     },
     {
       "id": "pick-lim-plaza-mayor",
@@ -47,8 +67,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Mayor de Lima",
-      "lat": -12.046,
-      "lon": -77.03
+      "lat": -12.04587,
+      "lon": -77.03057,
+      "verified": {
+        "source": "overture",
+        "id": "ca45f35b-7124-45e3-a982-0f9d6f3b2fc9",
+        "name": "Plaza De Armas Lima",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.046,
+        "authorLon": -77.03
+      }
     },
     {
       "id": "pick-lim-cathedral",
@@ -65,8 +95,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Catedral de Lima",
-      "lat": -12.046,
-      "lon": -77.03
+      "lat": -12.04406,
+      "lon": -77.03458,
+      "verified": {
+        "source": "overture",
+        "id": "3cae12e0-3c0e-48ca-8d48-b0f7ac8616d3",
+        "name": "Museo De La Catedral De Lima",
+        "distanceM": 543,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": -12.046,
+        "authorLon": -77.03
+      }
     },
     {
       "id": "pick-lim-san-francisco",
@@ -83,8 +123,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Convento de San Francisco, Lima",
-      "lat": -12.046,
-      "lon": -77.028
+      "lat": -12.0506,
+      "lon": -77.03162,
+      "verified": {
+        "source": "overture",
+        "id": "fac0e8de-71c9-4030-bc97-281e28c27b36",
+        "name": "Basílica Y Convento De San Francisco",
+        "distanceM": 645,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.046,
+        "authorLon": -77.028
+      }
     },
     {
       "id": "pick-lim-plaza-san-martin",
@@ -98,8 +148,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza San Martín, Lima",
-      "lat": -12.052,
-      "lon": -77.035
+      "lat": -12.0515,
+      "lon": -77.0345,
+      "verified": {
+        "source": "overture",
+        "id": "d149650b-2ef0-4445-ad4e-c86edefee072",
+        "name": "Plaza San Martín",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.052,
+        "authorLon": -77.035
+      }
     },
     {
       "id": "pick-lim-mali",
@@ -116,8 +176,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Museo de Arte de Lima",
-      "lat": -12.06,
-      "lon": -77.037
+      "lat": -12.06044,
+      "lon": -77.03716,
+      "verified": {
+        "source": "overture",
+        "id": "ca39e537-46bf-4691-a978-48261f5cf746",
+        "name": "Museo de Arte de Lima",
+        "distanceM": 52,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.06,
+        "authorLon": -77.037
+      }
     },
     {
       "id": "pick-lim-lum",
@@ -136,7 +206,8 @@
       "costCad": 0,
       "mapsQuery": "Lugar de la Memoria, Lima",
       "lat": -12.114,
-      "lon": -77.051
+      "lon": -77.051,
+      "verified": null
     },
     {
       "id": "pick-lim-mate",
@@ -154,7 +225,8 @@
       "costCad": 12,
       "mapsQuery": "MATE Museo Mario Testino, Lima",
       "lat": -12.148,
-      "lon": -77.022
+      "lon": -77.022,
+      "verified": null
     },
     {
       "id": "pick-lim-bridge-of-sighs",
@@ -169,8 +241,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Puente de los Suspiros, Lima",
-      "lat": -12.149,
-      "lon": -77.022
+      "lat": -12.1492,
+      "lon": -77.02256,
+      "verified": {
+        "source": "overture",
+        "id": "0e1057b2-ac0e-41d8-96d3-4d24da7b5274",
+        "name": "Puente de los Suspiros",
+        "distanceM": 65,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.149,
+        "authorLon": -77.022
+      }
     },
     {
       "id": "pick-lim-magic-water-circuit",
@@ -187,8 +269,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Circuito Mágico del Agua, Lima",
-      "lat": -12.07,
-      "lon": -77.034
+      "lat": -12.07265,
+      "lon": -77.03486,
+      "verified": {
+        "source": "overture",
+        "id": "3d2f6472-0a72-495e-bad7-8d71bb02947d",
+        "name": "Túnel del Circuito Mágico del agua",
+        "distanceM": 309,
+        "score": 0.894,
+        "release": "2026-12-16.0",
+        "authorLat": -12.07,
+        "authorLon": -77.034
+      }
     },
     {
       "id": "pick-lim-malecon-miraflores",
@@ -206,8 +298,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque del Amor, Lima",
-      "lat": -12.127,
-      "lon": -77.037
+      "lat": -12.12597,
+      "lon": -77.03663,
+      "verified": {
+        "source": "overture",
+        "id": "602617c5-1fa4-4f41-9659-33b31b2cef9a",
+        "name": "Parque del Amor",
+        "distanceM": 122,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.127,
+        "authorLon": -77.037
+      }
     },
     {
       "id": "pick-lim-kennedy-park",
@@ -224,8 +326,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Kennedy, Lima",
-      "lat": -12.121,
-      "lon": -77.03
+      "lat": -12.12061,
+      "lon": -77.02964,
+      "verified": {
+        "source": "overture",
+        "id": "ed137420-9bb8-4459-9f92-95ed98470c29",
+        "name": "Parque Kennedy",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.121,
+        "authorLon": -77.03
+      }
     },
     {
       "id": "pick-lim-el-olivar",
@@ -242,8 +354,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bosque El Olivar, Lima",
-      "lat": -12.098,
-      "lon": -77.036
+      "lat": -12.10216,
+      "lon": -77.03513,
+      "verified": {
+        "source": "overture",
+        "id": "28066bd4-f3b0-4941-bae5-4584eabbc63c",
+        "name": "Bosque El Olivar",
+        "distanceM": 472,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.098,
+        "authorLon": -77.036
+      }
     },
     {
       "id": "pick-lim-parque-de-las-leyendas",
@@ -259,8 +381,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Parque de las Leyendas, Lima",
-      "lat": -12.068,
-      "lon": -77.085
+      "lat": -12.06915,
+      "lon": -77.08488,
+      "verified": {
+        "source": "overture",
+        "id": "4e27e43f-baf9-45c8-b98a-92ea0554b0d3",
+        "name": "Parque de las leyenda",
+        "distanceM": 129,
+        "score": 0.97,
+        "release": "2026-12-16.0",
+        "authorLat": -12.068,
+        "authorLon": -77.085
+      }
     },
     {
       "id": "pick-lim-surquillo-market",
@@ -276,8 +408,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado N 1 de Surquillo, Lima",
-      "lat": -12.113,
-      "lon": -77.025
+      "lat": -12.11814,
+      "lon": -77.02558,
+      "verified": {
+        "source": "overture",
+        "id": "805fc051-2a47-411a-b247-492701757b39",
+        "name": "Mercado N°1 de Surquillo",
+        "distanceM": 575,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.113,
+        "authorLon": -77.025
+      }
     },
     {
       "id": "pick-lim-barrio-chino",
@@ -291,8 +433,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Calle Capón, Lima",
-      "lat": -12.05,
-      "lon": -77.025
+      "lat": -12.05116,
+      "lon": -77.02544,
+      "verified": {
+        "source": "overture",
+        "id": "a04da6f4-01aa-4f44-9e0e-b6c2f5410c63",
+        "name": "Calle Capón - Barrio Chino",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.05,
+        "authorLon": -77.025
+      }
     },
     {
       "id": "pick-lim-bodega-queirolo",
@@ -308,7 +460,8 @@
       ],
       "mapsQuery": "Bodega Queirolo, Pueblo Libre, Lima",
       "lat": -12.075,
-      "lon": -77.064
+      "lon": -77.064,
+      "verified": null
     },
     {
       "id": "pick-lim-juanito-barranco",
@@ -323,8 +476,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bar Juanito de Barranco, Lima",
-      "lat": -12.149,
-      "lon": -77.022
+      "lat": -12.14965,
+      "lon": -77.0207,
+      "verified": {
+        "source": "overture",
+        "id": "a3e52588-b73a-4c08-b45c-7de8e4a01ac3",
+        "name": "Juanito Barranco",
+        "distanceM": 159,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.149,
+        "authorLon": -77.022
+      }
     },
     {
       "id": "pick-lim-la-mar",
@@ -338,7 +501,8 @@
       "goodFor": [],
       "mapsQuery": "La Mar Cebichería, Miraflores, Lima",
       "lat": -12.107,
-      "lon": -77.04
+      "lon": -77.04,
+      "verified": null
     },
     {
       "id": "pick-lim-larcomar",
@@ -354,8 +518,18 @@
         "rain"
       ],
       "mapsQuery": "Larcomar, Lima",
-      "lat": -12.132,
-      "lon": -77.031
+      "lat": -12.13196,
+      "lon": -77.03049,
+      "verified": {
+        "source": "overture",
+        "id": "83931f33-e9bc-46dc-a6ce-0f503b407843",
+        "name": "Larcomar",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.132,
+        "authorLon": -77.031
+      }
     },
     {
       "id": "pick-lim-makaha-surf",
@@ -369,8 +543,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Playa Makaha, Lima",
-      "lat": -12.126,
-      "lon": -77.04
+      "lat": -12.12843,
+      "lon": -77.03699,
+      "verified": {
+        "source": "overture",
+        "id": "755b853d-e386-4251-a390-d12b289f759f",
+        "name": "Playa Makaha",
+        "distanceM": 424,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.126,
+        "authorLon": -77.04
+      }
     },
     {
       "id": "pick-lim-paragliding",
@@ -386,8 +570,18 @@
         "views"
       ],
       "mapsQuery": "Parapuerto Miraflores Parque Raimondi, Lima",
-      "lat": -12.123,
-      "lon": -77.041
+      "lat": -12.12591,
+      "lon": -77.03728,
+      "verified": {
+        "source": "overture",
+        "id": "9d4a09d0-1b7f-43cf-9dd1-28fc2f24c7ed",
+        "name": "Parapuerto Miraflores",
+        "distanceM": 518,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.123,
+        "authorLon": -77.041
+      }
     },
     {
       "id": "pick-lim-pachacamac",
@@ -404,9 +598,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Santuario Arqueológico de Pachacamac",
-      "lat": -12.257,
-      "lon": -76.9,
-      "dayTrip": true
+      "lat": -12.25553,
+      "lon": -76.90579,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "2116a192-9bda-4313-a145-fbd2c886f7e4",
+        "name": "Santuario Arqueológico de Pachacámac",
+        "distanceM": 650,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -12.257,
+        "authorLon": -76.9
+      }
     }
   ],
   "areas": [

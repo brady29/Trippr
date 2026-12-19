@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Avenida Paulista, São Paulo",
-      "lat": -23.565,
-      "lon": -46.652
+      "lat": -23.56507,
+      "lon": -46.65276,
+      "verified": {
+        "source": "overture",
+        "id": "8c358e8a-69bc-4e27-90ae-b2b3dc265f91",
+        "name": "Avenida Paulista",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.565,
+        "authorLon": -46.652
+      }
     },
     {
       "id": "pick-sao-masp",
@@ -34,8 +44,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "MASP, Avenida Paulista, São Paulo",
-      "lat": -23.561,
-      "lon": -46.656
+      "lat": -23.56154,
+      "lon": -46.65528,
+      "verified": {
+        "source": "overture",
+        "id": "eaf4ccd0-bb89-4ef8-9243-525738c4a24b",
+        "name": "MASP Café",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.561,
+        "authorLon": -46.656
+      }
     },
     {
       "id": "pick-sao-ibirapuera-park",
@@ -52,8 +72,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Ibirapuera, São Paulo",
-      "lat": -23.587,
-      "lon": -46.658
+      "lat": -23.58579,
+      "lon": -46.65559,
+      "verified": {
+        "source": "overture",
+        "id": "94e6eeaa-fbd6-460b-a3a3-d7bacca4818f",
+        "name": "Parque Ibirapuera",
+        "distanceM": 280,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.587,
+        "authorLon": -46.658
+      }
     },
     {
       "id": "pick-sao-pinacoteca",
@@ -69,8 +99,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Pinacoteca de São Paulo",
-      "lat": -23.534,
-      "lon": -46.634
+      "lat": -23.53449,
+      "lon": -46.63385,
+      "verified": {
+        "source": "overture",
+        "id": "16b80ada-abd1-4f31-b91f-ccb3fa5bacd6",
+        "name": "Pinacoteca de São Paulo",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.534,
+        "authorLon": -46.634
+      }
     },
     {
       "id": "pick-sao-mercadao",
@@ -87,8 +127,18 @@
         "families"
       ],
       "mapsQuery": "Mercado Municipal, São Paulo",
-      "lat": -23.542,
-      "lon": -46.63
+      "lat": -23.54159,
+      "lon": -46.62939,
+      "verified": {
+        "source": "overture",
+        "id": "7c387532-0e01-4e6a-9f50-3ae040e31057",
+        "name": "Mercado Municipal de São Paulo",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.542,
+        "authorLon": -46.63
+      }
     },
     {
       "id": "pick-sao-beco-do-batman",
@@ -102,8 +152,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Beco do Batman, São Paulo",
-      "lat": -23.556,
-      "lon": -46.688
+      "lat": -23.5566,
+      "lon": -46.68675,
+      "verified": {
+        "source": "overture",
+        "id": "2935c5a0-9080-45f0-bbb8-7c2faa9ebd23",
+        "name": "Beco do Batman",
+        "distanceM": 144,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.556,
+        "authorLon": -46.688
+      }
     },
     {
       "id": "pick-sao-liberdade",
@@ -120,7 +180,8 @@
       ],
       "mapsQuery": "Feira da Liberdade, Praça da Liberdade, São Paulo",
       "lat": -23.556,
-      "lon": -46.635
+      "lon": -46.635,
+      "verified": null
     },
     {
       "id": "pick-sao-theatro-municipal",
@@ -135,8 +196,18 @@
         "rain"
       ],
       "mapsQuery": "Theatro Municipal, São Paulo",
-      "lat": -23.545,
-      "lon": -46.639
+      "lat": -23.54531,
+      "lon": -46.63867,
+      "verified": {
+        "source": "overture",
+        "id": "485bfd60-d3d9-46a2-a20f-28dfbd379d2f",
+        "name": "Theatro Municipal de São Paulo",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.545,
+        "authorLon": -46.639
+      }
     },
     {
       "id": "pick-sao-se-cathedral",
@@ -153,8 +224,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Catedral da Sé, São Paulo",
-      "lat": -23.551,
-      "lon": -46.634
+      "lat": -23.55117,
+      "lon": -46.63432,
+      "verified": {
+        "source": "overture",
+        "id": "b9aa582f-7648-458c-bc1b-3a2669d68f5a",
+        "name": "Catedral da Sé",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.551,
+        "authorLon": -46.634
+      }
     },
     {
       "id": "pick-sao-copan",
@@ -169,8 +250,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Edifício Copan, São Paulo",
-      "lat": -23.546,
-      "lon": -46.644
+      "lat": -23.54659,
+      "lon": -46.64486,
+      "verified": {
+        "source": "overture",
+        "id": "f37d94ea-3f60-4755-b416-4ffa64565346",
+        "name": "Edifício Copan",
+        "distanceM": 109,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.546,
+        "authorLon": -46.644
+      }
     },
     {
       "id": "pick-sao-farol-santander",
@@ -187,8 +278,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Farol Santander, São Paulo",
-      "lat": -23.546,
-      "lon": -46.634
+      "lat": -23.54564,
+      "lon": -46.63402,
+      "verified": {
+        "source": "overture",
+        "id": "73bfd4f9-1d8e-4ad0-ae91-b2035212207f",
+        "name": "Farol Santander",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.546,
+        "authorLon": -46.634
+      }
     },
     {
       "id": "pick-sao-museu-do-ipiranga",
@@ -206,8 +307,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Museu do Ipiranga, São Paulo",
-      "lat": -23.585,
-      "lon": -46.61
+      "lat": -23.58558,
+      "lon": -46.60968,
+      "verified": {
+        "source": "overture",
+        "id": "3a3af661-22a5-44a3-b633-1213a006a374",
+        "name": "Museu do Ipiranga",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.585,
+        "authorLon": -46.61
+      }
     },
     {
       "id": "pick-sao-japan-house",
@@ -223,8 +334,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Japan House, Avenida Paulista, São Paulo",
-      "lat": -23.563,
-      "lon": -46.654
+      "lat": -23.57056,
+      "lon": -46.64476,
+      "verified": {
+        "source": "overture",
+        "id": "432add19-ac55-41cb-95bd-52e595944347",
+        "name": "Japan House",
+        "distanceM": 1262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.563,
+        "authorLon": -46.654
+      }
     },
     {
       "id": "pick-sao-sesc-pompeia",
@@ -241,8 +362,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sesc Pompeia, São Paulo",
-      "lat": -23.526,
-      "lon": -46.684
+      "lat": -23.52604,
+      "lon": -46.68325,
+      "verified": {
+        "source": "overture",
+        "id": "07ea4e80-d92b-4ceb-9576-5e7247597e3b",
+        "name": "SESC Pompéia",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.526,
+        "authorLon": -46.684
+      }
     },
     {
       "id": "pick-sao-bar-brahma",
@@ -257,8 +388,18 @@
         "nightlife"
       ],
       "mapsQuery": "Bar Brahma, Avenida São João, São Paulo",
-      "lat": -23.543,
-      "lon": -46.642
+      "lat": -23.5423,
+      "lon": -46.64058,
+      "verified": {
+        "source": "overture",
+        "id": "4aa3327f-46f7-42f6-b999-c2b3f52b21d9",
+        "name": "Bar Brahma",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.543,
+        "authorLon": -46.642
+      }
     },
     {
       "id": "pick-sao-rua-augusta",
@@ -273,8 +414,18 @@
         "nightlife"
       ],
       "mapsQuery": "Rua Augusta, São Paulo",
-      "lat": -23.554,
-      "lon": -46.656
+      "lat": -23.55432,
+      "lon": -46.65607,
+      "verified": {
+        "source": "overture",
+        "id": "4c4bad84-57cb-4e86-baff-3f7df11eb3c1",
+        "name": "Rua Augusta 1",
+        "distanceM": 37,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": -23.554,
+        "authorLon": -46.656
+      }
     },
     {
       "id": "pick-sao-oscar-freire",
@@ -287,8 +438,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Rua Oscar Freire, São Paulo",
-      "lat": -23.564,
-      "lon": -46.67
+      "lat": -23.56302,
+      "lon": -46.66896,
+      "verified": {
+        "source": "overture",
+        "id": "74af2d84-cd6f-4e80-9489-5f775ed97216",
+        "name": "Oscar Freire",
+        "distanceM": 152,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": -23.564,
+        "authorLon": -46.67
+      }
     },
     {
       "id": "pick-sao-pico-do-jaragua",
@@ -304,8 +465,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pico do Jaraguá, São Paulo",
-      "lat": -23.457,
-      "lon": -46.767
+      "lat": -23.45825,
+      "lon": -46.76687,
+      "verified": {
+        "source": "overture",
+        "id": "804683ac-564c-47a7-810b-17df29f031b9",
+        "name": "Pico do Jaraguá",
+        "distanceM": 139,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.457,
+        "authorLon": -46.767
+      }
     },
     {
       "id": "pick-sao-jardim-botanico",
@@ -322,8 +493,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Jardim Botânico de São Paulo",
-      "lat": -23.64,
-      "lon": -46.622
+      "lat": -23.63953,
+      "lon": -46.6273,
+      "verified": {
+        "source": "overture",
+        "id": "09f164ac-5a57-4ce5-a325-d103a300c5fc",
+        "name": "Jardim Botânico de São Paulo",
+        "distanceM": 542,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.64,
+        "authorLon": -46.622
+      }
     },
     {
       "id": "pick-sao-estadao",
@@ -339,8 +520,18 @@
         "nightlife"
       ],
       "mapsQuery": "Estadão Bar e Lanches, Viaduto Nove de Julho, São Paulo",
-      "lat": -23.547,
-      "lon": -46.641
+      "lat": -23.5487,
+      "lon": -46.6426,
+      "verified": {
+        "source": "overture",
+        "id": "9af8fe0e-b1d6-490d-84d6-b33f947d41f3",
+        "name": "Bar e Lanches Estadão",
+        "distanceM": 249,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.547,
+        "authorLon": -46.641
+      }
     },
     {
       "id": "pick-sao-ponto-chic",
@@ -353,8 +544,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Ponto Chic, Largo do Paiçandu, São Paulo",
-      "lat": -23.542,
-      "lon": -46.639
+      "lat": -23.5429,
+      "lon": -46.63878,
+      "verified": {
+        "source": "overture",
+        "id": "b50de3cc-41f6-4490-8678-58b7f7188800",
+        "name": "Ponto Chic",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.542,
+        "authorLon": -46.639
+      }
     },
     {
       "id": "pick-sao-sao-bento-monastery",
@@ -371,8 +572,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mosteiro de São Bento, São Paulo",
-      "lat": -23.543,
-      "lon": -46.634
+      "lat": -23.54367,
+      "lon": -46.63406,
+      "verified": {
+        "source": "overture",
+        "id": "4eec50b9-a5d0-4850-acbd-d7bc15a8506d",
+        "name": "Mosteiro de São Bento",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.543,
+        "authorLon": -46.634
+      }
     },
     {
       "id": "pick-sao-catavento",
@@ -390,8 +601,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museu Catavento, São Paulo",
-      "lat": -23.544,
-      "lon": -46.627
+      "lat": -23.54438,
+      "lon": -46.62733,
+      "verified": {
+        "source": "overture",
+        "id": "db9b4256-7875-4634-aaea-c2d3c82a4180",
+        "name": "Museu Catavento",
+        "distanceM": 55,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.544,
+        "authorLon": -46.627
+      }
     },
     {
       "id": "pick-sao-santos-coffee-museum",
@@ -408,9 +629,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Museu do Café, Santos",
-      "lat": -23.934,
-      "lon": -46.329,
-      "dayTrip": true
+      "lat": -23.93253,
+      "lon": -46.33014,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "183f7628-5e53-46b3-b779-e91d5b329f27",
+        "name": "Museu do Café",
+        "distanceM": 200,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -23.934,
+        "authorLon": -46.329
+      }
     }
   ],
   "areas": [

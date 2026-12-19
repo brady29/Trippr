@@ -18,8 +18,18 @@
       ],
       "costCad": 20,
       "mapsQuery": "Pyramids of Giza, Cairo",
-      "lat": 29.979,
-      "lon": 31.134
+      "lat": 29.97661,
+      "lon": 31.136,
+      "verified": {
+        "source": "overture",
+        "id": "ac2837c7-9b12-4062-9732-5250677d738a",
+        "name": "أهرامات الجيزة",
+        "distanceM": 329,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.979,
+        "authorLon": 31.134
+      }
     },
     {
       "id": "pick-cai-grand-egyptian-museum",
@@ -37,8 +47,18 @@
       ],
       "costCad": 35,
       "mapsQuery": "Grand Egyptian Museum, Cairo",
-      "lat": 29.994,
-      "lon": 31.119
+      "lat": 29.99412,
+      "lon": 31.11977,
+      "verified": {
+        "source": "overture",
+        "id": "f1f37518-9816-4ad8-9a90-38fb3913061e",
+        "name": "The grand Egyptian museum",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.994,
+        "authorLon": 31.119
+      }
     },
     {
       "id": "pick-cai-egyptian-museum",
@@ -56,7 +76,8 @@
       "costCad": 15,
       "mapsQuery": "Egyptian Museum, Cairo",
       "lat": 30.048,
-      "lon": 31.234
+      "lon": 31.234,
+      "verified": null
     },
     {
       "id": "pick-cai-nmec",
@@ -74,7 +95,8 @@
       "costCad": 14,
       "mapsQuery": "National Museum of Egyptian Civilization, Cairo",
       "lat": 30.008,
-      "lon": 31.248
+      "lon": 31.248,
+      "verified": null
     },
     {
       "id": "pick-cai-khan-el-khalili",
@@ -90,8 +112,18 @@
         "nightlife"
       ],
       "mapsQuery": "Khan el-Khalili, Cairo",
-      "lat": 30.048,
-      "lon": 31.262
+      "lat": 30.04774,
+      "lon": 31.26226,
+      "verified": {
+        "source": "overture",
+        "id": "3b966042-5321-44dd-9094-d47046cb97d8",
+        "name": "Khan el-Khalili",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.048,
+        "authorLon": 31.262
+      }
     },
     {
       "id": "pick-cai-el-fishawy",
@@ -107,8 +139,18 @@
         "nightlife"
       ],
       "mapsQuery": "El Fishawy, Cairo",
-      "lat": 30.048,
-      "lon": 31.262
+      "lat": 30.04743,
+      "lon": 31.26233,
+      "verified": {
+        "source": "overture",
+        "id": "2d7a967a-9dac-4cc4-93db-f74185d5fe22",
+        "name": "El Fishawy Cafe",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.048,
+        "authorLon": 31.262
+      }
     },
     {
       "id": "pick-cai-al-muizz-street",
@@ -124,7 +166,8 @@
       "costCad": 0,
       "mapsQuery": "Al-Muizz Street, Cairo",
       "lat": 30.051,
-      "lon": 31.261
+      "lon": 31.261,
+      "verified": null
     },
     {
       "id": "pick-cai-al-azhar-mosque",
@@ -140,7 +183,8 @@
       "costCad": 0,
       "mapsQuery": "Al-Azhar Mosque, Cairo",
       "lat": 30.046,
-      "lon": 31.263
+      "lon": 31.263,
+      "verified": null
     },
     {
       "id": "pick-cai-wekalet-el-ghouri",
@@ -154,8 +198,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Al Tannoura at Wekalet El Ghouri, Cairo",
-      "lat": 30.046,
-      "lon": 31.26
+      "lat": 30.04589,
+      "lon": 31.26071,
+      "verified": {
+        "source": "overture",
+        "id": "6815d5a3-aee2-4f85-a227-1cd10a16f694",
+        "name": "وكالة الغوري",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.046,
+        "authorLon": 31.26
+      }
     },
     {
       "id": "pick-cai-al-azhar-park",
@@ -173,8 +227,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Al-Azhar Park, Cairo",
-      "lat": 30.04,
-      "lon": 31.265
+      "lat": 30.0415,
+      "lon": 31.26545,
+      "verified": {
+        "source": "overture",
+        "id": "95e19b80-9588-42ae-8a7f-f3e4b437b101",
+        "name": "Al-Azhar Park",
+        "distanceM": 173,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.04,
+        "authorLon": 31.265
+      }
     },
     {
       "id": "pick-cai-citadel",
@@ -191,8 +255,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Citadel of Saladin, Cairo",
-      "lat": 30.029,
-      "lon": 31.26
+      "lat": 30.02891,
+      "lon": 31.26123,
+      "verified": {
+        "source": "overture",
+        "id": "dc89805b-e416-4734-a930-d597ea5ec716",
+        "name": "Citadel Of Saladin",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.029,
+        "authorLon": 31.26
+      }
     },
     {
       "id": "pick-cai-sultan-hassan",
@@ -207,8 +281,18 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Mosque-Madrasa of Sultan Hassan, Cairo",
-      "lat": 30.032,
-      "lon": 31.256
+      "lat": 30.03243,
+      "lon": 31.25644,
+      "verified": {
+        "source": "overture",
+        "id": "2037ecee-c4a2-46a3-b46a-b828f69bff88",
+        "name": "Mosque-Madrassa Sultan Hassan",
+        "distanceM": 64,
+        "score": 0.853,
+        "release": "2026-12-16.0",
+        "authorLat": 30.032,
+        "authorLon": 31.256
+      }
     },
     {
       "id": "pick-cai-ibn-tulun",
@@ -225,8 +309,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mosque of Ibn Tulun, Cairo",
-      "lat": 30.029,
-      "lon": 31.249
+      "lat": 30.02787,
+      "lon": 31.24822,
+      "verified": {
+        "source": "overture",
+        "id": "ff2280f4-4e63-4d0d-90c6-758a8e2d0241",
+        "name": "جامع احمد ابن طولون",
+        "distanceM": 146,
+        "score": 0.893,
+        "release": "2026-12-16.0",
+        "authorLat": 30.029,
+        "authorLon": 31.249
+      }
     },
     {
       "id": "pick-cai-gayer-anderson",
@@ -242,8 +336,18 @@
         "rain"
       ],
       "mapsQuery": "Gayer-Anderson Museum, Cairo",
-      "lat": 30.028,
-      "lon": 31.25
+      "lat": 30.02843,
+      "lon": 31.2508,
+      "verified": {
+        "source": "overture",
+        "id": "ee300cfe-73d1-4343-b187-e0094bc6669e",
+        "name": "Gayer-Anderson Museum",
+        "distanceM": 91,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.028,
+        "authorLon": 31.25
+      }
     },
     {
       "id": "pick-cai-coptic-cairo",
@@ -258,8 +362,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Hanging Church, Cairo",
-      "lat": 30.005,
-      "lon": 31.23
+      "lat": 30.00526,
+      "lon": 31.23018,
+      "verified": {
+        "source": "overture",
+        "id": "9a46d1b1-5068-4ac0-aabc-8cf77b1249a4",
+        "name": "Hanging Church",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.005,
+        "authorLon": 31.23
+      }
     },
     {
       "id": "pick-cai-manial-palace",
@@ -274,7 +388,8 @@
       "goodFor": [],
       "mapsQuery": "Manial Palace, Cairo",
       "lat": 30.027,
-      "lon": 31.23
+      "lon": 31.23,
+      "verified": null
     },
     {
       "id": "pick-cai-baron-empain-palace",
@@ -288,8 +403,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Baron Empain Palace, Cairo",
-      "lat": 30.087,
-      "lon": 31.33
+      "lat": 30.08656,
+      "lon": 31.3304,
+      "verified": {
+        "source": "overture",
+        "id": "a84253f6-4623-4ed1-914d-694a6e5ca0fc",
+        "name": "Baron Empain Palace",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.087,
+        "authorLon": 31.33
+      }
     },
     {
       "id": "pick-cai-cairo-tower",
@@ -305,8 +430,18 @@
         "views"
       ],
       "mapsQuery": "Cairo Tower, Cairo",
-      "lat": 30.046,
-      "lon": 31.224
+      "lat": 30.04652,
+      "lon": 31.2243,
+      "verified": {
+        "source": "overture",
+        "id": "c5343f57-8688-4a22-a206-16deb1cbbd92",
+        "name": "Cairo Tower",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.046,
+        "authorLon": 31.224
+      }
     },
     {
       "id": "pick-cai-cairo-opera-house",
@@ -322,8 +457,18 @@
         "rain"
       ],
       "mapsQuery": "Cairo Opera House, Cairo",
-      "lat": 30.043,
-      "lon": 31.224
+      "lat": 30.04235,
+      "lon": 31.22365,
+      "verified": {
+        "source": "overture",
+        "id": "e824e859-8208-43df-a5de-715d68bbfdea",
+        "name": "Cairo Opera House",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.043,
+        "authorLon": 31.224
+      }
     },
     {
       "id": "pick-cai-abou-tarek",
@@ -338,7 +483,8 @@
       "goodFor": [],
       "mapsQuery": "Abou Tarek, Cairo",
       "lat": 30.05,
-      "lon": 31.241
+      "lon": 31.241,
+      "verified": null
     },
     {
       "id": "pick-cai-felfela",
@@ -352,8 +498,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Felfela, Cairo",
-      "lat": 30.047,
-      "lon": 31.239
+      "lat": 30.04663,
+      "lon": 31.23815,
+      "verified": {
+        "source": "overture",
+        "id": "14b4fb0b-4fe2-411f-91e3-9f2b27979e8c",
+        "name": "Felfela",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.047,
+        "authorLon": 31.239
+      }
     },
     {
       "id": "pick-cai-horreya",
@@ -369,8 +525,18 @@
         "nightlife"
       ],
       "mapsQuery": "Horreya Café, Cairo",
-      "lat": 30.045,
-      "lon": 31.243
+      "lat": 30.04516,
+      "lon": 31.24036,
+      "verified": {
+        "source": "overture",
+        "id": "16dc97fc-bbfc-4ab4-bab7-d5ca84154ef4",
+        "name": "El Horreya Cafe",
+        "distanceM": 254,
+        "score": 0.875,
+        "release": "2026-12-16.0",
+        "authorLat": 30.045,
+        "authorLon": 31.243
+      }
     },
     {
       "id": "pick-cai-wadi-degla",
@@ -386,8 +552,18 @@
         "views"
       ],
       "mapsQuery": "Wadi Degla Protectorate, Cairo",
-      "lat": 29.958,
-      "lon": 31.33
+      "lat": 29.95991,
+      "lon": 31.33063,
+      "verified": {
+        "source": "overture",
+        "id": "02b8191c-79a1-49f3-90b3-d637720a630e",
+        "name": "Wadi Degla Protectorate",
+        "distanceM": 220,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.958,
+        "authorLon": 31.33
+      }
     },
     {
       "id": "pick-cai-saqqara",
@@ -402,8 +578,18 @@
       "goodFor": [],
       "costCad": 17,
       "mapsQuery": "Saqqara, Cairo",
-      "lat": 29.871,
-      "lon": 31.217
+      "lat": 29.8658,
+      "lon": 31.2236,
+      "verified": {
+        "source": "overture",
+        "id": "536984d0-a23b-41bc-9a0b-e48b0eb087c0",
+        "name": "Saqqara",
+        "distanceM": 860,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 29.871,
+        "authorLon": 31.217
+      }
     },
     {
       "id": "pick-cai-dahshur",
@@ -420,7 +606,8 @@
       "mapsQuery": "Dahshur, Cairo",
       "dayTrip": true,
       "lat": 29.809,
-      "lon": 31.206
+      "lon": 31.206,
+      "verified": null
     }
   ],
   "areas": [

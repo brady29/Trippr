@@ -17,8 +17,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Bardo National Museum, Tunis",
-      "lat": 36.809,
-      "lon": 10.134
+      "lat": 36.80936,
+      "lon": 10.13421,
+      "verified": {
+        "source": "overture",
+        "id": "d1c72057-3be0-4c2e-9294-2d8d3e797450",
+        "name": "National Museum of Bardo",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.809,
+        "authorLon": 10.134
+      }
     },
     {
       "id": "pick-tun-medina",
@@ -33,8 +43,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Medina of Tunis, Tunis",
-      "lat": 36.798,
-      "lon": 10.17
+      "lat": 36.8116,
+      "lon": 10.18372,
+      "verified": {
+        "source": "overture",
+        "id": "dd441cef-0264-45bb-ac8c-a43a67503c2e",
+        "name": "The Medina of Tunis",
+        "distanceM": 1944,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.17
+      }
     },
     {
       "id": "pick-tun-zitouna-mosque",
@@ -49,7 +69,8 @@
       "goodFor": [],
       "mapsQuery": "Zitouna Mosque, Tunis",
       "lat": 36.797,
-      "lon": 10.171
+      "lon": 10.171,
+      "verified": null
     },
     {
       "id": "pick-tun-tourbet-el-bey",
@@ -64,7 +85,8 @@
       "goodFor": [],
       "mapsQuery": "Tourbet el Bey, Tunis",
       "lat": 36.793,
-      "lon": 10.169
+      "lon": 10.169,
+      "verified": null
     },
     {
       "id": "pick-tun-souk-des-chechias",
@@ -79,7 +101,8 @@
       "goodFor": [],
       "mapsQuery": "Souk des Chéchias, Tunis",
       "lat": 36.797,
-      "lon": 10.169
+      "lon": 10.169,
+      "verified": null
     },
     {
       "id": "pick-tun-cafe-mrabet",
@@ -95,8 +118,18 @@
         "rain"
       ],
       "mapsQuery": "Café M'rabet, Tunis",
-      "lat": 36.798,
-      "lon": 10.171
+      "lat": 36.79756,
+      "lon": 10.17022,
+      "verified": {
+        "source": "overture",
+        "id": "9b986275-8eaa-4cda-b6e7-dc0171ad3c7d",
+        "name": "Café El M'rabet",
+        "distanceM": 85,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.171
+      }
     },
     {
       "id": "pick-tun-dar-el-jeld",
@@ -110,8 +143,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Dar El Jeld, Tunis",
-      "lat": 36.798,
-      "lon": 10.168
+      "lat": 36.79855,
+      "lon": 10.16918,
+      "verified": {
+        "source": "overture",
+        "id": "c8a3a38f-475d-4bba-89ac-ea1c4f35c0c5",
+        "name": "دار الجلد",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.798,
+        "authorLon": 10.168
+      }
     },
     {
       "id": "pick-tun-avenue-habib-bourguiba",
@@ -129,7 +172,8 @@
       "costCad": 0,
       "mapsQuery": "Avenue Habib Bourguiba, Tunis",
       "lat": 36.8,
-      "lon": 10.185
+      "lon": 10.185,
+      "verified": null
     },
     {
       "id": "pick-tun-st-vincent-de-paul",
@@ -145,7 +189,8 @@
       "costCad": 0,
       "mapsQuery": "Cathedral of St Vincent de Paul, Tunis",
       "lat": 36.8,
-      "lon": 10.182
+      "lon": 10.182,
+      "verified": null
     },
     {
       "id": "pick-tun-marche-central",
@@ -159,8 +204,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Marché Central, Tunis",
-      "lat": 36.799,
-      "lon": 10.183
+      "lat": 36.79795,
+      "lon": 10.17735,
+      "verified": {
+        "source": "overture",
+        "id": "9c8d266f-1a5b-411e-b2ea-26a2680053d7",
+        "name": "Le Marché Central",
+        "distanceM": 516,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.799,
+        "authorLon": 10.183
+      }
     },
     {
       "id": "pick-tun-belvedere-park",
@@ -177,8 +232,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Belvédère Park, Tunis",
-      "lat": 36.822,
-      "lon": 10.174
+      "lat": 36.82212,
+      "lon": 10.17166,
+      "verified": {
+        "source": "overture",
+        "id": "cdc5509e-4153-44a4-8bdf-47109f63a65d",
+        "name": "Belvedere Park",
+        "distanceM": 209,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.822,
+        "authorLon": 10.174
+      }
     },
     {
       "id": "pick-tun-antonine-baths",
@@ -196,7 +261,8 @@
       "costCad": 5,
       "mapsQuery": "Antonine Baths, Tunis",
       "lat": 36.853,
-      "lon": 10.333
+      "lon": 10.333,
+      "verified": null
     },
     {
       "id": "pick-tun-byrsa-hill",
@@ -214,7 +280,8 @@
       "costCad": 5,
       "mapsQuery": "Byrsa Hill, Tunis",
       "lat": 36.853,
-      "lon": 10.323
+      "lon": 10.323,
+      "verified": null
     },
     {
       "id": "pick-tun-sidi-bou-said",
@@ -231,8 +298,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sidi Bou Said, Tunis",
-      "lat": 36.87,
-      "lon": 10.342
+      "lat": 36.86979,
+      "lon": 10.34362,
+      "verified": {
+        "source": "overture",
+        "id": "d55882d6-d3f1-415e-a184-1af14e02fecc",
+        "name": "سيدي بوسعيد",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.87,
+        "authorLon": 10.342
+      }
     },
     {
       "id": "pick-tun-cafe-des-delices",
@@ -247,8 +324,18 @@
         "views"
       ],
       "mapsQuery": "Café des Délices, Tunis",
-      "lat": 36.869,
-      "lon": 10.344
+      "lat": 36.87007,
+      "lon": 10.34375,
+      "verified": {
+        "source": "overture",
+        "id": "fc1b07f3-ec1c-4ad7-8c96-1ce10821ab11",
+        "name": "café des délices",
+        "distanceM": 121,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.869,
+        "authorLon": 10.344
+      }
     },
     {
       "id": "pick-tun-la-marsa-beach",
@@ -265,8 +352,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "La Marsa Beach, Tunis",
-      "lat": 36.883,
-      "lon": 10.33
+      "lat": 36.88668,
+      "lon": 10.33165,
+      "verified": {
+        "source": "overture",
+        "id": "c4f2c7df-c2ac-488f-b710-cb76d4fea786",
+        "name": "Marsa Beach",
+        "distanceM": 435,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.883,
+        "authorLon": 10.33
+      }
     },
     {
       "id": "pick-tun-dougga",
@@ -284,8 +381,18 @@
       "costCad": 5,
       "mapsQuery": "Dougga, Tunis",
       "dayTrip": true,
-      "lat": 36.423,
-      "lon": 9.219
+      "lat": 36.42222,
+      "lon": 9.21833,
+      "verified": {
+        "source": "overture",
+        "id": "a7281f1a-ad9c-4569-899f-6d810f27858c",
+        "name": "دقة",
+        "distanceM": 105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 36.423,
+        "authorLon": 9.219
+      }
     },
     {
       "id": "pick-tun-hammamet",
@@ -303,8 +410,18 @@
       "costCad": 0,
       "mapsQuery": "Hammamet, Tunis",
       "dayTrip": true,
-      "lat": 36.4,
-      "lon": 10.613
+      "lat": 36.39904,
+      "lon": 10.61181,
+      "verified": {
+        "source": "overture",
+        "id": "49b139de-c750-423e-ba56-1a79a2f23889",
+        "name": "JAT Hammamet",
+        "distanceM": 151,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 36.4,
+        "authorLon": 10.613
+      }
     }
   ],
   "areas": [

@@ -17,8 +17,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Monasterio de Santa Catalina, Arequipa",
-      "lat": -16.395,
-      "lon": -71.537
+      "lat": -16.3957,
+      "lon": -71.53668,
+      "verified": {
+        "source": "overture",
+        "id": "4481473a-e182-4a03-bbb1-77dd0e400c24",
+        "name": "Santa Catalina Monastery",
+        "distanceM": 85,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.395,
+        "authorLon": -71.537
+      }
     },
     {
       "id": "pick-aqp-plaza-de-armas",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de Armas de Arequipa",
-      "lat": -16.399,
-      "lon": -71.537
+      "lat": -16.39884,
+      "lon": -71.53696,
+      "verified": {
+        "source": "overture",
+        "id": "7de364ee-a049-4b64-a092-983151a99b84",
+        "name": "Plaza de Armas",
+        "distanceM": 18,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.399,
+        "authorLon": -71.537
+      }
     },
     {
       "id": "pick-aqp-cathedral",
@@ -53,8 +73,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Basílica Catedral de Arequipa",
-      "lat": -16.398,
-      "lon": -71.537
+      "lat": -16.39892,
+      "lon": -71.53684,
+      "verified": {
+        "source": "overture",
+        "id": "4fcd8c54-77f4-4194-a161-386252816154",
+        "name": "Basílica Catedral De Arequipa",
+        "distanceM": 104,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.398,
+        "authorLon": -71.537
+      }
     },
     {
       "id": "pick-aqp-la-compania",
@@ -72,7 +102,8 @@
       "costCad": 0,
       "mapsQuery": "Iglesia de la Compañía Arequipa",
       "lat": -16.4,
-      "lon": -71.536
+      "lon": -71.536,
+      "verified": null
     },
     {
       "id": "pick-aqp-santuarios-andinos",
@@ -89,8 +120,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo Santuarios Andinos, Arequipa",
-      "lat": -16.4,
-      "lon": -71.538
+      "lat": -16.39969,
+      "lon": -71.53754,
+      "verified": {
+        "source": "overture",
+        "id": "d2d74f42-c974-4e1a-afe1-da6188dd4c37",
+        "name": "Museo Santuarios Andinos",
+        "distanceM": 60,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.4,
+        "authorLon": -71.538
+      }
     },
     {
       "id": "pick-aqp-casa-del-moral",
@@ -106,8 +147,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Casa del Moral Arequipa",
-      "lat": -16.397,
-      "lon": -71.538
+      "lat": -16.39697,
+      "lon": -71.53786,
+      "verified": {
+        "source": "overture",
+        "id": "aaf05887-9a7b-4166-a5f0-4f90da950e89",
+        "name": "Casa del Moral",
+        "distanceM": 16,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.397,
+        "authorLon": -71.538
+      }
     },
     {
       "id": "pick-aqp-recoleta",
@@ -125,7 +176,8 @@
       "costCad": 4,
       "mapsQuery": "Convento de La Recoleta Arequipa",
       "lat": -16.395,
-      "lon": -71.543
+      "lon": -71.543,
+      "verified": null
     },
     {
       "id": "pick-aqp-san-lazaro",
@@ -140,8 +192,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Barrio de San Lázaro Arequipa",
-      "lat": -16.392,
-      "lon": -71.533
+      "lat": -16.39283,
+      "lon": -71.53413,
+      "verified": {
+        "source": "overture",
+        "id": "e0c58efc-ecf0-4ef2-b268-2086f6d74837",
+        "name": "San Lazaro",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.392,
+        "authorLon": -71.533
+      }
     },
     {
       "id": "pick-aqp-yanahuara",
@@ -158,8 +220,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mirador de Yanahuara, Arequipa",
-      "lat": -16.388,
-      "lon": -71.542
+      "lat": -16.38751,
+      "lon": -71.54169,
+      "verified": {
+        "source": "overture",
+        "id": "d62aa56b-5285-4aa8-b4b5-30911c9057eb",
+        "name": "Mirador de Yanahuara",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.388,
+        "authorLon": -71.542
+      }
     },
     {
       "id": "pick-aqp-carmen-alto",
@@ -176,7 +248,8 @@
       ],
       "mapsQuery": "Mirador de Carmen Alto, Arequipa",
       "lat": -16.37,
-      "lon": -71.548
+      "lon": -71.548,
+      "verified": null
     },
     {
       "id": "pick-aqp-sabandia",
@@ -194,8 +267,18 @@
       ],
       "costCad": 4,
       "mapsQuery": "Molino de Sabandía, Arequipa",
-      "lat": -16.457,
-      "lon": -71.495
+      "lat": -16.45609,
+      "lon": -71.49971,
+      "verified": {
+        "source": "overture",
+        "id": "76df7b63-85b0-40df-8a7f-5ea1d4eb6464",
+        "name": "Molino de Sabandía",
+        "distanceM": 512,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.457,
+        "authorLon": -71.495
+      }
     },
     {
       "id": "pick-aqp-ruta-del-sillar",
@@ -212,7 +295,8 @@
       ],
       "mapsQuery": "Ruta del Sillar Añashuayco, Arequipa",
       "lat": -16.335,
-      "lon": -71.585
+      "lon": -71.585,
+      "verified": null
     },
     {
       "id": "pick-aqp-san-camilo",
@@ -228,8 +312,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado San Camilo, Arequipa",
-      "lat": -16.403,
-      "lon": -71.533
+      "lat": -16.40298,
+      "lon": -71.53508,
+      "verified": {
+        "source": "overture",
+        "id": "c30950e1-6bc7-4a86-99c4-63b03341bb44",
+        "name": "Mercado San Camilo",
+        "distanceM": 222,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.403,
+        "authorLon": -71.533
+      }
     },
     {
       "id": "pick-aqp-la-nueva-palomino",
@@ -242,8 +336,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Picantería La Nueva Palomino, Arequipa",
-      "lat": -16.386,
-      "lon": -71.543
+      "lat": -16.38709,
+      "lon": -71.53955,
+      "verified": {
+        "source": "overture",
+        "id": "784ee8ca-4f9e-4b59-9cf9-32d6d417a0cf",
+        "name": "La Nueva Palomino",
+        "distanceM": 387,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.386,
+        "authorLon": -71.543
+      }
     },
     {
       "id": "pick-aqp-sol-de-mayo",
@@ -256,8 +360,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Restaurante Sol de Mayo Arequipa",
-      "lat": -16.386,
-      "lon": -71.54
+      "lat": -16.38988,
+      "lon": -71.54442,
+      "verified": {
+        "source": "overture",
+        "id": "adeba828-91a6-4769-a947-98c1b73d1720",
+        "name": "Sol de Mayo",
+        "distanceM": 639,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -16.386,
+        "authorLon": -71.54
+      }
     },
     {
       "id": "pick-aqp-colca-canyon",
@@ -273,9 +387,19 @@
         "views"
       ],
       "mapsQuery": "Cruz del Cóndor, Colca",
-      "lat": -15.613,
-      "lon": -71.905,
-      "dayTrip": true
+      "lat": -15.61104,
+      "lon": -71.90559,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "1c6731b5-c7f0-41fa-8499-d70ce9c94b06",
+        "name": "Cañón del Colca",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -15.613,
+        "authorLon": -71.905
+      }
     }
   ],
   "areas": [

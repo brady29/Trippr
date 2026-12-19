@@ -17,8 +17,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "Teatro Nacional de Costa Rica, San José",
-      "lat": 9.933,
-      "lon": -84.077
+      "lat": 9.93313,
+      "lon": -84.07702,
+      "verified": {
+        "source": "overture",
+        "id": "5daaf26a-40c0-4a4c-9ca5-d9585bfdabe7",
+        "name": "Teatro Nacional Costa Rica",
+        "distanceM": 15,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.933,
+        "authorLon": -84.077
+      }
     },
     {
       "id": "pick-syq-gold-museum",
@@ -35,8 +45,18 @@
       ],
       "costCad": 21,
       "mapsQuery": "Museos del Banco Central de Costa Rica, San José",
-      "lat": 9.933,
-      "lon": -84.076
+      "lat": 9.93354,
+      "lon": -84.07671,
+      "verified": {
+        "source": "overture",
+        "id": "e0d4fd8f-27ac-47c4-9130-893e0616fe01",
+        "name": "Pre-Columbian Gold Museum",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.933,
+        "authorLon": -84.076
+      }
     },
     {
       "id": "pick-syq-museo-nacional",
@@ -54,8 +74,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Museo Nacional de Costa Rica, San José",
-      "lat": 9.932,
-      "lon": -84.072
+      "lat": 9.93268,
+      "lon": -84.07182,
+      "verified": {
+        "source": "overture",
+        "id": "6ccd75d3-c532-47ad-a102-e660fbea6282",
+        "name": "Museo Nacional Costa Rica",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.932,
+        "authorLon": -84.072
+      }
     },
     {
       "id": "pick-syq-museo-del-jade",
@@ -73,7 +103,8 @@
       "costCad": 21,
       "mapsQuery": "Museo del Jade Marco Fidel Tristán, San José",
       "lat": 9.933,
-      "lon": -84.073
+      "lon": -84.073,
+      "verified": null
     },
     {
       "id": "pick-syq-museo-de-los-ninos",
@@ -91,8 +122,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Museo de los Niños Costa Rica, San José",
-      "lat": 9.941,
-      "lon": -84.084
+      "lat": 9.94122,
+      "lon": -84.0804,
+      "verified": {
+        "source": "overture",
+        "id": "a91f01e2-03fb-421d-85d3-da8dad4a5e65",
+        "name": "Museo De Los Niños",
+        "distanceM": 395,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.941,
+        "authorLon": -84.084
+      }
     },
     {
       "id": "pick-syq-cathedral",
@@ -110,7 +151,8 @@
       "costCad": 0,
       "mapsQuery": "Catedral Metropolitana San José",
       "lat": 9.932,
-      "lon": -84.079
+      "lon": -84.079,
+      "verified": null
     },
     {
       "id": "pick-syq-barrio-amon",
@@ -124,8 +166,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Barrio Amón San José",
-      "lat": 9.939,
-      "lon": -84.076
+      "lat": 9.93788,
+      "lon": -84.07538,
+      "verified": {
+        "source": "overture",
+        "id": "6f30c42d-b871-456e-96a2-8856c1eb9368",
+        "name": "Barrio Amon, San Jose",
+        "distanceM": 142,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.939,
+        "authorLon": -84.076
+      }
     },
     {
       "id": "pick-syq-la-sabana",
@@ -142,8 +194,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque La Sabana, San José",
-      "lat": 9.936,
-      "lon": -84.105
+      "lat": 9.93581,
+      "lon": -84.10399,
+      "verified": {
+        "source": "overture",
+        "id": "5912ddac-f767-442f-8ed3-af4c9d62da07",
+        "name": "Parque Metropolitano La Sabana",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.936,
+        "authorLon": -84.105
+      }
     },
     {
       "id": "pick-syq-avenida-central",
@@ -157,8 +219,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Avenida Central San José",
-      "lat": 9.934,
-      "lon": -84.079
+      "lat": 9.93404,
+      "lon": -84.07893,
+      "verified": {
+        "source": "overture",
+        "id": "c4461e06-112f-456f-bbea-19b2d53edeed",
+        "name": "Avenida Central",
+        "distanceM": 9,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.934,
+        "authorLon": -84.079
+      }
     },
     {
       "id": "pick-syq-mercado-central",
@@ -173,8 +245,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Central San José",
-      "lat": 9.935,
-      "lon": -84.081
+      "lat": 9.93449,
+      "lon": -84.08183,
+      "verified": {
+        "source": "overture",
+        "id": "8ab63aaf-e45b-4c96-9ae0-f6879ed5eecb",
+        "name": "Mercado Central de San José",
+        "distanceM": 107,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.935,
+        "authorLon": -84.081
+      }
     },
     {
       "id": "pick-syq-barrio-escalante",
@@ -189,8 +271,18 @@
         "nightlife"
       ],
       "mapsQuery": "Barrio Escalante San José",
-      "lat": 9.935,
-      "lon": -84.059
+      "lat": 9.93438,
+      "lon": -84.06581,
+      "verified": {
+        "source": "overture",
+        "id": "acc31227-cdfa-4363-8a38-d40fc9ddfd48",
+        "name": "Barrio Escalante",
+        "distanceM": 749,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.935,
+        "authorLon": -84.059
+      }
     },
     {
       "id": "pick-syq-soda-tapia",
@@ -205,8 +297,18 @@
         "families"
       ],
       "mapsQuery": "Soda Tapia La Sabana, San José",
-      "lat": 9.934,
-      "lon": -84.097
+      "lat": 9.93378,
+      "lon": -84.08861,
+      "verified": {
+        "source": "overture",
+        "id": "a0f3358a-730d-4a57-be5d-778f1d7edd27",
+        "name": "Soda Tapia",
+        "distanceM": 920,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.934,
+        "authorLon": -84.097
+      }
     },
     {
       "id": "pick-syq-feria-verde",
@@ -222,7 +324,8 @@
       ],
       "mapsQuery": "Feria Verde de Aranjuez, San José",
       "lat": 9.942,
-      "lon": -84.07
+      "lon": -84.07,
+      "verified": null
     },
     {
       "id": "pick-syq-calle-de-la-amargura",
@@ -237,8 +340,18 @@
         "nightlife"
       ],
       "mapsQuery": "Calle de la Amargura San Pedro, San José",
-      "lat": 9.935,
-      "lon": -84.052
+      "lat": 9.93451,
+      "lon": -84.05062,
+      "verified": {
+        "source": "overture",
+        "id": "3b021220-0e73-4dad-99c1-8a02f7f4ca3b",
+        "name": "TCU Calle de la Amargura",
+        "distanceM": 161,
+        "score": 0.897,
+        "release": "2026-12-16.0",
+        "authorLat": 9.935,
+        "authorLon": -84.052
+      }
     },
     {
       "id": "pick-syq-poas",
@@ -255,9 +368,19 @@
       ],
       "costCad": 21,
       "mapsQuery": "Parque Nacional Volcán Poás",
-      "lat": 10.198,
-      "lon": -84.233,
-      "dayTrip": true
+      "lat": 10.19068,
+      "lon": -84.23268,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "6ddcaf8a-8b8d-459d-bb11-f719d65b1d3f",
+        "name": "Poás Volcano",
+        "distanceM": 815,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.198,
+        "authorLon": -84.233
+      }
     },
     {
       "id": "pick-syq-irazu",
@@ -274,9 +397,19 @@
       ],
       "costCad": 21,
       "mapsQuery": "Parque Nacional Volcán Irazú",
-      "lat": 9.979,
-      "lon": -83.852,
-      "dayTrip": true
+      "lat": 9.97889,
+      "lon": -83.85195,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f35fc8fc-8e14-41b4-8b1e-b0494180d8d6",
+        "name": "Parque Nacional Volcán Irazú",
+        "distanceM": 13,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.979,
+        "authorLon": -83.852
+      }
     },
     {
       "id": "pick-syq-la-paz-waterfall-gardens",
@@ -292,9 +425,19 @@
         "views"
       ],
       "mapsQuery": "La Paz Waterfall Gardens",
-      "lat": 10.204,
-      "lon": -84.16,
-      "dayTrip": true
+      "lat": 10.20446,
+      "lon": -84.16154,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4efaf12d-551e-476f-8743-be69535fbc2f",
+        "name": "La Paz Waterfall Gardens",
+        "distanceM": 177,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.204,
+        "authorLon": -84.16
+      }
     },
     {
       "id": "pick-syq-doka-estate",
@@ -310,9 +453,19 @@
         "families"
       ],
       "mapsQuery": "Doka Estate Coffee Tour",
-      "lat": 10.112,
-      "lon": -84.236,
-      "dayTrip": true
+      "lat": 10.09782,
+      "lon": -84.21141,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "291aef44-1e8d-4e43-90ea-3f07e27b2d23",
+        "name": "Hacienda Doka",
+        "distanceM": 3120,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.112,
+        "authorLon": -84.236
+      }
     },
     {
       "id": "pick-syq-pacuare",
@@ -330,7 +483,8 @@
       "mapsQuery": "Río Pacuare rafting",
       "lat": 9.86,
       "lon": -83.55,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Western Wall, Jerusalem",
-      "lat": 31.777,
-      "lon": 35.234
+      "lat": 31.77997,
+      "lon": 35.21876,
+      "verified": {
+        "source": "overture",
+        "id": "ccee0cf9-cbe3-45a3-9ac1-4bd5a239c965",
+        "name": "Western wall",
+        "distanceM": 1478,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.777,
+        "authorLon": 35.234
+      }
     },
     {
       "id": "pick-jrs-holy-sepulchre",
@@ -32,8 +42,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Church of the Holy Sepulchre, Jerusalem",
-      "lat": 31.778,
-      "lon": 35.23
+      "lat": 31.77848,
+      "lon": 35.22945,
+      "verified": {
+        "source": "overture",
+        "id": "cacbc836-666d-4f19-a503-d29b845c7041",
+        "name": "Church of the Holy Sepulchre",
+        "distanceM": 75,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.778,
+        "authorLon": 35.23
+      }
     },
     {
       "id": "pick-jrs-dome-of-the-rock",
@@ -51,7 +71,8 @@
       "costCad": 0,
       "mapsQuery": "Dome of the Rock, Jerusalem",
       "lat": 31.778,
-      "lon": 35.235
+      "lon": 35.235,
+      "verified": null
     },
     {
       "id": "pick-jrs-via-dolorosa",
@@ -66,7 +87,8 @@
       "costCad": 0,
       "mapsQuery": "Via Dolorosa, Jerusalem",
       "lat": 31.78,
-      "lon": 35.233
+      "lon": 35.233,
+      "verified": null
     },
     {
       "id": "pick-jrs-tower-of-david",
@@ -83,8 +105,18 @@
         "families"
       ],
       "mapsQuery": "Tower of David Museum, Jerusalem",
-      "lat": 31.776,
-      "lon": 35.228
+      "lat": 31.77634,
+      "lon": 35.22839,
+      "verified": {
+        "source": "overture",
+        "id": "580188f1-b5b8-4efb-b194-6469d4ac52a4",
+        "name": "Tower of David",
+        "distanceM": 53,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.776,
+        "authorLon": 35.228
+      }
     },
     {
       "id": "pick-jrs-city-of-david",
@@ -101,7 +133,8 @@
       ],
       "mapsQuery": "City of David, Jerusalem",
       "lat": 31.773,
-      "lon": 35.236
+      "lon": 35.236,
+      "verified": null
     },
     {
       "id": "pick-jrs-mount-of-olives",
@@ -119,7 +152,8 @@
       "costCad": 0,
       "mapsQuery": "Mount of Olives, Jerusalem",
       "lat": 31.778,
-      "lon": 35.245
+      "lon": 35.245,
+      "verified": null
     },
     {
       "id": "pick-jrs-gethsemane",
@@ -134,7 +168,8 @@
       "costCad": 0,
       "mapsQuery": "Church of All Nations, Jerusalem",
       "lat": 31.779,
-      "lon": 35.24
+      "lon": 35.24,
+      "verified": null
     },
     {
       "id": "pick-jrs-mount-zion",
@@ -150,8 +185,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Dormition Abbey, Jerusalem",
-      "lat": 31.772,
-      "lon": 35.229
+      "lat": 31.77167,
+      "lon": 35.22905,
+      "verified": {
+        "source": "overture",
+        "id": "55179a04-2c59-4f45-afbf-ff59a3cda431",
+        "name": "Dormition Abbey",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.772,
+        "authorLon": 35.229
+      }
     },
     {
       "id": "pick-jrs-austrian-hospice",
@@ -167,7 +212,8 @@
       ],
       "mapsQuery": "Austrian Hospice, Jerusalem",
       "lat": 31.781,
-      "lon": 35.233
+      "lon": 35.233,
+      "verified": null
     },
     {
       "id": "pick-jrs-abu-shukri",
@@ -182,7 +228,8 @@
       "goodFor": [],
       "mapsQuery": "Abu Shukri, Jerusalem",
       "lat": 31.78,
-      "lon": 35.232
+      "lon": 35.232,
+      "verified": null
     },
     {
       "id": "pick-jrs-zalatimo",
@@ -197,7 +244,8 @@
       "goodFor": [],
       "mapsQuery": "Zalatimo Sweets, Jerusalem",
       "lat": 31.778,
-      "lon": 35.231
+      "lon": 35.231,
+      "verified": null
     },
     {
       "id": "pick-jrs-mahane-yehuda",
@@ -214,8 +262,18 @@
         "families"
       ],
       "mapsQuery": "Mahane Yehuda Market, Jerusalem",
-      "lat": 31.785,
-      "lon": 35.212
+      "lat": 31.78501,
+      "lon": 35.21225,
+      "verified": {
+        "source": "overture",
+        "id": "c1ddf1f7-de1c-4608-9272-3c90a90425b9",
+        "name": "שוק מחנה יהודה",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.785,
+        "authorLon": 35.212
+      }
     },
     {
       "id": "pick-jrs-israel-museum",
@@ -233,8 +291,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Israel Museum, Jerusalem",
-      "lat": 31.772,
-      "lon": 35.204
+      "lat": 31.7732,
+      "lon": 35.20285,
+      "verified": {
+        "source": "overture",
+        "id": "6a107880-aa17-4690-8abf-7c4949aee546",
+        "name": "חנות מוזיאון ישראל",
+        "distanceM": 172,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 31.772,
+        "authorLon": 35.204
+      }
     },
     {
       "id": "pick-jrs-yad-vashem",
@@ -251,8 +319,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Yad Vashem, Jerusalem",
-      "lat": 31.774,
-      "lon": 35.175
+      "lat": 31.77429,
+      "lon": 35.1754,
+      "verified": {
+        "source": "overture",
+        "id": "d571e18c-aced-495a-b141-c6e770c0ea3f",
+        "name": "Yad Vashem",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.774,
+        "authorLon": 35.175
+      }
     },
     {
       "id": "pick-jrs-bloomfield-science-museum",
@@ -269,8 +347,18 @@
         "families"
       ],
       "mapsQuery": "Bloomfield Science Museum, Jerusalem",
-      "lat": 31.776,
-      "lon": 35.199
+      "lat": 31.77829,
+      "lon": 35.20044,
+      "verified": {
+        "source": "overture",
+        "id": "ade09a47-787d-498c-96d6-bd2449998e0a",
+        "name": "Bloomfield Science Museum",
+        "distanceM": 289,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.776,
+        "authorLon": 35.199
+      }
     },
     {
       "id": "pick-jrs-biblical-zoo",
@@ -286,8 +374,18 @@
         "families"
       ],
       "mapsQuery": "Jerusalem Biblical Zoo, Jerusalem",
-      "lat": 31.747,
-      "lon": 35.177
+      "lat": 31.74609,
+      "lon": 35.17758,
+      "verified": {
+        "source": "overture",
+        "id": "f47c748b-fc24-412b-86bf-0ca7f1ecc846",
+        "name": "Jerusalem Biblical Zoo",
+        "distanceM": 115,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.747,
+        "authorLon": 35.177
+      }
     },
     {
       "id": "pick-jrs-first-station",
@@ -304,8 +402,18 @@
         "nightlife"
       ],
       "mapsQuery": "First Station, Jerusalem",
-      "lat": 31.765,
-      "lon": 35.225
+      "lat": 31.76725,
+      "lon": 35.22433,
+      "verified": {
+        "source": "overture",
+        "id": "34d2b799-68c6-4b40-8378-14fd4aa26703",
+        "name": "The First Station",
+        "distanceM": 258,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.765,
+        "authorLon": 35.225
+      }
     },
     {
       "id": "pick-jrs-mamilla",
@@ -319,8 +427,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Mamilla Mall, Jerusalem",
-      "lat": 31.778,
-      "lon": 35.225
+      "lat": 31.77758,
+      "lon": 35.22544,
+      "verified": {
+        "source": "overture",
+        "id": "3248f73e-99df-4db4-b20e-d4c8660aa848",
+        "name": "Gap Store, Mamilla Mall",
+        "distanceM": 63,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 31.778,
+        "authorLon": 35.225
+      }
     },
     {
       "id": "pick-jrs-haas-promenade",
@@ -338,7 +456,8 @@
       "costCad": 0,
       "mapsQuery": "Haas Promenade, Jerusalem",
       "lat": 31.756,
-      "lon": 35.227
+      "lon": 35.227,
+      "verified": null
     },
     {
       "id": "pick-jrs-ein-karem",
@@ -353,8 +472,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ein Karem, Jerusalem",
-      "lat": 31.766,
-      "lon": 35.162
+      "lat": 31.76687,
+      "lon": 35.1622,
+      "verified": {
+        "source": "overture",
+        "id": "5693402a-e40f-40e4-9b41-919d6f85e1e9",
+        "name": "עין כרם",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.766,
+        "authorLon": 35.162
+      }
     },
     {
       "id": "pick-jrs-bethlehem-nativity",
@@ -369,8 +498,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Church of the Nativity, Jerusalem",
-      "lat": 31.704,
-      "lon": 35.208
+      "lat": 31.70504,
+      "lon": 35.2059,
+      "verified": {
+        "source": "overture",
+        "id": "0176f8b3-02e1-4934-84d9-b3e577d8f25e",
+        "name": "Church of the Nativity",
+        "distanceM": 230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.704,
+        "authorLon": 35.208
+      }
     },
     {
       "id": "pick-jrs-masada",
@@ -387,8 +526,18 @@
       ],
       "mapsQuery": "Masada, Jerusalem",
       "dayTrip": true,
-      "lat": 31.316,
-      "lon": 35.354
+      "lat": 31.31196,
+      "lon": 35.36214,
+      "verified": {
+        "source": "overture",
+        "id": "7ef62374-c8cf-4e53-bd34-8569779b1de0",
+        "name": "Masada Museum",
+        "distanceM": 894,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.316,
+        "authorLon": 35.354
+      }
     },
     {
       "id": "pick-jrs-ein-gedi",
@@ -406,8 +555,18 @@
       "costCad": 12,
       "mapsQuery": "Ein Gedi Nature Reserve, Jerusalem",
       "dayTrip": true,
-      "lat": 31.466,
-      "lon": 35.386
+      "lat": 31.4664,
+      "lon": 35.38798,
+      "verified": {
+        "source": "overture",
+        "id": "3e6bc45a-cc8f-4ebe-b9b9-6d3e92b4c48b",
+        "name": "שמורת טבע עין גדי",
+        "distanceM": 193,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.466,
+        "authorLon": 35.386
+      }
     }
   ],
   "areas": [

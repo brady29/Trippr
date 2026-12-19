@@ -14,8 +14,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Botero Medellín",
-      "lat": 6.252,
-      "lon": -75.569
+      "lat": 6.25217,
+      "lon": -75.56832,
+      "verified": {
+        "source": "overture",
+        "id": "60f54b0b-eef5-4360-8948-73f3217769bc",
+        "name": "Plaza De Botero",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.252,
+        "authorLon": -75.569
+      }
     },
     {
       "id": "pick-mde-museo-de-antioquia",
@@ -31,8 +41,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo de Antioquia, Medellín",
-      "lat": 6.253,
-      "lon": -75.569
+      "lat": 6.25236,
+      "lon": -75.56907,
+      "verified": {
+        "source": "overture",
+        "id": "d7c6176f-70fb-4a5d-b060-3502111015a6",
+        "name": "Museo de Antioquia",
+        "distanceM": 72,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.253,
+        "authorLon": -75.569
+      }
     },
     {
       "id": "pick-mde-casa-de-la-memoria",
@@ -49,8 +69,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museo Casa de la Memoria, Medellín",
-      "lat": 6.245,
-      "lon": -75.555
+      "lat": 6.24597,
+      "lon": -75.55666,
+      "verified": {
+        "source": "overture",
+        "id": "35c9e621-f0da-463a-b93e-db9fe2b567c7",
+        "name": "Museo Casa de la Memoria",
+        "distanceM": 213,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.245,
+        "authorLon": -75.555
+      }
     },
     {
       "id": "pick-mde-mamm",
@@ -67,8 +97,18 @@
       ],
       "costCad": 7,
       "mapsQuery": "Museo de Arte Moderno de Medellín",
-      "lat": 6.223,
-      "lon": -75.573
+      "lat": 6.2237,
+      "lon": -75.57433,
+      "verified": {
+        "source": "overture",
+        "id": "4c187720-0bbb-47b0-85cf-0b79df63eeed",
+        "name": "Museo de Arte Moderno de Medellín",
+        "distanceM": 167,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.223,
+        "authorLon": -75.573
+      }
     },
     {
       "id": "pick-mde-comuna-13",
@@ -83,8 +123,18 @@
         "views"
       ],
       "mapsQuery": "Escaleras Eléctricas Comuna 13, Medellín",
-      "lat": 6.256,
-      "lon": -75.617
+      "lat": 6.25041,
+      "lon": -75.62189,
+      "verified": {
+        "source": "overture",
+        "id": "eb6d6ca3-2194-4a89-9a78-e713b68a7f26",
+        "name": "Comuna 13",
+        "distanceM": 824,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.256,
+        "authorLon": -75.617
+      }
     },
     {
       "id": "pick-mde-pueblito-paisa",
@@ -101,8 +151,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Pueblito Paisa, Medellín",
-      "lat": 6.237,
-      "lon": -75.579
+      "lat": 6.23631,
+      "lon": -75.5798,
+      "verified": {
+        "source": "overture",
+        "id": "3715fb80-ca91-449f-a2bb-ce73a466dc3a",
+        "name": "Pueblito Paisa",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.237,
+        "authorLon": -75.579
+      }
     },
     {
       "id": "pick-mde-el-volador",
@@ -118,8 +178,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cerro El Volador, Medellín",
-      "lat": 6.266,
-      "lon": -75.58
+      "lat": 6.26821,
+      "lon": -75.58152,
+      "verified": {
+        "source": "overture",
+        "id": "2b4c2626-6c0f-4b77-85dd-98695e54d62e",
+        "name": "Cerro El Volador",
+        "distanceM": 298,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.266,
+        "authorLon": -75.58
+      }
     },
     {
       "id": "pick-mde-parque-arvi",
@@ -135,8 +205,18 @@
         "families"
       ],
       "mapsQuery": "Parque Arví, Medellín",
-      "lat": 6.28,
-      "lon": -75.495
+      "lat": 6.28038,
+      "lon": -75.50266,
+      "verified": {
+        "source": "overture",
+        "id": "78e45c46-a0a1-4b39-8cf8-df427b0997fb",
+        "name": "Parque Arví",
+        "distanceM": 847,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.28,
+        "authorLon": -75.495
+      }
     },
     {
       "id": "pick-mde-jardin-botanico",
@@ -153,8 +233,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jardín Botánico de Medellín",
-      "lat": 6.27,
-      "lon": -75.564
+      "lat": 6.26945,
+      "lon": -75.56485,
+      "verified": {
+        "source": "overture",
+        "id": "5f342c01-68e7-4576-adf0-71be231d9411",
+        "name": "Jardín Botánico de Medellín",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.27,
+        "authorLon": -75.564
+      }
     },
     {
       "id": "pick-mde-parque-explora",
@@ -171,8 +261,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Parque Explora, Medellín",
-      "lat": 6.271,
-      "lon": -75.566
+      "lat": 6.27076,
+      "lon": -75.56569,
+      "verified": {
+        "source": "overture",
+        "id": "da618e2a-2b5a-40c4-aa8c-3490a16b5ed7",
+        "name": "Parque Explora",
+        "distanceM": 44,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.271,
+        "authorLon": -75.566
+      }
     },
     {
       "id": "pick-mde-minorista",
@@ -188,8 +288,18 @@
         "rain"
       ],
       "mapsQuery": "Plaza Minorista José María Villa, Medellín",
-      "lat": 6.26,
-      "lon": -75.573
+      "lat": 6.25719,
+      "lon": -75.57353,
+      "verified": {
+        "source": "overture",
+        "id": "47fa5d20-89a2-462e-a24b-0ab21269c4ba",
+        "name": "Plaza Minorista José María Villa",
+        "distanceM": 318,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.26,
+        "authorLon": -75.573
+      }
     },
     {
       "id": "pick-mde-mercado-del-rio",
@@ -205,8 +315,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mercado del Río Medellín",
-      "lat": 6.229,
-      "lon": -75.575
+      "lat": 6.22588,
+      "lon": -75.57537,
+      "verified": {
+        "source": "overture",
+        "id": "e9bceb31-01a5-4f89-b6d9-b24b70dfa83b",
+        "name": "Mercado del Río",
+        "distanceM": 349,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.229,
+        "authorLon": -75.575
+      }
     },
     {
       "id": "pick-mde-mondongos",
@@ -219,8 +339,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Mondongo's El Poblado, Medellín",
-      "lat": 6.209,
-      "lon": -75.567
+      "lat": 6.20964,
+      "lon": -75.56758,
+      "verified": {
+        "source": "overture",
+        "id": "dd7b2b36-d8e9-47cb-a4aa-b3414d4de1f2",
+        "name": "Mondongos",
+        "distanceM": 96,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 6.209,
+        "authorLon": -75.567
+      }
     },
     {
       "id": "pick-mde-pergamino",
@@ -233,8 +363,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pergamino Café Medellín",
-      "lat": 6.208,
-      "lon": -75.567
+      "lat": 6.20823,
+      "lon": -75.56701,
+      "verified": {
+        "source": "overture",
+        "id": "3059aff1-8162-4bfc-ae0e-e7b41e144dc5",
+        "name": "Pergamino Café",
+        "distanceM": 26,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.208,
+        "authorLon": -75.567
+      }
     },
     {
       "id": "pick-mde-provenza",
@@ -249,8 +389,18 @@
         "nightlife"
       ],
       "mapsQuery": "Provenza Medellín",
-      "lat": 6.208,
-      "lon": -75.567
+      "lat": 6.20795,
+      "lon": -75.56588,
+      "verified": {
+        "source": "overture",
+        "id": "df8f338e-6977-4437-bdf1-07c426ca15e8",
+        "name": "Provenza",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.208,
+        "authorLon": -75.567
+      }
     },
     {
       "id": "pick-mde-la-70",
@@ -267,7 +417,8 @@
       ],
       "mapsQuery": "Carrera 70 Laureles, Medellín",
       "lat": 6.247,
-      "lon": -75.59
+      "lon": -75.59,
+      "verified": null
     },
     {
       "id": "pick-mde-atanasio-girardot",
@@ -283,8 +434,18 @@
         "nightlife"
       ],
       "mapsQuery": "Estadio Atanasio Girardot, Medellín",
-      "lat": 6.256,
-      "lon": -75.59
+      "lat": 6.25724,
+      "lon": -75.59186,
+      "verified": {
+        "source": "overture",
+        "id": "3d997770-580a-42f8-b430-0e5e5c9be8dd",
+        "name": "Estadio Atanasio Girardot",
+        "distanceM": 247,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.256,
+        "authorLon": -75.59
+      }
     },
     {
       "id": "pick-mde-paragliding-san-felix",
@@ -300,7 +461,8 @@
       ],
       "mapsQuery": "Parapente San Félix Bello, Medellín",
       "lat": 6.342,
-      "lon": -75.585
+      "lon": -75.585,
+      "verified": null
     },
     {
       "id": "pick-mde-guatape",
@@ -317,9 +479,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Piedra del Peñol",
-      "lat": 6.221,
-      "lon": -75.179,
-      "dayTrip": true
+      "lat": 6.22153,
+      "lon": -75.17921,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d9aa26e1-e94e-4037-8b14-f23fedc4dca3",
+        "name": "El Peñol - Guatape",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.221,
+        "authorLon": -75.179
+      }
     },
     {
       "id": "pick-mde-santa-fe-de-antioquia",
@@ -332,9 +504,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Santa Fe de Antioquia",
-      "lat": 6.557,
-      "lon": -75.827,
-      "dayTrip": true
+      "lat": 6.55884,
+      "lon": -75.82639,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "cb3fae2e-5f9c-4d12-8787-0d99002d713d",
+        "name": "Santa Fe de Antioquia",
+        "distanceM": 216,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.557,
+        "authorLon": -75.827
+      }
     }
   ],
   "areas": [

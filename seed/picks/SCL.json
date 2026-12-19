@@ -17,8 +17,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Cerro San Cristóbal, Santiago",
-      "lat": -33.425,
-      "lon": -70.633
+      "lat": -33.43657,
+      "lon": -70.63548,
+      "verified": {
+        "source": "overture",
+        "id": "14dde5a8-0969-4322-8280-166b18bac5d1",
+        "name": "Cerro San Cristobal",
+        "distanceM": 1306,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.425,
+        "authorLon": -70.633
+      }
     },
     {
       "id": "pick-scl-cerro-santa-lucia",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cerro Santa Lucía, Santiago",
-      "lat": -33.44,
-      "lon": -70.644
+      "lat": -33.44028,
+      "lon": -70.64417,
+      "verified": {
+        "source": "overture",
+        "id": "75f17463-b8d2-4b86-a061-f78af0aa7b63",
+        "name": "Santa Lucía Hill",
+        "distanceM": 35,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.44,
+        "authorLon": -70.644
+      }
     },
     {
       "id": "pick-scl-plaza-de-armas",
@@ -51,8 +71,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza de Armas, Santiago",
-      "lat": -33.438,
-      "lon": -70.651
+      "lat": -33.43727,
+      "lon": -70.65013,
+      "verified": {
+        "source": "overture",
+        "id": "676b30a6-8b05-4c63-9d61-be7694927125",
+        "name": "Metro Plaza de Armas",
+        "distanceM": 114,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": -33.438,
+        "authorLon": -70.651
+      }
     },
     {
       "id": "pick-scl-la-moneda",
@@ -67,8 +97,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Palacio de La Moneda, Santiago",
-      "lat": -33.443,
-      "lon": -70.654
+      "lat": -33.44322,
+      "lon": -70.65386,
+      "verified": {
+        "source": "overture",
+        "id": "abedb730-d7ae-468b-80df-d4bfd78ed561",
+        "name": "Palacio de La Moneda",
+        "distanceM": 27,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.443,
+        "authorLon": -70.654
+      }
     },
     {
       "id": "pick-scl-precolombino",
@@ -85,8 +125,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Museo Chileno de Arte Precolombino, Santiago",
-      "lat": -33.439,
-      "lon": -70.652
+      "lat": -33.43896,
+      "lon": -70.65233,
+      "verified": {
+        "source": "overture",
+        "id": "76fd0d0a-7205-4da6-9840-9db7a3ddcc30",
+        "name": "Museo Chileno de Arte Precolombino",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.439,
+        "authorLon": -70.652
+      }
     },
     {
       "id": "pick-scl-museo-de-la-memoria",
@@ -103,8 +153,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museo de la Memoria y los Derechos Humanos, Santiago",
-      "lat": -33.44,
-      "lon": -70.68
+      "lat": -33.44008,
+      "lon": -70.67938,
+      "verified": {
+        "source": "overture",
+        "id": "1a235734-2be8-46e4-879e-ee832b42bed3",
+        "name": "Museo de la Memoria y los Derechos Humanos",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.44,
+        "authorLon": -70.68
+      }
     },
     {
       "id": "pick-scl-la-chascona",
@@ -121,8 +181,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "La Chascona, Santiago",
-      "lat": -33.431,
-      "lon": -70.635
+      "lat": -33.43114,
+      "lon": -70.63441,
+      "verified": {
+        "source": "overture",
+        "id": "b7192c05-c02d-4be8-822d-58c1b25d09d1",
+        "name": "La Chascona",
+        "distanceM": 57,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.431,
+        "authorLon": -70.635
+      }
     },
     {
       "id": "pick-scl-bellas-artes",
@@ -139,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museo Nacional de Bellas Artes, Santiago",
-      "lat": -33.435,
-      "lon": -70.644
+      "lat": -33.43561,
+      "lon": -70.64398,
+      "verified": {
+        "source": "overture",
+        "id": "4ccb8964-2dd9-41da-9c60-7643d56e7843",
+        "name": "Museo Nacional de Bellas Artes",
+        "distanceM": 68,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.435,
+        "authorLon": -70.644
+      }
     },
     {
       "id": "pick-scl-gam",
@@ -157,8 +237,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Centro Cultural GAM, Santiago",
-      "lat": -33.439,
-      "lon": -70.64
+      "lat": -33.43927,
+      "lon": -70.63972,
+      "verified": {
+        "source": "overture",
+        "id": "27850157-c15c-47d1-831d-225f1829cd91",
+        "name": "Gabriela Mistral Cultural Centre",
+        "distanceM": 40,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.439,
+        "authorLon": -70.64
+      }
     },
     {
       "id": "pick-scl-teatro-municipal",
@@ -174,8 +264,18 @@
         "rain"
       ],
       "mapsQuery": "Teatro Municipal de Santiago",
-      "lat": -33.441,
-      "lon": -70.648
+      "lat": -33.44099,
+      "lon": -70.64758,
+      "verified": {
+        "source": "overture",
+        "id": "feda8967-966d-4b0c-93a6-2d0139a61d1d",
+        "name": "Municipal Theatre of Santiago",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.441,
+        "authorLon": -70.648
+      }
     },
     {
       "id": "pick-scl-cementerio-general",
@@ -190,8 +290,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Cementerio General, Recoleta, Santiago",
-      "lat": -33.416,
-      "lon": -70.647
+      "lat": -33.41282,
+      "lon": -70.65068,
+      "verified": {
+        "source": "overture",
+        "id": "d716201b-1e64-4dfa-a2d5-cd056f1c8b7a",
+        "name": "Cementerio general",
+        "distanceM": 492,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.416,
+        "authorLon": -70.647
+      }
     },
     {
       "id": "pick-scl-mercado-central",
@@ -207,7 +317,8 @@
       ],
       "mapsQuery": "Mercado Central, Santiago",
       "lat": -33.434,
-      "lon": -70.651
+      "lon": -70.651,
+      "verified": null
     },
     {
       "id": "pick-scl-la-vega-central",
@@ -220,8 +331,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "La Vega Central, Santiago",
-      "lat": -33.429,
-      "lon": -70.65
+      "lat": -33.42737,
+      "lon": -70.64871,
+      "verified": {
+        "source": "overture",
+        "id": "b67cb190-2ec5-482b-a06b-03742a815b41",
+        "name": "Vega Central",
+        "distanceM": 217,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.429,
+        "authorLon": -70.65
+      }
     },
     {
       "id": "pick-scl-la-piojera",
@@ -236,8 +357,18 @@
         "nightlife"
       ],
       "mapsQuery": "La Piojera, Santiago",
-      "lat": -33.433,
-      "lon": -70.652
+      "lat": -33.43351,
+      "lon": -70.65215,
+      "verified": {
+        "source": "overture",
+        "id": "54bb2dc0-a3d6-4f1f-b6eb-68d333618f46",
+        "name": "La Piojera",
+        "distanceM": 59,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.433,
+        "authorLon": -70.652
+      }
     },
     {
       "id": "pick-scl-fuente-alemana",
@@ -250,8 +381,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Fuente Alemana, Alameda, Santiago",
-      "lat": -33.438,
-      "lon": -70.638
+      "lat": -33.43767,
+      "lon": -70.63605,
+      "verified": {
+        "source": "overture",
+        "id": "d779e1ff-5e20-4585-ba93-629a592b13ae",
+        "name": "Fuente Alemana",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.438,
+        "authorLon": -70.638
+      }
     },
     {
       "id": "pick-scl-pio-nono",
@@ -267,8 +408,18 @@
         "nightlife"
       ],
       "mapsQuery": "Pío Nono, Bellavista, Santiago",
-      "lat": -33.432,
-      "lon": -70.636
+      "lat": -33.43207,
+      "lon": -70.63624,
+      "verified": {
+        "source": "overture",
+        "id": "40325e83-6f4b-4806-a2b1-7a519bd58e81",
+        "name": "Barrio Bellavista",
+        "distanceM": 23,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.432,
+        "authorLon": -70.636
+      }
     },
     {
       "id": "pick-scl-sky-costanera",
@@ -285,8 +436,18 @@
       ],
       "costCad": 25,
       "mapsQuery": "Sky Costanera, Santiago",
-      "lat": -33.417,
-      "lon": -70.606
+      "lat": -33.41696,
+      "lon": -70.60684,
+      "verified": {
+        "source": "overture",
+        "id": "5cbd55c3-f7a1-402f-98d6-89afd174586b",
+        "name": "Sky Costanera",
+        "distanceM": 78,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.417,
+        "authorLon": -70.606
+      }
     },
     {
       "id": "pick-scl-barrio-italia",
@@ -299,8 +460,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Barrio Italia, Santiago",
-      "lat": -33.447,
-      "lon": -70.623
+      "lat": -33.44508,
+      "lon": -70.62524,
+      "verified": {
+        "source": "overture",
+        "id": "2f920aee-f6b2-4e72-9e54-a64e23ddaadf",
+        "name": "Barrio Italia",
+        "distanceM": 298,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.447,
+        "authorLon": -70.623
+      }
     },
     {
       "id": "pick-scl-los-dominicos",
@@ -316,8 +487,18 @@
         "families"
       ],
       "mapsQuery": "Pueblito Los Dominicos, Las Condes, Santiago",
-      "lat": -33.409,
-      "lon": -70.542
+      "lat": -33.408,
+      "lon": -70.54278,
+      "verified": {
+        "source": "overture",
+        "id": "6be471ab-e16c-46b9-9df6-ee2ba38b2dda",
+        "name": "Teatro Pueblito Los Dominicos",
+        "distanceM": 132,
+        "score": 0.87,
+        "release": "2026-12-16.0",
+        "authorLat": -33.409,
+        "authorLon": -70.542
+      }
     },
     {
       "id": "pick-scl-quinta-normal",
@@ -334,8 +515,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Quinta Normal, Santiago",
-      "lat": -33.441,
-      "lon": -70.682
+      "lat": -33.44168,
+      "lon": -70.68183,
+      "verified": {
+        "source": "overture",
+        "id": "495f0d57-8676-4fe4-93c8-419559274d8c",
+        "name": "Parque Quinta Normal",
+        "distanceM": 77,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.441,
+        "authorLon": -70.682
+      }
     },
     {
       "id": "pick-scl-parque-bicentenario",
@@ -353,8 +544,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Parque Bicentenario, Vitacura, Santiago",
-      "lat": -33.399,
-      "lon": -70.6
+      "lat": -33.39828,
+      "lon": -70.60141,
+      "verified": {
+        "source": "overture",
+        "id": "faee3abd-6ad5-410c-937c-afe86379a96a",
+        "name": "Parque Bicentenario",
+        "distanceM": 154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.399,
+        "authorLon": -70.6
+      }
     },
     {
       "id": "pick-scl-concha-y-toro",
@@ -368,8 +569,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Viña Concha y Toro, Pirque",
-      "lat": -33.64,
-      "lon": -70.574
+      "lat": -33.63567,
+      "lon": -70.57403,
+      "verified": {
+        "source": "overture",
+        "id": "c9d16b7a-eff0-4928-b49c-2d421867b39c",
+        "name": "Viña Concha y Toro",
+        "distanceM": 482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.64,
+        "authorLon": -70.574
+      }
     },
     {
       "id": "pick-scl-embalse-el-yeso",
@@ -385,9 +596,19 @@
         "views"
       ],
       "mapsQuery": "Embalse El Yeso, Cajón del Maipo",
-      "lat": -33.676,
-      "lon": -70.088,
-      "dayTrip": true
+      "lat": -33.68089,
+      "lon": -70.09143,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "f0a0226d-86c0-46f5-ae4e-e50bdbdaefb4",
+        "name": "Embalse El Yeso",
+        "distanceM": 629,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.676,
+        "authorLon": -70.088
+      }
     },
     {
       "id": "pick-scl-valle-nevado",
@@ -402,9 +623,19 @@
         "views"
       ],
       "mapsQuery": "Valle Nevado, Lo Barnechea",
-      "lat": -33.355,
-      "lon": -70.249,
-      "dayTrip": true
+      "lat": -33.35332,
+      "lon": -70.24873,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "ce2d9e76-deda-46a9-b748-8d7943d02c7e",
+        "name": "Hotel Valle Nevado",
+        "distanceM": 188,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.355,
+        "authorLon": -70.249
+      }
     }
   ],
   "areas": [

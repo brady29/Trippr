@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Paseo Gervasoni, Cerro Concepción, Valparaíso",
-      "lat": -33.041,
-      "lon": -71.627
+      "lat": -33.0413,
+      "lon": -71.62666,
+      "verified": {
+        "source": "overture",
+        "id": "f2193f0d-9143-4b32-b107-07118c2d00d7",
+        "name": "Paseo Gervasoni",
+        "distanceM": 46,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.041,
+        "authorLon": -71.627
+      }
     },
     {
       "id": "pick-val-paseo-21-de-mayo",
@@ -34,8 +44,18 @@
       ],
       "costCad": 1,
       "mapsQuery": "Paseo 21 de Mayo, Valparaíso",
-      "lat": -33.035,
-      "lon": -71.64
+      "lat": -33.03226,
+      "lon": -71.63052,
+      "verified": {
+        "source": "overture",
+        "id": "af60b720-087f-495b-866a-efc18782efc5",
+        "name": "Paseo 21 de Mayo",
+        "distanceM": 935,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.035,
+        "authorLon": -71.64
+      }
     },
     {
       "id": "pick-val-la-sebastiana",
@@ -53,8 +73,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "La Sebastiana, Valparaíso",
-      "lat": -33.048,
-      "lon": -71.622
+      "lat": -33.0538,
+      "lon": -71.62276,
+      "verified": {
+        "source": "overture",
+        "id": "a1bd2331-e69a-407b-9eca-67a46509d9ca",
+        "name": "La Sebastiana",
+        "distanceM": 649,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.048,
+        "authorLon": -71.622
+      }
     },
     {
       "id": "pick-val-museo-cielo-abierto",
@@ -69,8 +99,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Museo a Cielo Abierto, Cerro Bellavista, Valparaíso",
-      "lat": -33.047,
-      "lon": -71.623
+      "lat": -33.04779,
+      "lon": -71.62203,
+      "verified": {
+        "source": "overture",
+        "id": "f2a10b6c-2d57-4537-93ca-cbb26cd6cafa",
+        "name": "Museo a Cielo Abierto",
+        "distanceM": 126,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.047,
+        "authorLon": -71.623
+      }
     },
     {
       "id": "pick-val-plaza-sotomayor",
@@ -84,8 +124,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Plaza Sotomayor, Valparaíso",
-      "lat": -33.039,
-      "lon": -71.628
+      "lat": -33.03847,
+      "lon": -71.62877,
+      "verified": {
+        "source": "overture",
+        "id": "c1a54d5e-e4a0-4f29-b068-da6f98e5d190",
+        "name": "Plaza Sotomayor",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.039,
+        "authorLon": -71.628
+      }
     },
     {
       "id": "pick-val-muelle-prat",
@@ -102,8 +152,18 @@
         "views"
       ],
       "mapsQuery": "Muelle Prat, Valparaíso",
-      "lat": -33.038,
-      "lon": -71.627
+      "lat": -33.03731,
+      "lon": -71.62756,
+      "verified": {
+        "source": "overture",
+        "id": "123e6b83-c09a-4779-b1a0-4a3944d8f7ab",
+        "name": "Muelle Prat",
+        "distanceM": 93,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.038,
+        "authorLon": -71.627
+      }
     },
     {
       "id": "pick-val-palacio-baburizza",
@@ -120,8 +180,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Palacio Baburizza, Valparaíso",
-      "lat": -33.042,
-      "lon": -71.629
+      "lat": -33.04023,
+      "lon": -71.62885,
+      "verified": {
+        "source": "overture",
+        "id": "b1ba1147-bef1-4c8f-a5a1-230085fb3273",
+        "name": "Palacio Baburizza",
+        "distanceM": 198,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.042,
+        "authorLon": -71.629
+      }
     },
     {
       "id": "pick-val-cementerio-disidentes",
@@ -138,8 +208,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cementerio de Disidentes, Valparaíso",
-      "lat": -33.044,
-      "lon": -71.624
+      "lat": -33.04531,
+      "lon": -71.62554,
+      "verified": {
+        "source": "overture",
+        "id": "6ad421a7-4fc8-4ef9-953e-4d1d8d00f8fd",
+        "name": "Cementerio de Disidentes",
+        "distanceM": 204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.044,
+        "authorLon": -71.624
+      }
     },
     {
       "id": "pick-val-bar-cinzano",
@@ -155,7 +235,8 @@
       ],
       "mapsQuery": "Bar Cinzano, Plaza Aníbal Pinto, Valparaíso",
       "lat": -33.044,
-      "lon": -71.62
+      "lon": -71.62,
+      "verified": null
     },
     {
       "id": "pick-val-j-cruz",
@@ -168,8 +249,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Restaurant J. Cruz, Condell, Valparaíso",
-      "lat": -33.045,
-      "lon": -71.619
+      "lat": -33.04847,
+      "lon": -71.61483,
+      "verified": {
+        "source": "overture",
+        "id": "f4c3ca83-e680-4c38-94cb-1d0bb57581df",
+        "name": "J.Cruz",
+        "distanceM": 548,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.045,
+        "authorLon": -71.619
+      }
     },
     {
       "id": "pick-val-mercado-cardonal",
@@ -182,8 +273,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado Cardonal, Valparaíso",
-      "lat": -33.046,
-      "lon": -71.615
+      "lat": -33.04519,
+      "lon": -71.60771,
+      "verified": {
+        "source": "overture",
+        "id": "1f5fa8c7-f0c3-4d95-9835-d112acce20eb",
+        "name": "Mercado El Cardonal",
+        "distanceM": 685,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": -33.046,
+        "authorLon": -71.615
+      }
     },
     {
       "id": "pick-val-quinta-vergara",
@@ -199,8 +300,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Quinta Vergara, Viña del Mar",
-      "lat": -33.028,
-      "lon": -71.552
+      "lat": -33.02674,
+      "lon": -71.55431,
+      "verified": {
+        "source": "overture",
+        "id": "6c5788c1-3ca2-44ec-9d32-0c7a5679e324",
+        "name": "Aclin Quinta Vergara",
+        "distanceM": 257,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": -33.028,
+        "authorLon": -71.552
+      }
     },
     {
       "id": "pick-val-castillo-wulff",
@@ -217,8 +328,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Castillo Wulff, Viña del Mar",
-      "lat": -33.013,
-      "lon": -71.555
+      "lat": -33.01924,
+      "lon": -71.56486,
+      "verified": {
+        "source": "overture",
+        "id": "c81663ac-183f-4e97-b6f1-e95387d504d6",
+        "name": "Castillo Wulff",
+        "distanceM": 1152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.013,
+        "authorLon": -71.555
+      }
     },
     {
       "id": "pick-val-museo-fonck",
@@ -236,8 +357,18 @@
       ],
       "costCad": 5,
       "mapsQuery": "Museo Fonck, Viña del Mar",
-      "lat": -33.023,
-      "lon": -71.552
+      "lat": -33.01983,
+      "lon": -71.54987,
+      "verified": {
+        "source": "overture",
+        "id": "283ac81d-43b6-44e2-8e51-97fff0817a99",
+        "name": "Museo Fonck",
+        "distanceM": 405,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.023,
+        "authorLon": -71.552
+      }
     },
     {
       "id": "pick-val-renaca",
@@ -255,8 +386,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa Reñaca, Viña del Mar",
-      "lat": -32.97,
-      "lon": -71.543
+      "lat": -32.96935,
+      "lon": -71.54494,
+      "verified": {
+        "source": "overture",
+        "id": "43b308e8-a360-48c0-b4dd-8ff874c84c40",
+        "name": "Reñaca beach",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -32.97,
+        "authorLon": -71.543
+      }
     },
     {
       "id": "pick-val-casablanca-valley",
@@ -270,9 +411,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Valle de Casablanca, Chile",
-      "lat": -33.319,
-      "lon": -71.411,
-      "dayTrip": true
+      "lat": -33.32047,
+      "lon": -71.40926,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7f85f559-f6d0-4927-9105-3145d8c55f84",
+        "name": "Valle de Casablanca",
+        "distanceM": 230,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.319,
+        "authorLon": -71.411
+      }
     },
     {
       "id": "pick-val-isla-negra",
@@ -289,9 +440,19 @@
       ],
       "costCad": 12,
       "mapsQuery": "Casa Museo Isla Negra, El Quisco",
-      "lat": -33.442,
-      "lon": -71.685,
-      "dayTrip": true
+      "lat": -33.438,
+      "lon": -71.68635,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4d0dfa56-2341-4f36-b592-82d1e68f52af",
+        "name": "Isla Negra",
+        "distanceM": 462,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -33.442,
+        "authorLon": -71.685
+      }
     }
   ],
   "areas": [

@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sheikh Zayed Grand Mosque, Abu Dhabi",
-      "lat": 24.413,
-      "lon": 54.475
+      "lat": 24.40828,
+      "lon": 54.47567,
+      "verified": {
+        "source": "overture",
+        "id": "65bdc9ad-c51c-4d6e-97a3-4f7379601186",
+        "name": "Costa Coffee - Sheikh Zayed Grand Mosque",
+        "distanceM": 529,
+        "score": 0.898,
+        "release": "2026-12-16.0",
+        "authorLat": 24.413,
+        "authorLon": 54.475
+      }
     },
     {
       "id": "pick-auh-wahat-al-karama",
@@ -36,8 +46,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wahat Al Karama, Abu Dhabi",
-      "lat": 24.418,
-      "lon": 54.48
+      "lat": 24.41301,
+      "lon": 54.47908,
+      "verified": {
+        "source": "overture",
+        "id": "45b30380-9eb0-4f71-a4c4-48bb6ad9dd78",
+        "name": "Wahat Al Karama",
+        "distanceM": 562,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.418,
+        "authorLon": 54.48
+      }
     },
     {
       "id": "pick-auh-louvre-abu-dhabi",
@@ -55,8 +75,18 @@
       ],
       "costCad": 24,
       "mapsQuery": "Louvre Abu Dhabi, Abu Dhabi",
-      "lat": 24.534,
-      "lon": 54.398
+      "lat": 24.53369,
+      "lon": 54.39813,
+      "verified": {
+        "source": "overture",
+        "id": "a25a11e1-ecf6-4275-95ef-30ddf94d6e69",
+        "name": "Louvre Abu Dhabi",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.534,
+        "authorLon": 54.398
+      }
     },
     {
       "id": "pick-auh-manarat-al-saadiyat",
@@ -72,8 +102,18 @@
         "rain"
       ],
       "mapsQuery": "Manarat Al Saadiyat, Abu Dhabi",
-      "lat": 24.538,
-      "lon": 54.415
+      "lat": 24.53414,
+      "lon": 54.41887,
+      "verified": {
+        "source": "overture",
+        "id": "35e3900f-2af7-4c1e-b901-52adfc082ea0",
+        "name": "Manarat Al Saadiyat",
+        "distanceM": 581,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.538,
+        "authorLon": 54.415
+      }
     },
     {
       "id": "pick-auh-abrahamic-family-house",
@@ -88,8 +128,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Abrahamic Family House, Abu Dhabi",
-      "lat": 24.539,
-      "lon": 54.412
+      "lat": 24.53098,
+      "lon": 54.40591,
+      "verified": {
+        "source": "overture",
+        "id": "edb3c2be-76e9-42a7-a9ae-87292177befe",
+        "name": "Abrahamic Family House",
+        "distanceM": 1084,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.539,
+        "authorLon": 54.412
+      }
     },
     {
       "id": "pick-auh-qasr-al-watan",
@@ -107,7 +157,8 @@
       "costCad": 24,
       "mapsQuery": "Qasr Al Watan, Abu Dhabi",
       "lat": 24.462,
-      "lon": 54.306
+      "lon": 54.306,
+      "verified": null
     },
     {
       "id": "pick-auh-emirates-palace",
@@ -123,8 +174,18 @@
         "views"
       ],
       "mapsQuery": "Emirates Palace, Abu Dhabi",
-      "lat": 24.462,
-      "lon": 54.317
+      "lat": 24.46161,
+      "lon": 54.32223,
+      "verified": {
+        "source": "overture",
+        "id": "ca2511e4-1521-4020-861b-a419f9a8f353",
+        "name": "Emirates Palace Café",
+        "distanceM": 531,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.462,
+        "authorLon": 54.317
+      }
     },
     {
       "id": "pick-auh-qasr-al-hosn",
@@ -141,8 +202,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Qasr Al Hosn, Abu Dhabi",
-      "lat": 24.482,
-      "lon": 54.355
+      "lat": 24.48224,
+      "lon": 54.35472,
+      "verified": {
+        "source": "overture",
+        "id": "6f0115aa-2f46-41e4-95c8-94fd4cb4fb50",
+        "name": "Qasr Al Hosn",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.482,
+        "authorLon": 54.355
+      }
     },
     {
       "id": "pick-auh-heritage-village",
@@ -160,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Heritage Village, Abu Dhabi",
-      "lat": 24.479,
-      "lon": 54.321
+      "lat": 24.47666,
+      "lon": 54.33123,
+      "verified": {
+        "source": "overture",
+        "id": "446245e6-0962-4434-a913-f63d27425f11",
+        "name": "Heritage Village",
+        "distanceM": 1067,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.479,
+        "authorLon": 54.321
+      }
     },
     {
       "id": "pick-auh-corniche-beach",
@@ -178,8 +259,18 @@
         "views"
       ],
       "mapsQuery": "Corniche Beach, Abu Dhabi",
-      "lat": 24.477,
-      "lon": 54.338
+      "lat": 24.47237,
+      "lon": 54.33804,
+      "verified": {
+        "source": "overture",
+        "id": "47b2a599-b08f-460c-8338-ccf6b0ecac05",
+        "name": "Corniche Beach AD",
+        "distanceM": 515,
+        "score": 0.929,
+        "release": "2026-12-16.0",
+        "authorLat": 24.477,
+        "authorLon": 54.338
+      }
     },
     {
       "id": "pick-auh-saadiyat-public-beach",
@@ -195,7 +286,8 @@
       ],
       "mapsQuery": "Saadiyat Public Beach, Abu Dhabi",
       "lat": 24.545,
-      "lon": 54.427
+      "lon": 54.427,
+      "verified": null
     },
     {
       "id": "pick-auh-jubail-mangrove-park",
@@ -212,8 +304,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jubail Mangrove Park, Abu Dhabi",
-      "lat": 24.546,
-      "lon": 54.487
+      "lat": 24.54518,
+      "lon": 54.48539,
+      "verified": {
+        "source": "overture",
+        "id": "49f2fb3c-6550-40ba-924f-822bd4dfa39b",
+        "name": "Jubail Mangrove Park",
+        "distanceM": 186,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.546,
+        "authorLon": 54.487
+      }
     },
     {
       "id": "pick-auh-umm-al-emarat-park",
@@ -229,8 +331,18 @@
         "families"
       ],
       "mapsQuery": "Umm Al Emarat Park, Abu Dhabi",
-      "lat": 24.451,
-      "lon": 54.388
+      "lat": 24.45346,
+      "lon": 54.38108,
+      "verified": {
+        "source": "overture",
+        "id": "574855a0-0bc5-462f-a0df-08349233e883",
+        "name": "Umm Al Emarat Park",
+        "distanceM": 752,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.451,
+        "authorLon": 54.388
+      }
     },
     {
       "id": "pick-auh-ferrari-world",
@@ -248,8 +360,18 @@
       ],
       "costCad": 130,
       "mapsQuery": "Ferrari World, Abu Dhabi",
-      "lat": 24.484,
-      "lon": 54.607
+      "lat": 24.48218,
+      "lon": 54.60674,
+      "verified": {
+        "source": "overture",
+        "id": "ac5dbec3-4114-4556-b4c2-6e9c8d962845",
+        "name": "Ferrari World",
+        "distanceM": 204,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.484,
+        "authorLon": 54.607
+      }
     },
     {
       "id": "pick-auh-yas-waterworld",
@@ -265,8 +387,18 @@
       ],
       "costCad": 130,
       "mapsQuery": "Yas Waterworld, Abu Dhabi",
-      "lat": 24.488,
-      "lon": 54.599
+      "lat": 24.48886,
+      "lon": 54.60033,
+      "verified": {
+        "source": "overture",
+        "id": "ae110249-04c5-4ced-903c-130a2b334735",
+        "name": "Yas Waterworld",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.488,
+        "authorLon": 54.599
+      }
     },
     {
       "id": "pick-auh-seaworld-yas",
@@ -284,7 +416,8 @@
       "costCad": 140,
       "mapsQuery": "SeaWorld Yas Island, Abu Dhabi",
       "lat": 24.49,
-      "lon": 54.594
+      "lon": 54.594,
+      "verified": null
     },
     {
       "id": "pick-auh-yas-marina-circuit",
@@ -298,8 +431,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Yas Marina Circuit, Abu Dhabi",
-      "lat": 24.467,
-      "lon": 54.603
+      "lat": 24.46722,
+      "lon": 54.60305,
+      "verified": {
+        "source": "overture",
+        "id": "13679d2e-17b5-4915-89d4-40e9e315029c",
+        "name": "Yas Marina Circuit",
+        "distanceM": 25,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.467,
+        "authorLon": 54.603
+      }
     },
     {
       "id": "pick-auh-yas-bay",
@@ -315,7 +458,8 @@
       ],
       "mapsQuery": "Yas Bay Waterfront, Abu Dhabi",
       "lat": 24.465,
-      "lon": 54.61
+      "lon": 54.61,
+      "verified": null
     },
     {
       "id": "pick-auh-mina-zayed-fish-market",
@@ -330,7 +474,8 @@
       "goodFor": [],
       "mapsQuery": "Mina Zayed Fish Market, Abu Dhabi",
       "lat": 24.523,
-      "lon": 54.38
+      "lon": 54.38,
+      "verified": null
     },
     {
       "id": "pick-auh-galleria-al-maryah",
@@ -345,8 +490,18 @@
         "rain"
       ],
       "mapsQuery": "The Galleria Al Maryah Island, Abu Dhabi",
-      "lat": 24.501,
-      "lon": 54.39
+      "lat": 24.50141,
+      "lon": 54.38976,
+      "verified": {
+        "source": "overture",
+        "id": "915369eb-6e45-469b-a709-641a4ab95740",
+        "name": "LCC - The Galleria Al Maryah Island",
+        "distanceM": 52,
+        "score": 0.936,
+        "release": "2026-12-16.0",
+        "authorLat": 24.501,
+        "authorLon": 54.39
+      }
     },
     {
       "id": "pick-auh-al-ain-oasis",
@@ -365,7 +520,8 @@
       "mapsQuery": "Al Ain Oasis, Abu Dhabi",
       "dayTrip": true,
       "lat": 24.215,
-      "lon": 55.767
+      "lon": 55.767,
+      "verified": null
     },
     {
       "id": "pick-auh-jebel-hafeet",
@@ -383,8 +539,18 @@
       "costCad": 0,
       "mapsQuery": "Jebel Hafeet, Abu Dhabi",
       "dayTrip": true,
-      "lat": 24.059,
-      "lon": 55.777
+      "lat": 24.05894,
+      "lon": 55.77811,
+      "verified": {
+        "source": "overture",
+        "id": "e4f4a01f-686a-440b-a220-abe41c626e8e",
+        "name": "Jebel Hafeet",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.059,
+        "authorLon": 55.777
+      }
     }
   ],
   "areas": [

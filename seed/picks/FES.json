@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Bab Bou Jeloud, Fes",
-      "lat": 34.062,
-      "lon": -4.983
+      "lat": 34.06171,
+      "lon": -4.98402,
+      "verified": {
+        "source": "overture",
+        "id": "bf87dacc-252e-44e5-81a5-c35447cb1139",
+        "name": "Bab bou Jloud",
+        "distanceM": 100,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": 34.062,
+        "authorLon": -4.983
+      }
     },
     {
       "id": "pick-fes-talaa-kebira",
@@ -31,7 +41,8 @@
       "goodFor": [],
       "mapsQuery": "Talaa Kebira, Fes",
       "lat": 34.063,
-      "lon": -4.979
+      "lon": -4.979,
+      "verified": null
     },
     {
       "id": "pick-fes-bou-inania",
@@ -46,8 +57,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Bou Inania Madrasa, Fes",
-      "lat": 34.062,
-      "lon": -4.982
+      "lat": 34.06222,
+      "lon": -4.98278,
+      "verified": {
+        "source": "overture",
+        "id": "45fe8f5c-5f6d-4cc0-8177-0fe1f0fb9c75",
+        "name": "Bou Inania Madrasa",
+        "distanceM": 76,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.062,
+        "authorLon": -4.982
+      }
     },
     {
       "id": "pick-fes-al-attarine",
@@ -62,8 +83,18 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Al-Attarine Madrasa, Fes",
-      "lat": 34.065,
-      "lon": -4.974
+      "lat": 34.06522,
+      "lon": -4.97364,
+      "verified": {
+        "source": "overture",
+        "id": "ec7a6822-cc17-4d70-8bc5-b5590fdea6e3",
+        "name": "Al Attarine Madrasa",
+        "distanceM": 41,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.065,
+        "authorLon": -4.974
+      }
     },
     {
       "id": "pick-fes-qarawiyyin",
@@ -78,8 +109,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Al Quaraouiyine Mosque, Fes",
-      "lat": 34.065,
-      "lon": -4.973
+      "lat": 34.06495,
+      "lon": -4.9733,
+      "verified": {
+        "source": "overture",
+        "id": "c231bfd5-957a-48d0-8c82-2bbe4b2106aa",
+        "name": "جامع القرويين بفاس",
+        "distanceM": 28,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 34.065,
+        "authorLon": -4.973
+      }
     },
     {
       "id": "pick-fes-nejjarine",
@@ -97,8 +138,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Nejjarine Museum of Wooden Arts, Fes",
-      "lat": 34.064,
-      "lon": -4.975
+      "lat": 34.06477,
+      "lon": -4.97589,
+      "verified": {
+        "source": "overture",
+        "id": "7fb634a4-ad2f-448e-a34e-bf1d2ef45295",
+        "name": "Nejjarine Museum of Wooden Arts and Crafts",
+        "distanceM": 118,
+        "score": 0.864,
+        "release": "2026-12-16.0",
+        "authorLat": 34.064,
+        "authorLon": -4.975
+      }
     },
     {
       "id": "pick-fes-chouara-tannery",
@@ -114,7 +165,8 @@
       "costCad": 0,
       "mapsQuery": "Chouara Tannery, Fes",
       "lat": 34.066,
-      "lon": -4.971
+      "lon": -4.971,
+      "verified": null
     },
     {
       "id": "pick-fes-place-seffarine",
@@ -129,8 +181,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Place Seffarine, Fes",
-      "lat": 34.064,
-      "lon": -4.972
+      "lat": 34.06407,
+      "lon": -4.97276,
+      "verified": {
+        "source": "overture",
+        "id": "52528497-4848-4c66-bc9d-1fbbfb65c770",
+        "name": "ساحة الصفارين",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.064,
+        "authorLon": -4.972
+      }
     },
     {
       "id": "pick-fes-dar-batha",
@@ -146,8 +208,18 @@
         "rain"
       ],
       "mapsQuery": "Dar Batha, Fes",
-      "lat": 34.061,
-      "lon": -4.986
+      "lat": 34.06045,
+      "lon": -4.98208,
+      "verified": {
+        "source": "overture",
+        "id": "e6ac5baf-0715-4427-8c85-695b40652619",
+        "name": "البطحاء",
+        "distanceM": 367,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 34.061,
+        "authorLon": -4.986
+      }
     },
     {
       "id": "pick-fes-cafe-clock",
@@ -162,8 +234,18 @@
         "views"
       ],
       "mapsQuery": "Café Clock, Fes",
-      "lat": 34.062,
-      "lon": -4.982
+      "lat": 34.06229,
+      "lon": -4.98303,
+      "verified": {
+        "source": "overture",
+        "id": "06dc041d-5534-49e0-bd2c-da0c1d37811c",
+        "name": "Cafe Clock",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.062,
+        "authorLon": -4.982
+      }
     },
     {
       "id": "pick-fes-ruined-garden",
@@ -176,8 +258,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "The Ruined Garden, Fes",
-      "lat": 34.063,
-      "lon": -4.976
+      "lat": 34.06216,
+      "lon": -4.97756,
+      "verified": {
+        "source": "overture",
+        "id": "3a540c25-5630-4c01-8a70-a990acbc0259",
+        "name": "The Ruined Garden",
+        "distanceM": 172,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.063,
+        "authorLon": -4.976
+      }
     },
     {
       "id": "pick-fes-jnan-sbil",
@@ -194,8 +286,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jnan Sbil Garden, Fes",
-      "lat": 34.059,
-      "lon": -4.989
+      "lat": 34.05928,
+      "lon": -4.98811,
+      "verified": {
+        "source": "overture",
+        "id": "57b7bd65-7370-494e-89a0-59f1923161d1",
+        "name": "Jnan Sbil",
+        "distanceM": 87,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.059,
+        "authorLon": -4.989
+      }
     },
     {
       "id": "pick-fes-royal-palace-gates",
@@ -211,7 +313,8 @@
       "costCad": 0,
       "mapsQuery": "Royal Palace of Fes, Fes",
       "lat": 34.055,
-      "lon": -4.991
+      "lon": -4.991,
+      "verified": null
     },
     {
       "id": "pick-fes-mellah",
@@ -226,8 +329,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mellah, Fes",
-      "lat": 34.054,
-      "lon": -4.988
+      "lat": 34.05346,
+      "lon": -4.99185,
+      "verified": {
+        "source": "overture",
+        "id": "b7459f64-825e-49b9-9765-4ed73dc0946b",
+        "name": "Mellah De Fès",
+        "distanceM": 359,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 34.054,
+        "authorLon": -4.988
+      }
     },
     {
       "id": "pick-fes-marinid-tombs",
@@ -244,8 +357,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Marinid Tombs, Fes",
-      "lat": 34.068,
-      "lon": -4.981
+      "lat": 34.06976,
+      "lon": -4.97924,
+      "verified": {
+        "source": "overture",
+        "id": "4d928a3c-2ce2-4a40-874b-de2f2d03fb2c",
+        "name": "قبور المرينيين",
+        "distanceM": 254,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.068,
+        "authorLon": -4.981
+      }
     },
     {
       "id": "pick-fes-volubilis",
@@ -263,8 +386,18 @@
       "costCad": 10,
       "mapsQuery": "Volubilis, Fes",
       "dayTrip": true,
-      "lat": 34.074,
-      "lon": -5.554
+      "lat": 34.07646,
+      "lon": -5.54287,
+      "verified": {
+        "source": "overture",
+        "id": "4588841c-09c6-4eee-b517-81a19fcec81d",
+        "name": "Hôtel Volubilis",
+        "distanceM": 1061,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.074,
+        "authorLon": -5.554
+      }
     },
     {
       "id": "pick-fes-meknes",
@@ -280,8 +413,18 @@
       "costCad": 0,
       "mapsQuery": "Bab Mansour, Fes",
       "dayTrip": true,
-      "lat": 33.894,
-      "lon": -5.564
+      "lat": 33.89261,
+      "lon": -5.56464,
+      "verified": {
+        "source": "overture",
+        "id": "bb266095-ed36-4d7f-b22e-d542b7f8b944",
+        "name": "Bab Mansour",
+        "distanceM": 166,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.894,
+        "authorLon": -5.564
+      }
     },
     {
       "id": "pick-fes-ifrane",
@@ -299,8 +442,18 @@
       "costCad": 0,
       "mapsQuery": "Ifrane, Fes",
       "dayTrip": true,
-      "lat": 33.533,
-      "lon": -5.11
+      "lat": 33.52837,
+      "lon": -5.10658,
+      "verified": {
+        "source": "overture",
+        "id": "e362acf5-9e52-4b78-993b-9035b5aea2b6",
+        "name": "Ifrane",
+        "distanceM": 605,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.533,
+        "authorLon": -5.11
+      }
     }
   ],
   "areas": [

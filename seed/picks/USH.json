@@ -17,8 +17,18 @@
         "families"
       ],
       "mapsQuery": "Parque Nacional Tierra del Fuego, Ushuaia",
-      "lat": -54.838,
-      "lon": -68.5
+      "lat": -54.83334,
+      "lon": -68.5,
+      "verified": {
+        "source": "overture",
+        "id": "af03233f-6bdb-443d-bf11-b189ba5eda07",
+        "name": "Parque Nacional Tierra del Fuego",
+        "distanceM": 518,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.838,
+        "authorLon": -68.5
+      }
     },
     {
       "id": "pick-ush-end-of-the-world-train",
@@ -35,7 +45,8 @@
       ],
       "mapsQuery": "Tren del Fin del Mundo, Ushuaia",
       "lat": -54.829,
-      "lon": -68.447
+      "lon": -68.447,
+      "verified": null
     },
     {
       "id": "pick-ush-beagle-channel",
@@ -52,8 +63,18 @@
         "families"
       ],
       "mapsQuery": "Muelle Turístico, Ushuaia",
-      "lat": -54.807,
-      "lon": -68.305
+      "lat": -54.80729,
+      "lon": -68.30528,
+      "verified": {
+        "source": "overture",
+        "id": "2e45f71a-e846-4171-a456-697e1683394f",
+        "name": "Hotel Canal Beagle",
+        "distanceM": 37,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.807,
+        "authorLon": -68.305
+      }
     },
     {
       "id": "pick-ush-glaciar-martial",
@@ -71,7 +92,8 @@
       "costCad": 0,
       "mapsQuery": "Glaciar Martial, Ushuaia",
       "lat": -54.786,
-      "lon": -68.397
+      "lon": -68.397,
+      "verified": null
     },
     {
       "id": "pick-ush-laguna-esmeralda",
@@ -88,7 +110,8 @@
       "costCad": 0,
       "mapsQuery": "Laguna Esmeralda, Ushuaia",
       "lat": -54.668,
-      "lon": -68.148
+      "lon": -68.148,
+      "verified": null
     },
     {
       "id": "pick-ush-presidio-museum",
@@ -104,8 +127,18 @@
         "rain"
       ],
       "mapsQuery": "Museo Marítimo y del Presidio, Ushuaia",
-      "lat": -54.805,
-      "lon": -68.297
+      "lat": -54.80343,
+      "lon": -68.29794,
+      "verified": {
+        "source": "overture",
+        "id": "86f8f773-ae5c-4742-b8d3-6b914e12fb58",
+        "name": "Museo Maritimo y del Presidio de Ushuaia",
+        "distanceM": 184,
+        "score": 0.877,
+        "release": "2026-12-16.0",
+        "authorLat": -54.805,
+        "authorLon": -68.297
+      }
     },
     {
       "id": "pick-ush-museo-fin-del-mundo",
@@ -121,8 +154,18 @@
         "rain"
       ],
       "mapsQuery": "Museo del Fin del Mundo, Ushuaia",
-      "lat": -54.807,
-      "lon": -68.304
+      "lat": -54.80599,
+      "lon": -68.30016,
+      "verified": {
+        "source": "overture",
+        "id": "37e225a2-fb32-46f4-9fbb-f3be015c6e2d",
+        "name": "Museo del Fin del Mundo",
+        "distanceM": 270,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.807,
+        "authorLon": -68.304
+      }
     },
     {
       "id": "pick-ush-museo-yamana",
@@ -138,8 +181,18 @@
         "rain"
       ],
       "mapsQuery": "Museo Yámana, Ushuaia",
-      "lat": -54.808,
-      "lon": -68.304
+      "lat": -54.80643,
+      "lon": -68.30732,
+      "verified": {
+        "source": "overture",
+        "id": "9cdd7e46-8036-4c45-a414-dbf20fcf2ef9",
+        "name": "Museo Yamana",
+        "distanceM": 275,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.808,
+        "authorLon": -68.304
+      }
     },
     {
       "id": "pick-ush-fin-del-mundo-sign",
@@ -156,8 +209,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cartel Ushuaia Fin del Mundo, Ushuaia",
-      "lat": -54.807,
-      "lon": -68.303
+      "lat": -54.80679,
+      "lon": -68.30244,
+      "verified": {
+        "source": "overture",
+        "id": "aecfc6c5-6fdc-4cc9-9dce-1d0f80c71083",
+        "name": "Cartel de \"Ushuaia, fin del mundo\"",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.807,
+        "authorLon": -68.303
+      }
     },
     {
       "id": "pick-ush-avenida-san-martin",
@@ -171,7 +234,8 @@
       "goodFor": [],
       "mapsQuery": "Avenida San Martín, Ushuaia",
       "lat": -54.806,
-      "lon": -68.306
+      "lon": -68.306,
+      "verified": null
     },
     {
       "id": "pick-ush-ramos-generales",
@@ -186,8 +250,18 @@
         "rain"
       ],
       "mapsQuery": "Ramos Generales El Almacén, Maipú, Ushuaia",
-      "lat": -54.807,
-      "lon": -68.302
+      "lat": -54.80802,
+      "lon": -68.30773,
+      "verified": {
+        "source": "overture",
+        "id": "e817530a-294d-40e4-a02c-854117366eb8",
+        "name": "Ramos Generales El Almacén",
+        "distanceM": 384,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.807,
+        "authorLon": -68.302
+      }
     },
     {
       "id": "pick-ush-tia-elvira",
@@ -200,8 +274,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Tía Elvira, Maipú, Ushuaia",
-      "lat": -54.808,
-      "lon": -68.307
+      "lat": -54.80671,
+      "lon": -68.30247,
+      "verified": {
+        "source": "overture",
+        "id": "b6ef807c-69d6-479a-8336-3400526ce56e",
+        "name": "Tia Elvira",
+        "distanceM": 324,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.808,
+        "authorLon": -68.307
+      }
     },
     {
       "id": "pick-ush-estancia-harberton",
@@ -216,9 +300,19 @@
         "families"
       ],
       "mapsQuery": "Estancia Harberton, Tierra del Fuego",
-      "lat": -54.877,
-      "lon": -67.273,
-      "dayTrip": true
+      "lat": -54.87831,
+      "lon": -67.32806,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "7887d4b6-a7f5-468d-bebb-04162f25141f",
+        "name": "Estancia Harberton",
+        "distanceM": 3525,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.877,
+        "authorLon": -67.273
+      }
     },
     {
       "id": "pick-ush-lago-escondido",
@@ -236,7 +330,8 @@
       "mapsQuery": "Mirador Lago Escondido, Ruta 3, Tierra del Fuego",
       "lat": -54.68,
       "lon": -67.84,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": null
     },
     {
       "id": "pick-ush-cerro-castor",
@@ -251,9 +346,19 @@
         "views"
       ],
       "mapsQuery": "Cerro Castor, Ushuaia",
-      "lat": -54.72,
-      "lon": -67.99,
-      "dayTrip": true
+      "lat": -54.72417,
+      "lon": -68.01701,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "d7adbc46-557b-41cb-bd61-f9d42f892fe8",
+        "name": "Cerro Castor",
+        "distanceM": 1796,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -54.72,
+        "authorLon": -67.99
+      }
     }
   ],
   "areas": [

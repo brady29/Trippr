@@ -16,8 +16,18 @@
         "rain"
       ],
       "mapsQuery": "National Museum of Beirut, Beirut",
-      "lat": 33.878,
-      "lon": 35.515
+      "lat": 33.87839,
+      "lon": 35.51503,
+      "verified": {
+        "source": "overture",
+        "id": "67640c70-1250-47ce-84eb-3efb1d42d78c",
+        "name": "National Museum of Beirut",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.878,
+        "authorLon": 35.515
+      }
     },
     {
       "id": "pick-bey-sursock-museum",
@@ -34,8 +44,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Sursock Museum, Beirut",
-      "lat": 33.892,
-      "lon": 35.517
+      "lat": 33.89335,
+      "lon": 35.51649,
+      "verified": {
+        "source": "overture",
+        "id": "8ee1af6e-41c4-492b-b43d-54957e245087",
+        "name": "Sursock Museum Store",
+        "distanceM": 158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.892,
+        "authorLon": 35.517
+      }
     },
     {
       "id": "pick-bey-beit-beirut",
@@ -51,8 +71,18 @@
         "rain"
       ],
       "mapsQuery": "Beit Beirut, Beirut",
-      "lat": 33.886,
-      "lon": 35.507
+      "lat": 33.88699,
+      "lon": 35.50834,
+      "verified": {
+        "source": "overture",
+        "id": "fcb34748-a023-49c5-9c16-bbad19618797",
+        "name": "Beit Beirut",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.886,
+        "authorLon": 35.507
+      }
     },
     {
       "id": "pick-bey-mohammad-al-amin-mosque",
@@ -67,8 +97,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mohammad Al-Amin Mosque, Beirut",
-      "lat": 33.896,
-      "lon": 35.506
+      "lat": 33.89518,
+      "lon": 35.5063,
+      "verified": {
+        "source": "overture",
+        "id": "7766b176-f9a7-47e9-9d84-e9d8e5d66274",
+        "name": "Mohammad Al Amin Mosque",
+        "distanceM": 95,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.896,
+        "authorLon": 35.506
+      }
     },
     {
       "id": "pick-bey-martyrs-square",
@@ -83,8 +123,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Martyrs' Square, Beirut",
-      "lat": 33.896,
-      "lon": 35.508
+      "lat": 33.8964,
+      "lon": 35.50714,
+      "verified": {
+        "source": "overture",
+        "id": "05fe51cd-4e9d-4463-9dc0-79b3c52e56ea",
+        "name": "Martyrs' Square",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.896,
+        "authorLon": 35.508
+      }
     },
     {
       "id": "pick-bey-roman-baths",
@@ -99,8 +149,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Roman Baths, Beirut",
-      "lat": 33.897,
-      "lon": 35.503
+      "lat": 33.89693,
+      "lon": 35.50259,
+      "verified": {
+        "source": "overture",
+        "id": "c72a41b4-d209-4119-a033-1f903082cab3",
+        "name": "Roman Baths",
+        "distanceM": 39,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.897,
+        "authorLon": 35.503
+      }
     },
     {
       "id": "pick-bey-beirut-souks",
@@ -116,8 +176,18 @@
         "rain"
       ],
       "mapsQuery": "Beirut Souks, Beirut",
-      "lat": 33.9,
-      "lon": 35.503
+      "lat": 33.8988,
+      "lon": 35.50437,
+      "verified": {
+        "source": "overture",
+        "id": "d19b2f73-ea27-40dd-855b-e6f8b20bb3d1",
+        "name": "Beirut Souks",
+        "distanceM": 184,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.9,
+        "authorLon": 35.503
+      }
     },
     {
       "id": "pick-bey-zaitunay-bay",
@@ -133,8 +203,18 @@
         "views"
       ],
       "mapsQuery": "Zaitunay Bay, Beirut",
-      "lat": 33.902,
-      "lon": 35.494
+      "lat": 33.90208,
+      "lon": 35.49742,
+      "verified": {
+        "source": "overture",
+        "id": "f62d3f49-fb28-479f-b07c-545f257b312d",
+        "name": "Zaitunay Bay",
+        "distanceM": 316,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.902,
+        "authorLon": 35.494
+      }
     },
     {
       "id": "pick-bey-corniche",
@@ -153,7 +233,8 @@
       "costCad": 0,
       "mapsQuery": "Corniche Beirut, Beirut",
       "lat": 33.9,
-      "lon": 35.48
+      "lon": 35.48,
+      "verified": null
     },
     {
       "id": "pick-bey-pigeon-rocks",
@@ -170,8 +251,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Raouché Rocks, Beirut",
-      "lat": 33.89,
-      "lon": 35.471
+      "lat": 33.88897,
+      "lon": 35.47264,
+      "verified": {
+        "source": "overture",
+        "id": "259f2dac-0946-459f-b9af-d746b44df46b",
+        "name": "Raouche Rock Suits",
+        "distanceM": 190,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 33.89,
+        "authorLon": 35.471
+      }
     },
     {
       "id": "pick-bey-ramlet-al-baida",
@@ -187,7 +278,8 @@
       "costCad": 0,
       "mapsQuery": "Ramlet al-Baida, Beirut",
       "lat": 33.878,
-      "lon": 35.478
+      "lon": 35.478,
+      "verified": null
     },
     {
       "id": "pick-bey-aub-campus",
@@ -203,8 +295,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "American University of Beirut Campus, Beirut",
-      "lat": 33.9,
-      "lon": 35.481
+      "lat": 33.90088,
+      "lon": 35.48142,
+      "verified": {
+        "source": "overture",
+        "id": "a0c00073-2f5a-4822-bf6d-ab90773fbf4d",
+        "name": "American University of Beirut (AUB)",
+        "distanceM": 105,
+        "score": 0.906,
+        "release": "2026-12-16.0",
+        "authorLat": 33.9,
+        "authorLon": 35.481
+      }
     },
     {
       "id": "pick-bey-horsh-beirut",
@@ -221,8 +323,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Horsh Beirut, Beirut",
-      "lat": 33.87,
-      "lon": 35.508
+      "lat": 33.87115,
+      "lon": 35.51036,
+      "verified": {
+        "source": "overture",
+        "id": "d7294959-a43b-417b-8b4d-d13f20b56dff",
+        "name": "Horsh Beirut",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.87,
+        "authorLon": 35.508
+      }
     },
     {
       "id": "pick-bey-hamra-street",
@@ -238,8 +350,18 @@
         "nightlife"
       ],
       "mapsQuery": "Hamra Street, Beirut",
-      "lat": 33.896,
-      "lon": 35.483
+      "lat": 33.89597,
+      "lon": 35.48264,
+      "verified": {
+        "source": "overture",
+        "id": "9408026b-572d-4a78-868d-303a84629770",
+        "name": "Street 78 Hamra",
+        "distanceM": 33,
+        "score": 0.917,
+        "release": "2026-12-16.0",
+        "authorLat": 33.896,
+        "authorLon": 35.483
+      }
     },
     {
       "id": "pick-bey-cafe-younes",
@@ -255,8 +377,18 @@
         "rain"
       ],
       "mapsQuery": "Café Younes, Beirut",
-      "lat": 33.896,
-      "lon": 35.486
+      "lat": 33.89479,
+      "lon": 35.47926,
+      "verified": {
+        "source": "overture",
+        "id": "b364faa6-974d-4ff5-b3eb-8e771e16a094",
+        "name": "Cafe Younes",
+        "distanceM": 637,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.896,
+        "authorLon": 35.486
+      }
     },
     {
       "id": "pick-bey-barbar",
@@ -270,8 +402,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Barbar, Beirut",
-      "lat": 33.894,
-      "lon": 35.486
+      "lat": 33.89438,
+      "lon": 35.48331,
+      "verified": {
+        "source": "overture",
+        "id": "27444169-dd36-4eb8-9bb3-2a0312918c5c",
+        "name": "Restaurant Barbar",
+        "distanceM": 252,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.894,
+        "authorLon": 35.486
+      }
     },
     {
       "id": "pick-bey-bourj-hammoud",
@@ -285,8 +427,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Bourj Hammoud, Beirut",
-      "lat": 33.892,
-      "lon": 35.539
+      "lat": 33.89212,
+      "lon": 35.54401,
+      "verified": {
+        "source": "overture",
+        "id": "0b063fdc-a679-4927-8389-03be2f5a88bf",
+        "name": "برج حمود",
+        "distanceM": 463,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.892,
+        "authorLon": 35.539
+      }
     },
     {
       "id": "pick-bey-mar-mikhael",
@@ -302,8 +454,18 @@
         "nightlife"
       ],
       "mapsQuery": "Mar Mikhael, Beirut",
-      "lat": 33.898,
-      "lon": 35.525
+      "lat": 33.89676,
+      "lon": 35.52501,
+      "verified": {
+        "source": "overture",
+        "id": "e1a2c37d-74a7-40e7-8395-6ab63049dfc3",
+        "name": "مار مخايل",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.898,
+        "authorLon": 35.525
+      }
     },
     {
       "id": "pick-bey-gemmayze",
@@ -319,8 +481,18 @@
         "nightlife"
       ],
       "mapsQuery": "Gemmayze, Beirut",
-      "lat": 33.896,
-      "lon": 35.516
+      "lat": 33.89554,
+      "lon": 35.52079,
+      "verified": {
+        "source": "overture",
+        "id": "6219667f-14d1-4f1c-9c75-fb64081b66c7",
+        "name": "Gemmayze Gem",
+        "distanceM": 445,
+        "score": 0.842,
+        "release": "2026-12-16.0",
+        "authorLat": 33.896,
+        "authorLon": 35.516
+      }
     },
     {
       "id": "pick-bey-jeita-grotto",
@@ -337,8 +509,18 @@
         "rain"
       ],
       "mapsQuery": "Jeita Grotto, Beirut",
-      "lat": 33.944,
-      "lon": 35.641
+      "lat": 33.94368,
+      "lon": 35.64086,
+      "verified": {
+        "source": "overture",
+        "id": "f5dab284-6d3f-43b1-9b1b-ae766934a5d3",
+        "name": "Jeita Grotto",
+        "distanceM": 38,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.944,
+        "authorLon": 35.641
+      }
     },
     {
       "id": "pick-bey-harissa",
@@ -355,7 +537,8 @@
       ],
       "mapsQuery": "Our Lady of Lebanon, Beirut",
       "lat": 33.981,
-      "lon": 35.651
+      "lon": 35.651,
+      "verified": null
     },
     {
       "id": "pick-bey-byblos",
@@ -372,8 +555,18 @@
       ],
       "mapsQuery": "Byblos, Beirut",
       "dayTrip": true,
-      "lat": 34.121,
-      "lon": 35.647
+      "lat": 34.12354,
+      "lon": 35.65337,
+      "verified": {
+        "source": "overture",
+        "id": "c843073a-7ae4-4b21-b94f-19239126258d",
+        "name": "جبيل",
+        "distanceM": 650,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.121,
+        "authorLon": 35.647
+      }
     }
   ],
   "areas": [

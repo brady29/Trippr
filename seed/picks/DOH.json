@@ -18,8 +18,18 @@
       ],
       "costCad": 19,
       "mapsQuery": "Museum of Islamic Art, Doha",
-      "lat": 25.295,
-      "lon": 51.539
+      "lat": 25.2993,
+      "lon": 51.54157,
+      "verified": {
+        "source": "overture",
+        "id": "334b3996-0270-4b6d-9949-6e86ca832fea",
+        "name": "Museum of Islamic Art Park Cafe",
+        "distanceM": 543,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.295,
+        "authorLon": 51.539
+      }
     },
     {
       "id": "pick-doh-mia-park",
@@ -37,8 +47,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "MIA Park, Doha",
-      "lat": 25.299,
-      "lon": 51.536
+      "lat": 25.29924,
+      "lon": 51.54167,
+      "verified": {
+        "source": "overture",
+        "id": "6f7c1a84-01a2-4923-b4e5-9070d6955c36",
+        "name": "MIA Park Coffee shop",
+        "distanceM": 570,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.299,
+        "authorLon": 51.536
+      }
     },
     {
       "id": "pick-doh-national-museum-of-qatar",
@@ -56,8 +76,18 @@
       ],
       "costCad": 19,
       "mapsQuery": "National Museum of Qatar, Doha",
-      "lat": 25.288,
-      "lon": 51.548
+      "lat": 25.28826,
+      "lon": 51.54927,
+      "verified": {
+        "source": "overture",
+        "id": "1420832d-78c9-41cb-9745-1189f6bcb505",
+        "name": "National Museum of Qatar",
+        "distanceM": 131,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.288,
+        "authorLon": 51.548
+      }
     },
     {
       "id": "pick-doh-souq-waqif",
@@ -74,8 +104,18 @@
         "nightlife"
       ],
       "mapsQuery": "Souq Waqif, Doha",
-      "lat": 25.287,
-      "lon": 51.533
+      "lat": 25.28956,
+      "lon": 51.53312,
+      "verified": {
+        "source": "overture",
+        "id": "8283d5b9-c710-4aaa-8e87-4a34e9e94fdb",
+        "name": "Hotel Souq Waqif",
+        "distanceM": 285,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.287,
+        "authorLon": 51.533
+      }
     },
     {
       "id": "pick-doh-falcon-souq",
@@ -92,7 +132,8 @@
       ],
       "mapsQuery": "Falcon Souq, Doha",
       "lat": 25.288,
-      "lon": 51.53
+      "lon": 51.53,
+      "verified": null
     },
     {
       "id": "pick-doh-shay-al-shoomoos",
@@ -106,8 +147,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Shay Al Shoomoos, Doha",
-      "lat": 25.287,
-      "lon": 51.532
+      "lat": 25.28966,
+      "lon": 51.53275,
+      "verified": {
+        "source": "overture",
+        "id": "c8f15e2b-7aeb-48c6-b8cf-af86b7e55821",
+        "name": "Shay Al Shomous",
+        "distanceM": 305,
+        "score": 0.825,
+        "release": "2026-12-16.0",
+        "authorLat": 25.287,
+        "authorLon": 51.532
+      }
     },
     {
       "id": "pick-doh-msheireb-museums",
@@ -124,8 +175,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Msheireb Museums, Doha",
-      "lat": 25.286,
-      "lon": 51.527
+      "lat": 25.28715,
+      "lon": 51.52943,
+      "verified": {
+        "source": "overture",
+        "id": "4a683918-19ad-4c9d-8eb1-71580e45eab0",
+        "name": "Msheireb Museums",
+        "distanceM": 276,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.286,
+        "authorLon": 51.527
+      }
     },
     {
       "id": "pick-doh-corniche",
@@ -143,8 +204,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Doha Corniche, Doha",
-      "lat": 25.302,
-      "lon": 51.524
+      "lat": 25.29586,
+      "lon": 51.52306,
+      "verified": {
+        "source": "overture",
+        "id": "5a925f85-8fda-4ff8-ae7d-c769ab3ff726",
+        "name": "Corniche Park Doha",
+        "distanceM": 689,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.302,
+        "authorLon": 51.524
+      }
     },
     {
       "id": "pick-doh-dhow-harbour",
@@ -159,8 +230,18 @@
         "views"
       ],
       "mapsQuery": "Dhow Harbour, Doha",
-      "lat": 25.294,
-      "lon": 51.543
+      "lat": 25.29209,
+      "lon": 51.53484,
+      "verified": {
+        "source": "overture",
+        "id": "1c331068-25d9-47d9-b573-cf337a4653b2",
+        "name": "Dhow Harbour",
+        "distanceM": 847,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.294,
+        "authorLon": 51.543
+      }
     },
     {
       "id": "pick-doh-old-doha-port",
@@ -178,8 +259,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Old Doha Port, Doha",
-      "lat": 25.296,
-      "lon": 51.548
+      "lat": 25.29662,
+      "lon": 51.54815,
+      "verified": {
+        "source": "overture",
+        "id": "d01e36cd-487a-419e-85d8-6eb55cedeeee",
+        "name": "Old Doha Port",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.296,
+        "authorLon": 51.548
+      }
     },
     {
       "id": "pick-doh-katara",
@@ -196,8 +287,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Katara Cultural Village, Doha",
-      "lat": 25.36,
-      "lon": 51.526
+      "lat": 25.3602,
+      "lon": 51.52558,
+      "verified": {
+        "source": "overture",
+        "id": "9c6074e7-44e9-4dae-87cc-165050498cc2",
+        "name": "Katara Cultural Village",
+        "distanceM": 48,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.36,
+        "authorLon": 51.526
+      }
     },
     {
       "id": "pick-doh-chapati-karak",
@@ -211,7 +312,17 @@
       "goodFor": [],
       "mapsQuery": "Chapati and Karak, Doha",
       "lat": 25.359,
-      "lon": 51.527
+      "lon": 51.5252,
+      "verified": {
+        "source": "overture",
+        "id": "8186314f-36e2-4b88-b59e-19aafe6215a6",
+        "name": "Chapati and Karak Cafe",
+        "distanceM": 181,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.359,
+        "authorLon": 51.527
+      }
     },
     {
       "id": "pick-doh-the-pearl",
@@ -227,8 +338,18 @@
         "views"
       ],
       "mapsQuery": "The Pearl-Qatar, Doha",
-      "lat": 25.37,
-      "lon": 51.551
+      "lat": 25.36997,
+      "lon": 51.54838,
+      "verified": {
+        "source": "overture",
+        "id": "f7d72617-06c8-4990-aa6a-981649280863",
+        "name": "Nails Qatar The Pearl",
+        "distanceM": 263,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.37,
+        "authorLon": 51.551
+      }
     },
     {
       "id": "pick-doh-qatar-national-library",
@@ -246,7 +367,8 @@
       "costCad": 0,
       "mapsQuery": "Qatar National Library, Doha",
       "lat": 25.316,
-      "lon": 51.44
+      "lon": 51.44,
+      "verified": null
     },
     {
       "id": "pick-doh-3-2-1-museum",
@@ -265,7 +387,8 @@
       "costCad": 19,
       "mapsQuery": "3-2-1 Qatar Olympic and Sports Museum, Doha",
       "lat": 25.264,
-      "lon": 51.449
+      "lon": 51.449,
+      "verified": null
     },
     {
       "id": "pick-doh-aspire-park",
@@ -282,8 +405,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Aspire Park, Doha",
-      "lat": 25.262,
-      "lon": 51.444
+      "lat": 25.26007,
+      "lon": 51.43563,
+      "verified": {
+        "source": "overture",
+        "id": "6f6d578c-1cf5-4fd0-b396-18e83e871118",
+        "name": "Aspire Park",
+        "distanceM": 869,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.262,
+        "authorLon": 51.444
+      }
     },
     {
       "id": "pick-doh-villaggio",
@@ -299,8 +432,18 @@
         "families"
       ],
       "mapsQuery": "Villaggio Mall, Doha",
-      "lat": 25.26,
-      "lon": 51.444
+      "lat": 25.259,
+      "lon": 51.4436,
+      "verified": {
+        "source": "overture",
+        "id": "7866c37e-68cd-4178-ba30-c0880db56421",
+        "name": "VILLAGGIO  MALL",
+        "distanceM": 119,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.26,
+        "authorLon": 51.444
+      }
     },
     {
       "id": "pick-doh-lusail-stadium",
@@ -314,8 +457,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Lusail Stadium, Doha",
-      "lat": 25.421,
-      "lon": 51.49
+      "lat": 25.42044,
+      "lon": 51.49067,
+      "verified": {
+        "source": "overture",
+        "id": "0bf209bf-f91a-4414-8ff0-0dee300f1dbd",
+        "name": "Lusail Stadium",
+        "distanceM": 92,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.421,
+        "authorLon": 51.49
+      }
     },
     {
       "id": "pick-doh-al-wakrah-souq",
@@ -332,8 +485,18 @@
         "views"
       ],
       "mapsQuery": "Al Wakrah Souq, Doha",
-      "lat": 25.172,
-      "lon": 51.607
+      "lat": 25.16936,
+      "lon": 51.61018,
+      "verified": {
+        "source": "overture",
+        "id": "d8387a7b-e59f-4a32-883f-f22d68550453",
+        "name": "Al Wakrah Old Souq",
+        "distanceM": 435,
+        "score": 0.889,
+        "release": "2026-12-16.0",
+        "authorLat": 25.172,
+        "authorLon": 51.607
+      }
     },
     {
       "id": "pick-doh-inland-sea",
@@ -350,8 +513,18 @@
       ],
       "mapsQuery": "Inland Sea, Doha",
       "dayTrip": true,
-      "lat": 24.62,
-      "lon": 51.33
+      "lat": 24.57797,
+      "lon": 51.33652,
+      "verified": {
+        "source": "overture",
+        "id": "05a1c9ba-a76c-4866-a5c7-aa1214cb4890",
+        "name": "Inland Sea",
+        "distanceM": 4720,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 24.62,
+        "authorLon": 51.33
+      }
     },
     {
       "id": "pick-doh-east-west-west-east",
@@ -369,7 +542,8 @@
       "mapsQuery": "East-West/West-East, Doha",
       "dayTrip": true,
       "lat": 25.52,
-      "lon": 50.85
+      "lon": 50.85,
+      "verified": null
     },
     {
       "id": "pick-doh-al-zubarah-fort",
@@ -385,8 +559,18 @@
       "costCad": 0,
       "mapsQuery": "Al Zubarah Fort, Doha",
       "dayTrip": true,
-      "lat": 25.978,
-      "lon": 51.03
+      "lat": 25.97186,
+      "lon": 51.06182,
+      "verified": {
+        "source": "overture",
+        "id": "f9e0c5db-a38c-4a2b-9b3a-463eee75f13c",
+        "name": "قلعة الزبارة",
+        "distanceM": 3253,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.978,
+        "authorLon": 51.03
+      }
     }
   ],
   "areas": [

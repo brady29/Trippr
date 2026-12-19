@@ -16,8 +16,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lagoa da Conceição, Florianópolis",
-      "lat": -27.604,
-      "lon": -48.468
+      "lat": -27.60352,
+      "lon": -48.47002,
+      "verified": {
+        "source": "overture",
+        "id": "51c22189-0703-4317-8f7c-7cb66d16616b",
+        "name": "Lagoa da Conceição",
+        "distanceM": 206,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.604,
+        "authorLon": -48.468
+      }
     },
     {
       "id": "pick-fln-joaquina",
@@ -35,8 +45,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Praia da Joaquina, Florianópolis",
-      "lat": -27.629,
-      "lon": -48.449
+      "lat": -27.62834,
+      "lon": -48.44813,
+      "verified": {
+        "source": "overture",
+        "id": "b00a643b-4b69-4144-988b-85714d807811",
+        "name": "Praia Joaquina",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.629,
+        "authorLon": -48.449
+      }
     },
     {
       "id": "pick-fln-praia-mole",
@@ -50,8 +70,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Praia Mole, Florianópolis",
-      "lat": -27.602,
-      "lon": -48.433
+      "lat": -27.60259,
+      "lon": -48.43323,
+      "verified": {
+        "source": "overture",
+        "id": "67b2b256-a48f-4816-b10b-f2e14dd09fed",
+        "name": "Praia Mole",
+        "distanceM": 69,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.602,
+        "authorLon": -48.433
+      }
     },
     {
       "id": "pick-fln-barra-da-lagoa",
@@ -67,8 +97,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Barra da Lagoa, Florianópolis",
-      "lat": -27.575,
-      "lon": -48.425
+      "lat": -27.57806,
+      "lon": -48.43,
+      "verified": {
+        "source": "overture",
+        "id": "19635972-7183-4225-a2bf-89b2b006dcfb",
+        "name": "Barra da Lagoa",
+        "distanceM": 599,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.575,
+        "authorLon": -48.425
+      }
     },
     {
       "id": "pick-fln-campeche",
@@ -85,8 +125,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Praia do Campeche, Florianópolis",
-      "lat": -27.68,
-      "lon": -48.48
+      "lat": -27.68947,
+      "lon": -48.48222,
+      "verified": {
+        "source": "overture",
+        "id": "21ac2bf7-10f4-46cc-9485-817510bc3c89",
+        "name": "Praia do Campeche",
+        "distanceM": 1075,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.68,
+        "authorLon": -48.48
+      }
     },
     {
       "id": "pick-fln-jurere-internacional",
@@ -101,8 +151,18 @@
         "nightlife"
       ],
       "mapsQuery": "Praia de Jurerê Internacional, Florianópolis",
-      "lat": -27.438,
-      "lon": -48.498
+      "lat": -27.44088,
+      "lon": -48.5015,
+      "verified": {
+        "source": "overture",
+        "id": "497cc3f5-2e07-4025-9242-a909b61daa71",
+        "name": "Jurere Internacional",
+        "distanceM": 471,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.438,
+        "authorLon": -48.498
+      }
     },
     {
       "id": "pick-fln-lagoinha-do-leste",
@@ -119,8 +179,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Trilha da Lagoinha do Leste, Pântano do Sul, Florianópolis",
-      "lat": -27.772,
-      "lon": -48.492
+      "lat": -27.7736,
+      "lon": -48.48891,
+      "verified": {
+        "source": "overture",
+        "id": "714648fc-d349-4dce-a929-133c6738b459",
+        "name": "Lagoinha do Leste",
+        "distanceM": 353,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": -27.772,
+        "authorLon": -48.492
+      }
     },
     {
       "id": "pick-fln-mercado-publico",
@@ -136,8 +206,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Público, Florianópolis",
-      "lat": -27.597,
-      "lon": -48.553
+      "lat": -27.59727,
+      "lon": -48.55294,
+      "verified": {
+        "source": "overture",
+        "id": "b364e1e0-0a6d-47a6-9fb3-e8f79fb4183e",
+        "name": "Mercado Publico de Florianopolis",
+        "distanceM": 31,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.597,
+        "authorLon": -48.553
+      }
     },
     {
       "id": "pick-fln-hercilio-luz-bridge",
@@ -154,8 +234,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Ponte Hercílio Luz, Florianópolis",
-      "lat": -27.593,
-      "lon": -48.563
+      "lat": -27.59332,
+      "lon": -48.56372,
+      "verified": {
+        "source": "overture",
+        "id": "cc2b77f5-4c5b-4fd4-9a52-5ab494d22108",
+        "name": "Ponte Hercílio Luz",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.593,
+        "authorLon": -48.563
+      }
     },
     {
       "id": "pick-fln-praca-xv",
@@ -170,7 +260,8 @@
       "costCad": 0,
       "mapsQuery": "Praça XV de Novembro, Florianópolis",
       "lat": -27.596,
-      "lon": -48.55
+      "lon": -48.55,
+      "verified": null
     },
     {
       "id": "pick-fln-palacio-cruz-e-sousa",
@@ -187,8 +278,18 @@
       ],
       "costCad": 2,
       "mapsQuery": "Palácio Cruz e Sousa, Florianópolis",
-      "lat": -27.596,
-      "lon": -48.55
+      "lat": -27.59675,
+      "lon": -48.55001,
+      "verified": {
+        "source": "overture",
+        "id": "9bb38452-3732-4bcb-8e9c-62eabc9400b4",
+        "name": "Palacio Cruz e Sousa",
+        "distanceM": 83,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.596,
+        "authorLon": -48.55
+      }
     },
     {
       "id": "pick-fln-morro-da-cruz",
@@ -205,7 +306,8 @@
       "costCad": 0,
       "mapsQuery": "Mirante do Morro da Cruz, Florianópolis",
       "lat": -27.594,
-      "lon": -48.538
+      "lon": -48.538,
+      "verified": null
     },
     {
       "id": "pick-fln-santo-antonio-de-lisboa",
@@ -220,8 +322,18 @@
         "views"
       ],
       "mapsQuery": "Santo Antônio de Lisboa, Florianópolis",
-      "lat": -27.508,
-      "lon": -48.519
+      "lat": -27.50542,
+      "lon": -48.5224,
+      "verified": {
+        "source": "overture",
+        "id": "5602ab9e-4bec-473b-a615-d56235887145",
+        "name": "Santo Antonio De Lisboa",
+        "distanceM": 441,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.508,
+        "authorLon": -48.519
+      }
     },
     {
       "id": "pick-fln-ribeirao-da-ilha",
@@ -236,8 +348,18 @@
         "views"
       ],
       "mapsQuery": "Ribeirão da Ilha, Florianópolis",
-      "lat": -27.721,
-      "lon": -48.564
+      "lat": -27.72,
+      "lon": -48.56425,
+      "verified": {
+        "source": "overture",
+        "id": "50f443f5-8791-48d7-9779-15c29c94b89f",
+        "name": "Ribeirao da Ilha Beach",
+        "distanceM": 114,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": -27.721,
+        "authorLon": -48.564
+      }
     },
     {
       "id": "pick-fln-fortaleza-ponta-grossa",
@@ -255,8 +377,18 @@
       ],
       "costCad": 3,
       "mapsQuery": "Fortaleza de São José da Ponta Grossa, Florianópolis",
-      "lat": -27.434,
-      "lon": -48.525
+      "lat": -27.43157,
+      "lon": -48.5178,
+      "verified": {
+        "source": "overture",
+        "id": "50250d14-8dd6-4001-9a28-641db8065885",
+        "name": "Fortaleza de Sao Jose da Ponta Grossa",
+        "distanceM": 760,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.434,
+        "authorLon": -48.525
+      }
     },
     {
       "id": "pick-fln-tamar",
@@ -273,8 +405,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Projeto Tamar, Barra da Lagoa, Florianópolis",
-      "lat": -27.573,
-      "lon": -48.424
+      "lat": -27.57207,
+      "lon": -48.42801,
+      "verified": {
+        "source": "overture",
+        "id": "561fc2fc-9d5b-4d98-aa6a-55038caa84a0",
+        "name": "Projeto Tamar",
+        "distanceM": 408,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.573,
+        "authorLon": -48.424
+      }
     },
     {
       "id": "pick-fln-guarda-do-embau",
@@ -290,9 +432,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Guarda do Embaú, Palhoça",
-      "lat": -27.905,
-      "lon": -48.587,
-      "dayTrip": true
+      "lat": -27.90424,
+      "lon": -48.59518,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "8ae10562-0905-4579-adba-3e16c1b90ae9",
+        "name": "Guarda do Embau",
+        "distanceM": 809,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -27.905,
+        "authorLon": -48.587
+      }
     }
   ],
   "areas": [

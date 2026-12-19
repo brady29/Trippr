@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 17,
       "mapsQuery": "Karnak Temple, Luxor",
-      "lat": 25.719,
-      "lon": 32.657
+      "lat": 25.71881,
+      "lon": 32.6573,
+      "verified": {
+        "source": "overture",
+        "id": "9cd99240-1690-4acf-88af-bf0c522038b6",
+        "name": "معبد الكرنك",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.719,
+        "authorLon": 32.657
+      }
     },
     {
       "id": "pick-lxr-luxor-temple",
@@ -31,8 +41,18 @@
       "goodFor": [],
       "costCad": 14,
       "mapsQuery": "Luxor Temple, Luxor",
-      "lat": 25.7,
-      "lon": 32.639
+      "lat": 25.69956,
+      "lon": 32.63908,
+      "verified": {
+        "source": "overture",
+        "id": "71e3f3b2-7098-412b-87eb-bfb4a4665415",
+        "name": "Luxor Temple",
+        "distanceM": 49,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.7,
+        "authorLon": 32.639
+      }
     },
     {
       "id": "pick-lxr-avenue-of-sphinxes",
@@ -47,8 +67,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Avenue of Sphinxes, Luxor",
-      "lat": 25.708,
-      "lon": 32.645
+      "lat": 25.70094,
+      "lon": 32.64062,
+      "verified": {
+        "source": "overture",
+        "id": "3bf53968-f7cc-4ed3-b7b5-303889e80992",
+        "name": "Avenue of Sphinxes",
+        "distanceM": 899,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.708,
+        "authorLon": 32.645
+      }
     },
     {
       "id": "pick-lxr-luxor-museum",
@@ -65,8 +95,18 @@
       ],
       "costCad": 11,
       "mapsQuery": "Luxor Museum, Luxor",
-      "lat": 25.708,
-      "lon": 32.644
+      "lat": 25.70766,
+      "lon": 32.64451,
+      "verified": {
+        "source": "overture",
+        "id": "9286d61b-41ab-4939-9f6f-d2a6cea73eb2",
+        "name": "Luxor Museum",
+        "distanceM": 64,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.708,
+        "authorLon": 32.644
+      }
     },
     {
       "id": "pick-lxr-mummification-museum",
@@ -83,8 +123,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Mummification Museum, Luxor",
-      "lat": 25.701,
-      "lon": 32.641
+      "lat": 25.70233,
+      "lon": 32.63989,
+      "verified": {
+        "source": "overture",
+        "id": "0c697eae-79d7-4401-9d57-05d93e1bd612",
+        "name": "Mummification Museum",
+        "distanceM": 185,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.701,
+        "authorLon": 32.641
+      }
     },
     {
       "id": "pick-lxr-luxor-corniche",
@@ -101,8 +151,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Luxor Corniche, Luxor",
-      "lat": 25.702,
-      "lon": 32.639
+      "lat": 25.69855,
+      "lon": 32.63708,
+      "verified": {
+        "source": "overture",
+        "id": "c1d6c864-9f05-4959-95a2-e8b8760693a9",
+        "name": "Corniche Luxor",
+        "distanceM": 429,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.702,
+        "authorLon": 32.639
+      }
     },
     {
       "id": "pick-lxr-luxor-souq",
@@ -116,8 +176,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Luxor Souq, Luxor",
-      "lat": 25.697,
-      "lon": 32.643
+      "lat": 25.69696,
+      "lon": 32.64222,
+      "verified": {
+        "source": "overture",
+        "id": "c9ec8fcd-3d9b-4991-a2b7-697e50e4fd2b",
+        "name": "الأقصر",
+        "distanceM": 78,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 25.697,
+        "authorLon": 32.643
+      }
     },
     {
       "id": "pick-lxr-sofra",
@@ -131,8 +201,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Sofra, Luxor",
-      "lat": 25.697,
-      "lon": 32.645
+      "lat": 25.69485,
+      "lon": 32.64239,
+      "verified": {
+        "source": "overture",
+        "id": "f5ec2bf8-221c-4fa2-a4d5-d38d4c0e01f8",
+        "name": "Sofra Restaurant & Cafè",
+        "distanceM": 354,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.697,
+        "authorLon": 32.645
+      }
     },
     {
       "id": "pick-lxr-valley-of-the-kings",
@@ -147,8 +227,18 @@
       "goodFor": [],
       "costCad": 21,
       "mapsQuery": "Valley of the Kings, Luxor",
-      "lat": 25.74,
-      "lon": 32.601
+      "lat": 25.74016,
+      "lon": 32.60141,
+      "verified": {
+        "source": "overture",
+        "id": "fed42e50-8826-482c-9e36-f832af6263e7",
+        "name": "Valley of the Kings",
+        "distanceM": 45,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.74,
+        "authorLon": 32.601
+      }
     },
     {
       "id": "pick-lxr-hatshepsut",
@@ -165,8 +255,18 @@
       ],
       "costCad": 12,
       "mapsQuery": "Temple of Hatshepsut, Luxor",
-      "lat": 25.738,
-      "lon": 32.607
+      "lat": 25.73827,
+      "lon": 32.60659,
+      "verified": {
+        "source": "overture",
+        "id": "5fdd5afb-eecd-4a70-aee0-e55107c63094",
+        "name": "Hatshepsut Temple",
+        "distanceM": 51,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.738,
+        "authorLon": 32.607
+      }
     },
     {
       "id": "pick-lxr-theban-hills-trail",
@@ -183,7 +283,8 @@
       "costCad": 0,
       "mapsQuery": "Theban Hills Trail, Luxor",
       "lat": 25.738,
-      "lon": 32.604
+      "lon": 32.604,
+      "verified": null
     },
     {
       "id": "pick-lxr-medinet-habu",
@@ -198,8 +299,18 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Medinet Habu, Luxor",
-      "lat": 25.719,
-      "lon": 32.601
+      "lat": 25.71858,
+      "lon": 32.60172,
+      "verified": {
+        "source": "overture",
+        "id": "ef66d3bd-f3ab-436d-91dc-8562f120f6c1",
+        "name": "Medinet Habu",
+        "distanceM": 86,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.719,
+        "authorLon": 32.601
+      }
     },
     {
       "id": "pick-lxr-ramesseum",
@@ -215,7 +326,8 @@
       "costCad": 7,
       "mapsQuery": "Ramesseum, Luxor",
       "lat": 25.728,
-      "lon": 32.61
+      "lon": 32.61,
+      "verified": null
     },
     {
       "id": "pick-lxr-deir-el-medina",
@@ -231,7 +343,17 @@
       "costCad": 6,
       "mapsQuery": "Deir el-Medina, Luxor",
       "lat": 25.728,
-      "lon": 32.601
+      "lon": 32.60143,
+      "verified": {
+        "source": "overture",
+        "id": "c55d038e-b1e0-4aee-b2e3-90c92976fc28",
+        "name": "Deir el-Medina",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.728,
+        "authorLon": 32.601
+      }
     },
     {
       "id": "pick-lxr-valley-of-the-queens",
@@ -246,8 +368,18 @@
       "goodFor": [],
       "costCad": 6,
       "mapsQuery": "Valley of the Queens, Luxor",
-      "lat": 25.728,
-      "lon": 32.593
+      "lat": 25.72748,
+      "lon": 32.59292,
+      "verified": {
+        "source": "overture",
+        "id": "478c8cec-38fa-4067-a8f4-8af62b94f375",
+        "name": "Valley of the Queens",
+        "distanceM": 58,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.728,
+        "authorLon": 32.593
+      }
     },
     {
       "id": "pick-lxr-colossi-of-memnon",
@@ -262,8 +394,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Colossi of Memnon, Luxor",
-      "lat": 25.721,
-      "lon": 32.611
+      "lat": 25.72045,
+      "lon": 32.61048,
+      "verified": {
+        "source": "overture",
+        "id": "7c8742c6-34ab-4453-8cc0-639b054d7b4d",
+        "name": "Colossi of Memnon",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 25.721,
+        "authorLon": 32.611
+      }
     },
     {
       "id": "pick-lxr-howard-carter-house",
@@ -277,8 +419,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Howard Carter House, Luxor",
-      "lat": 25.739,
-      "lon": 32.624
+      "lat": 25.73879,
+      "lon": 32.62845,
+      "verified": {
+        "source": "overture",
+        "id": "29f3a570-6ad0-412b-9f40-a2407d8240b5",
+        "name": "Home of Howard Carter",
+        "distanceM": 447,
+        "score": 0.857,
+        "release": "2026-12-16.0",
+        "authorLat": 25.739,
+        "authorLon": 32.624
+      }
     },
     {
       "id": "pick-lxr-dendera",
@@ -295,7 +447,8 @@
       "mapsQuery": "Dendera Temple, Luxor",
       "dayTrip": true,
       "lat": 26.142,
-      "lon": 32.67
+      "lon": 32.67,
+      "verified": null
     },
     {
       "id": "pick-lxr-abydos",
@@ -311,8 +464,18 @@
       "costCad": 11,
       "mapsQuery": "Temple of Seti I at Abydos, Luxor",
       "dayTrip": true,
-      "lat": 26.185,
-      "lon": 31.919
+      "lat": 26.18727,
+      "lon": 31.92156,
+      "verified": {
+        "source": "overture",
+        "id": "890b8df9-3448-4fb9-bb4e-f4bd39f4bb8c",
+        "name": "معبد سيتي الاول",
+        "distanceM": 359,
+        "score": 0.911,
+        "release": "2026-12-16.0",
+        "authorLat": 26.185,
+        "authorLon": 31.919
+      }
     },
     {
       "id": "pick-lxr-edfu",
@@ -328,8 +491,18 @@
       "costCad": 15,
       "mapsQuery": "Temple of Edfu, Luxor",
       "dayTrip": true,
-      "lat": 24.978,
-      "lon": 32.873
+      "lat": 24.97778,
+      "lon": 32.87333,
+      "verified": {
+        "source": "overture",
+        "id": "eeb247e0-3772-45c3-bbf8-66176a0ec9e5",
+        "name": "Templo de Edfu",
+        "distanceM": 42,
+        "score": 0.802,
+        "release": "2026-12-16.0",
+        "authorLat": 24.978,
+        "authorLon": 32.873
+      }
     }
   ],
   "areas": [

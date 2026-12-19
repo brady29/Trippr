@@ -15,8 +15,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Torre del Reloj Cartagena",
-      "lat": 10.422,
-      "lon": -75.549
+      "lat": 10.42307,
+      "lon": -75.5493,
+      "verified": {
+        "source": "overture",
+        "id": "7383fd36-29c0-48fc-87ae-c74d012b1346",
+        "name": "Torre del Reloj",
+        "distanceM": 124,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.422,
+        "authorLon": -75.549
+      }
     },
     {
       "id": "pick-ctg-san-felipe",
@@ -32,8 +42,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Castillo San Felipe de Barajas, Cartagena",
-      "lat": 10.422,
-      "lon": -75.539
+      "lat": 10.42252,
+      "lon": -75.53943,
+      "verified": {
+        "source": "overture",
+        "id": "7898d7aa-0bce-4865-83d3-5f29d346c1f2",
+        "name": "Castillo de San Felipe de Barajas",
+        "distanceM": 74,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.422,
+        "authorLon": -75.539
+      }
     },
     {
       "id": "pick-ctg-city-walls",
@@ -50,8 +70,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Baluarte de Santo Domingo, Cartagena",
-      "lat": 10.425,
-      "lon": -75.552
+      "lat": 10.42479,
+      "lon": -75.55408,
+      "verified": {
+        "source": "overture",
+        "id": "44a5b8e8-169b-44f4-b9bd-5d950020126d",
+        "name": "Baluarte Santo Domingo",
+        "distanceM": 229,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.425,
+        "authorLon": -75.552
+      }
     },
     {
       "id": "pick-ctg-palace-of-inquisition",
@@ -68,8 +98,18 @@
       ],
       "costCad": 10,
       "mapsQuery": "Palacio de la Inquisición Cartagena",
-      "lat": 10.423,
-      "lon": -75.551
+      "lat": 10.42325,
+      "lon": -75.5516,
+      "verified": {
+        "source": "overture",
+        "id": "598fa931-3ba9-4693-92d2-6df4b26fa7ff",
+        "name": "Palacio de la Inquisición",
+        "distanceM": 71,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.551
+      }
     },
     {
       "id": "pick-ctg-museo-del-oro-zenu",
@@ -86,8 +126,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Museo del Oro Zenú, Cartagena",
-      "lat": 10.423,
-      "lon": -75.55
+      "lat": 10.42306,
+      "lon": -75.5509,
+      "verified": {
+        "source": "overture",
+        "id": "5472339d-19b9-4d88-9797-55ca3f458839",
+        "name": "Museo del Oro Zenú",
+        "distanceM": 98,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.55
+      }
     },
     {
       "id": "pick-ctg-san-pedro-claver",
@@ -104,8 +154,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Iglesia de San Pedro Claver, Cartagena",
-      "lat": 10.421,
-      "lon": -75.551
+      "lat": 10.42172,
+      "lon": -75.55101,
+      "verified": {
+        "source": "overture",
+        "id": "35c8d017-4de9-4416-b6e2-27f7e2e281c5",
+        "name": "Santuario de San Pedro Claver",
+        "distanceM": 80,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.421,
+        "authorLon": -75.551
+      }
     },
     {
       "id": "pick-ctg-cathedral",
@@ -122,8 +182,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Catedral de Cartagena",
-      "lat": 10.424,
-      "lon": -75.551
+      "lat": 10.42366,
+      "lon": -75.55082,
+      "verified": {
+        "source": "overture",
+        "id": "dd9c91ce-d4b4-4ae1-8a3b-308ba27f44c2",
+        "name": "Catedral de Santa Catalina de Alejandria",
+        "distanceM": 43,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.424,
+        "authorLon": -75.551
+      }
     },
     {
       "id": "pick-ctg-getsemani",
@@ -140,8 +210,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de la Trinidad Getsemaní, Cartagena",
-      "lat": 10.42,
-      "lon": -75.546
+      "lat": 10.42066,
+      "lon": -75.54537,
+      "verified": {
+        "source": "overture",
+        "id": "f9e9f95e-2d56-4a23-b0bd-1b2dda84679d",
+        "name": "Plaza de la Trinidad",
+        "distanceM": 100,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.42,
+        "authorLon": -75.546
+      }
     },
     {
       "id": "pick-ctg-la-popa",
@@ -158,8 +238,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Convento de la Popa, Cartagena",
-      "lat": 10.419,
-      "lon": -75.525
+      "lat": 10.41926,
+      "lon": -75.52567,
+      "verified": {
+        "source": "overture",
+        "id": "bdeefee6-7ce4-4551-a65c-e5b48a6a7fa9",
+        "name": "Convento De La Popa",
+        "distanceM": 79,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.419,
+        "authorLon": -75.525
+      }
     },
     {
       "id": "pick-ctg-bocagrande",
@@ -176,8 +266,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Playa de Bocagrande, Cartagena",
-      "lat": 10.4,
-      "lon": -75.555
+      "lat": 10.40592,
+      "lon": -75.55404,
+      "verified": {
+        "source": "overture",
+        "id": "ff981ad8-f8a6-4983-a2ed-cfcea1c327a7",
+        "name": "Playa Bocagrande",
+        "distanceM": 667,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.4,
+        "authorLon": -75.555
+      }
     },
     {
       "id": "pick-ctg-la-boquilla",
@@ -193,8 +293,18 @@
         "families"
       ],
       "mapsQuery": "La Boquilla Cartagena",
-      "lat": 10.479,
-      "lon": -75.494
+      "lat": 10.47008,
+      "lon": -75.49821,
+      "verified": {
+        "source": "overture",
+        "id": "2e1f2fa3-fda8-42d7-8967-4c62fa5d7703",
+        "name": "boquilla.cartagena",
+        "distanceM": 1093,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.479,
+        "authorLon": -75.494
+      }
     },
     {
       "id": "pick-ctg-bazurto",
@@ -208,8 +318,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mercado de Bazurto, Cartagena",
-      "lat": 10.412,
-      "lon": -75.53
+      "lat": 10.41252,
+      "lon": -75.52564,
+      "verified": {
+        "source": "overture",
+        "id": "090f207d-81ce-49d3-ba8f-a1ebc068c1b4",
+        "name": "Mercado de Bazurto",
+        "distanceM": 480,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.412,
+        "authorLon": -75.53
+      }
     },
     {
       "id": "pick-ctg-la-cevicheria",
@@ -222,8 +342,18 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "La Cevichería Cartagena",
-      "lat": 10.427,
-      "lon": -75.549
+      "lat": 10.42801,
+      "lon": -75.54819,
+      "verified": {
+        "source": "overture",
+        "id": "dfa33ac6-f14a-4486-8639-6082308750e6",
+        "name": "La Cevicheria",
+        "distanceM": 143,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.427,
+        "authorLon": -75.549
+      }
     },
     {
       "id": "pick-ctg-portal-de-los-dulces",
@@ -238,8 +368,18 @@
         "families"
       ],
       "mapsQuery": "Portal de los Dulces Cartagena",
-      "lat": 10.423,
-      "lon": -75.549
+      "lat": 10.42288,
+      "lon": -75.54935,
+      "verified": {
+        "source": "overture",
+        "id": "2b8537ee-a190-47b6-a0b0-8697085bb56a",
+        "name": "El Portal De Los Dulces",
+        "distanceM": 40,
+        "score": 0.938,
+        "release": "2026-12-16.0",
+        "authorLat": 10.423,
+        "authorLon": -75.549
+      }
     },
     {
       "id": "pick-ctg-las-bovedas",
@@ -254,8 +394,18 @@
         "rain"
       ],
       "mapsQuery": "Las Bóvedas Cartagena",
-      "lat": 10.43,
-      "lon": -75.546
+      "lat": 10.42984,
+      "lon": -75.54642,
+      "verified": {
+        "source": "overture",
+        "id": "be8f9f5b-456c-4fe1-b06f-c1fac2c33c1c",
+        "name": "Las Bobedas - Cartagena",
+        "distanceM": 49,
+        "score": 0.937,
+        "release": "2026-12-16.0",
+        "authorLat": 10.43,
+        "authorLon": -75.546
+      }
     },
     {
       "id": "pick-ctg-cafe-havana",
@@ -270,8 +420,18 @@
         "nightlife"
       ],
       "mapsQuery": "Café Havana Cartagena",
-      "lat": 10.421,
-      "lon": -75.547
+      "lat": 10.4223,
+      "lon": -75.54539,
+      "verified": {
+        "source": "overture",
+        "id": "8f0301d4-da51-49e0-bb27-76b6739c90a3",
+        "name": "Cafe Havana Cartagena",
+        "distanceM": 227,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.421,
+        "authorLon": -75.547
+      }
     },
     {
       "id": "pick-ctg-rosario-islands",
@@ -289,7 +449,17 @@
       "mapsQuery": "Islas del Rosario",
       "lat": 10.175,
       "lon": -75.75,
-      "dayTrip": true
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "9148b869-908b-4b7f-b60d-b2ed2dc3e6da",
+        "name": "Islas del Rosario",
+        "distanceM": 0,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.175,
+        "authorLon": -75.75
+      }
     },
     {
       "id": "pick-ctg-playa-blanca",
@@ -302,9 +472,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Playa Blanca Barú",
-      "lat": 10.23,
-      "lon": -75.61,
-      "dayTrip": true
+      "lat": 10.21692,
+      "lon": -75.61404,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fbb999cd-4ea8-4821-8f98-4383717521e5",
+        "name": "Playa Blanca",
+        "distanceM": 1520,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.23,
+        "authorLon": -75.61
+      }
     },
     {
       "id": "pick-ctg-totumo",
@@ -320,9 +500,19 @@
         "families"
       ],
       "mapsQuery": "Volcán del Totumo",
-      "lat": 10.745,
-      "lon": -75.24,
-      "dayTrip": true
+      "lat": 10.74442,
+      "lon": -75.24145,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "fe642e77-083f-498f-b49b-70051d5f509e",
+        "name": "Volcán del Totumo",
+        "distanceM": 171,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.745,
+        "authorLon": -75.24
+      }
     },
     {
       "id": "pick-ctg-palenque",
@@ -335,9 +525,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "San Basilio de Palenque",
-      "lat": 10.1,
-      "lon": -75.2,
-      "dayTrip": true
+      "lat": 10.10339,
+      "lon": -75.1991,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "daee4e5c-7990-4a2d-9f09-4b4248a01f72",
+        "name": "San Basilio de Palenque",
+        "distanceM": 390,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.1,
+        "authorLon": -75.2
+      }
     }
   ],
   "areas": [

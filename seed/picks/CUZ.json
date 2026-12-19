@@ -17,8 +17,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza de Armas Cusco",
-      "lat": -13.517,
-      "lon": -71.979
+      "lat": -13.51675,
+      "lon": -71.97881,
+      "verified": {
+        "source": "overture",
+        "id": "97b7c2dc-3eb1-47da-8065-9c380c6dcae2",
+        "name": "Plaza de Armas",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.517,
+        "authorLon": -71.979
+      }
     },
     {
       "id": "pick-cuz-cathedral",
@@ -35,8 +45,18 @@
       ],
       "costCad": 15,
       "mapsQuery": "Catedral del Cusco",
-      "lat": -13.516,
-      "lon": -71.978
+      "lat": -13.51191,
+      "lon": -71.9841,
+      "verified": {
+        "source": "overture",
+        "id": "0442182f-a32a-4964-934c-11202d33be9e",
+        "name": "Cusco Cathedral",
+        "distanceM": 801,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.978
+      }
     },
     {
       "id": "pick-cuz-qorikancha",
@@ -53,8 +73,18 @@
       ],
       "costCad": 6,
       "mapsQuery": "Qorikancha, Cusco",
-      "lat": -13.52,
-      "lon": -71.975
+      "lat": -13.51979,
+      "lon": -71.97537,
+      "verified": {
+        "source": "overture",
+        "id": "28f99b68-b868-4aa6-9a3c-e05c7aeb3a2c",
+        "name": "Museo Convento de Santo Domingo - Qorikancha",
+        "distanceM": 46,
+        "score": 0.923,
+        "release": "2026-12-16.0",
+        "authorLat": -13.52,
+        "authorLon": -71.975
+      }
     },
     {
       "id": "pick-cuz-sacsayhuaman",
@@ -71,8 +101,18 @@
       ],
       "costCad": 50,
       "mapsQuery": "Sacsayhuamán, Cusco",
-      "lat": -13.508,
-      "lon": -71.982
+      "lat": -13.50798,
+      "lon": -71.9819,
+      "verified": {
+        "source": "overture",
+        "id": "8a4ffab0-c199-48f8-bc83-c0c8f272db04",
+        "name": "Sacsayhuaman",
+        "distanceM": 12,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.508,
+        "authorLon": -71.982
+      }
     },
     {
       "id": "pick-cuz-qenqo",
@@ -86,8 +126,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Qenqo, Cusco",
-      "lat": -13.509,
-      "lon": -71.969
+      "lat": -13.52245,
+      "lon": -71.9657,
+      "verified": {
+        "source": "overture",
+        "id": "03ed1bbd-56cd-4c1b-9af1-f3432fcca539",
+        "name": "QENQO",
+        "distanceM": 1538,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.509,
+        "authorLon": -71.969
+      }
     },
     {
       "id": "pick-cuz-twelve-angled-stone",
@@ -102,8 +152,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Piedra de los Doce Ángulos, Cusco",
-      "lat": -13.516,
-      "lon": -71.976
+      "lat": -13.51599,
+      "lon": -71.97633,
+      "verified": {
+        "source": "overture",
+        "id": "a46704e2-e30b-4c5e-86f7-c397e53f10f5",
+        "name": "La Piedra de los Doce Angulos",
+        "distanceM": 36,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.976
+      }
     },
     {
       "id": "pick-cuz-san-blas",
@@ -120,8 +180,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Plaza San Blas Cusco",
-      "lat": -13.515,
-      "lon": -71.975
+      "lat": -13.51413,
+      "lon": -71.97414,
+      "verified": {
+        "source": "overture",
+        "id": "deb665f1-399d-4dbc-9e41-18fb75fc425c",
+        "name": "Garden of San Blas",
+        "distanceM": 135,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.515,
+        "authorLon": -71.975
+      }
     },
     {
       "id": "pick-cuz-map",
@@ -138,8 +208,18 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo de Arte Precolombino Cusco",
-      "lat": -13.515,
-      "lon": -71.978
+      "lat": -13.51498,
+      "lon": -71.97746,
+      "verified": {
+        "source": "overture",
+        "id": "8f96a247-2a34-4b4e-b255-09c5343d7bab",
+        "name": "Museo de Arte Precolombino",
+        "distanceM": 58,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": -13.515,
+        "authorLon": -71.978
+      }
     },
     {
       "id": "pick-cuz-cristo-blanco",
@@ -155,8 +235,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cristo Blanco Cusco",
-      "lat": -13.511,
-      "lon": -71.977
+      "lat": -13.5096,
+      "lon": -71.9781,
+      "verified": {
+        "source": "overture",
+        "id": "3cfd3b5f-dc8c-48a6-9cc4-7ef4bdc4a8e3",
+        "name": "Cristo Blanco - Cusco",
+        "distanceM": 195,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.511,
+        "authorLon": -71.977
+      }
     },
     {
       "id": "pick-cuz-centro-qosqo",
@@ -172,8 +262,18 @@
         "families"
       ],
       "mapsQuery": "Centro Qosqo de Arte Nativo, Cusco",
-      "lat": -13.523,
-      "lon": -71.975
+      "lat": -13.52202,
+      "lon": -71.97538,
+      "verified": {
+        "source": "overture",
+        "id": "0a542ff7-3543-4a32-bf1d-c9caea38c519",
+        "name": "Centro Qosqo de Arte Nativo",
+        "distanceM": 116,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.523,
+        "authorLon": -71.975
+      }
     },
     {
       "id": "pick-cuz-san-pedro-market",
@@ -189,8 +289,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado Central de San Pedro, Cusco",
-      "lat": -13.523,
-      "lon": -71.984
+      "lat": -13.52102,
+      "lon": -71.98268,
+      "verified": {
+        "source": "overture",
+        "id": "84dcc638-68df-4146-8ef8-c9bb0778c26a",
+        "name": "Mercado Central de San Pedro",
+        "distanceM": 262,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.523,
+        "authorLon": -71.984
+      }
     },
     {
       "id": "pick-cuz-san-blas-market",
@@ -206,8 +316,18 @@
         "rain"
       ],
       "mapsQuery": "Mercado de San Blas Cusco",
-      "lat": -13.514,
-      "lon": -71.974
+      "lat": -13.51569,
+      "lon": -71.97274,
+      "verified": {
+        "source": "overture",
+        "id": "8fa95727-6ee1-447d-8574-5670ac4fe4d2",
+        "name": "Mercado San Blas",
+        "distanceM": 232,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.514,
+        "authorLon": -71.974
+      }
     },
     {
       "id": "pick-cuz-museo-del-pisco",
@@ -222,8 +342,18 @@
         "nightlife"
       ],
       "mapsQuery": "Museo del Pisco Cusco",
-      "lat": -13.517,
-      "lon": -71.978
+      "lat": -13.516,
+      "lon": -71.97947,
+      "verified": {
+        "source": "overture",
+        "id": "a4e0a40f-0050-4abf-890d-86a47da807cd",
+        "name": "Museo del pisco moche",
+        "distanceM": 194,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": -13.517,
+        "authorLon": -71.978
+      }
     },
     {
       "id": "pick-cuz-jacks-cafe",
@@ -236,8 +366,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Jack's Cafe Cusco",
-      "lat": -13.516,
-      "lon": -71.976
+      "lat": -13.51595,
+      "lon": -71.97549,
+      "verified": {
+        "source": "overture",
+        "id": "cac3d8e8-505b-429f-822f-628bb2eba655",
+        "name": "Jack's Café",
+        "distanceM": 56,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.516,
+        "authorLon": -71.976
+      }
     },
     {
       "id": "pick-cuz-chocomuseo",
@@ -253,8 +393,18 @@
         "families"
       ],
       "mapsQuery": "ChocoMuseo Cusco",
-      "lat": -13.518,
-      "lon": -71.981
+      "lat": -13.51677,
+      "lon": -71.98014,
+      "verified": {
+        "source": "overture",
+        "id": "e2abee24-8bfa-4e35-95fb-2098d5cd602a",
+        "name": "ChocoMuseo",
+        "distanceM": 165,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.518,
+        "authorLon": -71.981
+      }
     },
     {
       "id": "pick-cuz-centro-artesanal",
@@ -269,8 +419,18 @@
         "rain"
       ],
       "mapsQuery": "Centro Artesanal Cusco",
-      "lat": -13.527,
-      "lon": -71.971
+      "lat": -13.5248,
+      "lon": -71.97224,
+      "verified": {
+        "source": "overture",
+        "id": "95e0b45f-2c06-4673-82fc-ba6d28d7a10c",
+        "name": "Centro Artesanal Cusco",
+        "distanceM": 279,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.527,
+        "authorLon": -71.971
+      }
     },
     {
       "id": "pick-cuz-tipon",
@@ -285,8 +445,18 @@
         "views"
       ],
       "mapsQuery": "Parque Arqueológico de Tipón, Cusco",
-      "lat": -13.572,
-      "lon": -71.782
+      "lat": -13.57187,
+      "lon": -71.78443,
+      "verified": {
+        "source": "overture",
+        "id": "37b249a9-6333-44d3-97e6-c8cb8ea3a236",
+        "name": "Parque Arqueologico De Tipon",
+        "distanceM": 263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.572,
+        "authorLon": -71.782
+      }
     },
     {
       "id": "pick-cuz-pisac",
@@ -302,8 +472,18 @@
         "views"
       ],
       "mapsQuery": "Parque Arqueológico de Pisac, Cusco",
-      "lat": -13.411,
-      "lon": -71.847
+      "lat": -13.40718,
+      "lon": -71.84278,
+      "verified": {
+        "source": "overture",
+        "id": "e1316b93-6286-4c9c-8708-299a41db8a9e",
+        "name": "Parque Arqueologico de Pisaq",
+        "distanceM": 624,
+        "score": 0.952,
+        "release": "2026-12-16.0",
+        "authorLat": -13.411,
+        "authorLon": -71.847
+      }
     },
     {
       "id": "pick-cuz-maras-moray",
@@ -319,9 +499,19 @@
         "views"
       ],
       "mapsQuery": "Salineras de Maras",
-      "lat": -13.303,
-      "lon": -72.156,
-      "dayTrip": true
+      "lat": -13.30392,
+      "lon": -72.15398,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "719cff3f-7d6c-48c7-a533-087c3f6d1d69",
+        "name": "Salineras de Maras",
+        "distanceM": 242,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.303,
+        "authorLon": -72.156
+      }
     },
     {
       "id": "pick-cuz-ollantaytambo",
@@ -336,9 +526,19 @@
         "views"
       ],
       "mapsQuery": "Ollantaytambo archaeological site",
-      "lat": -13.258,
-      "lon": -72.263,
-      "dayTrip": true
+      "lat": -13.25817,
+      "lon": -72.26439,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "88285e9b-b1ae-4d06-a680-0413de6ec0ef",
+        "name": "Ollantaytambo",
+        "distanceM": 152,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.258,
+        "authorLon": -72.263
+      }
     },
     {
       "id": "pick-cuz-machu-picchu",
@@ -354,9 +554,19 @@
       ],
       "costCad": 60,
       "mapsQuery": "Machu Picchu",
-      "lat": -13.163,
-      "lon": -72.545,
-      "dayTrip": true
+      "lat": -13.16353,
+      "lon": -72.54593,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "716503e0-dc5c-442e-a7e2-b622742bd07c",
+        "name": "Machu Picchu",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.163,
+        "authorLon": -72.545
+      }
     },
     {
       "id": "pick-cuz-humantay-lake",
@@ -372,9 +582,19 @@
         "views"
       ],
       "mapsQuery": "Laguna Humantay",
-      "lat": -13.383,
-      "lon": -72.582,
-      "dayTrip": true
+      "lat": -13.38161,
+      "lon": -72.57843,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "67c55f86-2172-4840-8269-39adf861110e",
+        "name": "Laguna Humantay Cusco",
+        "distanceM": 416,
+        "score": 0.848,
+        "release": "2026-12-16.0",
+        "authorLat": -13.383,
+        "authorLon": -72.582
+      }
     },
     {
       "id": "pick-cuz-rainbow-mountain",
@@ -390,9 +610,19 @@
         "views"
       ],
       "mapsQuery": "Vinicunca Rainbow Mountain",
-      "lat": -13.869,
-      "lon": -71.303,
-      "dayTrip": true
+      "lat": -13.87525,
+      "lon": -71.28548,
+      "dayTrip": true,
+      "verified": {
+        "source": "overture",
+        "id": "4798d29e-ac5e-4fbc-a97d-a7550b9a89be",
+        "name": "Rainbow Mountain",
+        "distanceM": 2015,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": -13.869,
+        "authorLon": -71.303
+      }
     }
   ],
   "areas": [

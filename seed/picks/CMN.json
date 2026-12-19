@@ -17,8 +17,18 @@
       ],
       "costCad": 19,
       "mapsQuery": "Hassan II Mosque, Casablanca",
-      "lat": 33.608,
-      "lon": -7.633
+      "lat": 33.60915,
+      "lon": -7.63408,
+      "verified": {
+        "source": "overture",
+        "id": "c0f1efac-bd4a-4a11-a597-38920590da86",
+        "name": "مطل مسجد الحسن الثاني",
+        "distanceM": 163,
+        "score": 0.909,
+        "release": "2026-12-16.0",
+        "authorLat": 33.608,
+        "authorLon": -7.633
+      }
     },
     {
       "id": "pick-cmn-old-medina",
@@ -34,7 +44,8 @@
       "costCad": 0,
       "mapsQuery": "Old Medina, Casablanca",
       "lat": 33.601,
-      "lon": -7.618
+      "lon": -7.618,
+      "verified": null
     },
     {
       "id": "pick-cmn-la-sqala",
@@ -48,8 +59,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "La Sqala, Casablanca",
-      "lat": 33.604,
-      "lon": -7.619
+      "lat": 33.60291,
+      "lon": -7.61923,
+      "verified": {
+        "source": "overture",
+        "id": "1bf8533e-2f67-4092-98e9-ba59dea7c521",
+        "name": "La Sqala",
+        "distanceM": 123,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.604,
+        "authorLon": -7.619
+      }
     },
     {
       "id": "pick-cmn-ricks-cafe",
@@ -65,7 +86,8 @@
       ],
       "mapsQuery": "Rick's Café, Casablanca",
       "lat": 33.606,
-      "lon": -7.619
+      "lon": -7.619,
+      "verified": null
     },
     {
       "id": "pick-cmn-mohammed-v-square",
@@ -82,8 +104,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Mohammed V Square, Casablanca",
-      "lat": 33.592,
-      "lon": -7.617
+      "lat": 33.59127,
+      "lon": -7.61849,
+      "verified": {
+        "source": "overture",
+        "id": "0924ed3b-e426-46e8-8b13-bfbd2be7a097",
+        "name": "Mohammed V Square",
+        "distanceM": 160,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.592,
+        "authorLon": -7.617
+      }
     },
     {
       "id": "pick-cmn-boulevard-mohammed-v",
@@ -99,7 +131,8 @@
       "costCad": 0,
       "mapsQuery": "Boulevard Mohammed V, Casablanca",
       "lat": 33.596,
-      "lon": -7.613
+      "lon": -7.613,
+      "verified": null
     },
     {
       "id": "pick-cmn-marche-central",
@@ -113,8 +146,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Marché Central, Casablanca",
-      "lat": 33.596,
-      "lon": -7.612
+      "lat": 33.59502,
+      "lon": -7.61189,
+      "verified": {
+        "source": "overture",
+        "id": "f5fcd1d0-8515-4738-8fb7-e6f24f5ee420",
+        "name": "Marché Central",
+        "distanceM": 110,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.596,
+        "authorLon": -7.612
+      }
     },
     {
       "id": "pick-cmn-habous-quarter",
@@ -129,7 +172,8 @@
       "goodFor": [],
       "mapsQuery": "Habous Quarter, Casablanca",
       "lat": 33.575,
-      "lon": -7.605
+      "lon": -7.605,
+      "verified": null
     },
     {
       "id": "pick-cmn-patisserie-bennis",
@@ -142,8 +186,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Pâtisserie Bennis Habous, Casablanca",
-      "lat": 33.575,
-      "lon": -7.604
+      "lat": 33.578,
+      "lon": -7.60548,
+      "verified": {
+        "source": "overture",
+        "id": "1af6d62a-ca95-4882-b9a9-667b0afd6b61",
+        "name": "Patisserie Bennis Habous",
+        "distanceM": 360,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.575,
+        "authorLon": -7.604
+      }
     },
     {
       "id": "pick-cmn-sacre-coeur",
@@ -159,7 +213,8 @@
       "costCad": 0,
       "mapsQuery": "Sacré-Cœur Cathedral, Casablanca",
       "lat": 33.588,
-      "lon": -7.624
+      "lon": -7.624,
+      "verified": null
     },
     {
       "id": "pick-cmn-arab-league-park",
@@ -176,8 +231,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Arab League Park, Casablanca",
-      "lat": 33.585,
-      "lon": -7.625
+      "lat": 33.5892,
+      "lon": -7.62371,
+      "verified": {
+        "source": "overture",
+        "id": "f831ae8f-e28a-433d-bded-17f9b8a6b0e9",
+        "name": "Arab League Park",
+        "distanceM": 481,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.585,
+        "authorLon": -7.625
+      }
     },
     {
       "id": "pick-cmn-villa-des-arts",
@@ -194,8 +259,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Villa des Arts, Casablanca",
-      "lat": 33.586,
-      "lon": -7.633
+      "lat": 33.58625,
+      "lon": -7.62922,
+      "verified": {
+        "source": "overture",
+        "id": "4c204dc3-2fc1-4f1f-9b34-37117f2dfa4a",
+        "name": "Villa Des Arts",
+        "distanceM": 351,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.586,
+        "authorLon": -7.633
+      }
     },
     {
       "id": "pick-cmn-museum-moroccan-judaism",
@@ -211,8 +286,18 @@
         "rain"
       ],
       "mapsQuery": "Museum of Moroccan Judaism, Casablanca",
-      "lat": 33.552,
-      "lon": -7.634
+      "lat": 33.55221,
+      "lon": -7.6392,
+      "verified": {
+        "source": "overture",
+        "id": "1e145eb2-62b4-42f0-8c2f-54437c61c3a0",
+        "name": "Museum of Moroccan Judaism",
+        "distanceM": 482,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.552,
+        "authorLon": -7.634
+      }
     },
     {
       "id": "pick-cmn-ain-diab-corniche",
@@ -231,7 +316,8 @@
       "costCad": 0,
       "mapsQuery": "Ain Diab Corniche, Casablanca",
       "lat": 33.593,
-      "lon": -7.67
+      "lon": -7.67,
+      "verified": null
     },
     {
       "id": "pick-cmn-marabout-sidi-abderrahmane",
@@ -249,7 +335,8 @@
       "costCad": 0,
       "mapsQuery": "Marabout of Sidi Abderrahmane, Casablanca",
       "lat": 33.595,
-      "lon": -7.705
+      "lon": -7.705,
+      "verified": null
     },
     {
       "id": "pick-cmn-morocco-mall",
@@ -265,8 +352,18 @@
         "families"
       ],
       "mapsQuery": "Morocco Mall, Casablanca",
-      "lat": 33.576,
-      "lon": -7.706
+      "lat": 33.57541,
+      "lon": -7.708,
+      "verified": {
+        "source": "overture",
+        "id": "adc406f6-3eb8-4dc8-af67-d3ee3ab01ed1",
+        "name": "Morocco Mall",
+        "distanceM": 197,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 33.576,
+        "authorLon": -7.706
+      }
     },
     {
       "id": "pick-cmn-rabat-hassan-tower",
@@ -282,8 +379,18 @@
       "costCad": 0,
       "mapsQuery": "Hassan Tower, Casablanca",
       "dayTrip": true,
-      "lat": 34.024,
-      "lon": -6.823
+      "lat": 34.02416,
+      "lon": -6.82283,
+      "verified": {
+        "source": "overture",
+        "id": "58a7e1d6-4c77-4a0b-babe-9f637836881b",
+        "name": "صومعة حسان",
+        "distanceM": 24,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 34.024,
+        "authorLon": -6.823
+      }
     },
     {
       "id": "pick-cmn-el-jadida-cistern",
@@ -299,7 +406,8 @@
       "mapsQuery": "Portuguese Cistern, Casablanca",
       "dayTrip": true,
       "lat": 33.257,
-      "lon": -8.502
+      "lon": -8.502,
+      "verified": null
     }
   ],
   "areas": [

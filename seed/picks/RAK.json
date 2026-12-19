@@ -18,8 +18,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jemaa el-Fnaa, Marrakesh",
-      "lat": 31.626,
-      "lon": -7.989
+      "lat": 31.62544,
+      "lon": -7.98712,
+      "verified": {
+        "source": "overture",
+        "id": "f2d81968-66c3-417a-af94-7c1666bca2a7",
+        "name": "Jemaa el Fna",
+        "distanceM": 189,
+        "score": 0.949,
+        "release": "2026-12-16.0",
+        "authorLat": 31.626,
+        "authorLon": -7.989
+      }
     },
     {
       "id": "pick-rak-koutoubia",
@@ -34,8 +44,18 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Koutoubia Mosque, Marrakesh",
-      "lat": 31.624,
-      "lon": -7.993
+      "lat": 31.6242,
+      "lon": -7.98826,
+      "verified": {
+        "source": "overture",
+        "id": "694bf830-da6f-484f-81b5-604e68d20d89",
+        "name": "Koutobia Mosque",
+        "distanceM": 449,
+        "score": 0.958,
+        "release": "2026-12-16.0",
+        "authorLat": 31.624,
+        "authorLon": -7.993
+      }
     },
     {
       "id": "pick-rak-bahia-palace",
@@ -50,8 +70,18 @@
       "goodFor": [],
       "costCad": 14,
       "mapsQuery": "Bahia Palace, Marrakesh",
-      "lat": 31.622,
-      "lon": -7.983
+      "lat": 31.6217,
+      "lon": -7.98197,
+      "verified": {
+        "source": "overture",
+        "id": "96e5579d-0fda-44cb-9b78-f205480a44b1",
+        "name": "Bahia Palace",
+        "distanceM": 103,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.622,
+        "authorLon": -7.983
+      }
     },
     {
       "id": "pick-rak-ben-youssef-madrasa",
@@ -66,8 +96,18 @@
       "goodFor": [],
       "costCad": 7,
       "mapsQuery": "Ben Youssef Madrasa, Marrakesh",
-      "lat": 31.632,
-      "lon": -7.986
+      "lat": 31.63194,
+      "lon": -7.98596,
+      "verified": {
+        "source": "overture",
+        "id": "9f5fe738-5f42-4ae5-bd5c-caa8e99240d5",
+        "name": "Ben Youssef Madrasa",
+        "distanceM": 7,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.632,
+        "authorLon": -7.986
+      }
     },
     {
       "id": "pick-rak-saadian-tombs",
@@ -82,8 +122,18 @@
       "goodFor": [],
       "costCad": 14,
       "mapsQuery": "Saadian Tombs, Marrakesh",
-      "lat": 31.617,
-      "lon": -7.989
+      "lat": 31.61724,
+      "lon": -7.98887,
+      "verified": {
+        "source": "overture",
+        "id": "2ec0d1c3-22e7-418f-8204-a9598ba549a5",
+        "name": "Saadian Tombs",
+        "distanceM": 29,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.617,
+        "authorLon": -7.989
+      }
     },
     {
       "id": "pick-rak-el-badi-palace",
@@ -100,8 +150,18 @@
       ],
       "costCad": 14,
       "mapsQuery": "El Badi Palace, Marrakesh",
-      "lat": 31.618,
-      "lon": -7.986
+      "lat": 31.61826,
+      "lon": -7.98582,
+      "verified": {
+        "source": "overture",
+        "id": "cb7a4977-8aa0-4806-b6e8-cc6df68a54f8",
+        "name": "El Badi Palace",
+        "distanceM": 34,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.618,
+        "authorLon": -7.986
+      }
     },
     {
       "id": "pick-rak-dar-si-said",
@@ -117,8 +177,18 @@
         "rain"
       ],
       "mapsQuery": "Dar Si Said, Marrakesh",
-      "lat": 31.623,
-      "lon": -7.983
+      "lat": 31.62323,
+      "lon": -7.98392,
+      "verified": {
+        "source": "overture",
+        "id": "e8a20697-69a8-496c-a726-d3f90e26bb5d",
+        "name": "Dar Si Said Museum",
+        "distanceM": 90,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.623,
+        "authorLon": -7.983
+      }
     },
     {
       "id": "pick-rak-maison-de-la-photographie",
@@ -136,7 +206,17 @@
       "costCad": 7,
       "mapsQuery": "Maison de la Photographie, Marrakesh",
       "lat": 31.632,
-      "lon": -7.985
+      "lon": -7.98426,
+      "verified": {
+        "source": "overture",
+        "id": "dc3ed161-1172-4600-b357-3a1d4d3011ed",
+        "name": "Maison de la Photographie",
+        "distanceM": 70,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.632,
+        "authorLon": -7.985
+      }
     },
     {
       "id": "pick-rak-le-jardin-secret",
@@ -150,8 +230,18 @@
       "goodFor": [],
       "costCad": 14,
       "mapsQuery": "Le Jardin Secret, Marrakesh",
-      "lat": 31.63,
-      "lon": -7.989
+      "lat": 31.63106,
+      "lon": -7.99044,
+      "verified": {
+        "source": "overture",
+        "id": "d39ebed2-ef2f-4597-b24a-89b016bf9e70",
+        "name": "The Tower of Le Jardin Secret",
+        "distanceM": 180,
+        "score": 0.828,
+        "release": "2026-12-16.0",
+        "authorLat": 31.63,
+        "authorLon": -7.989
+      }
     },
     {
       "id": "pick-rak-jardin-majorelle",
@@ -166,8 +256,18 @@
       "goodFor": [],
       "costCad": 23,
       "mapsQuery": "Jardin Majorelle, Marrakesh",
-      "lat": 31.642,
-      "lon": -8.003
+      "lat": 31.64273,
+      "lon": -8.00313,
+      "verified": {
+        "source": "overture",
+        "id": "ddd19e17-e9a4-4d78-be78-f40e10866eb4",
+        "name": "حديقة ماجوريل",
+        "distanceM": 82,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.642,
+        "authorLon": -8.003
+      }
     },
     {
       "id": "pick-rak-musee-yves-saint-laurent",
@@ -182,8 +282,18 @@
         "rain"
       ],
       "mapsQuery": "Musée Yves Saint Laurent, Marrakesh",
-      "lat": 31.643,
-      "lon": -8.004
+      "lat": 31.64157,
+      "lon": -8.00219,
+      "verified": {
+        "source": "overture",
+        "id": "0a1c75ff-7fd4-48a8-8b0e-a146d59d9e33",
+        "name": "Musée Yves Saint Laurent Marrakech",
+        "distanceM": 234,
+        "score": 0.824,
+        "release": "2026-12-16.0",
+        "authorLat": 31.643,
+        "authorLon": -8.004
+      }
     },
     {
       "id": "pick-rak-menara-gardens",
@@ -200,8 +310,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Menara Gardens, Marrakesh",
-      "lat": 31.614,
-      "lon": -8.023
+      "lat": 31.61333,
+      "lon": -8.02167,
+      "verified": {
+        "source": "overture",
+        "id": "50601878-4391-4622-bb6a-26f5b3352b3a",
+        "name": "حدائق المنارة",
+        "distanceM": 146,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.614,
+        "authorLon": -8.023
+      }
     },
     {
       "id": "pick-rak-cyber-park",
@@ -218,8 +338,18 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cyber Park, Marrakesh",
-      "lat": 31.628,
-      "lon": -7.999
+      "lat": 31.62659,
+      "lon": -7.99808,
+      "verified": {
+        "source": "overture",
+        "id": "82da61a9-49c5-492e-960a-466fc28a63a8",
+        "name": "Cyberpark",
+        "distanceM": 179,
+        "score": 0.933,
+        "release": "2026-12-16.0",
+        "authorLat": 31.628,
+        "authorLon": -7.999
+      }
     },
     {
       "id": "pick-rak-souk-semmarine",
@@ -233,8 +363,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Souk Semmarine, Marrakesh",
-      "lat": 31.629,
-      "lon": -7.988
+      "lat": 31.62801,
+      "lon": -7.98842,
+      "verified": {
+        "source": "overture",
+        "id": "04c4341e-bfd8-474e-874d-aca8c3d31f74",
+        "name": "Souk Semmarine",
+        "distanceM": 117,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.629,
+        "authorLon": -7.988
+      }
     },
     {
       "id": "pick-rak-rahba-kedima",
@@ -248,8 +388,18 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Rahba Kedima, Marrakesh",
-      "lat": 31.63,
-      "lon": -7.987
+      "lat": 31.62889,
+      "lon": -7.98721,
+      "verified": {
+        "source": "overture",
+        "id": "384d7041-1740-43b3-9797-f0999b2fae3f",
+        "name": "Plaza Rahba Kedima",
+        "distanceM": 125,
+        "score": 0.815,
+        "release": "2026-12-16.0",
+        "authorLat": 31.63,
+        "authorLon": -7.987
+      }
     },
     {
       "id": "pick-rak-cafe-des-epices",
@@ -264,8 +414,18 @@
         "views"
       ],
       "mapsQuery": "Café des Épices, Marrakesh",
-      "lat": 31.63,
-      "lon": -7.987
+      "lat": 31.62904,
+      "lon": -7.98739,
+      "verified": {
+        "source": "overture",
+        "id": "fc2cecbb-bb24-4d4e-a0fe-1dc9822923c3",
+        "name": "Café des Épices",
+        "distanceM": 113,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.63,
+        "authorLon": -7.987
+      }
     },
     {
       "id": "pick-rak-mechoui-alley",
@@ -279,7 +439,8 @@
       "goodFor": [],
       "mapsQuery": "Mechoui Alley, Marrakesh",
       "lat": 31.627,
-      "lon": -7.988
+      "lon": -7.988,
+      "verified": null
     },
     {
       "id": "pick-rak-cafe-de-france",
@@ -294,8 +455,18 @@
         "views"
       ],
       "mapsQuery": "Café de France, Marrakesh",
-      "lat": 31.626,
-      "lon": -7.988
+      "lat": 31.62631,
+      "lon": -7.98746,
+      "verified": {
+        "source": "overture",
+        "id": "61575b1a-06e7-4d32-ac2b-037786df2f38",
+        "name": "Café de France",
+        "distanceM": 62,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.626,
+        "authorLon": -7.988
+      }
     },
     {
       "id": "pick-rak-grand-cafe-de-la-poste",
@@ -308,8 +479,18 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Le Grand Café de la Poste, Marrakesh",
-      "lat": 31.634,
-      "lon": -8.01
+      "lat": 31.633,
+      "lon": -8.0101,
+      "verified": {
+        "source": "overture",
+        "id": "e1028aaa-230e-4fd8-8d45-d4a95d754064",
+        "name": "Grand Café de la Poste",
+        "distanceM": 111,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.634,
+        "authorLon": -8.01
+      }
     },
     {
       "id": "pick-rak-comptoir-darna",
@@ -324,8 +505,18 @@
         "nightlife"
       ],
       "mapsQuery": "Comptoir Darna, Marrakesh",
-      "lat": 31.626,
-      "lon": -8.009
+      "lat": 31.62391,
+      "lon": -8.00324,
+      "verified": {
+        "source": "overture",
+        "id": "bff77eec-6ba6-4647-86e0-d410a4df3a74",
+        "name": "Comptoir Darna",
+        "distanceM": 593,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.626,
+        "authorLon": -8.009
+      }
     },
     {
       "id": "pick-rak-les-bains-de-marrakech",
@@ -340,8 +531,18 @@
         "rain"
       ],
       "mapsQuery": "Les Bains de Marrakech, Marrakesh",
-      "lat": 31.617,
-      "lon": -7.992
+      "lat": 31.61738,
+      "lon": -7.99061,
+      "verified": {
+        "source": "overture",
+        "id": "be3e42fd-53ec-436f-b62d-151885a75c44",
+        "name": "Les Bains de Marrakech",
+        "distanceM": 138,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.617,
+        "authorLon": -7.992
+      }
     },
     {
       "id": "pick-rak-ourika-valley",
@@ -359,7 +560,8 @@
       "mapsQuery": "Setti Fatma, Marrakesh",
       "dayTrip": true,
       "lat": 31.225,
-      "lon": -7.676
+      "lon": -7.676,
+      "verified": null
     },
     {
       "id": "pick-rak-imlil",
@@ -376,8 +578,18 @@
       ],
       "mapsQuery": "Imlil, Marrakesh",
       "dayTrip": true,
-      "lat": 31.137,
-      "lon": -7.919
+      "lat": 31.13774,
+      "lon": -7.9198,
+      "verified": {
+        "source": "overture",
+        "id": "af1d6e86-327f-4ad0-ae4d-7df5a05a9ea3",
+        "name": "Imlil",
+        "distanceM": 112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.137,
+        "authorLon": -7.919
+      }
     },
     {
       "id": "pick-rak-essaouira",
@@ -394,8 +606,18 @@
       ],
       "mapsQuery": "Essaouira, Marrakesh",
       "dayTrip": true,
-      "lat": 31.513,
-      "lon": -9.77
+      "lat": 31.51407,
+      "lon": -9.77142,
+      "verified": {
+        "source": "overture",
+        "id": "f7658c6a-3f28-4ff5-a2df-8a639cd16302",
+        "name": "الصويرة",
+        "distanceM": 180,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 31.513,
+        "authorLon": -9.77
+      }
     }
   ],
   "areas": [
