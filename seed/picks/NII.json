@@ -32,9 +32,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Laiki Geitonia, Nicosia",
-      "lat": 35.17,
-      "lon": 33.363,
-      "verified": null
+      "lat": 35.17107,
+      "lon": 33.36116,
+      "verified": {
+        "source": "overture",
+        "id": "e56fd134-79ce-4de8-9fba-ada71070b1d4",
+        "name": "Λαϊκή Γειτονιά Λευκωσίας",
+        "distanceM": 206,
+        "score": 0.743,
+        "release": "2026-12-16.0",
+        "authorLat": 35.17,
+        "authorLon": 33.363,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nii-eleftheria-square",
@@ -159,9 +169,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Phaneromeni Church, Nicosia",
-      "lat": 35.172,
-      "lon": 33.361,
-      "verified": null
+      "lat": 35.17344,
+      "lon": 33.36218,
+      "verified": {
+        "source": "overture",
+        "id": "4e1a5a37-43b9-4c84-8403-9ff8e0a79ca4",
+        "name": "Faneromenis Church",
+        "distanceM": 192,
+        "score": 0.753,
+        "release": "2026-12-16.0",
+        "authorLat": 35.172,
+        "authorLon": 33.361,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-nii-omeriye-hamam",

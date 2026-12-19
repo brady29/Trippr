@@ -188,9 +188,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Ferhadija Street, Sarajevo",
-      "lat": 43.859,
-      "lon": 18.426,
-      "verified": null
+      "lat": 43.85928,
+      "lon": 18.428,
+      "verified": {
+        "source": "overture",
+        "id": "e8c41dd6-b30f-4721-8367-10f0bd52cc70",
+        "name": "Ferhadija Pedestrian Street",
+        "distanceM": 163,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 43.859,
+        "authorLon": 18.426,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sjj-cathedral",
@@ -258,9 +268,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Galerija 11/07/95, Sarajevo",
-      "lat": 43.859,
-      "lon": 18.426,
-      "verified": null
+      "lat": 43.8594,
+      "lon": 18.42566,
+      "verified": {
+        "source": "overture",
+        "id": "da91edd0-5ce2-4ed4-8e08-bd6107030592",
+        "name": "Gallery 11/07/95",
+        "distanceM": 52,
+        "score": 0.766,
+        "release": "2026-12-16.0",
+        "authorLat": 43.859,
+        "authorLon": 18.426,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sjj-war-childhood-museum",

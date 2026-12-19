@@ -206,9 +206,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Church of St. Peter and St. Paul, Vilnius",
-      "lat": 54.694,
-      "lon": 25.315,
-      "verified": null
+      "lat": 54.69421,
+      "lon": 25.30585,
+      "verified": {
+        "source": "overture",
+        "id": "8ce86dfd-34ea-4de7-ab20-5b65bc8cc6c6",
+        "name": "Vilniaus Šv. Apaštalų Petro ir Povilo parapija",
+        "distanceM": 589,
+        "score": 0.657,
+        "release": "2026-12-16.0",
+        "authorLat": 54.694,
+        "authorLon": 25.315,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vno-three-crosses",
@@ -421,9 +431,19 @@
         "rain"
       ],
       "mapsQuery": "Halės Market, Vilnius",
-      "lat": 54.674,
-      "lon": 25.287,
-      "verified": null
+      "lat": 54.67379,
+      "lon": 25.28594,
+      "verified": {
+        "source": "overture",
+        "id": "99bf0842-f762-4e92-a80e-725da01a5930",
+        "name": "Halės turgavietė",
+        "distanceM": 72,
+        "score": 0.639,
+        "release": "2026-12-16.0",
+        "authorLat": 54.674,
+        "authorLon": 25.287,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vno-kalvariju-turgus",

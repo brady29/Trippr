@@ -452,9 +452,19 @@
         "nightlife"
       ],
       "mapsQuery": "Skyline Bar, Riga",
-      "lat": 56.954,
-      "lon": 24.118,
-      "verified": null
+      "lat": 56.95499,
+      "lon": 24.11783,
+      "verified": {
+        "source": "overture",
+        "id": "06370c1e-e8c7-494c-a3e3-7efe91a1e09e",
+        "name": "Skyline Bar Riga",
+        "distanceM": 111,
+        "score": 0.792,
+        "release": "2026-12-16.0",
+        "authorLat": 56.954,
+        "authorLon": 24.118,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-rix-mezaparks",

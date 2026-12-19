@@ -414,9 +414,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Mireille Oster, Strasbourg",
-      "lat": 48.581,
-      "lon": 7.744,
-      "verified": null
+      "lat": 48.58049,
+      "lon": 7.74359,
+      "verified": {
+        "source": "overture",
+        "id": "aeeb9f06-2a4e-4654-aa60-c47dcc6f5f27",
+        "name": "Pain d'Épices Mireille Oster",
+        "distanceM": 65,
+        "score": 0.703,
+        "release": "2026-12-16.0",
+        "authorLat": 48.581,
+        "authorLon": 7.744,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sxb-krutenau",

@@ -101,9 +101,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Camposanto Monumentale, Pisa",
-      "lat": 43.724,
+      "lat": 43.723,
       "lon": 10.395,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "4b086761-8202-4a4b-a3a7-068f672e30b8",
+        "name": "Camposanto",
+        "distanceM": 111,
+        "score": 0.645,
+        "release": "2026-12-16.0",
+        "authorLat": 43.724,
+        "authorLon": 10.395,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pbi-piazza-dei-cavalieri",
@@ -225,9 +235,19 @@
       ],
       "costCad": 10,
       "mapsQuery": "Certosa di Calci, Pisa",
-      "lat": 43.724,
-      "lon": 10.518,
-      "verified": null
+      "lat": 43.72176,
+      "lon": 10.523,
+      "verified": {
+        "source": "overture",
+        "id": "5a8191c0-6d36-464e-8925-317c37943447",
+        "name": "Certosa Monumentale di Calci",
+        "distanceM": 473,
+        "score": 0.686,
+        "release": "2026-12-16.0",
+        "authorLat": 43.724,
+        "authorLon": 10.518,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pbi-orto-botanico",
@@ -243,9 +263,19 @@
       ],
       "costCad": 6,
       "mapsQuery": "Orto Botanico di Pisa, Pisa",
-      "lat": 43.719,
-      "lon": 10.396,
-      "verified": null
+      "lat": 43.71984,
+      "lon": 10.39665,
+      "verified": {
+        "source": "overture",
+        "id": "d7f42d76-a9da-411c-a6cf-851bd15d224b",
+        "name": "Orto e Museo Botanico",
+        "distanceM": 107,
+        "score": 0.706,
+        "release": "2026-12-16.0",
+        "authorLat": 43.719,
+        "authorLon": 10.396,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pbi-ponte-di-mezzo",
@@ -420,9 +450,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Il Montino, Pisa",
-      "lat": 43.718,
-      "lon": 10.401,
-      "verified": null
+      "lat": 43.71812,
+      "lon": 10.40157,
+      "verified": {
+        "source": "overture",
+        "id": "f05f4759-1b7d-4201-85c4-d6ee28398625",
+        "name": "Pizzeria Il Montino",
+        "distanceM": 47,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 43.718,
+        "authorLon": 10.401,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

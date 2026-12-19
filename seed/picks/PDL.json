@@ -422,9 +422,19 @@
       ],
       "mapsQuery": "Lagoa das Furnas, Ponta Delgada",
       "dayTrip": true,
-      "lat": 37.758,
-      "lon": -25.335,
-      "verified": null
+      "lat": 37.74955,
+      "lon": -25.32845,
+      "verified": {
+        "source": "overture",
+        "id": "7a7017ff-e4b6-409a-ba12-b575886c3be4",
+        "name": "Lagoa Furnas",
+        "distanceM": 1102,
+        "score": 0.88,
+        "release": "2026-12-16.0",
+        "authorLat": 37.758,
+        "authorLon": -25.335,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pdl-cha-gorreana",

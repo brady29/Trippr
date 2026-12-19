@@ -84,6 +84,7 @@
     {
       "id": "pick-maa-santhome",
       "title": "San Thome Basilica",
+      "nameLocal": "சாந்தோம் தேவாலயம்",
       "category": "place_of_worship",
       "summary": "A white neo-Gothic basilica built over the tomb of the apostle Thomas, near the shore in Mylapore.",
       "durationMin": 30,
@@ -125,6 +126,7 @@
     {
       "id": "pick-maa-government-museum",
       "title": "Government Museum",
+      "nameLocal": "அரசு அருங்காட்சியகம்",
       "category": "museum",
       "summary": "An Egmore museum complex with one of the world's finest collections of Chola bronzes, plus archaeology and a gallery of art.",
       "durationMin": 150,
@@ -168,6 +170,7 @@
     {
       "id": "pick-maa-valluvar-kottam",
       "title": "Valluvar Kottam",
+      "nameLocal": "வள்ளுவர் கோட்டம்",
       "category": "monument",
       "summary": "A memorial to the poet Thiruvalluvar shaped like a temple chariot, with the 1,330 couplets of the Tirukkural carved around it.",
       "durationMin": 30,
@@ -176,9 +179,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Valluvar Kottam, Chennai",
-      "lat": 13.05,
-      "lon": 80.24,
-      "verified": null
+      "lat": 13.0545,
+      "lon": 80.24171,
+      "verified": {
+        "source": "overture",
+        "id": "2db9dcb2-7bd4-4d69-8ce3-c98cd4aac38c",
+        "name": "Valluvar Kottam Monument",
+        "distanceM": 534,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 13.05,
+        "authorLon": 80.24,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-maa-semmozhi-poonga",
@@ -334,6 +347,7 @@
     {
       "id": "pick-maa-kasimedu-fishing-harbour",
       "title": "Kasimedu Fishing Harbour",
+      "nameLocal": "காசிமேடு மீன்பிடி துறைமுகம்",
       "category": "market",
       "summary": "A frantic dawn fish auction where trawlers unload tuna, prawns and crabs onto the quay.",
       "durationMin": 60,
@@ -342,9 +356,19 @@
       "priceLevel": "free",
       "goodFor": [],
       "mapsQuery": "Kasimedu Fishing Harbour, Chennai",
-      "lat": 13.124,
-      "lon": 80.296,
-      "verified": null
+      "lat": 13.12555,
+      "lon": 80.29764,
+      "verified": {
+        "source": "overture",
+        "id": "cebd36ff-81b8-4cec-ac4e-b604caadb148",
+        "name": "Royapuram fishing harbour",
+        "distanceM": 247,
+        "score": 0.622,
+        "release": "2026-12-16.0",
+        "authorLat": 13.124,
+        "authorLon": 80.296,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-maa-t-nagar",

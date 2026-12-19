@@ -262,9 +262,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Grand Park and Artificial Lake, Tirana",
-      "lat": 41.314,
-      "lon": 19.818,
-      "verified": null
+      "lat": 41.31303,
+      "lon": 19.81644,
+      "verified": {
+        "source": "overture",
+        "id": "fa5c088b-71b4-4373-85e9-3633f8cb47ab",
+        "name": "Artificial Lake of Tirana",
+        "distanceM": 169,
+        "score": 0.718,
+        "release": "2026-12-16.0",
+        "authorLat": 41.314,
+        "authorLon": 19.818,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tni-dajti-ekspres",
@@ -412,9 +422,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Resurrection Cathedral, Tirana",
-      "lat": 41.325,
-      "lon": 19.823,
-      "verified": null
+      "lat": 41.32642,
+      "lon": 19.81712,
+      "verified": {
+        "source": "overture",
+        "id": "b8b6cb69-5cac-4f10-ba37-e7eb979821a5",
+        "name": "Resurrection of Christ Orthodox Cathedral",
+        "distanceM": 516,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 41.325,
+        "authorLon": 19.823,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tni-kruja",

@@ -209,9 +209,19 @@
       ],
       "costCad": 18,
       "mapsQuery": "Yorkshire Museum and Museum Gardens, York",
-      "lat": 53.961,
-      "lon": -1.088,
-      "verified": null
+      "lat": 53.9618,
+      "lon": -1.08764,
+      "verified": {
+        "source": "overture",
+        "id": "d69f0c8b-8b55-4ae4-b83a-d7350a50b2e2",
+        "name": "Yorkshire Museum",
+        "distanceM": 92,
+        "score": 0.72,
+        "release": "2026-12-16.0",
+        "authorLat": 53.961,
+        "authorLon": -1.088,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yor-york-art-gallery",

@@ -45,9 +45,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Gur-e-Amir Mausoleum, Samarkand",
-      "lat": 39.649,
-      "lon": 66.969,
-      "verified": null
+      "lat": 39.64861,
+      "lon": 66.96924,
+      "verified": {
+        "source": "overture",
+        "id": "d1aebdea-8dd8-4bc1-a49b-a7382db64bcc",
+        "name": "Amir Temur Mausoleum Gur-i Amir Complex",
+        "distanceM": 48,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 39.649,
+        "authorLon": 66.969,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-skd-bibi-khanym",
@@ -223,9 +233,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Mausoleum of Saint Daniel, Samarkand",
-      "lat": 39.676,
-      "lon": 66.998,
-      "verified": null
+      "lat": 39.67342,
+      "lon": 66.99458,
+      "verified": {
+        "source": "overture",
+        "id": "ce97a219-6c4c-40b8-97cf-0e5e6d9ed997",
+        "name": "Prophet Daniel Mausoleum",
+        "distanceM": 410,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 39.676,
+        "authorLon": 66.998,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-skd-tashkent-street",
@@ -311,9 +331,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "Meros Paper Mill, Konigil, Samarkand",
-      "lat": 39.63,
-      "lon": 67.048,
-      "verified": null
+      "lat": 39.67321,
+      "lon": 67.02761,
+      "verified": {
+        "source": "overture",
+        "id": "d027f5c3-d8a2-472b-8134-0331b5db6a43",
+        "name": "Koni Ghil Meros",
+        "distanceM": 5112,
+        "score": 0.809,
+        "release": "2026-12-16.0",
+        "authorLat": 39.63,
+        "authorLon": 67.048,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-skd-winery",
@@ -355,9 +385,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Imam al-Bukhari Memorial Complex, Samarkand",
-      "lat": 39.796,
-      "lon": 66.913,
-      "verified": null
+      "lat": 39.8151,
+      "lon": 66.94434,
+      "verified": {
+        "source": "overture",
+        "id": "b8fcb3ed-3523-4d64-bb1e-bc2aeeb0b9f0",
+        "name": "Imam Al Bukhari",
+        "distanceM": 3417,
+        "score": 0.646,
+        "release": "2026-12-16.0",
+        "authorLat": 39.796,
+        "authorLon": 66.913,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-skd-urgut-bazaar",

@@ -180,9 +180,19 @@
       ],
       "costCad": 15,
       "mapsQuery": "Pinacoteca Agnelli, Turin",
-      "lat": 45.033,
-      "lon": 7.667,
-      "verified": null
+      "lat": 45.03292,
+      "lon": 7.66608,
+      "verified": {
+        "source": "overture",
+        "id": "59ded26b-8343-42d5-818d-e491f1ee38d0",
+        "name": "Pinacoteca Giovanni e Marella Agnelli",
+        "distanceM": 73,
+        "score": 0.68,
+        "release": "2026-12-16.0",
+        "authorLat": 45.033,
+        "authorLon": 7.667,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tii-mauto",
@@ -387,9 +397,19 @@
         "rain"
       ],
       "mapsQuery": "Caffè Al Bicerin, Turin",
-      "lat": 45.077,
-      "lon": 7.68,
-      "verified": null
+      "lat": 45.07626,
+      "lon": 7.67905,
+      "verified": {
+        "source": "overture",
+        "id": "6fb94c69-b754-4c89-8804-c7e7cfb2baee",
+        "name": "Al Bicerin",
+        "distanceM": 111,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 45.077,
+        "authorLon": 7.68,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tii-caffe-mulassano",

@@ -32,6 +32,7 @@
     {
       "id": "pick-tip-tashichho-dzong",
       "title": "Tashichho Dzong",
+      "nameLocal": "བཀྲ་ཤིས་ཆོས་རྫོང་",
       "category": "castle_palace",
       "summary": "The fortress-monastery seat of government and the central monk body; visitors may enter after office hours.",
       "durationMin": 75,
@@ -228,9 +229,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Norzin Lam, Thimphu",
-      "lat": 27.473,
-      "lon": 89.639,
-      "verified": null
+      "lat": 27.47227,
+      "lon": 89.63817,
+      "verified": {
+        "source": "overture",
+        "id": "fc7402f1-efce-40a1-a7b6-a1804e79261d",
+        "name": "Norzin Lam Thimphu",
+        "distanceM": 116,
+        "score": 0.72,
+        "release": "2026-12-16.0",
+        "authorLat": 27.473,
+        "authorLon": 89.639,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tip-changlimithang-archery",
@@ -313,9 +324,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Cheri Monastery, Thimphu",
-      "lat": 27.593,
-      "lon": 89.637,
-      "verified": null
+      "lat": 27.59833,
+      "lon": 89.64721,
+      "verified": {
+        "source": "overture",
+        "id": "4bfd19dd-daf1-4c40-a9b1-d78b2210b0a1",
+        "name": "Chagri Monastery",
+        "distanceM": 1168,
+        "score": 0.621,
+        "release": "2026-12-16.0",
+        "authorLat": 27.593,
+        "authorLon": 89.637,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tip-dochula-pass",

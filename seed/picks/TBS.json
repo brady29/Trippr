@@ -35,9 +35,19 @@
         "rain"
       ],
       "mapsQuery": "Abanotubani Sulphur Baths, Tbilisi",
-      "lat": 41.688,
-      "lon": 44.811,
-      "verified": null
+      "lat": 41.68777,
+      "lon": 44.81111,
+      "verified": {
+        "source": "overture",
+        "id": "934c1aeb-d01a-446d-9310-4e9da75f294f",
+        "name": "Abanotubani",
+        "distanceM": 27,
+        "score": 0.647,
+        "release": "2026-12-16.0",
+        "authorLat": 41.688,
+        "authorLon": 44.811,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tbs-bridge-of-peace",
@@ -188,9 +198,19 @@
         "nightlife"
       ],
       "mapsQuery": "Fabrika, Tbilisi",
-      "lat": 41.709,
-      "lon": 44.803,
-      "verified": null
+      "lat": 41.70945,
+      "lon": 44.8029,
+      "verified": {
+        "source": "overture",
+        "id": "237fc1fd-d364-4519-9b23-62fee001a0a0",
+        "name": "Fabrika Tbilisi",
+        "distanceM": 51,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 41.709,
+        "authorLon": 44.803,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tbs-dezerter-bazaar",
@@ -314,9 +334,19 @@
         "rain"
       ],
       "mapsQuery": "Gabriadze Theatre and Clock Tower, Tbilisi",
-      "lat": 41.696,
-      "lon": 44.807,
-      "verified": null
+      "lat": 41.69575,
+      "lon": 44.80647,
+      "verified": {
+        "source": "overture",
+        "id": "65182d7d-420a-4bed-bb05-2662e23dbc8e",
+        "name": "რეზო გაბრიაძის მარიონეტების თეატრი",
+        "distanceM": 52,
+        "score": 0.721,
+        "release": "2026-12-16.0",
+        "authorLat": 41.696,
+        "authorLon": 44.807,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tbs-shardeni",
@@ -525,9 +555,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Jvari Monastery, Mtskheta",
-      "lat": 41.838,
-      "lon": 44.734,
-      "verified": null
+      "lat": 41.83835,
+      "lon": 44.73387,
+      "verified": {
+        "source": "overture",
+        "id": "dd7eac8b-3564-4117-a1c6-70245dc29742",
+        "name": "Jvari Monastery | ჯვრის მონასტერი",
+        "distanceM": 40,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 41.838,
+        "authorLon": 44.734,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tbs-gergeti",
@@ -544,9 +584,19 @@
       ],
       "mapsQuery": "Gergeti Trinity Church, Stepantsminda",
       "dayTrip": true,
-      "lat": 42.662,
-      "lon": 44.62,
-      "verified": null
+      "lat": 42.6625,
+      "lon": 44.62064,
+      "verified": {
+        "source": "overture",
+        "id": "e7c2539e-8449-408e-afd1-3e35a4ea6da9",
+        "name": "გერგეტის სამების ეკლესია",
+        "distanceM": 76,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 42.662,
+        "authorLon": 44.62,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tbs-sighnaghi",

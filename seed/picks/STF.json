@@ -71,9 +71,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Iglesia de la Concepción, Santa Cruz de Tenerife",
-      "lat": 28.466,
-      "lon": -16.25,
-      "verified": null
+      "lat": 28.4645,
+      "lon": -16.249,
+      "verified": {
+        "source": "overture",
+        "id": "dc6e2062-154c-403f-b7cb-e127979fdfa2",
+        "name": "Iglesia de Nuestra Senora de la Concepcion",
+        "distanceM": 193,
+        "score": 0.723,
+        "release": "2026-12-16.0",
+        "authorLat": 28.466,
+        "authorLon": -16.25,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-stf-muna",
@@ -90,9 +100,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Museo de la Naturaleza y Arqueología, Santa Cruz de Tenerife",
-      "lat": 28.465,
-      "lon": -16.249,
-      "verified": null
+      "lat": 28.46386,
+      "lon": -16.24958,
+      "verified": {
+        "source": "overture",
+        "id": "91fa1003-bb9a-470a-94c0-b56a581b058d",
+        "name": "Museo de la Naturaleza y el Hombre",
+        "distanceM": 139,
+        "score": 0.738,
+        "release": "2026-12-16.0",
+        "authorLat": 28.465,
+        "authorLon": -16.249,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-stf-tea",

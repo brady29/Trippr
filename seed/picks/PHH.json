@@ -141,9 +141,19 @@
       ],
       "costCad": 1,
       "mapsQuery": "Davis Falls, Pokhara",
-      "lat": 28.19,
-      "lon": 83.959,
-      "verified": null
+      "lat": 28.18943,
+      "lon": 83.95905,
+      "verified": {
+        "source": "overture",
+        "id": "eb978925-bd7f-4f2f-aa9b-7389c402b26c",
+        "name": "Davis Falls : पाताले छाँगो",
+        "distanceM": 63,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 28.19,
+        "authorLon": 83.959,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-phh-gupteshwor-cave",
@@ -176,6 +186,7 @@
     {
       "id": "pick-phh-bat-cave",
       "title": "Bat Cave",
+      "nameLocal": "चमेरो गुफा",
       "category": "nature_spot",
       "summary": "A dark limestone cave north of the city where a ceiling of horseshoe bats hangs; squeeze out through a narrow exit.",
       "durationMin": 45,
@@ -274,6 +285,7 @@
     {
       "id": "pick-phh-old-bazaar",
       "title": "Old Bazaar",
+      "nameLocal": "पुरानो बजार",
       "category": "market",
       "summary": "The traditional Newari trading street of Pokhara, with brick houses and old shops selling spices and copperware.",
       "durationMin": 60,

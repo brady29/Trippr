@@ -178,9 +178,19 @@
       ],
       "costCad": 5,
       "mapsQuery": "State Museum of Applied Arts, Tashkent",
-      "lat": 41.297,
-      "lon": 69.256,
-      "verified": null
+      "lat": 41.30113,
+      "lon": 69.25928,
+      "verified": {
+        "source": "overture",
+        "id": "5a342b71-59d5-47af-b64e-df7813efab3d",
+        "name": "Amaliy Sa N'at Muzeyi",
+        "distanceM": 535,
+        "score": 0.772,
+        "release": "2026-12-16.0",
+        "authorLat": 41.297,
+        "authorLon": 69.256,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tas-minor-mosque",
@@ -314,9 +324,19 @@
         "rain"
       ],
       "mapsQuery": "Alay Bazaar, Tashkent",
-      "lat": 41.322,
-      "lon": 69.282,
-      "verified": null
+      "lat": 41.31588,
+      "lon": 69.27923,
+      "verified": {
+        "source": "overture",
+        "id": "30c42dc3-8481-45be-8782-b19a1406ca47",
+        "name": "Oloy Bozori / Алайский базар",
+        "distanceM": 718,
+        "score": 0.615,
+        "release": "2026-12-16.0",
+        "authorLat": 41.322,
+        "authorLon": 69.282,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tas-broadway",

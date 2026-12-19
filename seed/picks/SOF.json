@@ -60,9 +60,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Rotunda of St George, Sofia",
-      "lat": 42.697,
-      "lon": 23.323,
-      "verified": null
+      "lat": 42.69694,
+      "lon": 23.32289,
+      "verified": {
+        "source": "overture",
+        "id": "a8129c77-6d3c-45ec-99dc-6995e1f14b3f",
+        "name": "Ротонда Святого Георгия",
+        "distanceM": 11,
+        "score": 0.696,
+        "release": "2026-12-16.0",
+        "authorLat": 42.697,
+        "authorLon": 23.323,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sof-serdica",
@@ -139,9 +149,19 @@
       "goodFor": [],
       "costCad": 3,
       "mapsQuery": "Sofia Synagogue, Sofia",
-      "lat": 42.699,
-      "lon": 23.321,
-      "verified": null
+      "lat": 42.70023,
+      "lon": 23.32095,
+      "verified": {
+        "source": "overture",
+        "id": "6ade6150-7940-4731-bb9d-2db753b0a6d7",
+        "name": "Централна Софийска Синагога",
+        "distanceM": 137,
+        "score": 0.78,
+        "release": "2026-12-16.0",
+        "authorLat": 42.699,
+        "authorLon": 23.321,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-sof-archaeological-museum",

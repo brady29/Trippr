@@ -482,9 +482,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Quai des Belges, Marseille",
-      "lat": 43.295,
-      "lon": 5.375,
-      "verified": null
+      "lat": 43.29566,
+      "lon": 5.3742,
+      "verified": {
+        "source": "overture",
+        "id": "7864b8a1-cd1e-415b-aa6a-23a5047f3194",
+        "name": "Marché aux poissons",
+        "distanceM": 98,
+        "score": 0.791,
+        "release": "2026-12-16.0",
+        "authorLat": 43.295,
+        "authorLon": 5.375,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mrl-four-des-navettes",

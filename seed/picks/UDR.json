@@ -300,6 +300,7 @@
     {
       "id": "pick-udr-shilpgram",
       "title": "Shilpgram",
+      "nameLocal": "शिल्पग्राम",
       "category": "cultural_centre",
       "summary": "A rural arts village of traditional houses from western India with craft stalls and folk performances; busiest in the December fair.",
       "durationMin": 90,
@@ -310,9 +311,19 @@
         "families"
       ],
       "mapsQuery": "Shilpgram, Udaipur",
-      "lat": 24.602,
-      "lon": 73.646,
-      "verified": null
+      "lat": 24.60966,
+      "lon": 73.66145,
+      "verified": {
+        "source": "overture",
+        "id": "546504b3-4a98-4a3b-b971-333bf03dbb08",
+        "name": "Shilpgram Udaipur",
+        "distanceM": 1779,
+        "score": 0.72,
+        "release": "2026-12-16.0",
+        "authorLat": 24.602,
+        "authorLon": 73.646,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-udr-bada-bazaar",

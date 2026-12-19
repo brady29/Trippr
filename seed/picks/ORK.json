@@ -180,9 +180,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Cork Butter Museum, Cork",
-      "lat": 51.903,
-      "lon": -8.476,
-      "verified": null
+      "lat": 51.90277,
+      "lon": -8.47663,
+      "verified": {
+        "source": "overture",
+        "id": "b0780001-ef5f-4a03-9ed6-87774e8c47ee",
+        "name": "The Butter Museum",
+        "distanceM": 50,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 51.903,
+        "authorLon": -8.476,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ork-ucc",
@@ -484,9 +494,19 @@
       ],
       "costCad": 40,
       "mapsQuery": "Jameson Distillery Midleton, Cork",
-      "lat": 51.916,
-      "lon": -8.165,
-      "verified": null
+      "lat": 51.9133,
+      "lon": -8.16909,
+      "verified": {
+        "source": "overture",
+        "id": "10ca46e8-3652-4cdb-bbfc-c2f00496e89a",
+        "name": "Midleton Distillery Experience",
+        "distanceM": 411,
+        "score": 0.679,
+        "release": "2026-12-16.0",
+        "authorLat": 51.916,
+        "authorLon": -8.165,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ork-kinsale",

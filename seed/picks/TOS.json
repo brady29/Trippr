@@ -305,9 +305,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Telegrafbukta, Tromsø",
-      "lat": 69.629,
-      "lon": 18.928,
-      "verified": null
+      "lat": 69.63246,
+      "lon": 18.90653,
+      "verified": {
+        "source": "overture",
+        "id": "a0f75465-5679-45c6-b9af-59266a873ed3",
+        "name": "Telegrafbukta (Bukta)",
+        "distanceM": 916,
+        "score": 0.839,
+        "release": "2026-12-16.0",
+        "authorLat": 69.629,
+        "authorLon": 18.928,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tos-storgata",
@@ -388,9 +398,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Raketten, Tromsø",
-      "lat": 69.649,
-      "lon": 18.957,
-      "verified": null
+      "lat": 69.65139,
+      "lon": 18.95748,
+      "verified": {
+        "source": "overture",
+        "id": "cd609bad-65ac-44c3-acb3-d4009cb3b409",
+        "name": "Raketten Bar & Pølse",
+        "distanceM": 266,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 69.649,
+        "authorLon": 18.957,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tos-ersfjordbotn",

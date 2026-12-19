@@ -374,9 +374,19 @@
       "costCad": 9,
       "mapsQuery": "Cathédrale Sainte-Cécile d'Albi, Toulouse",
       "dayTrip": true,
-      "lat": 43.929,
-      "lon": 2.143,
-      "verified": null
+      "lat": 43.92849,
+      "lon": 2.14294,
+      "verified": {
+        "source": "overture",
+        "id": "f4292866-97fd-45f0-98a2-c3e9c095c348",
+        "name": "Cathédrale d'Albi",
+        "distanceM": 57,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 43.929,
+        "authorLon": 2.143,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-tue-marche-victor-hugo",
