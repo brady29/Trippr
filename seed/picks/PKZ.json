@@ -248,6 +248,24 @@
         "authorLat": 15.18,
         "authorLon": 106.23
       }
+    },
+    {
+      "id": "pick-pkz-khone-phapheng",
+      "title": "Khone Phapheng Falls",
+      "category": "nature_spot",
+      "summary": "The largest falls on the Mekong by volume, a wide roar of channels near the Cambodian border; a long day or a stop on the way to Si Phan Don.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Khone Phapheng Falls, Champasak",
+      "lat": 13.95,
+      "lon": 105.98,
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

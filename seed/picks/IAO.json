@@ -318,6 +318,21 @@
       "lon": 125.987,
       "dayTrip": true,
       "verified": null
+    },
+    {
+      "id": "pick-iao-jacking-horse",
+      "title": "Jacking Horse",
+      "category": "sport_activity",
+      "summary": "A gentler reef break just north of the Cloud 9 boardwalk where surf schools take beginners; boards and instructors wait on the beach.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Jacking Horse, Siargao",
+      "lat": 9.815,
+      "lon": 126.163,
+      "verified": null
     }
   ],
   "areas": [

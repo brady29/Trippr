@@ -342,6 +342,22 @@
       "lat": 39.95,
       "lon": 95.94,
       "verified": null
+    },
+    {
+      "id": "pick-dnh-leiyin-temple",
+      "title": "Leiyin Temple",
+      "nameLocal": "雷音寺",
+      "category": "temple_shrine",
+      "summary": "A rebuilt Buddhist temple at the foot of the Mingsha dunes, with painted halls and a bell tower; an easy stop before the dunes.",
+      "durationMin": 40,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Leiyin Temple, Dunhuang",
+      "lat": 40.107,
+      "lon": 94.678,
+      "verified": null
     }
   ],
   "areas": [

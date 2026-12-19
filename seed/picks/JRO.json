@@ -347,6 +347,74 @@
         "authorLat": -3.39,
         "authorLon": 35.837
       }
+    },
+    {
+      "id": "pick-jro-via-via",
+      "title": "Via Via Café",
+      "category": "cafe",
+      "summary": "A long-running garden café in the old German boma grounds by the Natural History Museum, with Tanzanian dishes and a relaxed crowd.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Via Via, Boma Road, Arusha",
+      "lat": -3.367,
+      "lon": 36.696,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-mount-meru",
+      "title": "Mount Meru",
+      "category": "hike",
+      "summary": "Tanzania's second-highest mountain rises above Arusha; a guided day hike from Momella Gate climbs through forest past buffalo and giraffe.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mount Meru, Arusha National Park",
+      "lat": -3.247,
+      "lon": 36.748,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-ngorongoro-crater",
+      "title": "Ngorongoro Crater",
+      "category": "nature_spot",
+      "summary": "A collapsed volcano whose grassland floor holds lions, buffalo and black rhino; a long day from Arusha, best started before dawn.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ngorongoro Crater, Tanzania",
+      "lat": -3.167,
+      "lon": 35.583,
+      "dayTrip": true,
+      "verified": null
+    },
+    {
+      "id": "pick-jro-lake-chala",
+      "title": "Lake Chala",
+      "category": "nature_spot",
+      "summary": "A clear blue crater lake on the Kenyan border, ringed by steep forested walls, with Kilimanjaro views from the rim.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Lake Chala, Tanzania",
+      "lat": -3.317,
+      "lon": 37.7,
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

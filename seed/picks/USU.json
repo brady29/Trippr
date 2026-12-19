@@ -328,6 +328,24 @@
         "authorLat": 12.3,
         "authorLon": 119.88
       }
+    },
+    {
+      "id": "pick-usu-culion-museum",
+      "title": "Culion Museum and Archives",
+      "category": "museum",
+      "summary": "The records of a former leper colony that once housed thousands of patients, beside the old stone church above Culion town.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Culion Museum, Culion, Palawan",
+      "lat": 11.889,
+      "lon": 120.02,
+      "dayTrip": true,
+      "verified": null
     }
   ],
   "areas": [

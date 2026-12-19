@@ -234,6 +234,22 @@
       "lon": 130.62,
       "dayTrip": true,
       "verified": null
+    },
+    {
+      "id": "pick-soq-doom-island",
+      "title": "Doom Island",
+      "nameLocal": "Pulau Doom",
+      "category": "historic_site",
+      "summary": "A small island a short boat ride off the city, once the Dutch administrative seat, with old colonial buildings and village lanes to walk.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pulau Doom, Sorong",
+      "lat": -0.883,
+      "lon": 131.222,
+      "verified": null
     }
   ],
   "areas": [

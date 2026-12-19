@@ -367,6 +367,58 @@
       "lon": 105.57,
       "dayTrip": true,
       "verified": null
+    },
+    {
+      "id": "pick-vca-can-tho-bridge",
+      "title": "Can Tho Bridge",
+      "nameLocal": "Cầu Cần Thơ",
+      "category": "landmark",
+      "summary": "The cable-stayed bridge over the Hau River, one of the longest spans in the Mekong Delta; best seen from a boat at dusk.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cầu Cần Thơ",
+      "lat": 10.034,
+      "lon": 105.836,
+      "verified": null
+    },
+    {
+      "id": "pick-vca-tan-an-market",
+      "title": "Tan An Market",
+      "nameLocal": "Chợ Tân An",
+      "category": "market",
+      "summary": "A busy local market a short walk from Ninh Kieu wharf, with fruit, dried fish and stalls of hu tieu noodles and banh xeo.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Chợ Tân An, Cần Thơ",
+      "lat": 10.03,
+      "lon": 105.786,
+      "verified": null
+    },
+    {
+      "id": "pick-vca-binh-thuy-communal-house",
+      "title": "Binh Thuy Communal House",
+      "nameLocal": "Đình Bình Thủy",
+      "category": "historic_site",
+      "summary": "A 19th-century village communal house with carved wooden halls, close to the Binh Thuy ancient house north of the centre.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Đình Bình Thủy, Cần Thơ",
+      "lat": 10.072,
+      "lon": 105.75,
+      "verified": null
     }
   ],
   "areas": [

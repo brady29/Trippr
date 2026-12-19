@@ -283,6 +283,25 @@
         "authorLon": 89.55,
         "reviewed": true
       }
+    },
+    {
+      "id": "pick-urc-yamalike-mountain",
+      "title": "Yamalike Mountain Park",
+      "nameLocal": "雅玛里克山",
+      "category": "viewpoint",
+      "summary": "A hill park on the city's west side with paths and lookouts over Urumqi toward the snowy Tianshan peaks.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Yamalike Mountain Park, Urumqi",
+      "lat": 43.785,
+      "lon": 87.565,
+      "verified": null
     }
   ],
   "areas": [
