@@ -1,0 +1,449 @@
+{
+  "city": "BUE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-bue-recoleta-cemetery",
+      "title": "Recoleta Cemetery",
+      "nameLocal": "Cementerio de la Recoleta",
+      "category": "historic_site",
+      "summary": "A city of marble mausoleums where Eva Perón lies in the Duarte family tomb; follow the crowds or the cats to find it.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Cementerio de la Recoleta, Buenos Aires",
+      "lat": -34.588,
+      "lon": -58.393
+    },
+    {
+      "id": "pick-bue-teatro-colon",
+      "title": "Teatro Colón",
+      "category": "performance",
+      "summary": "One of the world's great opera houses, famed for its acoustics; daily guided tours show the gilded horseshoe hall.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Colón, Buenos Aires",
+      "lat": -34.601,
+      "lon": -58.383
+    },
+    {
+      "id": "pick-bue-plaza-de-mayo",
+      "title": "Plaza de Mayo and Casa Rosada",
+      "nameLocal": "Plaza de Mayo",
+      "category": "historic_site",
+      "summary": "The square of Argentina's revolutions, facing the pink presidential palace and the cathedral where Pope Francis served.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza de Mayo, Buenos Aires",
+      "lat": -34.608,
+      "lon": -58.372
+    },
+    {
+      "id": "pick-bue-caminito",
+      "title": "Caminito",
+      "category": "landmark",
+      "summary": "A short La Boca street of brightly painted tin houses with tango dancers outside; stay on the main streets after dark.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Caminito, La Boca, Buenos Aires",
+      "lat": -34.639,
+      "lon": -58.363
+    },
+    {
+      "id": "pick-bue-la-bombonera",
+      "title": "La Bombonera",
+      "nameLocal": "Estadio Alberto J. Armando",
+      "category": "sports_venue",
+      "summary": "Boca Juniors' steep, chocolate-box stadium; the museum and tour run on non-match days, and match tickets go via tour agencies.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "La Bombonera, Buenos Aires",
+      "lat": -34.636,
+      "lon": -58.365
+    },
+    {
+      "id": "pick-bue-mercado-de-san-telmo",
+      "title": "San Telmo Market",
+      "nameLocal": "Mercado de San Telmo",
+      "category": "market",
+      "summary": "An 1897 iron-roofed market mixing butchers and greengrocers with antique dealers, coffee bars and choripán stands.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado de San Telmo, Buenos Aires",
+      "lat": -34.621,
+      "lon": -58.372
+    },
+    {
+      "id": "pick-bue-feria-de-san-telmo",
+      "title": "San Telmo Sunday Fair",
+      "nameLocal": "Feria de San Telmo",
+      "category": "shopping",
+      "summary": "Antique and craft stalls run along Calle Defensa every Sunday, ending at Plaza Dorrego with tango dancers on the cobbles.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Feria de San Telmo, Plaza Dorrego, Buenos Aires",
+      "lat": -34.62,
+      "lon": -58.371
+    },
+    {
+      "id": "pick-bue-el-ateneo",
+      "title": "El Ateneo Grand Splendid",
+      "category": "shopping",
+      "summary": "A 1919 theatre turned bookshop, with books filling the boxes and balconies and a café on the old stage.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "El Ateneo Grand Splendid, Buenos Aires",
+      "lat": -34.596,
+      "lon": -58.394
+    },
+    {
+      "id": "pick-bue-malba",
+      "title": "MALBA",
+      "nameLocal": "Museo de Arte Latinoamericano de Buenos Aires",
+      "category": "museum",
+      "summary": "A sleek museum of 20th-century Latin American art with Frida Kahlo, Diego Rivera, Xul Solar and Antonio Berni.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "MALBA, Buenos Aires",
+      "lat": -34.577,
+      "lon": -58.404
+    },
+    {
+      "id": "pick-bue-bellas-artes",
+      "title": "National Museum of Fine Arts",
+      "nameLocal": "Museo Nacional de Bellas Artes",
+      "category": "museum",
+      "summary": "A free collection strong in Argentine painting and European masters, in a former pump house near Recoleta.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Nacional de Bellas Artes, Buenos Aires",
+      "lat": -34.584,
+      "lon": -58.393
+    },
+    {
+      "id": "pick-bue-palacio-barolo",
+      "title": "Palacio Barolo",
+      "category": "historic_site",
+      "summary": "A 1923 office tower designed around Dante's Divine Comedy; guided tours climb to the lighthouse dome for a city view.",
+      "durationMin": 75,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "mapsQuery": "Palacio Barolo, Avenida de Mayo, Buenos Aires",
+      "lat": -34.61,
+      "lon": -58.386
+    },
+    {
+      "id": "pick-bue-obelisco",
+      "title": "Obelisco",
+      "nameLocal": "Obelisco de Buenos Aires",
+      "category": "monument",
+      "summary": "The white obelisk at the crossing of Corrientes and the 16-lane Avenida 9 de Julio, where the city gathers to celebrate.",
+      "durationMin": 20,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Obelisco, Buenos Aires",
+      "lat": -34.604,
+      "lon": -58.382
+    },
+    {
+      "id": "pick-bue-cafe-tortoni",
+      "title": "Café Tortoni",
+      "category": "cafe",
+      "summary": "The city's oldest café, from 1858, with stained glass and marble tables; order chocolate con churros and expect a short queue.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Café Tortoni, Avenida de Mayo, Buenos Aires",
+      "lat": -34.609,
+      "lon": -58.379
+    },
+    {
+      "id": "pick-bue-guerrin",
+      "title": "Pizzería Güerrín",
+      "category": "restaurant",
+      "summary": "A Corrientes pizzeria since 1932; eat a thick slice of mozzarella pizza standing at the counter like porteños do.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pizzería Güerrín, Avenida Corrientes, Buenos Aires",
+      "lat": -34.604,
+      "lon": -58.387
+    },
+    {
+      "id": "pick-bue-don-julio",
+      "title": "Parrilla Don Julio",
+      "category": "restaurant",
+      "summary": "A Palermo steakhouse with grass-fed Argentine beef from the wood grill and a long wine list; book well ahead.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Don Julio, Guatemala 4691, Buenos Aires",
+      "lat": -34.587,
+      "lon": -58.425
+    },
+    {
+      "id": "pick-bue-barrio-chino",
+      "title": "Chinatown",
+      "nameLocal": "Barrio Chino",
+      "category": "street_food",
+      "summary": "A few blocks of Arribeños street in Belgrano with dumpling shops, Asian supermarkets and street snacks.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Barrio Chino, Arribeños, Buenos Aires",
+      "lat": -34.559,
+      "lon": -58.45
+    },
+    {
+      "id": "pick-bue-la-catedral-club",
+      "title": "La Catedral Club",
+      "category": "nightlife",
+      "summary": "A bohemian milonga in an old warehouse in Almagro where locals tango late; beginners' classes run earlier in the evening.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Catedral Club, Sarmiento 4006, Buenos Aires",
+      "lat": -34.605,
+      "lon": -58.419
+    },
+    {
+      "id": "pick-bue-plaza-serrano",
+      "title": "Plaza Serrano",
+      "nameLocal": "Plaza Cortázar",
+      "category": "nightlife",
+      "summary": "The small square at the heart of Palermo Soho, surrounded by bars and terraces that fill up from late evening.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Plaza Serrano, Palermo, Buenos Aires",
+      "lat": -34.589,
+      "lon": -58.43
+    },
+    {
+      "id": "pick-bue-rosedal",
+      "title": "Palermo Rose Garden",
+      "nameLocal": "El Rosedal",
+      "category": "park_garden",
+      "summary": "A rose garden with a Greek-style bridge and lake inside the Palermo parks, busy with joggers and pedal boats on weekends.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "El Rosedal, Bosques de Palermo, Buenos Aires",
+      "lat": -34.572,
+      "lon": -58.418
+    },
+    {
+      "id": "pick-bue-japanese-garden",
+      "title": "Japanese Garden",
+      "nameLocal": "Jardín Japonés",
+      "category": "park_garden",
+      "summary": "A Japanese garden around a koi pond with red bridges, a teahouse and bonsai, beside the Palermo parks.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Jardín Japonés, Buenos Aires",
+      "lat": -34.579,
+      "lon": -58.41
+    },
+    {
+      "id": "pick-bue-puente-de-la-mujer",
+      "title": "Puerto Madero and Puente de la Mujer",
+      "nameLocal": "Puente de la Mujer",
+      "category": "landmark",
+      "summary": "Calatrava's white swing bridge in the old docks, now a waterfront of brick warehouses, steakhouses and promenades.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Puente de la Mujer, Puerto Madero, Buenos Aires",
+      "lat": -34.608,
+      "lon": -58.365
+    },
+    {
+      "id": "pick-bue-costanera-sur",
+      "title": "Costanera Sur Ecological Reserve",
+      "nameLocal": "Reserva Ecológica Costanera Sur",
+      "category": "nature_spot",
+      "summary": "Marsh, lagoons and trails on reclaimed land by the River Plate, full of birds; rent a bike for the full loop.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Reserva Ecológica Costanera Sur, Buenos Aires",
+      "lat": -34.614,
+      "lon": -58.352
+    },
+    {
+      "id": "pick-bue-tigre-delta",
+      "title": "Tigre and the Paraná Delta",
+      "nameLocal": "Tigre",
+      "category": "nature_spot",
+      "summary": "Commuter-train or ferry ride to the river town of Tigre for launch trips through the delta channels and the Puerto de Frutos market.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Estación Fluvial Tigre",
+      "lat": -34.424,
+      "lon": -58.58,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-bue-colonia-del-sacramento",
+      "title": "Colonia del Sacramento",
+      "category": "historic_site",
+      "summary": "A fast ferry crosses to Uruguay's Portuguese colonial town of cobbled streets, a lighthouse and riverside sunsets.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Barrio Histórico, Colonia del Sacramento, Uruguay",
+      "lat": -34.471,
+      "lon": -57.851,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-bue-palermo",
+      "name": "Palermo",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": -34.585,
+      "lon": -58.427
+    },
+    {
+      "id": "area-bue-recoleta",
+      "name": "Recoleta",
+      "vibes": [
+        "quiet",
+        "culture",
+        "central"
+      ],
+      "lat": -34.589,
+      "lon": -58.396
+    },
+    {
+      "id": "area-bue-san-telmo",
+      "name": "San Telmo",
+      "vibes": [
+        "culture",
+        "budget",
+        "nightlife"
+      ],
+      "lat": -34.621,
+      "lon": -58.373
+    },
+    {
+      "id": "area-bue-centro",
+      "name": "Centro and Microcentro",
+      "vibes": [
+        "central",
+        "transit"
+      ],
+      "lat": -34.604,
+      "lon": -58.379
+    }
+  ]
+}

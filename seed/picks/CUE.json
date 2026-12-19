@@ -1,0 +1,334 @@
+{
+  "city": "CUE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-cue-new-cathedral",
+      "title": "New Cathedral",
+      "nameLocal": "Catedral de la Inmaculada Concepción",
+      "category": "place_of_worship",
+      "summary": "A brick cathedral with three sky-blue tiled domes over Parque Calderón; climb the tower stairs for a view of the roofs.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Catedral de la Inmaculada Concepción Cuenca",
+      "lat": -2.897,
+      "lon": -79.005
+    },
+    {
+      "id": "pick-cue-parque-calderon",
+      "title": "Parque Calderón",
+      "category": "park_garden",
+      "summary": "The main square, shaded by tall araucaria pines between the old and new cathedrals, busy with families at weekends.",
+      "durationMin": 30,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Calderón Cuenca",
+      "lat": -2.897,
+      "lon": -79.004
+    },
+    {
+      "id": "pick-cue-old-cathedral",
+      "title": "Old Cathedral",
+      "nameLocal": "Museo de la Catedral Vieja (El Sagrario)",
+      "category": "museum",
+      "summary": "The 16th-century first cathedral, now a religious art museum and concert hall with a restored organ.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Catedral Vieja Cuenca",
+      "lat": -2.897,
+      "lon": -79.004
+    },
+    {
+      "id": "pick-cue-conceptas",
+      "title": "Museo de las Conceptas",
+      "category": "museum",
+      "summary": "A working convent's museum of colonial religious art, toys and nativity scenes around quiet cloisters.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Museo de las Conceptas Cuenca",
+      "lat": -2.898,
+      "lon": -79.005
+    },
+    {
+      "id": "pick-cue-pumapungo",
+      "title": "Pumapungo Museum",
+      "nameLocal": "Museo Pumapungo",
+      "category": "museum",
+      "summary": "An ethnography museum with Ecuador's cultures in costume and model villages, plus Inca ruins and a bird garden outside.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Pumapungo, Cuenca",
+      "lat": -2.905,
+      "lon": -78.995
+    },
+    {
+      "id": "pick-cue-puente-roto",
+      "title": "Broken Bridge",
+      "nameLocal": "Puente Roto",
+      "category": "landmark",
+      "summary": "A half-washed-away colonial bridge on the Tomebamba, now a little stage and lookout at the foot of El Barranco.",
+      "durationMin": 15,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Puente Roto Cuenca",
+      "lat": -2.901,
+      "lon": -79.001
+    },
+    {
+      "id": "pick-cue-paseo-tres-de-noviembre",
+      "title": "Tomebamba Riverside Walk",
+      "nameLocal": "Paseo 3 de Noviembre",
+      "category": "park_garden",
+      "summary": "A riverside path below El Barranco's hanging houses, with willows, grass banks and bridges into the centre.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paseo 3 de Noviembre Cuenca",
+      "lat": -2.901,
+      "lon": -79.005
+    },
+    {
+      "id": "pick-cue-turi",
+      "title": "Turi Viewpoint",
+      "nameLocal": "Mirador de Turi",
+      "category": "viewpoint",
+      "summary": "A church terrace on a hill south of town looking across the whole valley of domes and red roofs; best at dusk.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador de Turi, Cuenca",
+      "lat": -2.922,
+      "lon": -79.004
+    },
+    {
+      "id": "pick-cue-flower-market",
+      "title": "Flower Market",
+      "nameLocal": "Plaza de las Flores",
+      "category": "market",
+      "summary": "A tiny flower market in Plaza del Carmen beside the convent, where nuns sell herbal water and sweets through a turnstile.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "mapsQuery": "Plaza de las Flores Cuenca",
+      "lat": -2.897,
+      "lon": -79.005
+    },
+    {
+      "id": "pick-cue-mercado-10-de-agosto",
+      "title": "10 de Agosto Market",
+      "nameLocal": "Mercado 10 de Agosto",
+      "category": "market",
+      "summary": "A covered market with an upstairs food court for hornado, mote pillo and fresh juices, a block from the centre.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado 10 de Agosto Cuenca",
+      "lat": -2.9,
+      "lon": -79.004
+    },
+    {
+      "id": "pick-cue-mercado-9-de-octubre",
+      "title": "9 de Octubre Market",
+      "nameLocal": "Mercado 9 de Octubre",
+      "category": "market",
+      "summary": "A traditional market where curanderas perform herbal cleansings and stalls sell roast pork and produce.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado 9 de Octubre Cuenca",
+      "lat": -2.894,
+      "lon": -78.999
+    },
+    {
+      "id": "pick-cue-tutto-freddo",
+      "title": "Tutto Freddo",
+      "category": "dessert_bakery",
+      "summary": "A long-running ice cream parlour on Parque Calderón with dozens of flavours and huge sundaes.",
+      "durationMin": 20,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tutto Freddo Cuenca",
+      "lat": -2.897,
+      "lon": -79.004
+    },
+    {
+      "id": "pick-cue-homero-ortega",
+      "title": "Homero Ortega Hat Factory",
+      "nameLocal": "Homero Ortega P. & Hijos",
+      "category": "shopping",
+      "summary": "A family Panama-hat maker with a free walk-through of how toquilla straw is blocked, bleached and finished.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Homero Ortega Sombreros Cuenca",
+      "lat": -2.906,
+      "lon": -78.993
+    },
+    {
+      "id": "pick-cue-calle-larga",
+      "title": "Calle Larga",
+      "category": "nightlife",
+      "summary": "The bar street along the top of El Barranco, with craft-beer pubs, cafés and small clubs busiest Thursday to Saturday.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle Larga Cuenca",
+      "lat": -2.901,
+      "lon": -79.001
+    },
+    {
+      "id": "pick-cue-piedra-de-agua",
+      "title": "Piedra de Agua",
+      "category": "onsen_spa",
+      "summary": "A thermal spa in Baños de Cuenca with hot pools, mud baths and steam caves fed by volcanic springs.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Piedra de Agua Baños Cuenca",
+      "lat": -2.918,
+      "lon": -79.069
+    },
+    {
+      "id": "pick-cue-cajas",
+      "title": "Cajas National Park",
+      "nameLocal": "Parque Nacional Cajas",
+      "category": "hike",
+      "summary": "A páramo of hundreds of glacial lakes and polylepis woods; the Toreadora lake trail is a good half-day loop.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Laguna Toreadora Cajas",
+      "lat": -2.78,
+      "lon": -79.222,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-cue-ingapirca",
+      "title": "Ingapirca",
+      "nameLocal": "Complejo Arqueológico Ingapirca",
+      "category": "historic_site",
+      "summary": "Ecuador's largest Inca site, an elliptical Temple of the Sun built over a Cañari shrine in green hill country.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Complejo Arqueológico Ingapirca",
+      "lat": -2.544,
+      "lon": -78.875,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-cue-centro-historico",
+      "name": "Historic Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": -2.897,
+      "lon": -79.004
+    },
+    {
+      "id": "area-cue-calle-larga",
+      "name": "Calle Larga and El Barranco",
+      "vibes": [
+        "nightlife",
+        "food",
+        "culture"
+      ],
+      "lat": -2.9,
+      "lon": -79.001
+    },
+    {
+      "id": "area-cue-el-vergel",
+      "name": "El Vergel",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -2.906,
+      "lon": -78.997
+    }
+  ]
+}

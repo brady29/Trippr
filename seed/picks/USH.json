@@ -1,0 +1,291 @@
+{
+  "city": "USH",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-ush-tierra-del-fuego-np",
+      "title": "Tierra del Fuego National Park",
+      "nameLocal": "Parque Nacional Tierra del Fuego",
+      "category": "hike",
+      "summary": "Coastal and forest trails ending at Lapataia Bay, where Argentina's Route 3 finishes; the coastal path is the classic walk.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Parque Nacional Tierra del Fuego, Ushuaia",
+      "lat": -54.838,
+      "lon": -68.5
+    },
+    {
+      "id": "pick-ush-end-of-the-world-train",
+      "title": "End of the World Train",
+      "nameLocal": "Tren del Fin del Mundo",
+      "category": "tour",
+      "summary": "A narrow-gauge steam train on the old convict line, running from its station west of town into the national park.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Tren del Fin del Mundo, Ushuaia",
+      "lat": -54.829,
+      "lon": -68.447
+    },
+    {
+      "id": "pick-ush-beagle-channel",
+      "title": "Beagle Channel Boat Trip",
+      "nameLocal": "Canal Beagle",
+      "category": "tour",
+      "summary": "Boats from the tourist pier pass sea-lion and cormorant islands to Les Eclaireurs lighthouse; take a jacket even in summer.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Muelle Turístico, Ushuaia",
+      "lat": -54.807,
+      "lon": -68.305
+    },
+    {
+      "id": "pick-ush-glaciar-martial",
+      "title": "Martial Glacier",
+      "nameLocal": "Glaciar Martial",
+      "category": "hike",
+      "summary": "A steep trail from the top of the town road up through beech forest to the glacier, with a view over the Beagle Channel.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Glaciar Martial, Ushuaia",
+      "lat": -54.786,
+      "lon": -68.397
+    },
+    {
+      "id": "pick-ush-laguna-esmeralda",
+      "title": "Laguna Esmeralda",
+      "category": "hike",
+      "summary": "A boggy forest trail from Route 3 to a green glacial lake below Cerro Ojo del Albino; wear waterproof boots.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Laguna Esmeralda, Ushuaia",
+      "lat": -54.668,
+      "lon": -68.148
+    },
+    {
+      "id": "pick-ush-presidio-museum",
+      "title": "Maritime and Prison Museum",
+      "nameLocal": "Museo Marítimo y del Presidio",
+      "category": "museum",
+      "summary": "The old penal colony prison, its radiating wings filled with cell displays, polar history and a preserved original wing.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo Marítimo y del Presidio, Ushuaia",
+      "lat": -54.805,
+      "lon": -68.297
+    },
+    {
+      "id": "pick-ush-museo-fin-del-mundo",
+      "title": "End of the World Museum",
+      "nameLocal": "Museo del Fin del Mundo",
+      "category": "museum",
+      "summary": "A small museum in the old bank building on the waterfront covering the Yámana people, shipwrecks and birds of the island.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo del Fin del Mundo, Ushuaia",
+      "lat": -54.807,
+      "lon": -68.304
+    },
+    {
+      "id": "pick-ush-museo-yamana",
+      "title": "Yámana Museum",
+      "nameLocal": "Museo Yámana",
+      "category": "museum",
+      "summary": "A compact museum on the canoe people who lived around the Beagle Channel, with clear models and maps.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Museo Yámana, Ushuaia",
+      "lat": -54.808,
+      "lon": -68.304
+    },
+    {
+      "id": "pick-ush-fin-del-mundo-sign",
+      "title": "End of the World Sign",
+      "nameLocal": "Cartel Fin del Mundo",
+      "category": "landmark",
+      "summary": "The 'Ushuaia, fin del mundo' sign on the waterfront by the port, the standard photo stop with mountains behind.",
+      "durationMin": 15,
+      "bestTime": "any",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cartel Ushuaia Fin del Mundo, Ushuaia",
+      "lat": -54.807,
+      "lon": -68.303
+    },
+    {
+      "id": "pick-ush-avenida-san-martin",
+      "title": "Avenida San Martín",
+      "category": "shopping",
+      "summary": "The town's main street of outdoor-gear shops, chocolate makers and cafés, one block up from the waterfront.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Avenida San Martín, Ushuaia",
+      "lat": -54.806,
+      "lon": -68.306
+    },
+    {
+      "id": "pick-ush-ramos-generales",
+      "title": "Ramos Generales El Almacén",
+      "category": "cafe",
+      "summary": "A café and bakery in a timber general store from the early 1900s, filled with old goods; good for medialunas and coffee.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Ramos Generales El Almacén, Maipú, Ushuaia",
+      "lat": -54.807,
+      "lon": -68.302
+    },
+    {
+      "id": "pick-ush-tia-elvira",
+      "title": "Tía Elvira",
+      "category": "restaurant",
+      "summary": "A long-established waterfront restaurant known for centolla, the southern king crab, and local black hake.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [],
+      "mapsQuery": "Tía Elvira, Maipú, Ushuaia",
+      "lat": -54.808,
+      "lon": -68.307
+    },
+    {
+      "id": "pick-ush-estancia-harberton",
+      "title": "Estancia Harberton",
+      "category": "historic_site",
+      "summary": "The island's oldest ranch, founded in 1886 on the Beagle Channel, with a marine mammal museum and boats to Isla Martillo penguins.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Estancia Harberton, Tierra del Fuego",
+      "lat": -54.877,
+      "lon": -67.273,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ush-lago-escondido",
+      "title": "Lago Escondido and Lago Fagnano",
+      "category": "viewpoint",
+      "summary": "The road over Garibaldi Pass looks down on the forested Lago Escondido, with the long Lago Fagnano beyond.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador Lago Escondido, Ruta 3, Tierra del Fuego",
+      "lat": -54.68,
+      "lon": -67.84,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-ush-cerro-castor",
+      "title": "Cerro Castor",
+      "category": "sport_activity",
+      "summary": "The world's southernmost ski resort, with long dry-snow runs from June to October and views to the channel valleys.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cerro Castor, Ushuaia",
+      "lat": -54.72,
+      "lon": -67.99,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-ush-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "food",
+        "transit"
+      ],
+      "lat": -54.807,
+      "lon": -68.306
+    },
+    {
+      "id": "area-ush-camino-al-glaciar",
+      "name": "Camino al Glaciar Martial",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -54.797,
+      "lon": -68.333
+    },
+    {
+      "id": "area-ush-bahia-encerrada",
+      "name": "Bahía Encerrada",
+      "vibes": [
+        "quiet",
+        "budget"
+      ],
+      "lat": -54.803,
+      "lon": -68.314
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "city": "MDE",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-mde-plaza-botero",
+      "title": "Plaza Botero",
+      "category": "landmark",
+      "summary": "A square of 23 bronze Botero sculptures outside the Museo de Antioquia; busy and lively, so keep valuables close.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Botero Medellín",
+      "lat": 6.252,
+      "lon": -75.569
+    },
+    {
+      "id": "pick-mde-museo-de-antioquia",
+      "title": "Museo de Antioquia",
+      "category": "museum",
+      "summary": "A large Botero collection and Colombian art from colonial to contemporary, in the old city hall on Plaza Botero.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo de Antioquia, Medellín",
+      "lat": 6.253,
+      "lon": -75.569
+    },
+    {
+      "id": "pick-mde-casa-de-la-memoria",
+      "title": "House of Memory Museum",
+      "nameLocal": "Museo Casa de la Memoria",
+      "category": "museum",
+      "summary": "A moving museum on the armed conflict and the city's recovery, told through survivors' voices and archives.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Casa de la Memoria, Medellín",
+      "lat": 6.245,
+      "lon": -75.555
+    },
+    {
+      "id": "pick-mde-mamm",
+      "title": "Museum of Modern Art",
+      "nameLocal": "Museo de Arte Moderno de Medellín (MAMM)",
+      "category": "museum",
+      "summary": "Contemporary art in a converted steel foundry in Ciudad del Río, with a terrace café and a rotating programme.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 7,
+      "mapsQuery": "Museo de Arte Moderno de Medellín",
+      "lat": 6.223,
+      "lon": -75.573
+    },
+    {
+      "id": "pick-mde-comuna-13",
+      "title": "Comuna 13",
+      "category": "tour",
+      "summary": "A hillside barrio transformed by outdoor escalators, murals and hip-hop; local guides lead walks through its streets.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Escaleras Eléctricas Comuna 13, Medellín",
+      "lat": 6.256,
+      "lon": -75.617
+    },
+    {
+      "id": "pick-mde-pueblito-paisa",
+      "title": "Pueblito Paisa",
+      "category": "viewpoint",
+      "summary": "A replica Antioquian village on top of Cerro Nutibara, with a 360-degree lookout over the valley.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Pueblito Paisa, Medellín",
+      "lat": 6.237,
+      "lon": -75.579
+    },
+    {
+      "id": "pick-mde-el-volador",
+      "title": "Cerro El Volador",
+      "category": "hike",
+      "summary": "A forested hill park with paved trails to a summit lookout, popular with runners early in the morning.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro El Volador, Medellín",
+      "lat": 6.266,
+      "lon": -75.58
+    },
+    {
+      "id": "pick-mde-parque-arvi",
+      "title": "Parque Arví",
+      "category": "park_garden",
+      "summary": "A forest park on the hills east of the city reached by Metrocable Line L, with trails and weekend farmers' stalls.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Parque Arví, Medellín",
+      "lat": 6.28,
+      "lon": -75.495
+    },
+    {
+      "id": "pick-mde-jardin-botanico",
+      "title": "Botanical Garden",
+      "nameLocal": "Jardín Botánico de Medellín",
+      "category": "park_garden",
+      "summary": "A free garden with an orchid house under a wooden latticed canopy, a butterfly house and lakes with iguanas.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Jardín Botánico de Medellín",
+      "lat": 6.27,
+      "lon": -75.564
+    },
+    {
+      "id": "pick-mde-parque-explora",
+      "title": "Parque Explora",
+      "category": "science_tech",
+      "summary": "A big hands-on science museum with an aquarium and a vivarium of frogs and snakes, across from the Botanical Garden.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Parque Explora, Medellín",
+      "lat": 6.271,
+      "lon": -75.566
+    },
+    {
+      "id": "pick-mde-minorista",
+      "title": "La Minorista Market",
+      "nameLocal": "Plaza Minorista José María Villa",
+      "category": "market",
+      "summary": "A huge covered market of tropical fruit, flowers and lunch counters; vendors often let you taste unusual fruit.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Plaza Minorista José María Villa, Medellín",
+      "lat": 6.26,
+      "lon": -75.573
+    },
+    {
+      "id": "pick-mde-mercado-del-rio",
+      "title": "Mercado del Río",
+      "category": "street_food",
+      "summary": "A food hall in a converted warehouse by the river, with dozens of stalls from arepas to sushi and bars.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "nightlife"
+      ],
+      "mapsQuery": "Mercado del Río Medellín",
+      "lat": 6.229,
+      "lon": -75.575
+    },
+    {
+      "id": "pick-mde-mondongos",
+      "title": "Mondongo's",
+      "category": "restaurant",
+      "summary": "A long-standing Antioquian restaurant known for its tripe soup, bandeja paisa and generous portions.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Mondongo's El Poblado, Medellín",
+      "lat": 6.209,
+      "lon": -75.567
+    },
+    {
+      "id": "pick-mde-pergamino",
+      "title": "Pergamino Café",
+      "category": "cafe",
+      "summary": "A specialty coffee house in Provenza serving beans from Antioquia's farms, with bags to take home.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Pergamino Café Medellín",
+      "lat": 6.208,
+      "lon": -75.567
+    },
+    {
+      "id": "pick-mde-provenza",
+      "title": "Provenza",
+      "category": "nightlife",
+      "summary": "Leafy El Poblado streets packed with bars, rooftops and restaurants around Parque Lleras, busiest Thursday to Saturday.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Provenza Medellín",
+      "lat": 6.208,
+      "lon": -75.567
+    },
+    {
+      "id": "pick-mde-la-70",
+      "title": "La 70",
+      "nameLocal": "Carrera 70",
+      "category": "nightlife",
+      "summary": "Laureles' nightlife strip near the stadium, with bars, salsa clubs and fast food, more local than El Poblado.",
+      "durationMin": 150,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Carrera 70 Laureles, Medellín",
+      "lat": 6.247,
+      "lon": -75.59
+    },
+    {
+      "id": "pick-mde-atanasio-girardot",
+      "title": "Atanasio Girardot Stadium",
+      "nameLocal": "Estadio Atanasio Girardot",
+      "category": "sports_venue",
+      "summary": "Home of Atlético Nacional and Independiente Medellín; derby days bring the whole city out in green or red.",
+      "durationMin": 180,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Estadio Atanasio Girardot, Medellín",
+      "lat": 6.256,
+      "lon": -75.59
+    },
+    {
+      "id": "pick-mde-paragliding-san-felix",
+      "title": "Paragliding at San Félix",
+      "category": "sport_activity",
+      "summary": "Tandem paragliding flights from the hills of San Félix above Bello, over green ridges with the city in the distance.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Parapente San Félix Bello, Medellín",
+      "lat": 6.342,
+      "lon": -75.585
+    },
+    {
+      "id": "pick-mde-guatape",
+      "title": "Guatapé and El Peñol",
+      "nameLocal": "Piedra del Peñol",
+      "category": "viewpoint",
+      "summary": "A 740-step climb up a granite monolith over a lake of islands, then lunch in Guatapé's town of painted zócalos.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Piedra del Peñol",
+      "lat": 6.221,
+      "lon": -75.179,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-mde-santa-fe-de-antioquia",
+      "title": "Santa Fe de Antioquia",
+      "category": "historic_site",
+      "summary": "The region's colonial capital in a hot valley, with whitewashed churches and the long Western Bridge over the Cauca.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Santa Fe de Antioquia",
+      "lat": 6.557,
+      "lon": -75.827,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-mde-el-poblado",
+      "name": "El Poblado",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": 6.209,
+      "lon": -75.567
+    },
+    {
+      "id": "area-mde-laureles",
+      "name": "Laureles",
+      "vibes": [
+        "quiet",
+        "food",
+        "budget"
+      ],
+      "lat": 6.245,
+      "lon": -75.59
+    },
+    {
+      "id": "area-mde-envigado",
+      "name": "Envigado",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 6.171,
+      "lon": -75.585
+    }
+  ]
+}

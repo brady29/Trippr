@@ -1,0 +1,282 @@
+{
+  "city": "IGU",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-igu-iguacu-falls-brazil",
+      "title": "Iguaçu Falls (Brazilian side)",
+      "nameLocal": "Parque Nacional do Iguaçu",
+      "category": "nature_spot",
+      "summary": "A paved trail and walkway into the spray give the wide panorama of the falls; arrive at opening to beat the tour buses.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Cataratas do Iguaçu, Parque Nacional do Iguaçu",
+      "lat": -25.695,
+      "lon": -54.437
+    },
+    {
+      "id": "pick-igu-iguazu-falls-argentina",
+      "title": "Iguazú Falls (Argentine side)",
+      "nameLocal": "Parque Nacional Iguazú",
+      "category": "nature_spot",
+      "summary": "Up close from the Argentine side: upper and lower circuits, then a little train and catwalk to the Devil's Throat.",
+      "durationMin": 420,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "mapsQuery": "Parque Nacional Iguazú, Misiones, Argentina",
+      "lat": -25.685,
+      "lon": -54.452
+    },
+    {
+      "id": "pick-igu-macuco-safari",
+      "title": "Macuco Safari",
+      "category": "sport_activity",
+      "summary": "A jungle ride and speedboat trip up the river that drives right under the falls; you will be soaked, so pack a dry bag.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Macuco Safari, Foz do Iguaçu",
+      "lat": -25.66,
+      "lon": -54.45
+    },
+    {
+      "id": "pick-igu-parque-das-aves",
+      "title": "Bird Park",
+      "nameLocal": "Parque das Aves",
+      "category": "aquarium_zoo",
+      "summary": "Walk-through aviaries in rainforest by the falls park entrance, with toucans, macaws and rescued Atlantic Forest birds.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Parque das Aves, Foz do Iguaçu",
+      "lat": -25.617,
+      "lon": -54.481
+    },
+    {
+      "id": "pick-igu-itaipu-dam",
+      "title": "Itaipu Dam",
+      "nameLocal": "Itaipu Binacional",
+      "category": "tour",
+      "summary": "One of the world's largest hydroelectric dams, shared with Paraguay; bus tours run across the crest and a night lighting tour.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Itaipu Binacional, Foz do Iguaçu",
+      "lat": -25.408,
+      "lon": -54.589
+    },
+    {
+      "id": "pick-igu-marco-das-tres-fronteiras",
+      "title": "Triple Frontier Landmark",
+      "nameLocal": "Marco das Três Fronteiras",
+      "category": "viewpoint",
+      "summary": "The point where the Iguaçu meets the Paraná, with Argentina and Paraguay facing you across the water; sunset shows run here.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Marco das Três Fronteiras, Foz do Iguaçu",
+      "lat": -25.592,
+      "lon": -54.589
+    },
+    {
+      "id": "pick-igu-helisul",
+      "title": "Helicopter Flight over the Falls",
+      "nameLocal": "Helisul Táxi Aéreo",
+      "category": "tour",
+      "summary": "Ten-minute helicopter flights from beside the park entrance road show the full horseshoe of the falls from above.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Helisul, Rodovia das Cataratas, Foz do Iguaçu",
+      "lat": -25.615,
+      "lon": -54.481
+    },
+    {
+      "id": "pick-igu-chen-tien-temple",
+      "title": "Chen Tien Buddhist Temple",
+      "nameLocal": "Templo Budista Chen Tien",
+      "category": "temple_shrine",
+      "summary": "A hillside temple built by the local Chinese community, with a large Buddha and rows of statues facing Paraguay.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Templo Budista Chen Tien, Foz do Iguaçu",
+      "lat": -25.551,
+      "lon": -54.566
+    },
+    {
+      "id": "pick-igu-omar-mosque",
+      "title": "Omar Ibn Al-Khattab Mosque",
+      "nameLocal": "Mesquita Omar Ibn Al-Khattab",
+      "category": "place_of_worship",
+      "summary": "A white-domed mosque serving the city's large Lebanese community; visitors are welcome outside prayer times.",
+      "durationMin": 30,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mesquita Omar Ibn Al-Khattab, Foz do Iguaçu",
+      "lat": -25.538,
+      "lon": -54.58
+    },
+    {
+      "id": "pick-igu-rafain",
+      "title": "Rafain Churrascaria Show",
+      "category": "restaurant",
+      "summary": "A long-running dinner show pairing an all-you-can-eat churrasco buffet with dances from across Latin America.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife",
+        "families"
+      ],
+      "mapsQuery": "Rafain Churrascaria Show, Foz do Iguaçu",
+      "lat": -25.568,
+      "lon": -54.554
+    },
+    {
+      "id": "pick-igu-la-feirinha",
+      "title": "La Feirinha",
+      "category": "market",
+      "summary": "A small market in Puerto Iguazú where Argentine cheeses, salami, wine and empanadas are served at shared tables.",
+      "durationMin": 90,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Feirinha, Puerto Iguazú",
+      "lat": -25.6,
+      "lon": -54.576
+    },
+    {
+      "id": "pick-igu-ciudad-del-este",
+      "title": "Ciudad del Este",
+      "category": "shopping",
+      "summary": "The Paraguayan duty-free city over the Friendship Bridge, a maze of electronics malls and street stalls; carry your passport.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Ciudad del Este, Paraguay",
+      "lat": -25.51,
+      "lon": -54.611
+    },
+    {
+      "id": "pick-igu-saltos-del-monday",
+      "title": "Saltos del Monday",
+      "category": "nature_spot",
+      "summary": "A 40 m waterfall in a Paraguayan park south of Ciudad del Este, with walkways and a lookout over the gorge.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Saltos del Monday, Presidente Franco, Paraguay",
+      "lat": -25.566,
+      "lon": -54.648
+    },
+    {
+      "id": "pick-igu-wanda-mines",
+      "title": "Wanda Gem Mines",
+      "nameLocal": "Minas de Wanda",
+      "category": "tour",
+      "summary": "Open-cast mines in Misiones where guides show amethyst, agate and quartz geodes in the red earth; a classic Argentine side trip.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Minas de Wanda, Misiones, Argentina",
+      "lat": -25.968,
+      "lon": -54.567,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-igu-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "food",
+        "budget"
+      ],
+      "lat": -25.544,
+      "lon": -54.583
+    },
+    {
+      "id": "area-igu-avenida-das-cataratas",
+      "name": "Avenida das Cataratas",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -25.568,
+      "lon": -54.554
+    },
+    {
+      "id": "area-igu-puerto-iguazu",
+      "name": "Puerto Iguazú",
+      "vibes": [
+        "food",
+        "nightlife"
+      ],
+      "lat": -25.599,
+      "lon": -54.573
+    }
+  ]
+}

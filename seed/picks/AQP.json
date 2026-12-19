@@ -1,0 +1,313 @@
+{
+  "city": "AQP",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-aqp-santa-catalina",
+      "title": "Santa Catalina Monastery",
+      "nameLocal": "Monasterio de Santa Catalina",
+      "category": "place_of_worship",
+      "summary": "A walled convent town of red and blue painted cloisters and lanes, still home to a few nuns; evening visits are candlelit.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Monasterio de Santa Catalina, Arequipa",
+      "lat": -16.395,
+      "lon": -71.537
+    },
+    {
+      "id": "pick-aqp-plaza-de-armas",
+      "title": "Plaza de Armas",
+      "nameLocal": "Plaza de Armas de Arequipa",
+      "category": "historic_site",
+      "summary": "A palm-lined square of white volcanic sillar arcades, with the cathedral filling one side and El Misti behind.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Plaza de Armas de Arequipa",
+      "lat": -16.399,
+      "lon": -71.537
+    },
+    {
+      "id": "pick-aqp-cathedral",
+      "title": "Arequipa Cathedral",
+      "nameLocal": "Basílica Catedral de Arequipa",
+      "category": "place_of_worship",
+      "summary": "A sillar cathedral spanning the whole north side of the plaza; the guided tour goes up to the roof bell towers.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Basílica Catedral de Arequipa",
+      "lat": -16.398,
+      "lon": -71.537
+    },
+    {
+      "id": "pick-aqp-la-compania",
+      "title": "La Compañía Church and Cloisters",
+      "nameLocal": "Iglesia de la Compañía",
+      "category": "place_of_worship",
+      "summary": "A Jesuit church with an intricately carved façade; its cloisters next door now hold craft shops and cafés.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Iglesia de la Compañía Arequipa",
+      "lat": -16.4,
+      "lon": -71.536
+    },
+    {
+      "id": "pick-aqp-santuarios-andinos",
+      "title": "Museum of Andean Sanctuaries",
+      "nameLocal": "Museo Santuarios Andinos",
+      "category": "museum",
+      "summary": "Home of Juanita, the Inca girl found frozen on Ampato volcano, shown on a guided tour with finds from the summit.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Museo Santuarios Andinos, Arequipa",
+      "lat": -16.4,
+      "lon": -71.538
+    },
+    {
+      "id": "pick-aqp-casa-del-moral",
+      "title": "Casa del Moral",
+      "category": "historic_site",
+      "summary": "An 18th-century sillar mansion named for its old mulberry tree, with a carved portal and period furniture.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Casa del Moral Arequipa",
+      "lat": -16.397,
+      "lon": -71.538
+    },
+    {
+      "id": "pick-aqp-recoleta",
+      "title": "La Recoleta Monastery",
+      "nameLocal": "Convento de La Recoleta",
+      "category": "museum",
+      "summary": "A Franciscan monastery across the river with an antique library and an Amazonian collection from its missions.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Convento de La Recoleta Arequipa",
+      "lat": -16.395,
+      "lon": -71.543
+    },
+    {
+      "id": "pick-aqp-san-lazaro",
+      "title": "San Lázaro",
+      "nameLocal": "Barrio de San Lázaro",
+      "category": "historic_site",
+      "summary": "The city's oldest quarter, a maze of narrow sillar lanes and small plazas a few blocks north of the centre.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barrio de San Lázaro Arequipa",
+      "lat": -16.392,
+      "lon": -71.533
+    },
+    {
+      "id": "pick-aqp-yanahuara",
+      "title": "Yanahuara Viewpoint",
+      "nameLocal": "Mirador de Yanahuara",
+      "category": "viewpoint",
+      "summary": "Sillar arches framing El Misti volcano across the city, beside a plaza and a church with a carved façade.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador de Yanahuara, Arequipa",
+      "lat": -16.388,
+      "lon": -71.542
+    },
+    {
+      "id": "pick-aqp-carmen-alto",
+      "title": "Carmen Alto Viewpoint",
+      "nameLocal": "Mirador de Carmen Alto",
+      "category": "viewpoint",
+      "summary": "A rural viewpoint in Cayma over pre-Inca farming terraces, with Misti, Chachani and Pichu Pichu lined up behind.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Mirador de Carmen Alto, Arequipa",
+      "lat": -16.37,
+      "lon": -71.548
+    },
+    {
+      "id": "pick-aqp-sabandia",
+      "title": "Sabandía Mill",
+      "nameLocal": "Molino de Sabandía",
+      "category": "historic_site",
+      "summary": "A stone colonial water mill in a green valley with grazing alpacas and views of El Misti, a short drive south-east.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Molino de Sabandía, Arequipa",
+      "lat": -16.457,
+      "lon": -71.495
+    },
+    {
+      "id": "pick-aqp-ruta-del-sillar",
+      "title": "Sillar Route",
+      "nameLocal": "Ruta del Sillar",
+      "category": "nature_spot",
+      "summary": "The white volcanic stone quarries where carvers still cut sillar by hand, with the Culebrillas canyon's carved walls nearby.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ruta del Sillar Añashuayco, Arequipa",
+      "lat": -16.335,
+      "lon": -71.585
+    },
+    {
+      "id": "pick-aqp-san-camilo",
+      "title": "San Camilo Market",
+      "nameLocal": "Mercado San Camilo",
+      "category": "market",
+      "summary": "A covered market in a Gustave Eiffel-era iron hall with juice counters, cheese, local bread and queso helado.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado San Camilo, Arequipa",
+      "lat": -16.403,
+      "lon": -71.533
+    },
+    {
+      "id": "pick-aqp-la-nueva-palomino",
+      "title": "La Nueva Palomino",
+      "category": "restaurant",
+      "summary": "A family picantería in Yanahuara for Arequipa's lunch classics: rocoto relleno, adobo, chupe de camarones and chicha.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Picantería La Nueva Palomino, Arequipa",
+      "lat": -16.386,
+      "lon": -71.543
+    },
+    {
+      "id": "pick-aqp-sol-de-mayo",
+      "title": "Sol de Mayo",
+      "category": "restaurant",
+      "summary": "A picantería trading since the 1890s with a garden courtyard, serving rocoto relleno, ocopa and shrimp chowder.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Restaurante Sol de Mayo Arequipa",
+      "lat": -16.386,
+      "lon": -71.54
+    },
+    {
+      "id": "pick-aqp-colca-canyon",
+      "title": "Colca Canyon",
+      "nameLocal": "Cañón del Colca",
+      "category": "viewpoint",
+      "summary": "One of the world's deepest canyons, where Andean condors ride the morning thermals at the Cruz del Cóndor lookout.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Cruz del Cóndor, Colca",
+      "lat": -15.613,
+      "lon": -71.905,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-aqp-centro-historico",
+      "name": "Historic Centre",
+      "vibes": [
+        "central",
+        "culture",
+        "food"
+      ],
+      "lat": -16.399,
+      "lon": -71.537
+    },
+    {
+      "id": "area-aqp-yanahuara",
+      "name": "Yanahuara",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -16.388,
+      "lon": -71.543
+    },
+    {
+      "id": "area-aqp-vallecito",
+      "name": "Vallecito",
+      "vibes": [
+        "quiet"
+      ],
+      "lat": -16.406,
+      "lon": -71.541
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "city": "SYQ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-syq-teatro-nacional",
+      "title": "National Theatre",
+      "nameLocal": "Teatro Nacional de Costa Rica",
+      "category": "performance",
+      "summary": "A gilded 1897 theatre built with coffee money, with guided tours by day, shows at night and a café in the foyer.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 14,
+      "mapsQuery": "Teatro Nacional de Costa Rica, San José",
+      "lat": 9.933,
+      "lon": -84.077
+    },
+    {
+      "id": "pick-syq-gold-museum",
+      "title": "Pre-Columbian Gold Museum",
+      "nameLocal": "Museo del Oro Precolombino",
+      "category": "museum",
+      "summary": "Gold frogs, eagles and shamans from pre-Columbian Costa Rica, in vaults under the Plaza de la Cultura.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Museos del Banco Central de Costa Rica, San José",
+      "lat": 9.933,
+      "lon": -84.076
+    },
+    {
+      "id": "pick-syq-museo-nacional",
+      "title": "National Museum",
+      "nameLocal": "Museo Nacional de Costa Rica",
+      "category": "museum",
+      "summary": "Costa Rica's history in a bullet-marked former fortress, with a butterfly garden and stone spheres.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 15,
+      "mapsQuery": "Museo Nacional de Costa Rica, San José",
+      "lat": 9.932,
+      "lon": -84.072
+    },
+    {
+      "id": "pick-syq-museo-del-jade",
+      "title": "Jade Museum",
+      "nameLocal": "Museo del Jade",
+      "category": "museum",
+      "summary": "The world's largest collection of pre-Columbian American jade, in a modern building beside Plaza de la Democracia.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Museo del Jade Marco Fidel Tristán, San José",
+      "lat": 9.933,
+      "lon": -84.073
+    },
+    {
+      "id": "pick-syq-museo-de-los-ninos",
+      "title": "Children's Museum",
+      "nameLocal": "Museo de los Niños",
+      "category": "museum",
+      "summary": "A hands-on science and culture museum inside a castle-like former penitentiary, with old cells you can visit.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 6,
+      "mapsQuery": "Museo de los Niños Costa Rica, San José",
+      "lat": 9.941,
+      "lon": -84.084
+    },
+    {
+      "id": "pick-syq-cathedral",
+      "title": "Metropolitan Cathedral",
+      "nameLocal": "Catedral Metropolitana de San José",
+      "category": "place_of_worship",
+      "summary": "A neoclassical cathedral facing Parque Central, with a painted wooden ceiling and stained glass.",
+      "durationMin": 20,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Catedral Metropolitana San José",
+      "lat": 9.932,
+      "lon": -84.079
+    },
+    {
+      "id": "pick-syq-barrio-amon",
+      "title": "Barrio Amón",
+      "category": "historic_site",
+      "summary": "Coffee-baron mansions from the early 1900s, now galleries, cafés and hotels, plus the Castillo Moro.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Barrio Amón San José",
+      "lat": 9.939,
+      "lon": -84.076
+    },
+    {
+      "id": "pick-syq-la-sabana",
+      "title": "La Sabana Park",
+      "nameLocal": "Parque Metropolitano La Sabana",
+      "category": "park_garden",
+      "summary": "The city's big park on the old airport, with a lake, sports courts and the national stadium beside it.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque La Sabana, San José",
+      "lat": 9.936,
+      "lon": -84.105
+    },
+    {
+      "id": "pick-syq-avenida-central",
+      "title": "Avenida Central",
+      "nameLocal": "Bulevar Avenida Central",
+      "category": "shopping",
+      "summary": "The pedestrian shopping street through downtown, linking Plaza de la Cultura with Mercado Central.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Avenida Central San José",
+      "lat": 9.934,
+      "lon": -84.079
+    },
+    {
+      "id": "pick-syq-mercado-central",
+      "title": "Mercado Central",
+      "category": "market",
+      "summary": "A busy 1880s market of narrow aisles where sodas serve casados and churchill shaved-ice desserts.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central San José",
+      "lat": 9.935,
+      "lon": -84.081
+    },
+    {
+      "id": "pick-syq-barrio-escalante",
+      "title": "Barrio Escalante",
+      "category": "street_food",
+      "summary": "A leafy district east of the centre packed with restaurants, craft-beer bars and cafés along Calle 33.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Barrio Escalante San José",
+      "lat": 9.935,
+      "lon": -84.059
+    },
+    {
+      "id": "pick-syq-soda-tapia",
+      "title": "Soda Tapia",
+      "category": "restaurant",
+      "summary": "A long-running diner by La Sabana for casados, gallo pinto breakfasts and Costa Rican milkshakes.",
+      "durationMin": 45,
+      "bestTime": "any",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Soda Tapia La Sabana, San José",
+      "lat": 9.934,
+      "lon": -84.097
+    },
+    {
+      "id": "pick-syq-feria-verde",
+      "title": "Feria Verde de Aranjuez",
+      "category": "market",
+      "summary": "A Saturday morning organic market in Barrio Aranjuez with local cheese, coffee, bread and ready-to-eat food.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Feria Verde de Aranjuez, San José",
+      "lat": 9.942,
+      "lon": -84.07
+    },
+    {
+      "id": "pick-syq-calle-de-la-amargura",
+      "title": "Calle de la Amargura",
+      "category": "nightlife",
+      "summary": "A student bar strip by the University of Costa Rica in San Pedro, loud and cheap with beer buckets.",
+      "durationMin": 120,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Calle de la Amargura San Pedro, San José",
+      "lat": 9.935,
+      "lon": -84.052
+    },
+    {
+      "id": "pick-syq-poas",
+      "title": "Poás Volcano",
+      "nameLocal": "Parque Nacional Volcán Poás",
+      "category": "nature_spot",
+      "summary": "A huge active crater, sometimes with an acid lake, seen from a short paved trail; tickets must be booked online.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Parque Nacional Volcán Poás",
+      "lat": 10.198,
+      "lon": -84.233,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-syq-irazu",
+      "title": "Irazú Volcano",
+      "nameLocal": "Parque Nacional Volcán Irazú",
+      "category": "nature_spot",
+      "summary": "The country's highest volcano, with a green crater lake and views of both oceans on rare clear mornings.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 21,
+      "mapsQuery": "Parque Nacional Volcán Irazú",
+      "lat": 9.979,
+      "lon": -83.852,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-syq-la-paz-waterfall-gardens",
+      "title": "La Paz Waterfall Gardens",
+      "category": "nature_spot",
+      "summary": "Trails past five waterfalls in cloud forest, with hummingbird and butterfly gardens and rescued wildlife.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "La Paz Waterfall Gardens",
+      "lat": 10.204,
+      "lon": -84.16,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-syq-doka-estate",
+      "title": "Doka Estate Coffee Tour",
+      "nameLocal": "Hacienda Doka",
+      "category": "tour",
+      "summary": "A working coffee farm on Poás's slopes with tours from bush to roaster and an old water-powered mill.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Doka Estate Coffee Tour",
+      "lat": 10.112,
+      "lon": -84.236,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-syq-pacuare",
+      "title": "Pacuare River Rafting",
+      "nameLocal": "Río Pacuare",
+      "category": "sport_activity",
+      "summary": "Class III–IV whitewater rafting through rainforest gorges, run as long day trips from the capital.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Río Pacuare rafting",
+      "lat": 9.86,
+      "lon": -83.55,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-syq-barrio-escalante",
+      "name": "Barrio Escalante",
+      "vibes": [
+        "food",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": 9.935,
+      "lon": -84.059
+    },
+    {
+      "id": "area-syq-barrio-amon",
+      "name": "Barrio Amón and Centro",
+      "vibes": [
+        "central",
+        "culture",
+        "budget"
+      ],
+      "lat": 9.937,
+      "lon": -84.077
+    },
+    {
+      "id": "area-syq-la-sabana",
+      "name": "La Sabana",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": 9.936,
+      "lon": -84.1
+    },
+    {
+      "id": "area-syq-escazu",
+      "name": "Escazú",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": 9.919,
+      "lon": -84.14
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "city": "VAL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-val-cerro-alegre",
+      "title": "Cerro Alegre and Cerro Concepción",
+      "nameLocal": "Paseo Gervasoni",
+      "category": "viewpoint",
+      "summary": "Two hills of painted houses, murals and lookouts over the harbour; start at Paseo Gervasoni and wander the stairways.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Paseo Gervasoni, Cerro Concepción, Valparaíso",
+      "lat": -33.041,
+      "lon": -71.627
+    },
+    {
+      "id": "pick-val-paseo-21-de-mayo",
+      "title": "Paseo 21 de Mayo",
+      "category": "viewpoint",
+      "summary": "A terrace on Cerro Artillería reached by the Artillería funicular, with the best view of the port cranes and bay.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Paseo 21 de Mayo, Valparaíso",
+      "lat": -33.035,
+      "lon": -71.64
+    },
+    {
+      "id": "pick-val-la-sebastiana",
+      "title": "La Sebastiana",
+      "nameLocal": "Casa Museo La Sebastiana",
+      "category": "museum",
+      "summary": "Pablo Neruda's narrow five-storey house on Cerro Bellavista, packed with curios and with a view out of every window.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "La Sebastiana, Valparaíso",
+      "lat": -33.048,
+      "lon": -71.622
+    },
+    {
+      "id": "pick-val-museo-cielo-abierto",
+      "title": "Open Sky Museum",
+      "nameLocal": "Museo a Cielo Abierto",
+      "category": "gallery",
+      "summary": "A walking route of murals by Chilean artists painted on the walls and stairs of Cerro Bellavista, below La Sebastiana.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Museo a Cielo Abierto, Cerro Bellavista, Valparaíso",
+      "lat": -33.047,
+      "lon": -71.623
+    },
+    {
+      "id": "pick-val-plaza-sotomayor",
+      "title": "Plaza Sotomayor",
+      "category": "monument",
+      "summary": "The harbour square with the Navy headquarters and the monument to the heroes of Iquique, by the pier.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Sotomayor, Valparaíso",
+      "lat": -33.039,
+      "lon": -71.628
+    },
+    {
+      "id": "pick-val-muelle-prat",
+      "title": "Muelle Prat Harbour Tour",
+      "nameLocal": "Muelle Prat",
+      "category": "tour",
+      "summary": "Small boats leave from the pier for half-hour loops past navy ships, container cranes and sea lions on buoys.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "mapsQuery": "Muelle Prat, Valparaíso",
+      "lat": -33.038,
+      "lon": -71.627
+    },
+    {
+      "id": "pick-val-palacio-baburizza",
+      "title": "Palacio Baburizza",
+      "category": "museum",
+      "summary": "An Art Nouveau mansion on Cerro Alegre, now the city's fine arts museum, reached by the Ascensor El Peral funicular.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Palacio Baburizza, Valparaíso",
+      "lat": -33.042,
+      "lon": -71.629
+    },
+    {
+      "id": "pick-val-cementerio-disidentes",
+      "title": "Dissidents' Cemetery",
+      "nameLocal": "Cementerio de Disidentes",
+      "category": "historic_site",
+      "summary": "A hilltop cemetery for the city's Protestant British and German merchants, quiet and with views over the bay.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cementerio de Disidentes, Valparaíso",
+      "lat": -33.044,
+      "lon": -71.624
+    },
+    {
+      "id": "pick-val-bar-cinzano",
+      "title": "Bar Cinzano",
+      "category": "bar",
+      "summary": "An old-style bar on Plaza Aníbal Pinto open since 1896, where tango and Chilean waltz singers perform on weekends.",
+      "durationMin": 90,
+      "bestTime": "night",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Bar Cinzano, Plaza Aníbal Pinto, Valparaíso",
+      "lat": -33.044,
+      "lon": -71.62
+    },
+    {
+      "id": "pick-val-j-cruz",
+      "title": "J. Cruz M.",
+      "category": "restaurant",
+      "summary": "A cluttered, museum-like diner down a passage off Calle Condell that claims to have invented the chorrillana fries platter.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Restaurant J. Cruz, Condell, Valparaíso",
+      "lat": -33.045,
+      "lon": -71.619
+    },
+    {
+      "id": "pick-val-mercado-cardonal",
+      "title": "Mercado Cardonal",
+      "category": "market",
+      "summary": "The city's main fruit and vegetable market, with simple seafood lunches upstairs at the cocinerías.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado Cardonal, Valparaíso",
+      "lat": -33.046,
+      "lon": -71.615
+    },
+    {
+      "id": "pick-val-quinta-vergara",
+      "title": "Quinta Vergara",
+      "category": "park_garden",
+      "summary": "A park in Viña del Mar around a Venetian-style palace that houses a fine arts museum, with a famous open-air amphitheatre.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Quinta Vergara, Viña del Mar",
+      "lat": -33.028,
+      "lon": -71.552
+    },
+    {
+      "id": "pick-val-castillo-wulff",
+      "title": "Wulff Castle",
+      "nameLocal": "Castillo Wulff",
+      "category": "castle_palace",
+      "summary": "A 1906 mock-medieval castle on the rocks of Viña's seafront, with a glass-floored passage over the waves.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Castillo Wulff, Viña del Mar",
+      "lat": -33.013,
+      "lon": -71.555
+    },
+    {
+      "id": "pick-val-museo-fonck",
+      "title": "Fonck Museum",
+      "nameLocal": "Museo Fonck",
+      "category": "museum",
+      "summary": "A natural history and archaeology museum in Viña with an original moai from Easter Island standing in the garden.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Museo Fonck, Viña del Mar",
+      "lat": -33.023,
+      "lon": -71.552
+    },
+    {
+      "id": "pick-val-renaca",
+      "title": "Reñaca Beach",
+      "nameLocal": "Playa de Reñaca",
+      "category": "beach",
+      "summary": "The most popular beach north of Viña, a long arc of sand under stacked apartment towers, with a party crowd in summer.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "nightlife"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Playa Reñaca, Viña del Mar",
+      "lat": -32.97,
+      "lon": -71.543
+    },
+    {
+      "id": "pick-val-casablanca-valley",
+      "title": "Casablanca Valley Wineries",
+      "nameLocal": "Valle de Casablanca",
+      "category": "bar",
+      "summary": "A cool-climate wine valley on the road to Santiago known for Sauvignon Blanc; several wineries offer tastings and lunch.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Valle de Casablanca, Chile",
+      "lat": -33.319,
+      "lon": -71.411,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-val-isla-negra",
+      "title": "Isla Negra",
+      "nameLocal": "Casa Museo Isla Negra",
+      "category": "museum",
+      "summary": "Neruda's favourite house on a rocky shore south of the city, full of ship figureheads; he and Matilde are buried there.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 12,
+      "mapsQuery": "Casa Museo Isla Negra, El Quisco",
+      "lat": -33.442,
+      "lon": -71.685,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-val-cerro-alegre",
+      "name": "Cerro Alegre and Cerro Concepción",
+      "vibes": [
+        "culture",
+        "food",
+        "nightlife"
+      ],
+      "lat": -33.041,
+      "lon": -71.627
+    },
+    {
+      "id": "area-val-el-plan",
+      "name": "El Plan",
+      "vibes": [
+        "transit",
+        "budget",
+        "central"
+      ],
+      "lat": -33.045,
+      "lon": -71.617
+    },
+    {
+      "id": "area-val-vina-del-mar",
+      "name": "Viña del Mar",
+      "vibes": [
+        "beach",
+        "transit",
+        "quiet"
+      ],
+      "lat": -33.024,
+      "lon": -71.552
+    }
+  ]
+}

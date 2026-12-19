@@ -1,0 +1,341 @@
+{
+  "city": "FLN",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-fln-lagoa-da-conceicao",
+      "title": "Lagoa da Conceição",
+      "category": "nature_spot",
+      "summary": "A big lagoon at the island's centre ringed by dunes and hills, with kitesurfers on the water and restaurants on the shore.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Lagoa da Conceição, Florianópolis",
+      "lat": -27.604,
+      "lon": -48.468
+    },
+    {
+      "id": "pick-fln-joaquina",
+      "title": "Joaquina Beach and Dunes",
+      "nameLocal": "Praia da Joaquina",
+      "category": "beach",
+      "summary": "A surf beach backed by tall sand dunes where you can rent a board and sandboard down, then swim on the open Atlantic side.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia da Joaquina, Florianópolis",
+      "lat": -27.629,
+      "lon": -48.449
+    },
+    {
+      "id": "pick-fln-praia-mole",
+      "title": "Praia Mole",
+      "category": "beach",
+      "summary": "A curving beach with soft sand, granite boulders and strong surf, popular with a young crowd and paragliders above.",
+      "durationMin": 180,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Praia Mole, Florianópolis",
+      "lat": -27.602,
+      "lon": -48.433
+    },
+    {
+      "id": "pick-fln-barra-da-lagoa",
+      "title": "Barra da Lagoa",
+      "category": "beach",
+      "summary": "A fishing village where the lagoon channel meets the sea; cross the footbridge to the natural pools at Prainha.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Barra da Lagoa, Florianópolis",
+      "lat": -27.575,
+      "lon": -48.425
+    },
+    {
+      "id": "pick-fln-campeche",
+      "title": "Campeche Beach",
+      "nameLocal": "Praia do Campeche",
+      "category": "beach",
+      "summary": "A long, wide beach in the south with clear water; boats cross to Campeche Island, known for its rock engravings.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Praia do Campeche, Florianópolis",
+      "lat": -27.68,
+      "lon": -48.48
+    },
+    {
+      "id": "pick-fln-jurere-internacional",
+      "title": "Jurerê Internacional",
+      "category": "beach",
+      "summary": "A calm northern beach of upmarket houses and beach clubs where summer parties run from afternoon into the night.",
+      "durationMin": 240,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Praia de Jurerê Internacional, Florianópolis",
+      "lat": -27.438,
+      "lon": -48.498
+    },
+    {
+      "id": "pick-fln-lagoinha-do-leste",
+      "title": "Lagoinha do Leste Trail",
+      "nameLocal": "Trilha da Lagoinha do Leste",
+      "category": "hike",
+      "summary": "A forest trail from Pântano do Sul to a wild beach with a freshwater lagoon behind it; bring water, there are no shops.",
+      "durationMin": 300,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Trilha da Lagoinha do Leste, Pântano do Sul, Florianópolis",
+      "lat": -27.772,
+      "lon": -48.492
+    },
+    {
+      "id": "pick-fln-mercado-publico",
+      "title": "Public Market",
+      "nameLocal": "Mercado Público de Florianópolis",
+      "category": "market",
+      "summary": "A yellow 1898 market by the old harbour, where the Box 32 bar crowds fill the central alley for seafood and beer.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Público, Florianópolis",
+      "lat": -27.597,
+      "lon": -48.553
+    },
+    {
+      "id": "pick-fln-hercilio-luz-bridge",
+      "title": "Hercílio Luz Bridge",
+      "nameLocal": "Ponte Hercílio Luz",
+      "category": "landmark",
+      "summary": "A 1926 suspension bridge to the mainland, reopened in 2019 to walkers and cyclists and lit up after dark.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Ponte Hercílio Luz, Florianópolis",
+      "lat": -27.593,
+      "lon": -48.563
+    },
+    {
+      "id": "pick-fln-praca-xv",
+      "title": "Praça XV de Novembro",
+      "category": "park_garden",
+      "summary": "The downtown square shaded by a vast century-old fig tree; walk around it for luck, then see the cathedral above.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Praça XV de Novembro, Florianópolis",
+      "lat": -27.596,
+      "lon": -48.55
+    },
+    {
+      "id": "pick-fln-palacio-cruz-e-sousa",
+      "title": "Cruz e Sousa Palace",
+      "nameLocal": "Palácio Cruz e Sousa",
+      "category": "museum",
+      "summary": "A pink former government palace on Praça XV, now the Santa Catarina History Museum with period rooms and furniture.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 2,
+      "mapsQuery": "Palácio Cruz e Sousa, Florianópolis",
+      "lat": -27.596,
+      "lon": -48.55
+    },
+    {
+      "id": "pick-fln-morro-da-cruz",
+      "title": "Morro da Cruz",
+      "category": "viewpoint",
+      "summary": "The hill behind downtown with a lookout over both bridges, the bay and the mainland; go at dusk for the city lights.",
+      "durationMin": 45,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirante do Morro da Cruz, Florianópolis",
+      "lat": -27.594,
+      "lon": -48.538
+    },
+    {
+      "id": "pick-fln-santo-antonio-de-lisboa",
+      "title": "Santo Antônio de Lisboa",
+      "category": "restaurant",
+      "summary": "An Azorean fishing village of colonial houses on the bay, where waterfront restaurants serve local oysters at sunset.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Santo Antônio de Lisboa, Florianópolis",
+      "lat": -27.508,
+      "lon": -48.519
+    },
+    {
+      "id": "pick-fln-ribeirao-da-ilha",
+      "title": "Ribeirão da Ilha",
+      "category": "restaurant",
+      "summary": "A quiet southern village at the heart of the island's oyster farming, with simple restaurants over the water.",
+      "durationMin": 150,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Ribeirão da Ilha, Florianópolis",
+      "lat": -27.721,
+      "lon": -48.564
+    },
+    {
+      "id": "pick-fln-fortaleza-ponta-grossa",
+      "title": "Fort of São José da Ponta Grossa",
+      "nameLocal": "Fortaleza de São José da Ponta Grossa",
+      "category": "historic_site",
+      "summary": "An 18th-century Portuguese fort on a headland in the north, with whitewashed buildings and views over Jurerê beach.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Fortaleza de São José da Ponta Grossa, Florianópolis",
+      "lat": -27.434,
+      "lon": -48.525
+    },
+    {
+      "id": "pick-fln-tamar",
+      "title": "Projeto TAMAR Florianópolis",
+      "category": "aquarium_zoo",
+      "summary": "A small sea-turtle conservation centre in Barra da Lagoa with tanks of rescued turtles and a shop funding the project.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "families",
+        "rain"
+      ],
+      "costCad": 8,
+      "mapsQuery": "Projeto Tamar, Barra da Lagoa, Florianópolis",
+      "lat": -27.573,
+      "lon": -48.424
+    },
+    {
+      "id": "pick-fln-guarda-do-embau",
+      "title": "Guarda do Embaú",
+      "category": "beach",
+      "summary": "A surf village on the mainland reached by wading or boating across a green river mouth to a beach in a nature reserve.",
+      "durationMin": 540,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Guarda do Embaú, Palhoça",
+      "lat": -27.905,
+      "lon": -48.587,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-fln-centro",
+      "name": "Centro",
+      "vibes": [
+        "central",
+        "transit",
+        "budget"
+      ],
+      "lat": -27.596,
+      "lon": -48.551
+    },
+    {
+      "id": "area-fln-lagoa",
+      "name": "Lagoa da Conceição",
+      "vibes": [
+        "nightlife",
+        "food"
+      ],
+      "lat": -27.603,
+      "lon": -48.466
+    },
+    {
+      "id": "area-fln-jurere",
+      "name": "Jurerê",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -27.44,
+      "lon": -48.495
+    },
+    {
+      "id": "area-fln-campeche",
+      "name": "Campeche",
+      "vibes": [
+        "beach",
+        "quiet"
+      ],
+      "lat": -27.68,
+      "lon": -48.485
+    }
+  ]
+}

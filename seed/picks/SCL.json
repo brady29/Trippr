@@ -1,0 +1,454 @@
+{
+  "city": "SCL",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-scl-cerro-san-cristobal",
+      "title": "Cerro San Cristóbal",
+      "category": "viewpoint",
+      "summary": "A hill park reached by funicular from Bellavista, with a white Virgin statue and the widest view over the city to the Andes.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 5,
+      "mapsQuery": "Cerro San Cristóbal, Santiago",
+      "lat": -33.425,
+      "lon": -70.633
+    },
+    {
+      "id": "pick-scl-cerro-santa-lucia",
+      "title": "Santa Lucía Hill",
+      "nameLocal": "Cerro Santa Lucía",
+      "category": "park_garden",
+      "summary": "A rocky hill in the centre where the city was founded, climbed by stairways, terraces and fountains to a small fort.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Cerro Santa Lucía, Santiago",
+      "lat": -33.44,
+      "lon": -70.644
+    },
+    {
+      "id": "pick-scl-plaza-de-armas",
+      "title": "Plaza de Armas and Metropolitan Cathedral",
+      "nameLocal": "Plaza de Armas",
+      "category": "historic_site",
+      "summary": "The founding square with the 18th-century cathedral, chess players, palm trees and the Central Post Office on one side.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza de Armas, Santiago",
+      "lat": -33.438,
+      "lon": -70.651
+    },
+    {
+      "id": "pick-scl-la-moneda",
+      "title": "La Moneda Palace",
+      "nameLocal": "Palacio de La Moneda",
+      "category": "castle_palace",
+      "summary": "The neoclassical presidential palace; watch the changing of the guard, then visit the cultural centre underneath.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Palacio de La Moneda, Santiago",
+      "lat": -33.443,
+      "lon": -70.654
+    },
+    {
+      "id": "pick-scl-precolombino",
+      "title": "Chilean Museum of Pre-Columbian Art",
+      "nameLocal": "Museo Chileno de Arte Precolombino",
+      "category": "museum",
+      "summary": "Textiles, ceramics and Andean sculpture from 10,000 years of the Americas, beautifully lit in a colonial building.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 10,
+      "mapsQuery": "Museo Chileno de Arte Precolombino, Santiago",
+      "lat": -33.439,
+      "lon": -70.652
+    },
+    {
+      "id": "pick-scl-museo-de-la-memoria",
+      "title": "Museum of Memory and Human Rights",
+      "nameLocal": "Museo de la Memoria y los Derechos Humanos",
+      "category": "museum",
+      "summary": "A free, sobering museum on the 1973 coup and the dictatorship that followed, with an excellent audio guide.",
+      "durationMin": 120,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo de la Memoria y los Derechos Humanos, Santiago",
+      "lat": -33.44,
+      "lon": -70.68
+    },
+    {
+      "id": "pick-scl-la-chascona",
+      "title": "La Chascona",
+      "nameLocal": "Casa Museo La Chascona",
+      "category": "museum",
+      "summary": "Pablo Neruda's Bellavista house, built like a ship for his lover Matilde, seen on an audio-guided tour.",
+      "durationMin": 60,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 12,
+      "mapsQuery": "La Chascona, Santiago",
+      "lat": -33.431,
+      "lon": -70.635
+    },
+    {
+      "id": "pick-scl-bellas-artes",
+      "title": "National Museum of Fine Arts",
+      "nameLocal": "Museo Nacional de Bellas Artes",
+      "category": "museum",
+      "summary": "A beaux-arts palace with a glass dome at the edge of the riverside Parque Forestal, holding Chilean art since colonial times.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Museo Nacional de Bellas Artes, Santiago",
+      "lat": -33.435,
+      "lon": -70.644
+    },
+    {
+      "id": "pick-scl-gam",
+      "title": "Gabriela Mistral Cultural Centre",
+      "nameLocal": "Centro Cultural Gabriela Mistral (GAM)",
+      "category": "cultural_centre",
+      "summary": "A free arts centre on the Alameda with exhibitions, theatre and dance at the entrance to the café-lined Lastarria district.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "free",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Centro Cultural GAM, Santiago",
+      "lat": -33.439,
+      "lon": -70.64
+    },
+    {
+      "id": "pick-scl-teatro-municipal",
+      "title": "Municipal Theatre of Santiago",
+      "nameLocal": "Teatro Municipal de Santiago",
+      "category": "performance",
+      "summary": "Chile's main opera and ballet house since 1857; affordable gallery seats sell for most performances.",
+      "durationMin": 150,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Municipal de Santiago",
+      "lat": -33.441,
+      "lon": -70.648
+    },
+    {
+      "id": "pick-scl-cementerio-general",
+      "title": "General Cemetery",
+      "nameLocal": "Cementerio General",
+      "category": "historic_site",
+      "summary": "A vast cemetery of grand family tombs and the graves of presidents including Salvador Allende, plus a moving memorial wall.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Cementerio General, Recoleta, Santiago",
+      "lat": -33.416,
+      "lon": -70.647
+    },
+    {
+      "id": "pick-scl-mercado-central",
+      "title": "Mercado Central",
+      "category": "market",
+      "summary": "An 1872 iron hall of fish stalls and seafood restaurants; skip the pushy central ones and eat at a side counter.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Central, Santiago",
+      "lat": -33.434,
+      "lon": -70.651
+    },
+    {
+      "id": "pick-scl-la-vega-central",
+      "title": "La Vega Central",
+      "category": "market",
+      "summary": "The city's huge, busy fruit and vegetable market across the Mapocho, with cheap cocinerías serving lunch.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "La Vega Central, Santiago",
+      "lat": -33.429,
+      "lon": -70.65
+    },
+    {
+      "id": "pick-scl-la-piojera",
+      "title": "La Piojera",
+      "category": "bar",
+      "summary": "A rowdy old bar near the Mercado Central where you order a terremoto, white wine topped with pineapple ice cream.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "La Piojera, Santiago",
+      "lat": -33.433,
+      "lon": -70.652
+    },
+    {
+      "id": "pick-scl-fuente-alemana",
+      "title": "Fuente Alemana",
+      "category": "restaurant",
+      "summary": "A counter diner near Plaza Italia serving huge lomito and churrasco sandwiches piled with avocado since the 1950s.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Fuente Alemana, Alameda, Santiago",
+      "lat": -33.438,
+      "lon": -70.638
+    },
+    {
+      "id": "pick-scl-pio-nono",
+      "title": "Bellavista and Pío Nono",
+      "nameLocal": "Barrio Bellavista",
+      "category": "nightlife",
+      "summary": "The bar-lined street at the foot of San Cristóbal hill, cheap and loud, with livelier clubs on the side streets.",
+      "durationMin": 180,
+      "bestTime": "night",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "nightlife"
+      ],
+      "mapsQuery": "Pío Nono, Bellavista, Santiago",
+      "lat": -33.432,
+      "lon": -70.636
+    },
+    {
+      "id": "pick-scl-sky-costanera",
+      "title": "Sky Costanera",
+      "category": "viewpoint",
+      "summary": "The observation deck at the top of Gran Torre Santiago, South America's tallest building, best at sunset on a clear day.",
+      "durationMin": 60,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views",
+        "rain"
+      ],
+      "costCad": 25,
+      "mapsQuery": "Sky Costanera, Santiago",
+      "lat": -33.417,
+      "lon": -70.606
+    },
+    {
+      "id": "pick-scl-barrio-italia",
+      "title": "Barrio Italia",
+      "category": "shopping",
+      "summary": "Low old houses on Avenida Italia turned into design shops, furniture restorers, galleries and cafés.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Barrio Italia, Santiago",
+      "lat": -33.447,
+      "lon": -70.623
+    },
+    {
+      "id": "pick-scl-los-dominicos",
+      "title": "Pueblito Los Dominicos",
+      "nameLocal": "Pueblito de Los Dominicos",
+      "category": "shopping",
+      "summary": "A craft village of adobe workshops next to a colonial church, selling lapis lazuli, ceramics and woven goods.",
+      "durationMin": 75,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "families"
+      ],
+      "mapsQuery": "Pueblito Los Dominicos, Las Condes, Santiago",
+      "lat": -33.409,
+      "lon": -70.542
+    },
+    {
+      "id": "pick-scl-quinta-normal",
+      "title": "Quinta Normal Park",
+      "nameLocal": "Parque Quinta Normal",
+      "category": "park_garden",
+      "summary": "A 19th-century park with a pond and the free Natural History Museum, with whale skeletons and stuffed Chilean fauna.",
+      "durationMin": 120,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Quinta Normal, Santiago",
+      "lat": -33.441,
+      "lon": -70.682
+    },
+    {
+      "id": "pick-scl-parque-bicentenario",
+      "title": "Bicentennial Park",
+      "nameLocal": "Parque Bicentenario",
+      "category": "park_garden",
+      "summary": "A modern park in Vitacura with lagoons full of flamingos and black-necked swans, and the Andes as backdrop.",
+      "durationMin": 75,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "families",
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque Bicentenario, Vitacura, Santiago",
+      "lat": -33.399,
+      "lon": -70.6
+    },
+    {
+      "id": "pick-scl-concha-y-toro",
+      "title": "Concha y Toro Winery",
+      "nameLocal": "Viña Concha y Toro",
+      "category": "bar",
+      "summary": "Chile's biggest winery, with gardens, an old family house and the Casillero del Diablo cellar on the tour in Pirque.",
+      "durationMin": 150,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [],
+      "mapsQuery": "Viña Concha y Toro, Pirque",
+      "lat": -33.64,
+      "lon": -70.574
+    },
+    {
+      "id": "pick-scl-embalse-el-yeso",
+      "title": "El Yeso Reservoir",
+      "nameLocal": "Embalse El Yeso",
+      "category": "nature_spot",
+      "summary": "A turquoise reservoir high in the Cajón del Maipo, reached by a dirt road through the Andes; tours stop for a picnic.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Embalse El Yeso, Cajón del Maipo",
+      "lat": -33.676,
+      "lon": -70.088,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-scl-valle-nevado",
+      "title": "Valle Nevado",
+      "category": "sport_activity",
+      "summary": "A big ski resort an hour and a half up a hairpin road from the city, with long runs from June to September.",
+      "durationMin": 600,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Valle Nevado, Lo Barnechea",
+      "lat": -33.355,
+      "lon": -70.249,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-scl-lastarria",
+      "name": "Lastarria",
+      "vibes": [
+        "culture",
+        "central",
+        "food"
+      ],
+      "lat": -33.438,
+      "lon": -70.64
+    },
+    {
+      "id": "area-scl-providencia",
+      "name": "Providencia",
+      "vibes": [
+        "transit",
+        "quiet",
+        "food"
+      ],
+      "lat": -33.426,
+      "lon": -70.615
+    },
+    {
+      "id": "area-scl-bellavista",
+      "name": "Bellavista",
+      "vibes": [
+        "nightlife",
+        "budget"
+      ],
+      "lat": -33.432,
+      "lon": -70.635
+    },
+    {
+      "id": "area-scl-las-condes",
+      "name": "Las Condes and El Golf",
+      "vibes": [
+        "quiet",
+        "transit"
+      ],
+      "lat": -33.415,
+      "lon": -70.597
+    }
+  ]
+}

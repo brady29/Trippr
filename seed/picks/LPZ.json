@@ -1,0 +1,391 @@
+{
+  "city": "LPZ",
+  "writtenOn": "2026-12-19",
+  "picks": [
+    {
+      "id": "pick-lpz-teleferico",
+      "title": "Mi Teleférico",
+      "category": "viewpoint",
+      "summary": "The urban cable-car network linking La Paz and El Alto; ride the Red and Silver lines for the best views over the bowl.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 1,
+      "mapsQuery": "Mi Teleférico Estación Central, La Paz",
+      "lat": -16.494,
+      "lon": -68.144
+    },
+    {
+      "id": "pick-lpz-witches-market",
+      "title": "Witches' Market",
+      "nameLocal": "Mercado de las Brujas",
+      "category": "shopping",
+      "summary": "Stalls on Calle Linares selling herbs, potions, amulets and dried llama foetuses used in Aymara offerings, among alpaca shops.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado de las Brujas La Paz",
+      "lat": -16.497,
+      "lon": -68.138
+    },
+    {
+      "id": "pick-lpz-san-francisco",
+      "title": "Basilica of San Francisco",
+      "nameLocal": "Basílica de San Francisco",
+      "category": "place_of_worship",
+      "summary": "A stone church with a mestizo-baroque façade; the museum tour climbs onto the roof above Plaza San Francisco.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain",
+        "views"
+      ],
+      "costCad": 4,
+      "mapsQuery": "Basílica de San Francisco La Paz",
+      "lat": -16.496,
+      "lon": -68.137
+    },
+    {
+      "id": "pick-lpz-plaza-murillo",
+      "title": "Plaza Murillo",
+      "category": "historic_site",
+      "summary": "The square of government, with the cathedral, the presidential palace and the legislature around its pigeons and benches.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [],
+      "costCad": 0,
+      "mapsQuery": "Plaza Murillo, La Paz",
+      "lat": -16.496,
+      "lon": -68.133
+    },
+    {
+      "id": "pick-lpz-calle-jaen",
+      "title": "Calle Jaén",
+      "category": "historic_site",
+      "summary": "The best-kept colonial street in town, a cobbled lane of painted houses holding four small municipal museums.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Calle Jaén La Paz",
+      "lat": -16.494,
+      "lon": -68.135
+    },
+    {
+      "id": "pick-lpz-musef",
+      "title": "National Museum of Ethnography and Folklore",
+      "nameLocal": "Museo Nacional de Etnografía y Folklore (MUSEF)",
+      "category": "museum",
+      "summary": "Bolivia's strongest collection of masks, textiles and featherwork, in a colonial palace near Plaza Murillo.",
+      "durationMin": 90,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 4,
+      "mapsQuery": "MUSEF La Paz",
+      "lat": -16.496,
+      "lon": -68.135
+    },
+    {
+      "id": "pick-lpz-coca-museum",
+      "title": "Coca Museum",
+      "nameLocal": "Museo de la Coca",
+      "category": "museum",
+      "summary": "A small museum explaining the coca leaf's Andean history, its chemistry and the cocaine trade, near the Witches' Market.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Museo de la Coca La Paz",
+      "lat": -16.497,
+      "lon": -68.138
+    },
+    {
+      "id": "pick-lpz-teatro-municipal",
+      "title": "Teatro Municipal",
+      "nameLocal": "Teatro Municipal Alberto Saavedra Pérez",
+      "category": "performance",
+      "summary": "A 19th-century horseshoe theatre staging concerts, folk ballet and plays; check the programme at the box office.",
+      "durationMin": 120,
+      "bestTime": "evening",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Teatro Municipal Alberto Saavedra Pérez, La Paz",
+      "lat": -16.494,
+      "lon": -68.132
+    },
+    {
+      "id": "pick-lpz-killi-killi",
+      "title": "Killi Killi Viewpoint",
+      "nameLocal": "Mirador Killi Killi",
+      "category": "viewpoint",
+      "summary": "A hilltop lookout above Villa Pabón with a 360-degree view of the city bowl and Illimani; take a taxi up.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Mirador Killi Killi, La Paz",
+      "lat": -16.488,
+      "lon": -68.126
+    },
+    {
+      "id": "pick-lpz-monticulo",
+      "title": "El Montículo",
+      "nameLocal": "Mirador El Montículo",
+      "category": "park_garden",
+      "summary": "A small leafy park on a knoll in Sopocachi, with a chapel, benches and a classic sunset view of Illimani.",
+      "durationMin": 30,
+      "bestTime": "evening",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Parque El Montículo Sopocachi, La Paz",
+      "lat": -16.51,
+      "lon": -68.13
+    },
+    {
+      "id": "pick-lpz-valle-de-la-luna",
+      "title": "Moon Valley",
+      "nameLocal": "Valle de la Luna",
+      "category": "nature_spot",
+      "summary": "Eroded clay spires and gullies in the south of the city, crossed by short marked trails of 15 to 45 minutes.",
+      "durationMin": 90,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [
+        "views",
+        "families"
+      ],
+      "costCad": 3,
+      "mapsQuery": "Valle de la Luna La Paz",
+      "lat": -16.568,
+      "lon": -68.094
+    },
+    {
+      "id": "pick-lpz-muela-del-diablo",
+      "title": "Devil's Tooth",
+      "nameLocal": "Muela del Diablo",
+      "category": "hike",
+      "summary": "A half-day hike to the base of a volcanic plug above the southern suburbs, with views over the city and Illimani.",
+      "durationMin": 240,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "free",
+      "goodFor": [
+        "views"
+      ],
+      "costCad": 0,
+      "mapsQuery": "Muela del Diablo, La Paz",
+      "lat": -16.555,
+      "lon": -68.087
+    },
+    {
+      "id": "pick-lpz-chacaltaya",
+      "title": "Chacaltaya",
+      "category": "viewpoint",
+      "summary": "A 5,300 m peak with an abandoned ski lodge and views of Huayna Potosí and Titicaca; only after acclimatising.",
+      "durationMin": 360,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Chacaltaya, La Paz",
+      "lat": -16.353,
+      "lon": -68.131
+    },
+    {
+      "id": "pick-lpz-mercado-rodriguez",
+      "title": "Rodríguez Market",
+      "nameLocal": "Mercado Rodríguez",
+      "category": "market",
+      "summary": "The city's busiest fresh market, spilling over the streets of San Pedro with potatoes, quinoa and fruit, liveliest on weekends.",
+      "durationMin": 60,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado Rodríguez La Paz",
+      "lat": -16.503,
+      "lon": -68.138
+    },
+    {
+      "id": "pick-lpz-mercado-lanza",
+      "title": "Lanza Market",
+      "nameLocal": "Mercado Lanza",
+      "category": "street_food",
+      "summary": "A multi-storey market by San Francisco where juice stands and soup counters serve cheap lunches to office workers.",
+      "durationMin": 45,
+      "bestTime": "afternoon",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [
+        "rain"
+      ],
+      "mapsQuery": "Mercado Lanza, La Paz",
+      "lat": -16.495,
+      "lon": -68.136
+    },
+    {
+      "id": "pick-lpz-mercado-camacho",
+      "title": "Camacho Market",
+      "nameLocal": "Mercado Camacho",
+      "category": "street_food",
+      "summary": "A central market known for its sandwich de chola, juice and breakfast stalls, between the centre and Sopocachi.",
+      "durationMin": 45,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Mercado Camacho La Paz",
+      "lat": -16.5,
+      "lon": -68.13
+    },
+    {
+      "id": "pick-lpz-pacena-la-saltena",
+      "title": "Paceña La Salteña",
+      "category": "restaurant",
+      "summary": "A favourite place for salteñas, juicy baked pastries eaten mid-morning; bite the top and sip the broth first.",
+      "durationMin": 30,
+      "bestTime": "morning",
+      "indoor": true,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Paceña La Salteña Sopocachi, La Paz",
+      "lat": -16.509,
+      "lon": -68.127
+    },
+    {
+      "id": "pick-lpz-feria-16-de-julio",
+      "title": "16 de Julio Fair",
+      "nameLocal": "Feria 16 de Julio",
+      "category": "market",
+      "summary": "A vast Thursday and Sunday street market in El Alto selling everything from car parts to clothes; watch your pockets.",
+      "durationMin": 180,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "mapsQuery": "Feria 16 de Julio El Alto, La Paz",
+      "lat": -16.497,
+      "lon": -68.17
+    },
+    {
+      "id": "pick-lpz-death-road",
+      "title": "Death Road Bike Tour",
+      "nameLocal": "Camino de la Muerte (Yungas)",
+      "category": "sport_activity",
+      "summary": "A guided downhill mountain-bike ride from La Cumbre into the Yungas cloud forest on the old North Yungas Road.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "La Cumbre, Camino a los Yungas",
+      "lat": -16.367,
+      "lon": -68.04,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-lpz-tiwanaku",
+      "title": "Tiwanaku",
+      "category": "historic_site",
+      "summary": "A pre-Inca ceremonial centre with the Gate of the Sun and a sunken temple of carved heads, two hours west of the city.",
+      "durationMin": 480,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$",
+      "goodFor": [],
+      "costCad": 15,
+      "mapsQuery": "Tiwanaku",
+      "lat": -16.555,
+      "lon": -68.673,
+      "dayTrip": true
+    },
+    {
+      "id": "pick-lpz-copacabana",
+      "title": "Copacabana and Lake Titicaca",
+      "nameLocal": "Copacabana",
+      "category": "nature_spot",
+      "summary": "A lakeside town on Titicaca with a Moorish-style basilica and Cerro Calvario; boats leave from here for Isla del Sol.",
+      "durationMin": 720,
+      "bestTime": "morning",
+      "indoor": false,
+      "priceLevel": "$$",
+      "goodFor": [
+        "views"
+      ],
+      "mapsQuery": "Copacabana Bolivia",
+      "lat": -16.166,
+      "lon": -69.086,
+      "dayTrip": true
+    }
+  ],
+  "areas": [
+    {
+      "id": "area-lpz-sopocachi",
+      "name": "Sopocachi",
+      "vibes": [
+        "food",
+        "nightlife",
+        "quiet"
+      ],
+      "lat": -16.51,
+      "lon": -68.127
+    },
+    {
+      "id": "area-lpz-centro",
+      "name": "Centro and San Francisco",
+      "vibes": [
+        "central",
+        "culture",
+        "budget"
+      ],
+      "lat": -16.497,
+      "lon": -68.137
+    },
+    {
+      "id": "area-lpz-calacoto",
+      "name": "Calacoto (Zona Sur)",
+      "vibes": [
+        "quiet",
+        "food"
+      ],
+      "lat": -16.54,
+      "lon": -68.083
+    }
+  ]
+}
