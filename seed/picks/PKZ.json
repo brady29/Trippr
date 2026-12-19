@@ -70,9 +70,19 @@
         "rain"
       ],
       "mapsQuery": "Dao Heuang Market, Pakse",
-      "lat": 15.111,
-      "lon": 105.806,
-      "verified": null
+      "lat": 15.11447,
+      "lon": 105.8142,
+      "verified": {
+        "source": "overture",
+        "id": "05949edc-73ac-4544-9463-35e7207b0d1f",
+        "name": "Daoheuang Market",
+        "distanceM": 961,
+        "score": 0.784,
+        "release": "2026-12-16.0",
+        "authorLat": 15.111,
+        "authorLon": 105.806,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pkz-lao-nippon-bridge",
@@ -89,9 +99,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Lao-Nippon Bridge, Pakse",
-      "lat": 15.108,
-      "lon": 105.812,
-      "verified": null
+      "lat": 15.10833,
+      "lon": 105.81389,
+      "verified": {
+        "source": "overture",
+        "id": "6c21a83f-6a1e-4f45-b553-4049e1aabfb9",
+        "name": "Lao-Nippon-Brücke",
+        "distanceM": 206,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 15.108,
+        "authorLon": 105.812,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pkz-confluence",

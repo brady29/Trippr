@@ -43,9 +43,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Jame' Asr Hassanil Bolkiah Mosque, Bandar Seri Begawan",
-      "lat": 4.933,
-      "lon": 114.925,
-      "verified": null
+      "lat": 4.89782,
+      "lon": 114.92192,
+      "verified": {
+        "source": "overture",
+        "id": "77775235-e661-4c91-8148-33049878ae55",
+        "name": "Jame' Asr Hassanil Bolkiah Mosque",
+        "distanceM": 3926,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.933,
+        "authorLon": 114.925,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bwn-kampong-ayer",
@@ -60,9 +70,19 @@
         "views"
       ],
       "mapsQuery": "Kampong Ayer, Bandar Seri Begawan",
-      "lat": 4.885,
-      "lon": 114.942,
-      "verified": null
+      "lat": 4.88281,
+      "lon": 114.94413,
+      "verified": {
+        "source": "overture",
+        "id": "f5943702-571a-4e89-a4eb-a22b744c838b",
+        "name": "Kampong Ayer - Venice of East",
+        "distanceM": 339,
+        "score": 0.688,
+        "release": "2026-12-16.0",
+        "authorLat": 4.885,
+        "authorLon": 114.942,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bwn-kampong-ayer-gallery",
@@ -287,9 +307,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bukit Shahbandar Forest Recreation Park, Bandar Seri Begawan",
-      "lat": 4.96,
-      "lon": 114.85,
-      "verified": null
+      "lat": 4.95609,
+      "lon": 114.85096,
+      "verified": {
+        "source": "overture",
+        "id": "08005a67-79e0-450e-a72f-515ecfcd7d25",
+        "name": "Bukit Shahbandar",
+        "distanceM": 448,
+        "score": 0.652,
+        "release": "2026-12-16.0",
+        "authorLat": 4.96,
+        "authorLon": 114.85,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bwn-jerudong-park",
@@ -305,9 +335,19 @@
         "families"
       ],
       "mapsQuery": "Jerudong Park, Bandar Seri Begawan",
-      "lat": 4.959,
-      "lon": 114.841,
-      "verified": null
+      "lat": 4.93719,
+      "lon": 114.83491,
+      "verified": {
+        "source": "overture",
+        "id": "069e193a-798e-42f5-9a12-acb89de21930",
+        "name": "Jerudong Park",
+        "distanceM": 2517,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.959,
+        "authorLon": 114.841,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bwn-muara-beach",
@@ -352,10 +392,20 @@
         "views"
       ],
       "mapsQuery": "Ulu Temburong National Park, Bandar Seri Begawan",
-      "lat": 4.55,
-      "lon": 115.15,
+      "lat": 4.478,
+      "lon": 115.20798,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "9a63fe6e-c3f3-4791-9b9d-b7a6fee803d5",
+        "name": "Ulu Temburong National Park",
+        "distanceM": 10267,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 4.55,
+        "authorLon": 115.15,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

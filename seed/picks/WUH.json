@@ -46,9 +46,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hubei Provincial Museum, Wuhan",
-      "lat": 30.561,
-      "lon": 114.366,
-      "verified": null
+      "lat": 30.56436,
+      "lon": 114.3596,
+      "verified": {
+        "source": "overture",
+        "id": "15ddeb4e-22fd-4434-ac46-71dee80796e0",
+        "name": "湖北省博物馆 | Hubei Provincial Museum",
+        "distanceM": 718,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 30.561,
+        "authorLon": 114.366,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-east-lake-greenway",
@@ -66,9 +76,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "East Lake Greenway, Wuhan",
-      "lat": 30.552,
-      "lon": 114.406,
-      "verified": null
+      "lat": 30.57861,
+      "lon": 114.37888,
+      "verified": {
+        "source": "overture",
+        "id": "cf7b065f-2bdd-4acd-bec4-c60681694fe9",
+        "name": "东湖绿道",
+        "distanceM": 3937,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 30.552,
+        "authorLon": 114.406,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-moshan",
@@ -85,9 +105,19 @@
         "families"
       ],
       "mapsQuery": "Moshan Hill, Wuhan",
-      "lat": 30.546,
-      "lon": 114.414,
-      "verified": null
+      "lat": 30.55449,
+      "lon": 114.404,
+      "verified": {
+        "source": "overture",
+        "id": "22081f3f-3fbc-4100-a8d6-98354ae95dc8",
+        "name": "东湖磨山, Moshan Hill",
+        "distanceM": 1345,
+        "score": 0.769,
+        "release": "2026-12-16.0",
+        "authorLat": 30.546,
+        "authorLon": 114.414,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-wuhan-university",
@@ -160,9 +190,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Wuchang Uprising Memorial, Wuhan",
-      "lat": 30.543,
-      "lon": 114.305,
-      "verified": null
+      "lat": 30.54418,
+      "lon": 114.30085,
+      "verified": {
+        "source": "overture",
+        "id": "d9b8d9e0-78d0-40cf-ae19-9661fe199d7e",
+        "name": "辛亥革命武昌起義紀念館",
+        "distanceM": 419,
+        "score": 0.636,
+        "release": "2026-12-16.0",
+        "authorLat": 30.543,
+        "authorLon": 114.305,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-tanhualin",
@@ -256,9 +296,19 @@
         "rain"
       ],
       "mapsQuery": "Qintai Grand Theatre, Wuhan",
-      "lat": 30.556,
-      "lon": 114.263,
-      "verified": null
+      "lat": 30.56318,
+      "lon": 114.25549,
+      "verified": {
+        "source": "overture",
+        "id": "42c2b497-7bce-4bce-964e-23189f16d3f7",
+        "name": "琴台大剧院   Qintai Grand Theatre",
+        "distanceM": 1075,
+        "score": 0.818,
+        "release": "2026-12-16.0",
+        "authorLat": 30.556,
+        "authorLon": 114.263,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-hankou-riverside",
@@ -276,9 +326,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hankou Riverside Park, Wuhan",
-      "lat": 30.59,
-      "lon": 114.3,
-      "verified": null
+      "lat": 30.58785,
+      "lon": 114.29397,
+      "verified": {
+        "source": "overture",
+        "id": "b25db979-3eb2-4209-8c6b-47a6879ea250",
+        "name": "武汉汉口江滩",
+        "distanceM": 625,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 30.59,
+        "authorLon": 114.3,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-wuh-lihuangpi-road",

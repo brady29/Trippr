@@ -153,9 +153,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nhà thờ Chánh tòa Đà Lạt, Da Lat",
-      "lat": 11.937,
-      "lon": 108.437,
-      "verified": null
+      "lat": 11.93639,
+      "lon": 108.43782,
+      "verified": {
+        "source": "overture",
+        "id": "a9f35500-4df7-42dc-9042-9c8d137bee38",
+        "name": "Nhà thờ Chính Tòa Đà Lạt",
+        "distanceM": 112,
+        "score": 0.771,
+        "release": "2026-12-16.0",
+        "authorLat": 11.937,
+        "authorLon": 108.437,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dli-domaine-de-marie",
@@ -336,9 +346,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Đồi chè Cầu Đất, Da Lat",
-      "lat": 11.84,
-      "lon": 108.56,
-      "verified": null
+      "lat": 11.87667,
+      "lon": 108.55512,
+      "verified": {
+        "source": "overture",
+        "id": "b7ca7158-b613-4246-9fa7-d8fc54d9921c",
+        "name": "Đồi Chè Cầu Đất",
+        "distanceM": 4112,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.84,
+        "authorLon": 108.56,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dli-elephant-falls",

@@ -17,9 +17,19 @@
       ],
       "costCad": 4,
       "mapsQuery": "Royal Palace Museum, Luang Prabang",
-      "lat": 19.89,
-      "lon": 102.135,
-      "verified": null
+      "lat": 19.89218,
+      "lon": 102.13556,
+      "verified": {
+        "source": "overture",
+        "id": "809cedfc-cdca-4f53-939c-779586609741",
+        "name": "Royal Palace & National Museum",
+        "distanceM": 249,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 19.89,
+        "authorLon": 102.135,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpq-wat-xieng-thong",
@@ -34,9 +44,19 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Wat Xieng Thong, Luang Prabang",
-      "lat": 19.897,
-      "lon": 102.143,
-      "verified": null
+      "lat": 19.89744,
+      "lon": 102.14323,
+      "verified": {
+        "source": "overture",
+        "id": "3ac90d0a-84d6-4c99-8332-8999866047ab",
+        "name": "ວັດຊຽງທອງ Temple of the Golden City",
+        "distanceM": 55,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 19.897,
+        "authorLon": 102.143,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpq-mount-phousi",
@@ -196,9 +216,19 @@
         "families"
       ],
       "mapsQuery": "Ock Pop Tok, Luang Prabang",
-      "lat": 19.896,
-      "lon": 102.117,
-      "verified": null
+      "lat": 19.87857,
+      "lon": 102.12102,
+      "verified": {
+        "source": "overture",
+        "id": "5f3748e2-b989-4721-8682-875d3b45205a",
+        "name": "The Living Craft Centre By Ock Pop Tok",
+        "distanceM": 1983,
+        "score": 0.764,
+        "release": "2026-12-16.0",
+        "authorLat": 19.896,
+        "authorLon": 102.117,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lpq-night-market",

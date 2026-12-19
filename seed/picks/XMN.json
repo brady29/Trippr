@@ -237,9 +237,19 @@
         "nightlife"
       ],
       "mapsQuery": "Zengcuoan, Xiamen",
-      "lat": 24.428,
-      "lon": 118.13,
-      "verified": null
+      "lat": 24.42875,
+      "lon": 118.12024,
+      "verified": {
+        "source": "overture",
+        "id": "f27982bb-a7e1-469d-847b-bffe58ef08fb",
+        "name": "廈門曾厝垵",
+        "distanceM": 992,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 24.428,
+        "authorLon": 118.13,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-xmn-shapowei",
@@ -282,9 +292,19 @@
         "families"
       ],
       "mapsQuery": "Zhongshan Road Pedestrian Street, Xiamen",
-      "lat": 24.457,
-      "lon": 118.081,
-      "verified": null
+      "lat": 24.45635,
+      "lon": 118.07456,
+      "verified": {
+        "source": "overture",
+        "id": "ae2814b2-7c34-422d-97c4-d65ad6ba4693",
+        "name": "Zhongshan Road Walking Street",
+        "distanceM": 656,
+        "score": 0.691,
+        "release": "2026-12-16.0",
+        "authorLat": 24.457,
+        "authorLon": 118.081,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-xmn-huangzehe",

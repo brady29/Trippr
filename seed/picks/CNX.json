@@ -43,9 +43,19 @@
       "goodFor": [],
       "costCad": 2,
       "mapsQuery": "Wat Chedi Luang, Chiang Mai",
-      "lat": 18.787,
-      "lon": 98.987,
-      "verified": null
+      "lat": 18.78694,
+      "lon": 98.98637,
+      "verified": {
+        "source": "overture",
+        "id": "9672d9be-351b-4c16-88c0-62c4b16d0e2f",
+        "name": "วัดเจดีย์หลวงวรวิหาร",
+        "distanceM": 66,
+        "score": 0.774,
+        "release": "2026-12-16.0",
+        "authorLat": 18.787,
+        "authorLon": 98.987,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cnx-wat-phra-singh",
@@ -211,9 +221,19 @@
       ],
       "costCad": 4,
       "mapsQuery": "Chiang Mai City Arts and Cultural Centre, Chiang Mai",
-      "lat": 18.79,
-      "lon": 98.987,
-      "verified": null
+      "lat": 18.79029,
+      "lon": 98.9867,
+      "verified": {
+        "source": "overture",
+        "id": "c63a2c9c-72ef-46b4-8658-c82485adaca5",
+        "name": "หอศิลปวัฒนธรรมเมืองเชียงใหม่ (Chiang Mai City Arts & Cultural Centre)",
+        "distanceM": 45,
+        "score": 0.777,
+        "release": "2026-12-16.0",
+        "authorLat": 18.79,
+        "authorLon": 98.987,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cnx-monks-trail",

@@ -204,9 +204,20 @@
         "views"
       ],
       "mapsQuery": "Ariel's Point, Boracay",
-      "lat": 11.91,
-      "lon": 121.868,
-      "verified": null
+      "lat": 11.865,
+      "lon": 121.8773,
+      "verified": {
+        "source": "overture",
+        "id": "7ebd4d88-679d-4f4a-add1-4e766adfa5e0",
+        "name": "Ariel's Point",
+        "distanceM": 5105,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.91,
+        "authorLon": 121.868,
+        "reviewed": true
+      },
+      "dayTrip": true
     },
     {
       "id": "pick-mph-mount-luho",
@@ -222,9 +233,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Mount Luho View Deck, Boracay",
-      "lat": 11.972,
-      "lon": 121.937,
-      "verified": null
+      "lat": 11.97898,
+      "lon": 121.92797,
+      "verified": {
+        "source": "overture",
+        "id": "c02c252e-0992-4d5c-891f-c8af5efe7a27",
+        "name": "Mount Luho",
+        "distanceM": 1252,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 11.972,
+        "authorLon": 121.937,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-mph-dmall",
@@ -341,9 +362,19 @@
         "rain"
       ],
       "mapsQuery": "Mandala Spa, Boracay",
-      "lat": 11.957,
-      "lon": 121.928,
-      "verified": null
+      "lat": 11.95063,
+      "lon": 121.93343,
+      "verified": {
+        "source": "overture",
+        "id": "30037c95-23ec-4e23-92a8-7216f52d71ae",
+        "name": "Mandala Spa and Resort Villas",
+        "distanceM": 922,
+        "score": 0.625,
+        "release": "2026-12-16.0",
+        "authorLat": 11.957,
+        "authorLon": 121.928,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

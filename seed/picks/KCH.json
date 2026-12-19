@@ -293,9 +293,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Top Spot Food Court, Kuching",
-      "lat": 1.556,
-      "lon": 110.352,
-      "verified": null
+      "lat": 1.55646,
+      "lon": 110.35238,
+      "verified": {
+        "source": "overture",
+        "id": "6a0ff7e3-c56a-4c2b-9fde-f21a7ea3edf6",
+        "name": "Topspot Food Court",
+        "distanceM": 67,
+        "score": 0.765,
+        "release": "2026-12-16.0",
+        "authorLat": 1.556,
+        "authorLon": 110.352,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kch-choon-hui",

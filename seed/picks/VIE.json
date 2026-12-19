@@ -241,9 +241,19 @@
         "families"
       ],
       "mapsQuery": "Spanish Riding School, Vienna",
-      "lat": 48.208,
-      "lon": 16.367,
-      "verified": null
+      "lat": 48.20765,
+      "lon": 16.3661,
+      "verified": {
+        "source": "overture",
+        "id": "1b25b6b2-68b4-4635-9590-dda3b5f092ed",
+        "name": "Spanische Hofreitschule - Bundesgestüt Piber",
+        "distanceM": 77,
+        "score": 0.721,
+        "release": "2026-12-16.0",
+        "authorLat": 48.208,
+        "authorLon": 16.367,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-vie-karlskirche",

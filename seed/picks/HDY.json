@@ -68,9 +68,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Kai Thot Decha, Hat Yai",
-      "lat": 7.004,
-      "lon": 100.469,
-      "verified": null
+      "lat": 7.00394,
+      "lon": 100.47368,
+      "verified": {
+        "source": "overture",
+        "id": "35cde6cd-8c3b-4166-9da9-e03368f3ba37",
+        "name": "ไก่ทอดเดชา หาดใหญ่",
+        "distanceM": 516,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 7.004,
+        "authorLon": 100.469,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hdy-chokdee-dim-sum",
@@ -113,9 +123,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Hat Yai Municipal Park, Hat Yai",
-      "lat": 6.996,
-      "lon": 100.5,
-      "verified": null
+      "lat": 7.04044,
+      "lon": 100.51044,
+      "verified": {
+        "source": "overture",
+        "id": "54623656-7e41-4d88-803c-8e1ec10ea0c5",
+        "name": "Hat Yai Munical Park",
+        "distanceM": 5075,
+        "score": 0.873,
+        "release": "2026-12-16.0",
+        "authorLat": 6.996,
+        "authorLon": 100.5,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hdy-wat-hat-yai-nai",
@@ -130,8 +150,8 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Wat Hat Yai Nai, Hat Yai",
-      "lat": 7.012,
-      "lon": 100.455,
+      "lat": 7.004,
+      "lon": 100.454,
       "verified": null
     },
     {
@@ -335,9 +355,19 @@
         "views"
       ],
       "mapsQuery": "Songkhla Zoo, Hat Yai",
-      "lat": 7.17,
-      "lon": 100.58,
-      "verified": null
+      "lat": 7.14064,
+      "lon": 100.6068,
+      "verified": {
+        "source": "overture",
+        "id": "a824938c-6fe0-4af6-9ddd-ebca506a56e2",
+        "name": "สวนสัตว์สงขลา",
+        "distanceM": 4405,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 7.17,
+        "authorLon": 100.58,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hdy-ton-nga-chang",
@@ -353,10 +383,20 @@
         "families"
       ],
       "mapsQuery": "Ton Nga Chang Waterfall, Hat Yai",
-      "lat": 6.95,
-      "lon": 100.237,
+      "lat": 6.94876,
+      "lon": 100.23489,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "dbd98e5b-dad0-42cf-afac-b11be6360405",
+        "name": "วนอุทยานน้ำตกโตนงาช้าง",
+        "distanceM": 271,
+        "score": 0.778,
+        "release": "2026-12-16.0",
+        "authorLat": 6.95,
+        "authorLon": 100.237,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

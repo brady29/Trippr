@@ -30,6 +30,7 @@
     {
       "id": "pick-cmb-seema-malaka",
       "title": "Seema Malaka",
+      "nameLocal": "සීමා මාලකය",
       "category": "temple_shrine",
       "summary": "A meditation pavilion on Beira Lake designed by Geoffrey Bawa, lined with Buddha statues and lovely at dusk.",
       "durationMin": 30,
@@ -41,9 +42,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Seema Malaka, Colombo",
-      "lat": 6.9156,
-      "lon": 79.8573,
-      "verified": null
+      "lat": 6.91697,
+      "lon": 79.85462,
+      "verified": {
+        "source": "overture",
+        "id": "94da9643-d565-41a4-95ce-c5f945bc583d",
+        "name": "Seema Malakaya Temple",
+        "distanceM": 333,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 6.9156,
+        "authorLon": 79.8573,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cmb-red-mosque",
@@ -250,6 +261,7 @@
     {
       "id": "pick-cmb-viharamahadevi-park",
       "title": "Viharamahadevi Park",
+      "nameLocal": "විහාරමහාදේවී උද්‍යානය",
       "category": "park_garden",
       "summary": "The city's largest park, with a golden Buddha statue, shady trees and fountains in front of the Town Hall.",
       "durationMin": 60,

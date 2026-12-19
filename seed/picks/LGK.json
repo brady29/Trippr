@@ -156,9 +156,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Durian Perangin Waterfall, Langkawi",
-      "lat": 6.41,
-      "lon": 99.848,
-      "verified": null
+      "lat": 6.40348,
+      "lon": 99.82021,
+      "verified": {
+        "source": "overture",
+        "id": "94b6d76c-b2db-4eed-8ad3-c417df5e1dc2",
+        "name": "Durian Perangin Waterfall",
+        "distanceM": 3155,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.41,
+        "authorLon": 99.848,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lgk-pantai-cenang",
@@ -229,9 +239,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Black Sand Beach, Langkawi",
-      "lat": 6.443,
-      "lon": 99.77,
-      "verified": null
+      "lat": 6.42661,
+      "lon": 99.79449,
+      "verified": {
+        "source": "overture",
+        "id": "b8140b86-cd0b-4406-8bc6-2869bc0bd301",
+        "name": "Black Sand Beach",
+        "distanceM": 3263,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.443,
+        "authorLon": 99.77,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lgk-dayang-bunting",
@@ -300,9 +320,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Laman Padi, Langkawi",
-      "lat": 6.297,
-      "lon": 99.728,
-      "verified": null
+      "lat": 6.2983,
+      "lon": 99.72254,
+      "verified": {
+        "source": "overture",
+        "id": "6a84b6ce-be97-4cac-aa07-d50cab5ee519",
+        "name": "Laman Padi Langkawi",
+        "distanceM": 620,
+        "score": 0.692,
+        "release": "2026-12-16.0",
+        "authorLat": 6.297,
+        "authorLon": 99.728,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-lgk-dataran-lang",

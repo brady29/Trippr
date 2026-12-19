@@ -461,6 +461,7 @@
     {
       "id": "pick-ktm-asan-tole",
       "title": "Asan Tole",
+      "nameLocal": "असन टोल",
       "category": "market",
       "summary": "A crossroads market of spices, grain and brassware on the old trade route through the city, busy from first light.",
       "durationMin": 60,
@@ -508,9 +509,19 @@
       "priceLevel": "$$$",
       "goodFor": [],
       "mapsQuery": "Krishnarpan, Dwarika's Hotel, Kathmandu",
-      "lat": 27.709,
-      "lon": 85.334,
-      "verified": null
+      "lat": 27.70469,
+      "lon": 85.34233,
+      "verified": {
+        "source": "overture",
+        "id": "2c51e2de-b54e-4adf-bab4-88c6676d6fc5",
+        "name": "Krishnarpan Nepali Restaurant",
+        "distanceM": 950,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 27.709,
+        "authorLon": 85.334,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ktm-himalayan-java",

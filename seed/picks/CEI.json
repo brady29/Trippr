@@ -15,10 +15,20 @@
       "goodFor": [],
       "costCad": 4,
       "mapsQuery": "White Temple (Wat Rong Khun), Chiang Rai",
-      "lat": 19.824,
-      "lon": 99.763,
+      "lat": 19.82391,
+      "lon": 99.76385,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "9ce5e60b-e484-4ab7-9129-7874af74e180",
+        "name": "Wat Rong Khun (White Temple), Chiang Rai",
+        "distanceM": 89,
+        "score": 0.78,
+        "release": "2026-12-16.0",
+        "authorLat": 19.824,
+        "authorLon": 99.763,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cei-blue-temple",
@@ -186,9 +196,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Hilltribe Museum and Education Center, Chiang Rai",
-      "lat": 19.911,
-      "lon": 99.837,
-      "verified": null
+      "lat": 19.9091,
+      "lon": 99.83561,
+      "verified": {
+        "source": "overture",
+        "id": "fc8c1899-2b40-45fa-bdcd-3160891b55ca",
+        "name": "Hilltribe Museum",
+        "distanceM": 256,
+        "score": 0.622,
+        "release": "2026-12-16.0",
+        "authorLat": 19.911,
+        "authorLon": 99.837,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cei-singha-park",
@@ -206,10 +226,20 @@
       ],
       "costCad": 0,
       "mapsQuery": "Singha Park, Chiang Rai",
-      "lat": 19.863,
-      "lon": 99.744,
+      "lat": 19.85302,
+      "lon": 99.74429,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "6f3ef450-313a-4080-9640-6130f975ab56",
+        "name": "สิงห์ปาร์คเชียงราย",
+        "distanceM": 1111,
+        "score": 0.704,
+        "release": "2026-12-16.0",
+        "authorLat": 19.863,
+        "authorLon": 99.744,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cei-night-bazaar",
@@ -279,10 +309,20 @@
         "views"
       ],
       "mapsQuery": "Choui Fong Tea Plantation, Chiang Rai",
-      "lat": 20.18,
-      "lon": 99.723,
+      "lat": 20.20024,
+      "lon": 99.81788,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "f416bfde-88a1-4d62-8bf6-dcc4b65f884a",
+        "name": "ไร่ชาฉุยฟง",
+        "distanceM": 10154,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 20.18,
+        "authorLon": 99.723,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cei-mae-fah-luang-garden",

@@ -17,9 +17,19 @@
       ],
       "costCad": 8,
       "mapsQuery": "Great Buddha Temple, Zhangye",
-      "lat": 38.931,
-      "lon": 100.452,
-      "verified": null
+      "lat": 38.9299,
+      "lon": 100.45329,
+      "verified": {
+        "source": "overture",
+        "id": "7418ccb0-36da-4e8e-aff8-9c0188c63013",
+        "name": "大佛寺",
+        "distanceM": 166,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 38.931,
+        "authorLon": 100.452,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yzy-wooden-pagoda",
@@ -33,9 +43,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Wooden Pagoda Temple, Zhangye",
-      "lat": 38.937,
-      "lon": 100.453,
-      "verified": null
+      "lat": 38.93174,
+      "lon": 100.44963,
+      "verified": {
+        "source": "overture",
+        "id": "bfb555d9-2bda-4d50-a565-55da9751944c",
+        "name": "張掖木塔寺",
+        "distanceM": 653,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 38.937,
+        "authorLon": 100.453,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-yzy-drum-tower",

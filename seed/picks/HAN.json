@@ -211,9 +211,19 @@
       ],
       "costCad": 3,
       "mapsQuery": "Di tích Nhà tù Hỏa Lò, Hanoi",
-      "lat": 21.025,
-      "lon": 105.847,
-      "verified": null
+      "lat": 21.02532,
+      "lon": 105.8465,
+      "verified": {
+        "source": "overture",
+        "id": "bb63426f-2e6d-4449-95ba-ce5cdc2ab0ad",
+        "name": "Di tích Nhà tù Hỏa Lò - Hoa Lo Prison Relic",
+        "distanceM": 63,
+        "score": 0.718,
+        "release": "2026-12-16.0",
+        "authorLat": 21.025,
+        "authorLon": 105.847,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-han-womens-museum",

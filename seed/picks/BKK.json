@@ -182,9 +182,19 @@
       ],
       "costCad": 4,
       "mapsQuery": "Wat Saket (Golden Mount), Bangkok",
-      "lat": 13.754,
-      "lon": 100.507,
-      "verified": null
+      "lat": 13.7539,
+      "lon": 100.5066,
+      "verified": {
+        "source": "overture",
+        "id": "1a3dd74f-c266-4fc8-a96e-0b951592fcf1",
+        "name": "Golden mount",
+        "distanceM": 45,
+        "score": 0.733,
+        "release": "2026-12-16.0",
+        "authorLat": 13.754,
+        "authorLon": 100.507,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bkk-erawan-shrine",
@@ -435,9 +445,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Thipsamai Pad Thai, Bangkok",
-      "lat": 13.753,
-      "lon": 100.505,
-      "verified": null
+      "lat": 13.7528,
+      "lon": 100.50474,
+      "verified": {
+        "source": "overture",
+        "id": "ff251168-4687-4546-b19d-340c3ed98adf",
+        "name": "Thipsamai",
+        "distanceM": 36,
+        "score": 0.72,
+        "release": "2026-12-16.0",
+        "authorLat": 13.753,
+        "authorLon": 100.505,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bkk-sky-bar-lebua",
@@ -454,9 +474,19 @@
         "nightlife"
       ],
       "mapsQuery": "Sky Bar at Lebua, Bangkok",
-      "lat": 13.721,
-      "lon": 100.517,
-      "verified": null
+      "lat": 13.7217,
+      "lon": 100.51694,
+      "verified": {
+        "source": "overture",
+        "id": "7fea3a87-abd6-4714-990c-1741c8bc408a",
+        "name": "Sky Bar",
+        "distanceM": 78,
+        "score": 0.625,
+        "release": "2026-12-16.0",
+        "authorLat": 13.721,
+        "authorLon": 100.517,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bkk-iconsiam",

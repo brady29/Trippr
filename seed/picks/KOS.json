@@ -135,10 +135,20 @@
         "views"
       ],
       "mapsQuery": "Koh Rong",
-      "lat": 10.7,
-      "lon": 103.24,
+      "lat": 10.68674,
+      "lon": 103.28786,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "9f57c8e5-2bc2-4a77-95c6-d64fd80e549a",
+        "name": "កោះរ៉ុង",
+        "distanceM": 5433,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.7,
+        "authorLon": 103.24,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kos-koh-rong-samloem",
@@ -180,9 +190,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Koh Ta Kiev, Sihanoukville",
-      "lat": 10.51,
-      "lon": 103.59,
-      "verified": null
+      "lat": 10.49459,
+      "lon": 103.58648,
+      "verified": {
+        "source": "overture",
+        "id": "26741351-8837-425f-94d5-3e7a1c95bdae",
+        "name": "Koh Takeav",
+        "distanceM": 1756,
+        "score": 0.812,
+        "release": "2026-12-16.0",
+        "authorLat": 10.51,
+        "authorLon": 103.59,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kos-ream-national-park",
@@ -196,9 +216,20 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Ream National Park, Sihanoukville",
-      "lat": 10.53,
-      "lon": 103.65,
-      "verified": null
+      "lat": 10.50641,
+      "lon": 103.73435,
+      "verified": {
+        "source": "overture",
+        "id": "9b8f580d-3473-48f7-be93-b29412903b3a",
+        "name": "Ream National Park",
+        "distanceM": 9588,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 10.53,
+        "authorLon": 103.65,
+        "reviewed": true
+      },
+      "dayTrip": true
     },
     {
       "id": "pick-kos-kbal-chhay-falls",
@@ -214,9 +245,19 @@
         "families"
       ],
       "mapsQuery": "Kbal Chhay Waterfall, Sihanoukville",
-      "lat": 10.687,
-      "lon": 103.577,
-      "verified": null
+      "lat": 10.67517,
+      "lon": 103.60883,
+      "verified": {
+        "source": "overture",
+        "id": "462d9d5a-30b2-4862-9f49-8ece6e779206",
+        "name": "Kbal Chay Waterfall",
+        "distanceM": 3719,
+        "score": 0.967,
+        "release": "2026-12-16.0",
+        "authorLat": 10.687,
+        "authorLon": 103.577,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kos-wat-leu",

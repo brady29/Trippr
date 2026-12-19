@@ -145,9 +145,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Yap-Sandiego Ancestral House, Cebu",
-      "lat": 10.2978,
-      "lon": 123.905,
-      "verified": null
+      "lat": 10.2993,
+      "lon": 123.90393,
+      "verified": {
+        "source": "overture",
+        "id": "4788c5e4-20a4-429a-a16a-425fcbd0a80f",
+        "name": "Yap-San Diego Ancestral House",
+        "distanceM": 203,
+        "score": 0.787,
+        "release": "2026-12-16.0",
+        "authorLat": 10.2978,
+        "authorLon": 123.905,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-ceb-heritage-monument",

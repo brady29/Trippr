@@ -218,9 +218,19 @@
         "families"
       ],
       "mapsQuery": "Mari Mari Cultural Village, Kota Kinabalu",
-      "lat": 6.025,
-      "lon": 116.17,
-      "verified": null
+      "lat": 5.97382,
+      "lon": 116.20357,
+      "verified": {
+        "source": "overture",
+        "id": "ed633e34-6ff1-43e7-afb2-6b2c15a7d9b8",
+        "name": "Mari Mari Cultural Village",
+        "distanceM": 6795,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 6.025,
+        "authorLon": 116.17,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-bki-tunku-abdul-rahman-park",

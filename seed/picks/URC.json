@@ -270,9 +270,19 @@
       ],
       "mapsQuery": "Flaming Mountains, Urumqi",
       "dayTrip": true,
-      "lat": 42.93,
-      "lon": 89.55,
-      "verified": null
+      "lat": 42.92305,
+      "lon": 89.51241,
+      "verified": {
+        "source": "overture",
+        "id": "b7efb399-a4bb-4e32-831c-e2c1aed0e2f9",
+        "name": "Huoyan Shan Flaming Mountains",
+        "distanceM": 3157,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 42.93,
+        "authorLon": 89.55,
+        "reviewed": true
+      }
     }
   ],
   "areas": [

@@ -109,9 +109,19 @@
       ],
       "mapsQuery": "Huangshan Mountain, Huangshan",
       "dayTrip": true,
-      "lat": 30.133,
-      "lon": 118.165,
-      "verified": null
+      "lat": 30.13436,
+      "lon": 118.16387,
+      "verified": {
+        "source": "overture",
+        "id": "d835faa5-5b0a-4067-871f-b79b80f4a190",
+        "name": "Peak of Huangshan (Yellow Mountain)",
+        "distanceM": 186,
+        "score": 0.773,
+        "release": "2026-12-16.0",
+        "authorLat": 30.133,
+        "authorLon": 118.165,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-txn-west-sea-canyon",
@@ -128,9 +138,19 @@
       ],
       "mapsQuery": "West Sea Grand Canyon, Huangshan",
       "dayTrip": true,
-      "lat": 30.13,
-      "lon": 118.15,
-      "verified": null
+      "lat": 30.13918,
+      "lon": 118.15587,
+      "verified": {
+        "source": "overture",
+        "id": "a712577a-e958-453a-b2fb-e32ac73e8ab3",
+        "name": "Xihai Grand Canyon",
+        "distanceM": 1166,
+        "score": 0.647,
+        "release": "2026-12-16.0",
+        "authorLat": 30.13,
+        "authorLon": 118.15,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-txn-hongcun",
@@ -209,9 +229,19 @@
       "goodFor": [],
       "mapsQuery": "Chengkan Village, Huangshan",
       "dayTrip": true,
-      "lat": 29.98,
-      "lon": 118.3,
-      "verified": null
+      "lat": 29.92298,
+      "lon": 118.2776,
+      "verified": {
+        "source": "overture",
+        "id": "4ebdefd0-77ca-42e9-b0cb-bd7c3ba2743a",
+        "name": "呈坎古村",
+        "distanceM": 6698,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 29.98,
+        "authorLon": 118.3,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-txn-huizhou-ancient-city",

@@ -173,9 +173,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Clan Jetties, George Town, Penang",
-      "lat": 5.412,
-      "lon": 100.342,
-      "verified": null
+      "lat": 5.41256,
+      "lon": 100.33854,
+      "verified": {
+        "source": "overture",
+        "id": "3808e4b5-3c91-4b57-9a25-3dc536176c6d",
+        "name": "Traditional Clan Jetties",
+        "distanceM": 388,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 5.412,
+        "authorLon": 100.342,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pen-fort-cornwallis",
@@ -232,6 +242,7 @@
     {
       "id": "pick-pen-wat-chaiya",
       "title": "Wat Chayamangkalaram",
+      "nameLocal": "วัดไชยมังคลาราม",
       "category": "temple_shrine",
       "summary": "Thai temple housing a 33-metre gilded reclining Buddha, across the road from the Burmese temple at Pulau Tikus.",
       "durationMin": 30,
@@ -257,9 +268,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Dhammikarama Burmese Temple, George Town, Penang",
-      "lat": 5.432,
-      "lon": 100.313,
-      "verified": null
+      "lat": 5.43133,
+      "lon": 100.31412,
+      "verified": {
+        "source": "overture",
+        "id": "0746e920-c2d3-46d3-8687-fcebadd0c913",
+        "name": "Dhammikarama Burmese Buddhist Temple (缅佛寺)",
+        "distanceM": 145,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 5.432,
+        "authorLon": 100.313,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-pen-botanic-gardens",

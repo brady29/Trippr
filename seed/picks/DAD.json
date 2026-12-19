@@ -186,9 +186,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Chùa Linh Ứng Sơn Trà, Da Nang",
-      "lat": 16.1,
-      "lon": 108.278,
-      "verified": null
+      "lat": 16.10017,
+      "lon": 108.27819,
+      "verified": {
+        "source": "overture",
+        "id": "488ab878-b489-490a-9e66-4ac30c61cb37",
+        "name": "Chùa Linh Ứng",
+        "distanceM": 28,
+        "score": 0.786,
+        "release": "2026-12-16.0",
+        "authorLat": 16.1,
+        "authorLon": 108.278,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dad-son-tra-peninsula",
@@ -261,9 +271,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Bãi biển Non Nước, Da Nang",
-      "lat": 16.003,
-      "lon": 108.268,
-      "verified": null
+      "lat": 16.0028,
+      "lon": 108.26999,
+      "verified": {
+        "source": "overture",
+        "id": "41d52a3c-c865-41d7-804f-4c254e80ec48",
+        "name": "Bãi Tắm Non Nước",
+        "distanceM": 214,
+        "score": 0.741,
+        "release": "2026-12-16.0",
+        "authorLat": 16.003,
+        "authorLon": 108.268,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dad-han-market",
@@ -361,9 +381,19 @@
         "nightlife"
       ],
       "mapsQuery": "Phố ẩm thực An Thượng, Da Nang",
-      "lat": 16.048,
-      "lon": 108.246,
-      "verified": null
+      "lat": 16.04881,
+      "lon": 108.24647,
+      "verified": {
+        "source": "overture",
+        "id": "18cc84ef-c918-4520-a84f-ae050f6b331f",
+        "name": "An Thuong Walking Street - PHỐ ĐI BỘ",
+        "distanceM": 103,
+        "score": 0.667,
+        "release": "2026-12-16.0",
+        "authorLat": 16.048,
+        "authorLon": 108.246,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dad-banh-xeo-ba-duong",
@@ -453,9 +483,19 @@
         "families"
       ],
       "mapsQuery": "Công viên Suối khoáng nóng Núi Thần Tài, Da Nang",
-      "lat": 15.97,
-      "lon": 108.057,
-      "verified": null
+      "lat": 15.96763,
+      "lon": 108.02009,
+      "verified": {
+        "source": "overture",
+        "id": "d6112286-7c23-49fb-acd4-3a51addd6e0d",
+        "name": "Khu Du Lịch Suối Khoáng Nóng Núi Thần Tài",
+        "distanceM": 3955,
+        "score": 0.762,
+        "release": "2026-12-16.0",
+        "authorLat": 15.97,
+        "authorLon": 108.057,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-dad-hoi-an-ancient-town",

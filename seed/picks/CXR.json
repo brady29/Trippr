@@ -71,9 +71,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Nhà thờ Núi, Nha Trang",
-      "lat": 12.247,
-      "lon": 109.188,
-      "verified": null
+      "lat": 12.24677,
+      "lon": 109.18812,
+      "verified": {
+        "source": "overture",
+        "id": "1f9af551-e29b-4597-9d25-55018e890cdc",
+        "name": "Nhà Thờ Núi Nha Trang",
+        "distanceM": 29,
+        "score": 0.783,
+        "release": "2026-12-16.0",
+        "authorLat": 12.247,
+        "authorLon": 109.188,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cxr-nha-trang-beach",
@@ -147,9 +157,19 @@
       ],
       "costCad": 2,
       "mapsQuery": "Viện Hải dương học, Nha Trang",
-      "lat": 12.206,
-      "lon": 109.215,
-      "verified": null
+      "lat": 12.20725,
+      "lon": 109.21492,
+      "verified": {
+        "source": "overture",
+        "id": "bf20ba50-07f6-43a3-b5a9-78895d873412",
+        "name": "Viện Hải Dương Học (Museum of Oceanography)",
+        "distanceM": 139,
+        "score": 0.714,
+        "release": "2026-12-16.0",
+        "authorLat": 12.206,
+        "authorLon": 109.215,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cxr-yersin-museum",
@@ -377,9 +397,19 @@
       "priceLevel": "$",
       "goodFor": [],
       "mapsQuery": "Suối Ba Hồ, Nha Trang",
-      "lat": 12.41,
-      "lon": 109.19,
-      "verified": null
+      "lat": 12.39007,
+      "lon": 109.13785,
+      "verified": {
+        "source": "overture",
+        "id": "6dcf3919-4050-40da-9f01-33c0ad8b8147",
+        "name": "Suối Ba Hồ",
+        "distanceM": 6082,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.41,
+        "authorLon": 109.19,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cxr-bai-dai",
@@ -394,9 +424,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Bãi Dài, Nha Trang",
-      "lat": 12.03,
-      "lon": 109.205,
-      "verified": null
+      "lat": 12.07568,
+      "lon": 109.17281,
+      "verified": {
+        "source": "overture",
+        "id": "66d2255e-f7b5-46c0-8d13-f193f56e59f9",
+        "name": "Bãi Dài Beach",
+        "distanceM": 6169,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 12.03,
+        "authorLon": 109.205,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-cxr-doc-let-beach",

@@ -344,9 +344,19 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Cầu ngói Thanh Toàn, Hue",
-      "lat": 16.485,
-      "lon": 107.692,
-      "verified": null
+      "lat": 16.4667,
+      "lon": 107.64258,
+      "verified": {
+        "source": "overture",
+        "id": "34b4d7a8-1a64-4680-85aa-58b059720fa7",
+        "name": "Cầu ngói Thanh Toàn",
+        "distanceM": 5649,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 16.485,
+        "authorLon": 107.692,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-hui-quan-hanh",

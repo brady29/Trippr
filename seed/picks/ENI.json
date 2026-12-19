@@ -67,9 +67,19 @@
         "families"
       ],
       "mapsQuery": "Helicopter Island, El Nido",
-      "lat": 11.209,
-      "lon": 119.355,
-      "verified": null
+      "lat": 11.19828,
+      "lon": 119.33943,
+      "verified": {
+        "source": "overture",
+        "id": "389908bf-c7af-4db8-9ee5-e9d0c573d023",
+        "name": "Dilumacad",
+        "distanceM": 2075,
+        "score": 0.75,
+        "release": "2026-12-16.0",
+        "authorLat": 11.209,
+        "authorLon": 119.355,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eni-cadlao-island",
@@ -84,9 +94,19 @@
         "views"
       ],
       "mapsQuery": "Cadlao Island, El Nido",
-      "lat": 11.21,
-      "lon": 119.345,
-      "verified": null
+      "lat": 11.20083,
+      "lon": 119.3724,
+      "verified": {
+        "source": "overture",
+        "id": "3843f53d-79f6-4f88-b409-77c00f96ede8",
+        "name": "Cadlao Island",
+        "distanceM": 3158,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.21,
+        "authorLon": 119.345,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eni-hidden-beach",
@@ -146,9 +166,19 @@
         "families"
       ],
       "mapsQuery": "Seven Commandos Beach, El Nido",
-      "lat": 11.218,
-      "lon": 119.387,
-      "verified": null
+      "lat": 11.17367,
+      "lon": 119.37882,
+      "verified": {
+        "source": "overture",
+        "id": "84e41b5d-9871-45fd-8307-29b91217642a",
+        "name": "Seven Commandos Beach",
+        "distanceM": 5009,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 11.218,
+        "authorLon": 119.387,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eni-las-cabanas",
@@ -164,9 +194,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Las Cabañas Beach, El Nido",
-      "lat": 11.15,
-      "lon": 119.382,
-      "verified": null
+      "lat": 11.14594,
+      "lon": 119.39622,
+      "verified": {
+        "source": "overture",
+        "id": "f43cea73-28e2-46b4-8384-d9e27da25aef",
+        "name": "Las Cabanas Beach, El Nido, Palawan",
+        "distanceM": 1616,
+        "score": 0.698,
+        "release": "2026-12-16.0",
+        "authorLat": 11.15,
+        "authorLon": 119.382,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eni-corong-corong",
@@ -182,9 +222,19 @@
       ],
       "costCad": 0,
       "mapsQuery": "Corong Corong, El Nido",
-      "lat": 11.166,
-      "lon": 119.386,
-      "verified": null
+      "lat": 11.16331,
+      "lon": 119.39711,
+      "verified": {
+        "source": "overture",
+        "id": "4334c2ab-4bb9-4473-8fe7-1fd5344d2b60",
+        "name": "Corong Corong Beach",
+        "distanceM": 1248,
+        "score": 0.789,
+        "release": "2026-12-16.0",
+        "authorLat": 11.166,
+        "authorLon": 119.386,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-eni-lio-beach",

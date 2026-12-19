@@ -201,9 +201,19 @@
         "views"
       ],
       "mapsQuery": "Koh Poda, Krabi",
-      "lat": 7.972,
-      "lon": 98.808,
-      "verified": null
+      "lat": 7.97479,
+      "lon": 98.81164,
+      "verified": {
+        "source": "overture",
+        "id": "c53ef34d-933b-45c7-ae51-c3244580ebc3",
+        "name": "เกาะปอดะ กระบี่",
+        "distanceM": 507,
+        "score": 0.737,
+        "release": "2026-12-16.0",
+        "authorLat": 7.972,
+        "authorLon": 98.808,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kbv-dragon-crest",
@@ -219,9 +229,19 @@
         "views"
       ],
       "mapsQuery": "Dragon Crest (Khao Ngon Nak), Krabi",
-      "lat": 8.069,
-      "lon": 98.753,
-      "verified": null
+      "lat": 8.08828,
+      "lon": 98.77472,
+      "verified": {
+        "source": "overture",
+        "id": "e4c5880b-0b97-4976-874e-8296a3bee312",
+        "name": "เขาหงอนนาค",
+        "distanceM": 3211,
+        "score": 0.922,
+        "release": "2026-12-16.0",
+        "authorLat": 8.069,
+        "authorLon": 98.753,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kbv-ao-thalane",
@@ -316,10 +336,20 @@
         "families"
       ],
       "mapsQuery": "Emerald Pool, Krabi",
-      "lat": 7.925,
-      "lon": 99.278,
+      "lat": 7.92473,
+      "lon": 99.26585,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "6c731158-33ff-47ea-98a0-4a7b76faa461",
+        "name": "สระมรกต จ. กระบี่",
+        "distanceM": 1339,
+        "score": 0.727,
+        "release": "2026-12-16.0",
+        "authorLat": 7.925,
+        "authorLon": 99.278,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-kbv-hong-islands",

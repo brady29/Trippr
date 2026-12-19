@@ -86,9 +86,19 @@
         "families"
       ],
       "mapsQuery": "Daku Island, Siargao (General Luna)",
-      "lat": 9.745,
-      "lon": 126.181,
-      "verified": null
+      "lat": 9.74265,
+      "lon": 126.15529,
+      "verified": {
+        "source": "overture",
+        "id": "8fca01e6-eefd-4fd3-b8cc-7650a7779acc",
+        "name": "Daku Island Beach",
+        "distanceM": 2830,
+        "score": 0.8,
+        "release": "2026-12-16.0",
+        "authorLat": 9.745,
+        "authorLon": 126.181,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-iao-guyam-island",
@@ -142,9 +152,19 @@
       "priceLevel": "$$",
       "goodFor": [],
       "mapsQuery": "Kermit Siargao, Siargao (General Luna)",
-      "lat": 9.796,
-      "lon": 126.16,
-      "verified": null
+      "lat": 9.78409,
+      "lon": 126.15733,
+      "verified": {
+        "source": "overture",
+        "id": "422307bb-3f82-4c45-90fe-85f7959ebeb3",
+        "name": "Kermit Surf Resort and Restaurant Siargao",
+        "distanceM": 1356,
+        "score": 0.722,
+        "release": "2026-12-16.0",
+        "authorLat": 9.796,
+        "authorLon": 126.16,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-iao-shaka",
@@ -209,10 +229,20 @@
         "views"
       ],
       "mapsQuery": "Maasin River, Siargao (General Luna)",
-      "lat": 9.846,
-      "lon": 126.082,
+      "lat": 9.82157,
+      "lon": 126.05618,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "0ca6557d-a7ef-454c-b11b-89bec8456a99",
+        "name": "Maasin River, Siargao",
+        "distanceM": 3922,
+        "score": 0.759,
+        "release": "2026-12-16.0",
+        "authorLat": 9.846,
+        "authorLon": 126.082,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-iao-magpupungko",
@@ -228,10 +258,20 @@
       ],
       "costCad": 2,
       "mapsQuery": "Magpupungko Rock Pools, Siargao (General Luna)",
-      "lat": 9.917,
-      "lon": 126.135,
+      "lat": 9.87551,
+      "lon": 126.11991,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "0acd2b80-3abe-4849-8c61-6fee935a0e37",
+        "name": "Magpupungko Tidal Pool",
+        "distanceM": 4901,
+        "score": 0.658,
+        "release": "2026-12-16.0",
+        "authorLat": 9.917,
+        "authorLon": 126.135,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-iao-pacifico-beach",
@@ -245,10 +285,20 @@
       "goodFor": [],
       "costCad": 0,
       "mapsQuery": "Pacifico Beach, Siargao (General Luna)",
-      "lat": 9.985,
-      "lon": 126.1,
+      "lat": 9.93636,
+      "lon": 126.08685,
       "dayTrip": true,
-      "verified": null
+      "verified": {
+        "source": "overture",
+        "id": "a1e9310b-1612-4d19-8922-7defa5e4f33e",
+        "name": "Pacifico Beach",
+        "distanceM": 5597,
+        "score": 1.0,
+        "release": "2026-12-16.0",
+        "authorLat": 9.985,
+        "authorLon": 126.1,
+        "reviewed": true
+      }
     },
     {
       "id": "pick-iao-sugba-lagoon",
