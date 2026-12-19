@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   airportForTimeZone,
   airportLabel,
@@ -316,21 +316,28 @@ export function PlacesField({ id, value, onChange }: { id: string; value: HomePl
   );
 }
 
+const noChanges = () => () => {};
+
+/**
+ * Today where the person is, as the date boxes write it. Empty on the server and while the page hydrates (the
+ * welcome is rendered on the server, whose day can differ), so the boxes get their lower bound just after.
+ */
+const useLocalToday = (): string => useSyncExternalStore(noChanges, () => new Date().toLocaleDateString("en-CA"), () => "");
+
 /** "When?": the day the trip starts and the day everyone has to be home. Both can wait. */
 export function WhenFields({ id, startDate, latestReturn, onChange }: { id: string; startDate: string; latestReturn: string; onChange: (dates: { startDate?: string; latestReturn?: string }) => void }) {
-  // Today where the person is, as the date boxes write it.
-  const today = new Date().toLocaleDateString("en-CA");
+  const today = useLocalToday();
   const backwards = Boolean(startDate && latestReturn && latestReturn <= startDate);
   return (
     <div>
       <div className="grid grid-cols-2 gap-3">
         <div>
           <Label htmlFor={`${id}-start`}>Leaving on</Label>
-          <Input id={`${id}-start`} type="date" value={startDate} min={today} onChange={(e) => onChange({ startDate: e.target.value })} className="h-11 [color-scheme:dark]" />
+          <Input id={`${id}-start`} type="date" value={startDate} min={today || undefined} onChange={(e) => onChange({ startDate: e.target.value })} className="h-11 [color-scheme:dark]" />
         </div>
         <div>
           <Label htmlFor={`${id}-home`}>Home by</Label>
-          <Input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today} onChange={(e) => onChange({ latestReturn: e.target.value })} className="h-11 [color-scheme:dark]" />
+          <Input id={`${id}-home`} type="date" value={latestReturn} min={startDate || today || undefined} onChange={(e) => onChange({ latestReturn: e.target.value })} className="h-11 [color-scheme:dark]" />
         </div>
       </div>
       <p className={`mt-2 text-xs ${backwards ? "text-warn" : "text-ink-faint"}`} role={backwards ? "alert" : undefined}>
